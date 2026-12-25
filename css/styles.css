@@ -728,3 +728,89 @@ body {
 .stu-avatar { font-size: 1.4rem; }
 .stu-short { font-weight: 900; font-size: 0.95rem; color: var(--text); }
 .stu-full { font-size: 0.74rem; color: var(--muted); }
+
+/* ===== Interactive SVG Scenes (Part 1 Line Matching & Part 4 Colouring) + Per-Q Audio & Instant Check ===== */
+.svg-interactive-box {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.svg-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.svg-guide { font-size: 0.88rem; color: #334155; }
+.scene-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.palette-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.pal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: #fff;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.pal-btn.active { border-color: #0f172a; background: #e2e8f0; transform: scale(1.04); }
+.pal-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #334155;
+  display: inline-block;
+}
+
+.svg-rw-banner {
+  background: linear-gradient(135deg, #f0f9ff 0%, #fefce8 100%);
+  border: 2px solid #bae6fd;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 10px 0 14px;
+  text-align: center;
+}
+.svg-rw-icons { font-size: 2rem; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+.svg-rw-caption { font-weight: 800; color: #0369a1; font-size: 0.94rem; }
+
+.q-clip-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.q-script-box {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+.eq-item.eq-correct { background: #f0fdf4; border-color: #22c55e; border-width: 2px; }
+.eq-item.eq-wrong { background: #fef2f2; border-color: #ef4444; border-width: 2px; }
+.inst-ok { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; }
+.inst-err { background: #fee2e2; color: #991b1b; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; }
+.eq-svg-val { font-size: 0.88rem; }

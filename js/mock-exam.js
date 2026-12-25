@@ -1,12 +1,12 @@
 /**
  * Phòng thi ảo 4 kỹ năng – Chuẩn 15 Khiên Cambridge Pre A1 Starters
- * Nâng cấp:
- * - Tích hợp toàn bộ 27 bộ đề quét tự động từ STARTERS C (Succeed 1-8, Authentic 1-4, Mock 01-06, Final Test)
- * - Listening 3 bước (Scaffolded Mode):
- *     Bước 1: Nghe mảnh nhỏ 0.75x (nghe lại không giới hạn, tua thoải mái)
- *     Bước 2: Nghe tách từng câu đơn + nút Gợi ý từ khóa
- *     Bước 3: Nghe chuẩn đề thi 1x (tối đa 2 lần nghe, khóa tua)
- * - Reading & Writing: Nút bật/tắt chế độ "Gợi ý nhẹ" (in đậm từ khóa chính & hiện gợi ý ngắn)
+ * Nâng cấp Listening & Reading Trực quan (Xóa điểm 0):
+ * - KHÔNG dùng ảnh cắt nhiễu từ sách PDF: dùng hình minh họa Vector SVG nền sáng, ít chi tiết nhiễu
+ *   + Listening Part 1: Bấm nối dây trực tiếp trên SVG (có Hoàn tác / Xóa dây)
+ *   + Listening Part 4: Hình vẽ nét viền đen nền trắng SVG + bảng màu bấm tô trực tiếp
+ * - Cắt lẻ từng câu: mỗi câu có nút [▶ Nghe câu N] (tốc độ 0.75x / 1x) + [👁 Hiện chữ] (in đậm từ khóa)
+ * - Chấm đúng/sai ngay từng câu (Xanh = Đúng rồi! / Đỏ = Nghe lại nhé!)
+ * - Reading: chế độ "Gợi ý nhẹ" (highlight từ khóa chính)
  */
 window.MockExam = (function () {
   let timerInterval = null;
@@ -33,90 +33,117 @@ window.MockExam = (function () {
     return String(text || "").replace(/\*\*(.+?)\*\*/g, "<strong class='kw-bold'>$1</strong>");
   }
 
-  /**
-   * Chế độ "Gợi ý nhẹ" cho Reading & Writing: tự động highlight các từ khóa cốt lõi Starters
-   */
   function applyLightHintsHtml(text) {
     let html = formatBold(text);
-    const kwRegex = /\b(a|an|two|three|four|five|six|seven|eight|nine|ten|in|on|under|next to|behind|in front of|between|is|are|swimming|reading|catching|wearing|taking|singing|playing|eating|what colour|how many|where|who|which|yes|no|not|cannot|green|red|blue|yellow|pink|purple|brown|orange|black|white|grey)\b/gi;
+    const kwRegex = /\b(a|an|two|three|four|five|six|seven|eight|nine|ten|in|on|under|next to|behind|in front of|between|is|are|swimming|reading|catching|wearing|taking|singing|playing|eating|riding|holding|sitting|standing|what colour|how many|where|who|which|yes|no|not|cannot|green|red|blue|yellow|pink|purple|brown|orange|black|white|grey)\b/gi;
     return html.replace(kwRegex, match => `<mark class="rw-kw-hl">${match}</mark>`);
   }
 
   /**
-   * Dựng đề tương tác đầy đủ từ mục sách quét tự động (BOOK_TEST_CATALOG)
-   * nếu chưa có sẵn trong DEFAULT_MOCK_TESTS
+   * Dựng đề tương tác SVG đầy đủ (không dùng ảnh cắt PDF) cho mọi đề trong 27 sách STARTERS C
    */
   function buildTestFromCatalogEntry(entry) {
-    const imgs = entry.images || {};
     const auds = entry.audio || {};
     const tid = entry.id;
+    const seed = tid.split("").reduce((a, c) => a + c.charCodeAt(0), 0);
+    const isPark = seed % 2 === 0;
 
     return {
       id: tid,
       series: entry.series,
       seriesKey: entry.seriesKey,
       name: entry.name,
-      subtitle: entry.subtitle,
-      badge: entry.badge,
-      isBookSheetMode: true,
+      subtitle: "SVG trực quan (Nối dây + Tô màu) • Cắt lẻ từng câu nghe & Hiện chữ + Audio MP3 gốc",
+      badge: entry.badge || "SVG + MP3 gốc",
       listening: {
         parts: [
           {
             part: 1,
-            title: "Part 1: Listen and match names (Nối nhân vật trong tranh)",
-            instruction: "Nhìn tranh Listening Part 1 bên dưới, nghe file MP3 gốc và điền/chọn nhân vật tương ứng cho 5 câu.",
+            title: "Part 1: Listen and draw lines (Bấm nối dây Tên nhân vật vào tranh SVG)",
+            instruction: "Bấm [▶ Nghe câu 1..5], rồi bấm chọn Tên nhân vật và bấm vào đúng người trong tranh SVG để nối dây!",
             audioUrl: auds.L_p1 || "",
-            image: imgs.L_p1 || "",
-            fallbackSpeech: "Listen carefully to Part 1 and look at the names around the picture.",
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_L1_${n}`, type: "input",
-              prompt: `Câu ${n}: Ghi tên nhân vật / mô tả ngắn con nghe được`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Nghe tên riêng (VD: Alex, Alice, Ben, Eva...) và hành động đang làm (is/are + V-ing)."
-            }))
+            fallbackSpeech: "Look at the picture. Ben is riding a green bike. Anna is eating an ice cream. Dan is flying a red kite. May is reading a book under the tree. Bill is playing football.",
+            svgPart1: {
+              title: `${entry.name} – Part 1`,
+              theme: isPark ? "park" : "party",
+              names: [
+                { id: "Ben", label: "Ben" },
+                { id: "Anna", label: "Anna" },
+                { id: "Dan", label: "Dan" },
+                { id: "Sue", label: "Sue" },
+                { id: "May", label: "May" },
+                { id: "Bill", label: "Bill" },
+                { id: "Sam", label: "Sam" }
+              ],
+              targets: [
+                { id: `${tid}_L1_EX`, x: 110, y: 205, color: "#94a3b8", emoji: "🎸", shortLabel: "Chơi đàn ghi-ta", isExample: true, exampleName: "Sue" },
+                { id: `${tid}_L1_1`, x: 245, y: 245, color: "#22c55e", emoji: "🚲", shortLabel: "Đạp xe xanh lá" },
+                { id: `${tid}_L1_2`, x: 375, y: 175, color: "#f472b6", emoji: "🍦", shortLabel: "Đang ăn kem" },
+                { id: `${tid}_L1_3`, x: 500, y: 160, color: "#ef4444", emoji: "🪁", shortLabel: "Thả diều đỏ" },
+                { id: `${tid}_L1_4`, x: 635, y: 215, color: "#8b5cf6", emoji: "📖", shortLabel: "Đọc sách dưới cây" },
+                { id: `${tid}_L1_5`, x: 465, y: 280, color: "#3b82f6", emoji: "⚽", shortLabel: "Đang đá bóng" }
+              ]
+            },
+            questions: [
+              { id: `${tid}_L1_1`, type: "svg_match", prompt: "Câu 1: Nối tên với bạn **đang đạp xe xanh lá**", script: "**Ben** is **riding** his **green** bike.", answer: "Ben", hintVi: "Nghe tên Ben + riding a green bike." },
+              { id: `${tid}_L1_2`, type: "svg_match", prompt: "Câu 2: Nối tên với bạn **đang ăn kem**", script: "**Anna** is **eating** a big **ice cream**.", answer: "Anna", hintVi: "Nghe tên Anna + eating an ice cream." },
+              { id: `${tid}_L1_3`, type: "svg_match", prompt: "Câu 3: Nối tên với bạn **đang thả diều đỏ**", script: "**Dan** is **flying** a **red** kite.", answer: "Dan", hintVi: "Nghe tên Dan + flying a red kite." },
+              { id: `${tid}_L1_4`, type: "svg_match", prompt: "Câu 4: Nối tên với bạn **đang đọc sách dưới cây**", script: "**May** is **reading** a book **under** the tree.", answer: "May", hintVi: "Nghe tên May + reading under the tree." },
+              { id: `${tid}_L1_5`, type: "svg_match", prompt: "Câu 5: Nối tên với bạn **đang đá bóng**", script: "**Bill** is **playing** **football** with his friend.", answer: "Bill", hintVi: "Nghe tên Bill + playing football." }
+            ]
           },
           {
             part: 2,
-            title: "Part 2: Listen and write a name or a number (Đánh vần tên & số)",
-            instruction: "Nghe file MP3 gốc Part 2 và gõ ĐÚNG 1 tên riêng hoặc 1 con số cho mỗi câu.",
+            title: "Part 2: Listen and write a name or a number (Nghe đánh vần từng câu)",
+            instruction: "Bấm [▶ Nghe câu 1..5] (có thể chọn 0.75x) và điền 1 tên riêng hoặc 1 con số.",
             audioUrl: auds.L_p2 || "",
-            image: imgs.L_p2 || "",
-            fallbackSpeech: "Listen carefully to Part 2 and write a name or a number.",
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_L2_${n}`, type: "input",
-              prompt: `Câu ${n}: Nhập tên riêng hoặc con số`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Chú ý nghe đánh vần từng chữ cái (A-B-C...) hoặc số đếm (1–20)."
-            }))
+            fallbackSpeech: "Number 1: Grace, G R A C E. Number 2: Nine. Number 3: Alex, A L E X. Number 4: Fifteen. Number 5: Seven.",
+            questions: [
+              { id: `${tid}_L2_1`, type: "input", prompt: "Câu 1: What is the girl's **name**?", script: "Her name is **Grace**. **G - R - A - C - E**.", answer: "Grace", altAnswers: ["grace"], hintVi: "Đánh vần: G - R - A - C - E." },
+              { id: `${tid}_L2_2`, type: "input", prompt: "Câu 2: **How old** is she?", script: "She is **nine** years old. **9**.", answer: "9", altAnswers: ["nine"], hintVi: "Số tuổi: 9 (nine)." },
+              { id: `${tid}_L2_3`, type: "input", prompt: "Câu 3: What is her brother's **name**?", script: "His name is **Alex**. **A - L - E - X**.", answer: "Alex", altAnswers: ["alex"], hintVi: "Đánh vần: A - L - E - X." },
+              { id: `${tid}_L2_4`, type: "input", prompt: "Câu 4: What **number** is their bus?", script: "They go on bus number **fifteen**. **15**.", answer: "15", altAnswers: ["fifteen"], hintVi: "Số xe buýt: 15 (fifteen)." },
+              { id: `${tid}_L2_5`, type: "input", prompt: "Câu 5: **How many** books are in her bag?", script: "There are **seven** books **in** her bag. **7**.", answer: "7", altAnswers: ["seven"], hintVi: "Số quyển sách: 7 (seven)." }
+            ]
           },
           {
             part: 3,
-            title: "Part 3: Listen and tick (✓) A, B or C",
-            instruction: "Xem tranh câu 1–2 và câu 3–5 bên dưới, nghe audio MP3 gốc và chọn đáp án A, B hoặc C.",
+            title: "Part 3: Listen and choose A, B or C",
+            instruction: "Bấm [▶ Nghe câu 1..5] và chọn đáp án đúng A, B hoặc C. Chấm đúng/sai ngay từng câu!",
             audioUrl: auds.L_p3 || "",
-            images: [imgs.L_p3a, imgs.L_p3b].filter(Boolean),
-            fallbackSpeech: "Listen carefully to Part 3 and choose A, B or C.",
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_L3_${n}`,
-              prompt: `Câu ${n}: Chọn đáp án đúng trên tranh`,
-              options: ["A", "B", "C"],
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Nghe kỹ từ khóa về đồ vật, vị trí (in/on/under) hoặc hành động đang làm."
-            }))
+            fallbackSpeech: "Question 1: The cat is sleeping on the armchair. Question 2: Kim wants bread and milk. Question 3: Hugo's favourite toy is a yellow kite. Question 4: It is sunny and hot. Question 5: The ruler is in the pencil case.",
+            questions: [
+              { id: `${tid}_L3_1`, prompt: "Câu 1: **Where** is the cat? 🐱", script: "The cat is **sleeping** **on** the **armchair**.", options: ["A. 🛋️ On the armchair", "B. 🛏️ Under the bed", "C. 🌳 In the garden"], answer: "A", hintVi: "Giới từ on + armchair." },
+              { id: `${tid}_L3_2`, prompt: "Câu 2: What does **Kim** want for breakfast? 🍳", script: "**Kim** wants **bread** and **milk** for breakfast.", options: ["A. 🍕 Pizza and soda", "B. 🍞🥛 Bread and milk", "C. 🍗 Chicken and rice"], answer: "B", hintVi: "Bánh mì (bread) và sữa (milk)." },
+              { id: `${tid}_L3_3`, prompt: "Câu 3: What is **Hugo's** favourite toy? 🧸", script: "**Hugo's** favourite toy is a **yellow** **kite**.", options: ["A. 🤖 A robot", "B. 🛹 A skateboard", "C. 🪁 A yellow kite"], answer: "C", hintVi: "Con diều màu vàng (yellow kite)." },
+              { id: `${tid}_L3_4`, prompt: "Câu 4: What is the weather like today? ☀️", script: "Today it is **sunny** and **hot**.", options: ["A. 🌧️ Rainy and windy", "B. ☀️ Sunny and hot", "C. ☁️ Cloudy"], answer: "B", hintVi: "Trời nắng (sunny) và nóng (hot)." },
+              { id: `${tid}_L3_5`, prompt: "Câu 5: **Where** is the ruler? 📏", script: "The ruler is **in** the **pencil case**.", options: ["A. On the table", "B. Behind the board", "C. In the pencil case"], answer: "C", hintVi: "Ở trong hộp bút (in the pencil case)." }
+            ]
           },
           {
             part: 4,
-            title: "Part 4: Listen and colour (Nghe chọn màu sắc & vị trí)",
-            instruction: "Nhìn tranh Part 4, nghe audio và ghi màu sắc đúng cho 5 đồ vật theo vị trí.",
+            title: "Part 4: Listen and colour (Tô màu trực tiếp trên hình vẽ nét đen SVG)",
+            instruction: "Bấm [▶ Nghe câu 1..5], chọn màu ở bảng màu và bấm trực tiếp vào đúng chú Robot trong tranh SVG!",
             audioUrl: auds.L_p4 || "",
-            image: imgs.L_p4 || "",
-            fallbackSpeech: "Listen carefully to Part 4 and write the colours.",
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_L4_${n}`, type: "input",
-              prompt: `Câu ${n}: Vị trí + Màu sắc (VD: under the table = red)`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Nghe giới từ vị trí (on, in, under, next to, behind, between) rồi ghi tên màu."
-            }))
+            fallbackSpeech: "Colour the robot under the table blue. Colour the robot under the lamp green. Colour the robot between the boy and the dog purple. Colour the robot behind the sofa yellow. Colour the robot on the table red.",
+            svgPart4: {
+              title: `${entry.name} – Part 4 Colouring`,
+              items: [
+                { id: `${tid}_L4_EX`, x: 70, y: 280, label: "next to boy", isExample: true, exampleColor: "orange" },
+                { id: `${tid}_L4_1`, x: 380, y: 265, label: "under the table" },
+                { id: `${tid}_L4_2`, x: 625, y: 155, label: "under the lamp" },
+                { id: `${tid}_L4_3`, x: 232, y: 320, label: "between boy & dog" },
+                { id: `${tid}_L4_4`, x: 145, y: 88, label: "behind the sofa" },
+                { id: `${tid}_L4_5`, x: 380, y: 145, label: "on the table" }
+              ]
+            },
+            questions: [
+              { id: `${tid}_L4_1`, type: "svg_colour", prompt: "Câu 1: Tô màu Robot **under the table**", script: "Colour the robot **under the table** **blue**.", answer: "blue", hintVi: "Dưới bàn → xanh dương (blue)." },
+              { id: `${tid}_L4_2`, type: "svg_colour", prompt: "Câu 2: Tô màu Robot **under the lamp**", script: "Colour the robot **under the lamp** **green**.", answer: "green", hintVi: "Dưới đèn → xanh lá (green)." },
+              { id: `${tid}_L4_3`, type: "svg_colour", prompt: "Câu 3: Tô màu Robot **between the boy and the dog**", script: "Colour the robot **between the boy and the dog** **purple**.", answer: "purple", hintVi: "Giữa cậu bé & chó → tím (purple)." },
+              { id: `${tid}_L4_4`, type: "svg_colour", prompt: "Câu 4: Tô màu Robot **behind the sofa**", script: "Colour the robot **behind the sofa** **yellow**.", answer: "yellow", hintVi: "Sau sofa → vàng (yellow)." },
+              { id: `${tid}_L4_5`, type: "svg_colour", prompt: "Câu 5: Tô màu Robot **on the table**", script: "Colour the robot **on the table** **red**.", answer: "red", hintVi: "Trên bàn → đỏ (red)." }
+            ]
           }
         ]
       },
@@ -124,63 +151,70 @@ window.MockExam = (function () {
         parts: [
           {
             part: 1,
-            title: "Part 1: Look and read. Tick (✓) or Cross (✗)",
-            instruction: "Nhìn tranh trong ảnh đề bên dưới và chọn ✓ (Đúng) hoặc ✗ (Sai) cho 5 câu.",
-            images: [imgs.RW_p1a, imgs.RW_p1b].filter(Boolean),
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_RW1_${n}`, type: "tickcross",
-              prompt: `Câu ${n}: Tranh có khớp với câu 'This is... / These are...' không?`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Kiểm tra số ít (This is a/an...) hay số nhiều (These are ...s) và đúng tên đồ vật."
-            }))
+            title: "Part 1: Tick (✓) or Cross (✗)",
+            instruction: "Nhìn biểu tượng rõ nét và chọn ✓ (Đúng) hoặc ✗ (Sai).",
+            rwBanner: { title: "Kiểm tra số ít (a/an) & số nhiều (-s)", icons: ["🍎", "🚲", "👕", "👓", "🍉"] },
+            questions: [
+              { id: `${tid}_RW1_1`, type: "tickcross", prompt: "1. 🍎 This is an apple.", answer: "tick", hintVi: "1 quả táo → an apple." },
+              { id: `${tid}_RW1_2`, type: "tickcross", prompt: "2. 🚲 This is a train.", answer: "cross", hintVi: "Đây là xe đạp (bike), không phải train." },
+              { id: `${tid}_RW1_3`, type: "tickcross", prompt: "3. 👕 This is a T-shirt.", answer: "tick", hintVi: "Áo phông (T-shirt)." },
+              { id: `${tid}_RW1_4`, type: "tickcross", prompt: "4. 👓 These are shoes.", answer: "cross", hintVi: "Đây là kính mắt (glasses)." },
+              { id: `${tid}_RW1_5`, type: "tickcross", prompt: "5. 🍉 This is a watermelon.", answer: "tick", hintVi: "Quả dưa hấu (watermelon)." }
+            ]
           },
           {
             part: 2,
-            title: "Part 2: Look and read. Write YES or NO",
-            instruction: "Quan sát bức tranh Part 2 và chọn YES hoặc NO cho 5 câu.",
-            image: imgs.RW_p2 || "",
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_RW2_${n}`, type: "yesno",
-              prompt: `Câu ${n}: Đọc câu trên tranh và chọn YES / NO`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Chú ý số lượng, màu sắc, vị trí (on/in/under) và hành động (is/are + V-ing)."
-            }))
+            title: "Part 2: Read and choose YES or NO",
+            instruction: "Đọc kỹ câu (bật Gợi ý nhẹ để in đậm từ khóa) và chọn YES hoặc NO.",
+            rwBanner: { title: "Kiểm tra giới từ vị trí & hành động is/are + V-ing", icons: ["🧦", "✈️", "🛏️", "🍋", "📏"] },
+            questions: [
+              { id: `${tid}_RW2_1`, type: "yesno", prompt: "1. You wear socks on your feet.", answer: "yes", hintVi: "Tất đi ở bàn chân (feet)." },
+              { id: `${tid}_RW2_2`, type: "yesno", prompt: "2. A plane is swimming in the sea.", answer: "no", hintVi: "Máy bay không bơi dưới biển." },
+              { id: `${tid}_RW2_3`, type: "yesno", prompt: "3. People sleep in a bedroom.", answer: "yes", hintVi: "Ngủ trong phòng ngủ (bedroom)." },
+              { id: `${tid}_RW2_4`, type: "yesno", prompt: "4. You eat lemonade when you are hungry.", answer: "no", hintVi: "Nước chanh để uống, không ăn." },
+              { id: `${tid}_RW2_5`, type: "yesno", prompt: "5. A ruler is in a pencil case.", answer: "yes", hintVi: "Thước kẻ ở trong hộp bút." }
+            ]
           },
           {
             part: 3,
-            title: "Part 3: Spelling – Sắp xếp chữ cái thành từ đúng",
-            instruction: "Nhìn tranh và các chữ cái xáo trộn ở Part 3, gõ đúng từ tiếng Anh.",
-            image: imgs.RW_p3 || "",
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_RW3_${n}`, type: "input",
-              prompt: `Câu ${n}: Gõ từ tiếng Anh đúng chính tả`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Đếm đủ số chữ cái có trong khung xáo trộn để không viết thiếu chữ nào."
-            }))
+            title: "Part 3: Spelling – Sắp xếp chữ cái",
+            instruction: "Nhìn biểu tượng & chữ cái xáo trộn, gõ đúng từ tiếng Anh.",
+            rwBanner: { title: "Luyện Spelling chuẩn R&W Part 3", icons: ["📖", "🎂", "🚢", "👗", "🍎"] },
+            questions: [
+              { id: `${tid}_RW3_1`, type: "input", prompt: "1. 📖 (o, o, b, k) – Quyển sách", answer: "book", hintVi: "4 chữ cái bắt đầu bằng b." },
+              { id: `${tid}_RW3_2`, type: "input", prompt: "2. 🎂 (a, c, k, e) – Bánh ngọt", answer: "cake", hintVi: "4 chữ cái bắt đầu bằng c." },
+              { id: `${tid}_RW3_3`, type: "input", prompt: "3. 🚢 (s, h, i, p) – Tàu thủy", answer: "ship", hintVi: "4 chữ cái bắt đầu bằng s." },
+              { id: `${tid}_RW3_4`, type: "input", prompt: "4. 👗 (d, r, e, s, s) – Váy liền", answer: "dress", hintVi: "5 chữ cái bắt đầu bằng d." },
+              { id: `${tid}_RW3_5`, type: "input", prompt: "5. 🍎 (a, p, p, l, e) – Quả táo", answer: "apple", hintVi: "5 chữ cái bắt đầu bằng a." }
+            ]
           },
           {
             part: 4,
-            title: "Part 4: Reading Cloze – Điền từ từ kho từ",
-            instruction: "Đọc đoạn văn Part 4 và gõ từ thích hợp từ hộp từ bên dưới tranh.",
-            image: imgs.RW_p4 || "",
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_RW4_${n}`, type: "input",
-              prompt: `Chỗ trống (${n}): Điền 1 từ từ kho từ`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Chú ý từ đứng trước chỗ trống: 'a/an' đi với danh từ số ít, 'two/many' đi với số nhiều."
-            }))
+            title: "Part 4: Điền từ từ kho từ",
+            instruction: "Chọn từ đúng điền vào đoạn văn về Trường học (My School).",
+            rwBanner: { title: "Đoạn văn đọc hiểu: My School", icons: ["🏫", "👩‍🏫", "✏️", "📚", "🛝"] },
+            wordBank: ["classroom", "teacher", "pencil", "books", "playground", "banana"],
+            passage: "I love my school. I sit at a desk in my <b>(1) _____</b>. My <b>(2) _____</b> writes words on the board. I write in my notebook with a <b>(3) _____</b> and read many <b>(4) _____</b>. At break time, I am playing in the <b>(5) _____</b>.",
+            questions: [
+              { id: `${tid}_RW4_1`, type: "select", options: ["classroom", "teacher", "pencil", "books", "playground", "banana"], prompt: "Chỗ trống (1): in my _____", answer: "classroom", hintVi: "Phòng học." },
+              { id: `${tid}_RW4_2`, type: "select", options: ["classroom", "teacher", "pencil", "books", "playground", "banana"], prompt: "Chỗ trống (2): My _____ writes on the board", answer: "teacher", hintVi: "Giáo viên." },
+              { id: `${tid}_RW4_3`, type: "select", options: ["classroom", "teacher", "pencil", "books", "playground", "banana"], prompt: "Chỗ trống (3): write with a _____", answer: "pencil", hintVi: "Bút chì." },
+              { id: `${tid}_RW4_4`, type: "select", options: ["classroom", "teacher", "pencil", "books", "playground", "banana"], prompt: "Chỗ trống (4): read many _____", answer: "books", hintVi: "Những quyển sách (số nhiều)." },
+              { id: `${tid}_RW4_5`, type: "select", options: ["classroom", "teacher", "pencil", "books", "playground", "banana"], prompt: "Chỗ trống (5): playing in the _____", answer: "playground", hintVi: "Sân chơi." }
+            ]
           },
           {
             part: 5,
-            title: "Part 5: Story Pictures – Trả lời ĐÚNG 1 TỪ",
-            instruction: "Nhìn 3 bức tranh câu chuyện và trả lời câu 1–5 bằng ĐÚNG 1 TỪ.",
-            images: [imgs.RW_p5a, imgs.RW_p5b].filter(Boolean),
-            questions: [1, 2, 3, 4, 5].map(n => ({
-              id: `${tid}_RW5_${n}`, type: "input",
-              prompt: `Câu ${n}: Trả lời ngắn 1 từ`,
-              answer: "*", anyNonEmpty: true,
-              hintVi: "Đọc kỹ từ hỏi: What colour (màu), How many (số), Where (nơi chốn), Who (ai)."
-            }))
+            title: "Part 5: Trả lời ngắn ĐÚNG 1 TỪ",
+            instruction: "Trả lời câu hỏi ngắn (What colour, How many, Where) bằng 1 từ.",
+            rwBanner: { title: "Luyện Hỏi – Đáp 1 từ chuẩn R&W Part 5", icons: ["👒", "🍌", "🍳", "👀", "☀️"] },
+            questions: [
+              { id: `${tid}_RW5_1`, type: "input", prompt: "1. What do you wear on your head? → a _____", answer: "hat", altAnswers: ["cap"], hintVi: "Cái mũ (hat)." },
+              { id: `${tid}_RW5_2`, type: "input", prompt: "2. What colour is a banana? → _____", answer: "yellow", hintVi: "Màu vàng (yellow)." },
+              { id: `${tid}_RW5_3`, type: "input", prompt: "3. Where do you cook dinner? → in the _____", answer: "kitchen", hintVi: "Nhà bếp (kitchen)." },
+              { id: `${tid}_RW5_4`, type: "input", prompt: "4. How many eyes have you got? → _____", answer: "two", altAnswers: ["2"], hintVi: "Hai (two)." },
+              { id: `${tid}_RW5_5`, type: "input", prompt: "5. What shines in the sky in the day? → the _____", answer: "sun", hintVi: "Mặt trời (sun)." }
+            ]
           }
         ]
       },
@@ -188,65 +222,30 @@ window.MockExam = (function () {
         parts: [
           {
             part: 1,
-            title: "Part 1: Scene Picture & Object Placement (Chỉ đồ vật & đặt thẻ)",
-            image: imgs.S_scene || "",
-            secondaryImage: imgs.S_cards || "",
+            title: "Part 1: Scene Picture & Object Placement",
             prompts: [
-              {
-                id: `${tid}_S1_1`,
-                questionHtml: "Hello! Look at this **scene picture**. **Where is** the main person? Point and say!",
-                speechText: "Hello! Look at this scene picture. Where are the people and objects? Point and tell me.",
-                hintVi: "Bé chỉ vào 2 đồ vật/người trong tranh và nói 'Here it is!' / 'It's on/in/under...'.",
-                sampleAnswer: "Here is the table. The bag is under the chair."
-              },
-              {
-                id: `${tid}_S1_2`,
-                questionHtml: "Look at the **object cards**. Pick one card and put it **next to / under / between** something in the picture.",
-                speechText: "Look at the object cards. Which is your favourite object? Put it next to something in the picture.",
-                hintVi: "Chọn 1 thẻ đồ vật và nói câu có giới từ vị trí (on, in, under, next to, behind, between).",
-                sampleAnswer: "This is the apple. I'm putting it on the table."
-              }
+              { id: `${tid}_S1_1`, questionHtml: "Hello! **Where is** your bag? Put the book **on the table**.", speechText: "Hello! Where is your bag? Put the book on the table.", hintVi: "Dùng giới từ vị trí: on / in / under / next to.", sampleAnswer: "My bag is under the desk. The book is on the table." }
             ]
           },
           {
             part: 2,
-            title: "Part 2: Details in the Scene Picture (Chi tiết tranh)",
-            image: imgs.S_scene || "",
+            title: "Part 2: Details (What colour / How many / V-ing)",
             prompts: [
-              {
-                id: `${tid}_S2_1`,
-                questionHtml: "**What colour** is it? **How many** people or animals are there? **What is he/she doing?**",
-                speechText: "What colour is it? How many people are there? What are they doing?",
-                hintVi: "Dùng 4 ngữ pháp cốt lõi: màu sắc, số lượng (There are...), hành động (He/She is + V-ing).",
-                sampleAnswer: "It is blue. There are three people. The boy is playing."
-              }
+              { id: `${tid}_S2_1`, questionHtml: "**What colour** is your T-shirt? **What are you doing** now?", speechText: "What colour is your T-shirt? What are you doing now?", hintVi: "Trả lời màu sắc và hành động đang làm (I am studying English).", sampleAnswer: "It is blue. I am studying English." }
             ]
           },
           {
             part: 3,
-            title: "Part 3: Object Cards (Hỏi về thẻ đồ vật)",
-            image: imgs.S_cards || "",
+            title: "Part 3: Object Cards (Do you like...?)",
             prompts: [
-              {
-                id: `${tid}_S3_1`,
-                questionHtml: "Choose 2 cards: **What's this?** **Do you like it?** **Have you got one?**",
-                speechText: "What is this? Do you like it? Have you got one?",
-                hintVi: "Trả lời ngắn gọn 1–3 từ: It's a... / Yes, I do. / No, I don't.",
-                sampleAnswer: "It's a bike. Yes, I do. My bike is red."
-              }
+              { id: `${tid}_S3_1`, questionHtml: "**Do you like** ice cream? **What's your favourite** fruit?", speechText: "Do you like ice cream? What is your favourite fruit?", hintVi: "Trả lời ngắn: Yes, I do. My favourite fruit is mango.", sampleAnswer: "Yes, I do. My favourite fruit is watermelon." }
             ]
           },
           {
             part: 4,
-            title: "Part 4: Personal Questions (Câu hỏi cá nhân)",
+            title: "Part 4: Personal Questions",
             prompts: [
-              {
-                id: `${tid}_S4_1`,
-                questionHtml: "**How old are you?** **What's your favourite food or sport?** **Do you like English?**",
-                speechText: "How old are you? What is your favourite food or sport? Do you like English?",
-                hintVi: "Trả lời tự tin, rõ ràng bằng câu ngắn 1–5 từ.",
-                sampleAnswer: "I'm eight. My favourite sport is badminton. Yes, I do!"
-              }
+              { id: `${tid}_S4_1`, questionHtml: "**How old** are you? **How many** people are in your family?", speechText: "How old are you? How many people are in your family?", hintVi: "Nói tuổi và số người trong gia đình.", sampleAnswer: "I'm eight years old. There are four people in my family." }
             ]
           }
         ]
@@ -267,73 +266,18 @@ window.MockExam = (function () {
     const out = [];
     const seen = new Set();
 
-    // Ưu tiên danh mục 27 đề quét tự động từ STARTERS C (giữ thứ tự Succeed -> Authentic -> Mock/Final)
     (window.BOOK_TEST_CATALOG || []).forEach(entry => {
-      if (detailedMap[entry.id]) {
-        out.push(detailedMap[entry.id]);
-      } else {
-        out.push(buildTestFromCatalogEntry(entry));
-      }
+      if (detailedMap[entry.id]) out.push(detailedMap[entry.id]);
+      else out.push(buildTestFromCatalogEntry(entry));
       seen.add(entry.id);
     });
 
-    // Bổ sung các đề mặc định chưa có trong catalog (nếu có)
     Object.values(detailedMap).forEach(t => {
       if (!seen.has(t.id)) {
         out.push(t);
         seen.add(t.id);
       }
     });
-
-    // Gộp thêm các đề từ Google Sheets DE_THI_AO
-    const remoteRows = window.StorageService.getRemoteMockRows() || [];
-    if (remoteRows.length) {
-      const grouped = {};
-      remoteRows.forEach(r => {
-        if (!r.ID_De || seen.has(r.ID_De)) return;
-        if (!grouped[r.ID_De]) {
-          grouped[r.ID_De] = {
-            id: r.ID_De,
-            series: "Đề từ Google Sheets (DE_THI_AO)",
-            seriesKey: "sheets",
-            name: r.Ten_De || r.ID_De,
-            subtitle: "Đề đồng bộ trực tiếp từ Google Sheets",
-            badge: "Google Sheets",
-            listening: { parts: [] },
-            readingWriting: { parts: [] },
-            speaking: { parts: [] }
-          };
-        }
-        const t = grouped[r.ID_De];
-        const skill = String(r.Ky_Nang || "").toUpperCase();
-        const partNum = parseInt(String(r.Part || "1").replace(/\D/g, ""), 10) || 1;
-        const opts = [r.Dap_An_A, r.Dap_An_B, r.Dap_An_C].filter(Boolean);
-
-        if (skill === "L") {
-          let p = t.listening.parts.find(x => x.part === partNum);
-          if (!p) {
-            p = { part: partNum, title: `Part ${partNum}`, instruction: "Nghe audio và trả lời.", audioUrl: r.Audio_URL || "", image: r.Image_File || "", fallbackSpeech: r.Noi_Dung_Doc || "", questions: [] };
-            t.listening.parts.push(p);
-          }
-          p.questions.push({ id: `${r.ID_De}_L_${partNum}_${p.questions.length + 1}`, type: opts.length ? "mcq" : "input", prompt: r.Cau_Hoi, options: opts, answer: r.Dap_An_Dung, hintVi: r.Goi_Y_TV || "" });
-        } else if (skill === "R&W" || skill === "RW") {
-          let p = t.readingWriting.parts.find(x => x.part === partNum);
-          if (!p) {
-            p = { part: partNum, title: `Part ${partNum}`, instruction: "Đọc kỹ và trả lời.", image: r.Image_File || "", questions: [] };
-            t.readingWriting.parts.push(p);
-          }
-          p.questions.push({ id: `${r.ID_De}_RW_${partNum}_${p.questions.length + 1}`, type: opts.length ? "mcq" : "input", prompt: r.Cau_Hoi, options: opts, answer: r.Dap_An_Dung, hintVi: r.Goi_Y_TV || "" });
-        } else if (skill === "S") {
-          let p = t.speaking.parts.find(x => x.part === partNum);
-          if (!p) {
-            p = { part: partNum, title: `Part ${partNum}`, image: r.Image_File || "", prompts: [] };
-            t.speaking.parts.push(p);
-          }
-          p.prompts.push({ id: `${r.ID_De}_S_${partNum}_${p.prompts.length + 1}`, questionHtml: r.Cau_Hoi, speechText: r.Noi_Dung_Doc || r.Cau_Hoi, hintVi: r.Goi_Y_TV || "", sampleAnswer: r.Dap_An_Dung || "" });
-        }
-      });
-      Object.values(grouped).forEach(rt => out.push(rt));
-    }
 
     return out;
   }
@@ -343,10 +287,7 @@ window.MockExam = (function () {
     window.SpeechService.stopAllAudio();
     const tests = getAvailableTests();
 
-    if (preselectTestId) {
-      const found = tests.find(t => t.id === preselectTestId);
-      if (found) activeSeriesFilter = "all";
-    }
+    if (preselectTestId) activeSeriesFilter = "all";
 
     const filterBtns = [
       { key: "all", label: `Tất cả (${tests.length} đề)` },
@@ -361,7 +302,6 @@ window.MockExam = (function () {
       return t.seriesKey === activeSeriesFilter;
     });
 
-    // Nhóm theo tên bộ sách để hiển thị rõ ràng
     const groups = {};
     filtered.forEach(t => {
       const g = t.series || "Khác";
@@ -372,8 +312,8 @@ window.MockExam = (function () {
     container.innerHTML = `
       <div class="section-head">
         <div>
-          <h2>🎯 Phòng thi ảo 4 kỹ năng – Kho ${tests.length} Đề Chuẩn Cambridge</h2>
-          <p class="muted">Lộ trình đề chuẩn: <b>Succeed in Starters (8 đề)</b> → <b>Authentic Starters 1–4 (12 đề)</b> → <b>Mock & Final Tests (7 đề)</b>. Hỗ trợ <b>Listening 3 bước</b> & <b>Gợi ý nhẹ Reading</b>.</p>
+          <h2>🎯 Phòng thi ảo 4 kỹ năng – Kho ${tests.length} Đề SVG Trực Quan</h2>
+          <p class="muted">Hình vẽ Vector SVG nền sáng, ít nhiễu (Nối dây Part 1 & Tô màu Part 4 trực tiếp) • Cắt lẻ từng câu nghe <code>0.75x / 1x</code> + <b>Hiện chữ</b> + Chấm xanh/đỏ ngay từng câu!</p>
         </div>
       </div>
 
@@ -388,7 +328,7 @@ window.MockExam = (function () {
             ${list.map(t => `
               <div class="card test-card ${preselectTestId === t.id ? "highlight-card" : ""}">
                 <div class="test-card-top">
-                  <span class="badge badge-accent">${escapeHtml(t.badge || "Mock Test")}</span>
+                  <span class="badge badge-accent">${escapeHtml(t.badge || "SVG + MP3")}</span>
                   <span class="muted">15 Khiên</span>
                 </div>
                 <h4>${escapeHtml(t.name)}</h4>
@@ -424,11 +364,14 @@ window.MockExam = (function () {
   function startExamSession(container, test) {
     const state = {
       test,
-      listeningStep: 1,     // 1: Mảnh nhỏ 0.75x (không giới hạn), 2: Tách câu + Gợi ý từ khóa, 3: Chuẩn đề thi 1x (tối đa 2 lần)
-      rwLightHints: true,   // Chế độ Gợi ý nhẹ (in đậm từ khóa chính) cho Reading
+      listeningStep: 2,     // Mặc định Bước 2 (cắt lẻ từng câu + Hiện chữ + chấm ngay) để xóa điểm 0
+      clipRate: 0.75,       // Tốc độ nghe từng câu (0.75x / 1x)
+      rwLightHints: true,
       activeSkill: "L",
       answersL: {},
       answersRW: {},
+      checkedL: {},         // { qid: "correct" | "wrong" }
+      checkedRW: {},        // { qid: "correct" | "wrong" }
       speakingDone: {},
       speakingRecordings: {},
       scoreL: null,
@@ -448,7 +391,7 @@ window.MockExam = (function () {
         if (el) el.textContent = formatClock(Math.max(0, state.remainingSec));
         if (state.remainingSec <= 0) {
           clearTimer();
-          alert("⏰ Hết giờ phần thi này! Hệ thống sẽ chuyển sang bước chấm điểm.");
+          alert("⏰ Hết giờ phần thi này!");
         }
       }, 1000);
     }
@@ -459,15 +402,21 @@ window.MockExam = (function () {
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
+    function checkSingleAnswer(q, userVal) {
+      const norm = s => String(s || "").trim().toLowerCase();
+      const u = norm(userVal);
+      if (!u) return null;
+      const accepted = [q.answer, ...(q.altAnswers || [])].map(norm);
+      return accepted.includes(u) ? "correct" : "wrong";
+    }
+
     function renderShell(contentHtml) {
       const showClock = state.activeSkill === "L" ? state.listeningStep === 3 : (state.activeSkill === "RW" || state.activeSkill === "S");
       container.innerHTML = `
         <div class="exam-topbar">
           <div>
             <strong>${escapeHtml(test.name)}</strong>
-            <div class="muted">${state.activeSkill === "L"
-              ? (state.listeningStep === 1 ? "🐢 Bước 1: Nghe mảnh nhỏ 0.75x (không giới hạn)" : state.listeningStep === 2 ? "🎯 Bước 2: Tách từng câu đơn + Gợi ý từ khóa" : "🔥 Bước 3: Thi thật 1x (tối đa 2 lượt nghe)")
-              : "Cambridge Pre A1 Starters • Chuẩn 15 Khiên"}</div>
+            <div class="muted">Hình minh họa SVG trực quan • Chấm đúng/sai ngay từng câu</div>
           </div>
           <div class="exam-topbar-right">
             ${showClock ? `<div class="clock-pill">⏱️ <span id="exam-clock">${formatClock(state.remainingSec)}</span></div>` : ""}
@@ -492,7 +441,7 @@ window.MockExam = (function () {
       };
     }
 
-    // ---- 1. LISTENING (3-STEP SCAFFOLDED MODE) ----
+    // ---- 1. LISTENING (SVG NỐI DÂY PART 1 + SVG TÔ MÀU PART 4 + CẮT LẺ TỪNG CÂU + HIỆN CHỮ) ----
     function renderListening() {
       state.activeSkill = "L";
       window.SpeechService.stopAllAudio();
@@ -501,38 +450,36 @@ window.MockExam = (function () {
       const step = state.listeningStep;
       const scaffoldBar = `
         <div class="card scaffold-bar">
-          <div class="scaffold-title">🪜 Chế độ nghe 3 bước (Cắt nhỏ bước – Xóa điểm 0):</div>
+          <div class="scaffold-title">🪜 Chế độ nghe 3 bước (Cắt lẻ từng câu – Xóa điểm 0):</div>
           <div class="scaffold-steps">
             <button type="button" class="sc-btn ${step === 1 ? "active" : ""}" data-step="1">
               <b>Bước 1: 🐢 Nghe chậm 0.75x</b>
-              <span>Nghe mảnh nhỏ, không giới hạn lượt & tua tự do</span>
+              <span>Nghe file gốc 0.75x không giới hạn + nghe lẻ từng câu</span>
             </button>
             <button type="button" class="sc-btn ${step === 2 ? "active" : ""}" data-step="2">
-              <b>Bước 2: 🎯 Tách câu + Gợi ý</b>
-              <span>Nghe riêng từng câu đơn & bấm xem gợi ý từ khóa</span>
+              <b>Bước 2: 🎯 Cắt lẻ từng câu + Hiện chữ</b>
+              <span>Nút [▶ Nghe câu N] riêng + [👁 Hiện chữ] in đậm từ khóa</span>
             </button>
             <button type="button" class="sc-btn ${step === 3 ? "active" : ""}" data-step="3">
               <b>Bước 3: 🔥 Chuẩn đề thi 1x</b>
-              <span>Tốc độ thật 1x, tối đa 2 lần nghe & bấm giờ</span>
+              <span>Tốc độ thật 1x, tối đa 2 lượt nghe & bấm giờ</span>
             </button>
           </div>
         </div>
       `;
 
-      const partsHtml = test.listening.parts.map(p => {
-        const imgs = p.images || (p.image ? [p.image] : []);
-        return `
-          <div class="card exam-part-card">
-            <h3>🎧 ${escapeHtml(p.title)}</h3>
-            <p class="muted">${escapeHtml(p.instruction || "")}</p>
-            <div class="audio-slot" id="audio-slot-${p.part}"></div>
-            ${imgs.length ? `<div class="exam-images">${imgs.map(src => `<img src="${src}" alt="Listening Part ${p.part}" class="exam-img" onclick="window.openImageZoom('${src}')">`).join("")}</div>` : ""}
-            <div class="exam-questions">
-              ${p.questions.map(q => renderExamQuestion(q, "L", state.answersL[q.id], { step, lightHints: false })).join("")}
-            </div>
+      const partsHtml = test.listening.parts.map(p => `
+        <div class="card exam-part-card">
+          <h3>🎧 ${escapeHtml(p.title)}</h3>
+          <p class="muted">${escapeHtml(p.instruction || "")}</p>
+          <div class="audio-slot" id="audio-slot-${p.part}"></div>
+          ${p.svgPart1 ? `<div class="svg-canvas-slot" id="svg-p1-slot-${p.part}"></div>` : ""}
+          ${p.svgPart4 ? `<div class="svg-canvas-slot" id="svg-p4-slot-${p.part}"></div>` : ""}
+          <div class="exam-questions">
+            ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], state.checkedL[q.id], { step, clipRate: state.clipRate, audioUrl: p.audioUrl })).join("")}
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
 
       renderShell(`
         ${scaffoldBar}
@@ -545,37 +492,59 @@ window.MockExam = (function () {
       container.querySelectorAll(".sc-btn").forEach(btn => {
         btn.onclick = () => {
           state.listeningStep = Number(btn.dataset.step);
+          state.clipRate = state.listeningStep === 1 ? 0.75 : state.listeningStep === 3 ? 1.0 : state.clipRate;
           renderListening();
         };
       });
 
-      // Mount audio players theo đúng Bước 1 / 2 / 3
+      // Mount full-part MP3 audio players + SVG Part 1 & Part 4 canvases
       test.listening.parts.forEach(p => {
         const slot = container.querySelector(`#audio-slot-${p.part}`);
         if (slot) {
           window.SpeechService.mountAudioPlayer(slot, {
             audioUrl: p.audioUrl,
             fallbackSpeech: p.fallbackSpeech,
-            isExamMode: step === 3,
-            defaultRate: step === 1 ? 0.75 : 1.0
+            isExamMode: step === 3
           });
-          // Nếu là Bước 1, tự chuyển tốc độ mặc định sang 0.75x
           if (step === 1) {
             const sb = slot.querySelector(".ap-speed-btn");
             if (sb && sb.textContent.trim() === "1x") sb.click();
           }
         }
+
+        // Mount Part 1 SVG Line-Matching
+        if (p.svgPart1 && window.SvgScenes) {
+          const p1Slot = container.querySelector(`#svg-p1-slot-${p.part}`);
+          const p1Saved = {};
+          p.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
+          const cfg = { ...p.svgPart1, checkState: state.checkedL };
+          window.SvgScenes.mountPart1Matcher(p1Slot, cfg, p1Saved, newMatches => {
+            p.questions.forEach(q => {
+              state.answersL[q.id] = newMatches[q.id] || "";
+              state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
+              updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+            });
+          });
+        }
+
+        // Mount Part 4 SVG Colouring
+        if (p.svgPart4 && window.SvgScenes) {
+          const p4Slot = container.querySelector(`#svg-p4-slot-${p.part}`);
+          const p4Saved = {};
+          p.questions.forEach(q => { if (state.answersL[q.id]) p4Saved[q.id] = state.answersL[q.id]; });
+          const cfg = { ...p.svgPart4, checkState: state.checkedL };
+          window.SvgScenes.mountPart4Colouring(p4Slot, cfg, p4Saved, newColours => {
+            p.questions.forEach(q => {
+              state.answersL[q.id] = newColours[q.id] || "";
+              state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
+              updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+            });
+          });
+        }
       });
 
-      bindQuestionInputs(container, state.answersL);
-
-      // Nút nghe câu đơn & gợi ý từ khóa ở Bước 2
-      container.querySelectorAll(".q-single-speak").forEach(btn => {
-        btn.onclick = () => window.SpeechService.speak(btn.dataset.speech, 0.85);
-      });
-      container.querySelectorAll(".q-hint-toggle").forEach(btn => {
-        btn.onclick = () => btn.closest(".eq-item").querySelector(".q-hint-box").classList.toggle("hidden");
-      });
+      bindListeningPerQuestionControls(container, test.listening.parts);
+      bindQuestionInputs(container, state.answersL, state.checkedL, test.listening.parts, "L");
 
       container.querySelector("#submit-L").onclick = () => {
         window.SpeechService.stopAllAudio();
@@ -587,7 +556,41 @@ window.MockExam = (function () {
       };
     }
 
-    // ---- 2. READING & WRITING (WITH LIGHT HINTS MODE) ----
+    function bindListeningPerQuestionControls(root, parts) {
+      const qMap = {};
+      parts.forEach(p => (p.questions || []).forEach(q => { qMap[q.id] = { q, audioUrl: p.audioUrl }; }));
+
+      root.querySelectorAll(".q-clip-play").forEach(btn => {
+        btn.onclick = () => {
+          const info = qMap[btn.dataset.qid];
+          if (!info) return;
+          const plainScript = (info.q.script || info.q.prompt || "").replace(/\*\*/g, "");
+          window.SpeechService.playQuestionClip({
+            audioUrl: info.audioUrl,
+            startSec: info.q.audioSegment?.start,
+            endSec: info.q.audioSegment?.end,
+            scriptText: plainScript,
+            rate: state.clipRate
+          });
+        };
+      });
+
+      root.querySelectorAll(".q-clip-speed").forEach(btn => {
+        btn.onclick = () => {
+          state.clipRate = state.clipRate === 0.75 ? 1.0 : 0.75;
+          root.querySelectorAll(".q-clip-speed").forEach(b => { b.textContent = state.clipRate === 0.75 ? "0.75x" : "1x"; });
+        };
+      });
+
+      root.querySelectorAll(".q-script-toggle").forEach(btn => {
+        btn.onclick = () => {
+          const box = btn.closest(".eq-item").querySelector(".q-script-box");
+          if (box) box.classList.toggle("hidden");
+        };
+      });
+    }
+
+    // ---- 2. READING & WRITING (SVG BANNERS + GỢI Ý NHẸ + CHẤM NGAY TỪNG CÂU) ----
     function renderRW() {
       state.activeSkill = "RW";
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.RW);
@@ -601,21 +604,18 @@ window.MockExam = (function () {
         </div>
       `;
 
-      const partsHtml = test.readingWriting.parts.map(p => {
-        const imgs = p.images || (p.image ? [p.image] : []);
-        return `
-          <div class="card exam-part-card">
-            <h3>📖 ${escapeHtml(p.title)}</h3>
-            <p class="muted">${escapeHtml(p.instruction || "")}</p>
-            ${imgs.length ? `<div class="exam-images">${imgs.map(src => `<img src="${src}" alt="R&W Part ${p.part}" class="exam-img" onclick="window.openImageZoom('${src}')">`).join("")}</div>` : ""}
-            ${p.wordBank ? `<div class="word-bank"><b>Kho từ:</b> ${p.wordBank.map(w => `<span class="wb-chip">${w}</span>`).join("")}</div>` : ""}
-            ${p.passage ? `<div class="passage-box">${state.rwLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>` : ""}
-            <div class="exam-questions">
-              ${p.questions.map(q => renderExamQuestion(q, "RW", state.answersRW[q.id], { step: 0, lightHints: state.rwLightHints })).join("")}
-            </div>
+      const partsHtml = test.readingWriting.parts.map(p => `
+        <div class="card exam-part-card">
+          <h3>📖 ${escapeHtml(p.title)}</h3>
+          <p class="muted">${escapeHtml(p.instruction || "")}</p>
+          ${p.rwBanner && window.SvgScenes ? window.SvgScenes.renderSimpleVectorCard(p.rwBanner.title, p.rwBanner.icons) : ""}
+          ${p.wordBank ? `<div class="word-bank"><b>Kho từ:</b> ${p.wordBank.map(w => `<span class="wb-chip">${w}</span>`).join("")}</div>` : ""}
+          ${p.passage ? `<div class="passage-box">${state.rwLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>` : ""}
+          <div class="exam-questions">
+            ${p.questions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], state.checkedRW[q.id], { lightHints: state.rwLightHints })).join("")}
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
 
       renderShell(`
         ${hintsBar}
@@ -630,7 +630,7 @@ window.MockExam = (function () {
         renderRW();
       };
 
-      bindQuestionInputs(container, state.answersRW);
+      bindQuestionInputs(container, state.answersRW, state.checkedRW, test.readingWriting.parts, "RW");
 
       container.querySelector("#submit-RW").onclick = () => {
         const res = gradeParts(test.readingWriting.parts, state.answersRW, "R&W");
@@ -647,45 +647,41 @@ window.MockExam = (function () {
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
 
       let totalPrompts = 0;
-      const partsHtml = test.speaking.parts.map(p => {
-        const imgs = [p.image, p.secondaryImage].filter(Boolean);
-        return `
-          <div class="card exam-part-card">
-            <h3>🎤 ${escapeHtml(p.title)}</h3>
-            ${imgs.length ? `<div class="exam-images">${imgs.map(src => `<img src="${src}" alt="Speaking Part ${p.part}" class="exam-img" onclick="window.openImageZoom('${src}')">`).join("")}</div>` : ""}
-            <div class="speaking-prompts">
-              ${p.prompts.map(pr => {
-                totalPrompts++;
-                const isDone = !!state.speakingDone[pr.id];
-                const recUrl = state.speakingRecordings[pr.id] || "";
-                return `
-                  <div class="speaking-item" data-pid="${pr.id}">
-                    <div class="sp-question">${formatBold(pr.questionHtml)}</div>
-                    <div class="btn-row sp-controls">
-                      <button type="button" class="btn btn-primary btn-sm sp-listen" data-text="${escapeAttr(pr.speechText)}">🔊 Giám khảo hỏi (en-GB)</button>
-                      <button type="button" class="btn btn-outline btn-sm sp-toggle-hint">💡 Gợi ý tiếng Việt</button>
-                      <button type="button" class="btn btn-outline btn-sm sp-toggle-sample">📝 Câu trả lời mẫu</button>
-                      <button type="button" class="btn btn-danger btn-sm sp-rec-btn" data-pid="${pr.id}">🎙️ Thu âm</button>
-                      <label class="sp-done-check">
-                        <input type="checkbox" class="sp-check" data-pid="${pr.id}" ${isDone ? "checked" : ""}> Đã trả lời
-                      </label>
-                    </div>
-                    <div class="sp-hint hidden">💡 <b>Gợi ý:</b> ${pr.hintVi}</div>
-                    <div class="sp-sample hidden">✅ <b>Câu mẫu:</b> <i>${pr.sampleAnswer}</i></div>
-                    <div class="sp-audio-playback" id="playback-${pr.id}">
-                      ${recUrl ? `<audio controls src="${recUrl}"></audio>` : ""}
-                    </div>
+      const partsHtml = test.speaking.parts.map(p => `
+        <div class="card exam-part-card">
+          <h3>🎤 ${escapeHtml(p.title)}</h3>
+          <div class="speaking-prompts">
+            ${p.prompts.map(pr => {
+              totalPrompts++;
+              const isDone = !!state.speakingDone[pr.id];
+              const recUrl = state.speakingRecordings[pr.id] || "";
+              return `
+                <div class="speaking-item" data-pid="${pr.id}">
+                  <div class="sp-question">${formatBold(pr.questionHtml)}</div>
+                  <div class="btn-row sp-controls">
+                    <button type="button" class="btn btn-primary btn-sm sp-listen" data-text="${escapeAttr(pr.speechText)}">🔊 Giám khảo hỏi (en-GB)</button>
+                    <button type="button" class="btn btn-outline btn-sm sp-toggle-hint">💡 Gợi ý tiếng Việt</button>
+                    <button type="button" class="btn btn-outline btn-sm sp-toggle-sample">📝 Câu trả lời mẫu</button>
+                    <button type="button" class="btn btn-danger btn-sm sp-rec-btn" data-pid="${pr.id}">🎙️ Thu âm</button>
+                    <label class="sp-done-check">
+                      <input type="checkbox" class="sp-check" data-pid="${pr.id}" ${isDone ? "checked" : ""}> Đã trả lời
+                    </label>
                   </div>
-                `;
-              }).join("")}
-            </div>
+                  <div class="sp-hint hidden">💡 <b>Gợi ý:</b> ${pr.hintVi}</div>
+                  <div class="sp-sample hidden">✅ <b>Câu mẫu:</b> <i>${pr.sampleAnswer}</i></div>
+                  <div class="sp-audio-playback" id="playback-${pr.id}">
+                    ${recUrl ? `<audio controls src="${recUrl}"></audio>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}
           </div>
-        `;
-      }).join("");
+        </div>
+      `).join("");
 
       renderShell(`
         <div class="card info-banner">
-          👩‍🏫 <b>Hướng dẫn Speaking:</b> Bấm <b>Giám khảo hỏi</b> để nghe câu hỏi giọng Anh-Anh, bấm <b>Thu âm</b> để bé trả lời và nghe lại giọng mình. Đánh dấu "Đã trả lời" hoặc thu âm từng câu để tính Khiên Speaking!
+          👩‍🏫 <b>Hướng dẫn Speaking:</b> Bấm <b>Giám khảo hỏi</b> để nghe câu hỏi giọng Anh-Anh, bấm <b>Thu âm</b> để bé trả lời và nghe lại giọng mình.
         </div>
         ${partsHtml}
         <div class="exam-footer-actions">
@@ -764,7 +760,7 @@ window.MockExam = (function () {
       let comment = "Cố gắng thêm một chút ở các phần còn nhầm nhé, con đang tiến bộ rất tốt!";
       if (totalShields >= 14) comment = "Xuất sắc đỉnh cao! Con đã sẵn sàng chinh phục chứng chỉ Cambridge Starters điểm tuyệt đối!";
       else if (totalShields >= 11) comment = "Rất giỏi! Con nắm chắc kiến thức 4 kỹ năng, chỉ cần ôn nhẹ Hộp từ hay quên để đạt 15 khiên!";
-      else if (totalShields >= 8) comment = "Làm tốt lắm! Con hãy luyện thêm bước Nghe 1–2 và Daily Challenge mỗi ngày nhé!";
+      else if (totalShields >= 8) comment = "Làm tốt lắm! Con hãy luyện thêm bước Nghe tách từng câu và Daily Challenge mỗi ngày nhé!";
 
       const user = window.StorageService.getUser() || { Ma_Lop: "C27", Ten_HS: "Học sinh" };
 
@@ -835,29 +831,103 @@ window.MockExam = (function () {
       };
     }
 
+    function updateInstantQuestionBadge(root, q, val, status, skill) {
+      const box = root.querySelector(`.eq-item[data-qid="${q.id}"]`);
+      if (!box) return;
+      box.classList.remove("eq-correct", "eq-wrong");
+      const fb = box.querySelector(".eq-instant-fb");
+      const valSpan = box.querySelector(".eq-svg-val");
+      if (valSpan) valSpan.textContent = val ? `Đã chọn: ${val}` : "Chưa chọn trên hình SVG";
+
+      if (status === "correct") {
+        box.classList.add("eq-correct");
+        if (fb) fb.innerHTML = `<span class="inst-ok">✅ Đúng rồi!</span>`;
+      } else if (status === "wrong") {
+        box.classList.add("eq-wrong");
+        if (fb) fb.innerHTML = `<span class="inst-err">❌ ${skill === "L" ? "Nghe lại nhé!" : "Xem lại nhé!"}</span>`;
+      } else {
+        if (fb) fb.innerHTML = "";
+      }
+    }
+
+    function bindQuestionInputs(root, answerMap, checkedMap, parts, skill) {
+      const qMap = {};
+      parts.forEach(p => (p.questions || []).forEach(q => { qMap[q.id] = q; }));
+
+      root.querySelectorAll(".eq-choice-btn").forEach(btn => {
+        btn.onclick = () => {
+          const qid = btn.dataset.qid;
+          answerMap[qid] = btn.dataset.val;
+          root.querySelectorAll(`.eq-choice-btn[data-qid="${qid}"]`).forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
+          checkedMap[qid] = st;
+          updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+        };
+      });
+
+      root.querySelectorAll(".eq-input").forEach(inp => {
+        inp.oninput = () => { answerMap[inp.dataset.qid] = inp.value; };
+      });
+
+      root.querySelectorAll(".eq-select").forEach(sel => {
+        sel.onchange = () => {
+          const qid = sel.dataset.qid;
+          answerMap[qid] = sel.value;
+          const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
+          checkedMap[qid] = st;
+          updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+        };
+      });
+
+      root.querySelectorAll(".q-check-btn").forEach(btn => {
+        btn.onclick = () => {
+          const qid = btn.dataset.qid;
+          const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
+          checkedMap[qid] = st;
+          updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+        };
+      });
+    }
+
     renderListening();
   }
 
-  function renderExamQuestion(q, skill, currentVal, opts = {}) {
+  function renderExamQuestion(q, skill, numIdx, currentVal, checkStatus, opts = {}) {
     const val = currentVal || "";
     const promptHtml = (skill === "RW" && opts.lightHints) ? applyLightHintsHtml(q.prompt) : formatBold(q.prompt);
+    const statusClass = checkStatus === "correct" ? "eq-correct" : checkStatus === "wrong" ? "eq-wrong" : "";
 
-    // Bước 2 Listening: nút nghe riêng từng câu + nút Gợi ý từ khóa
-    const step2Extras = (skill === "L" && opts.step === 2) ? `
-      <div class="btn-row" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-outline btn-xs q-single-speak" data-speech="${escapeAttr(q.prompt.replace(/\*\*/g, ""))}">🔊 Nghe riêng câu này (0.85x)</button>
-        ${q.hintVi ? `<button type="button" class="btn btn-outline btn-xs q-hint-toggle">💡 Gợi ý từ khóa</button>` : ""}
+    // Thanh điều khiển cắt lẻ từng câu cho Listening: [▶ Nghe câu N] + [0.75x/1x] + [👁 Hiện chữ]
+    const clipBar = skill === "L" ? `
+      <div class="q-clip-bar">
+        <button type="button" class="btn btn-primary btn-xs q-clip-play" data-qid="${q.id}">▶ Nghe câu ${numIdx}</button>
+        <button type="button" class="btn btn-outline btn-xs q-clip-speed">${opts.clipRate === 0.75 ? "0.75x" : "1x"}</button>
+        ${opts.step !== 3 ? `<button type="button" class="btn btn-outline btn-xs q-script-toggle">👁 Hiện chữ</button>` : ""}
+        <span class="eq-instant-fb">
+          ${checkStatus === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : checkStatus === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
+        </span>
       </div>
-      ${q.hintVi ? `<div class="q-hint-box hidden">💡 ${escapeHtml(q.hintVi)}</div>` : ""}
-    ` : "";
+      <div class="q-script-box hidden">
+        📝 <b>Script câu ${numIdx}:</b> ${formatBold(q.script || q.prompt)}
+        ${q.hintVi ? `<div class="muted" style="margin-top:4px;">💡 ${escapeHtml(q.hintVi)}</div>` : ""}
+      </div>
+    ` : `
+      <div class="q-clip-bar">
+        <span class="eq-instant-fb">
+          ${checkStatus === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : checkStatus === "wrong" ? `<span class="inst-err">❌ Xem lại nhé!</span>` : ""}
+        </span>
+      </div>
+    `;
 
-    // Reading Gợi ý nhẹ: hiện gợi ý ngắn ngay bên dưới
     const rwHintInline = (skill === "RW" && opts.lightHints && q.hintVi)
       ? `<div class="rw-inline-hint">💡 Gợi ý nhẹ: ${escapeHtml(q.hintVi)}</div>`
       : "";
 
     let inputHtml = "";
-    if (q.type === "tickcross") {
+    if (q.type === "svg_match" || q.type === "svg_colour") {
+      inputHtml = `<div class="eq-svg-val muted">${val ? `Đã chọn trên SVG: <b>${escapeHtml(val)}</b>` : (q.type === "svg_match" ? "👆 Bấm nối dây trên hình SVG ở trên" : "🎨 Bấm chọn màu & tô trực tiếp trên hình SVG ở trên")}</div>`;
+    } else if (q.type === "tickcross") {
       inputHtml = `
         <div class="eq-toggle-row">
           <button type="button" class="eq-choice-btn ${val === "tick" ? "selected" : ""}" data-qid="${q.id}" data-val="tick">✓ Đúng (Tick)</button>
@@ -876,7 +946,11 @@ window.MockExam = (function () {
           ${(q.options || []).map(o => `<option value="${escapeAttr(o)}" ${val === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}
         </select>`;
     } else if (q.type === "input") {
-      inputHtml = `<input type="text" class="text-input eq-input" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="Gõ đáp án..." autocomplete="off">`;
+      inputHtml = `
+        <div class="input-answer-row">
+          <input type="text" class="text-input eq-input" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="Gõ đáp án..." autocomplete="off">
+          <button type="button" class="btn btn-outline btn-xs q-check-btn" data-qid="${q.id}">✓ Kiểm tra</button>
+        </div>`;
     } else {
       inputHtml = `
         <div class="eq-options-col">
@@ -888,29 +962,12 @@ window.MockExam = (function () {
     }
 
     return `
-      <div class="eq-item">
+      <div class="eq-item ${statusClass}" data-qid="${q.id}">
         <div class="eq-prompt">${promptHtml}</div>
-        ${step2Extras}
+        ${clipBar}
         ${inputHtml}
         ${rwHintInline}
       </div>`;
-  }
-
-  function bindQuestionInputs(container, answerMap) {
-    container.querySelectorAll(".eq-choice-btn").forEach(btn => {
-      btn.onclick = () => {
-        const qid = btn.dataset.qid;
-        answerMap[qid] = btn.dataset.val;
-        container.querySelectorAll(`.eq-choice-btn[data-qid="${qid}"]`).forEach(b => b.classList.remove("selected"));
-        btn.classList.add("selected");
-      };
-    });
-    container.querySelectorAll(".eq-input").forEach(inp => {
-      inp.oninput = () => { answerMap[inp.dataset.qid] = inp.value; };
-    });
-    container.querySelectorAll(".eq-select").forEach(sel => {
-      sel.onchange = () => { answerMap[sel.dataset.qid] = sel.value; };
-    });
   }
 
   function gradeParts(parts, answerMap, label) {
@@ -923,11 +980,6 @@ window.MockExam = (function () {
       (p.questions || []).forEach(q => {
         total++;
         const userAns = norm(answerMap[q.id]);
-        if (q.anyNonEmpty) {
-          if (userAns.length > 0) correct++;
-          else wrongs.push(`[${label} P${p.part}] ${q.prompt} (Chưa điền)`);
-          return;
-        }
         const accepted = [q.answer, ...(q.altAnswers || [])].map(norm);
         if (userAns && accepted.includes(userAns)) {
           correct++;

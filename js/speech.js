@@ -64,6 +64,38 @@ window.SpeechService = (function () {
     }
   }
 
+  /**
+   * Phát đoạn cắt lẻ (segment start -> end) của file .mp3 gốc;
+   * nếu chưa có timestamp segment hoặc lỗi MP3, tự động đọc đúng câu script bằng giọng en-GB.
+   */
+  let segTimer = null;
+  function playQuestionClip(opts) {
+    // opts: { audioUrl, startSec, endSec, scriptText, rate, onEnd }
+    stopAllAudio();
+    if (segTimer) { clearTimeout(segTimer); segTimer = null; }
+    const rate = opts.rate || 1.0;
+
+    if (opts.audioUrl && typeof opts.startSec === "number" && typeof opts.endSec === "number" && opts.endSec > opts.startSec) {
+      try {
+        const audio = new Audio(opts.audioUrl);
+        activeAudio = audio;
+        audio.playbackRate = rate;
+        audio.currentTime = opts.startSec;
+        const durationMs = ((opts.endSec - opts.startSec) / rate) * 1000;
+        audio.play().then(() => {
+          segTimer = setTimeout(() => {
+            try { audio.pause(); } catch {}
+            if (opts.onEnd) opts.onEnd();
+          }, durationMs);
+        }).catch(() => {
+          speak(opts.scriptText || "", rate, opts.onEnd);
+        });
+        return;
+      } catch {}
+    }
+    speak(opts.scriptText || "", rate, opts.onEnd);
+  }
+
   // ---- MediaRecorder cho Speaking ----
   let mediaRecorder = null;
   let audioChunks = [];
@@ -239,6 +271,7 @@ window.SpeechService = (function () {
     spellWord,
     stopSpeech,
     stopAllAudio,
+    playQuestionClip,
     startRecording,
     stopRecording,
     mountAudioPlayer
