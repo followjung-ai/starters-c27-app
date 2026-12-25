@@ -4,6 +4,7 @@
 (function () {
   let currentTab = "roadmap";
   let activeStageFilter = 0; // 0 = Tất cả 4 Chặng
+  let activePriorityFilter = "all"; // all | p1 | p2 | p3
 
   const $ = sel => document.querySelector(sel);
 
@@ -151,19 +152,35 @@
     else if (currentTab === "teacher") window.TeacherPanel.render(main, () => renderAppShell());
   }
 
-  // ================= TAB 1: LỘ TRÌNH 36 BUỔI =================
+  // ================= TAB 1: LỘ TRÌNH 36 BUỔI + DAILY CHALLENGE =================
   function renderRoadmap(container) {
     const user = window.StorageService.getUser();
     const classes = window.StorageService.getClasses();
     const cls = classes.find(c => c.Ma_Lop === user.Ma_Lop) || classes[0];
     const currentSessNum = Number(cls ? cls.Buoi_Hien_Tai : 6);
     const curSess = window.ROADMAP_SESSIONS.find(s => s.session === currentSessNum) || window.ROADMAP_SESSIONS[0];
+    const streak = window.StorageService.getStreakInfo();
 
     const stagesToShow = activeStageFilter === 0
       ? window.ROADMAP_STAGES
       : window.ROADMAP_STAGES.filter(st => st.id === activeStageFilter);
 
     container.innerHTML = `
+      <!-- DAILY CHALLENGE 5 PHÚT & STREAK -->
+      <div class="card daily-card">
+        <div class="daily-left">
+          <div class="daily-badges">
+            <span class="streak-pill">🔥 Chuỗi ngày học liên tiếp: <b>${streak.count} ngày</b></span>
+            ${streak.doneToday ? `<span class="badge badge-done">✅ Đã hoàn thành hôm nay</span>` : `<span class="badge badge-accent">⏳ Chưa làm hôm nay</span>`}
+          </div>
+          <h2>⚡ Luyện tập hằng ngày (Daily Challenge – 5 phút)</h2>
+          <p class="muted" style="margin:4px 0 0;">9 câu nhanh giúp con <b>xóa điểm 0</b>: 3 câu đầu dễ tạo tự tin + ôn Hộp từ hay quên + 4 ngữ pháp cốt lõi + 11 chủ đề. Hoàn thành cộng sao thẳng vào <b>Bảng thi đua tháng</b>!</p>
+        </div>
+        <div class="daily-right">
+          <button type="button" class="btn btn-primary btn-lg" id="btn-start-daily">🚀 ${streak.doneToday ? "Luyện thêm Daily Challenge" : "Bắt đầu ngay (5 phút)"}</button>
+        </div>
+      </div>
+
       <div class="hero-current-session card">
         <div class="hero-left">
           <span class="badge badge-accent">📍 BUỔI HIỆN TẠI CỦA LỚP ${escapeHtml(cls ? cls.Ten_Lop : user.Ma_Lop)}</span>
@@ -177,6 +194,14 @@
         </div>
       </div>
 
+      <!-- 3 ƯU TIÊN TINH GỌN -->
+      <div class="priority-bar">
+        <button class="prio-pill ${activePriorityFilter === "all" ? "active" : ""}" data-prio="all">🎯 Tất cả 3 Ưu tiên</button>
+        ${(window.ROADMAP_PRIORITIES || []).map(p => `
+          <button class="prio-pill ${activePriorityFilter === p.id ? "active" : ""}" data-prio="${p.id}">${p.icon} ${p.label}</button>
+        `).join("")}
+      </div>
+
       <div class="stage-tabs">
         <button class="stage-tab ${activeStageFilter === 0 ? "active" : ""}" data-stage="0">Tất cả (36 buổi)</button>
         ${window.ROADMAP_STAGES.map(st => `
@@ -185,7 +210,8 @@
       </div>
 
       ${stagesToShow.map(st => {
-        const list = window.ROADMAP_SESSIONS.filter(s => s.stage === st.id);
+        const list = window.ROADMAP_SESSIONS.filter(s => s.stage === st.id && (activePriorityFilter === "all" || s.priority === activePriorityFilter));
+        if (!list.length) return "";
         return `
           <div class="stage-section">
             <div class="stage-header" style="border-left: 5px solid ${st.color}; background: ${st.bg};">
@@ -200,6 +226,7 @@
                   const t = window.VOCAB_TOPICS[tid];
                   return t ? `<span class="topic-chip">${t.icon} ${t.name}</span>` : "";
                 }).join("");
+                const gInfo = s.grammarId && window.CORE_GRAMMAR && window.CORE_GRAMMAR[s.grammarId];
 
                 return `
                   <div class="card session-card ${isCur ? "session-current" : isPast ? "session-past" : ""}">
@@ -210,7 +237,10 @@
                     </div>
                     <h4>${escapeHtml(s.title)}</h4>
                     <div class="sess-book muted">${escapeHtml(s.book)}</div>
-                    <div class="topic-chips">${topicChips}</div>
+                    <div class="topic-chips">
+                      ${topicChips}
+                      ${gInfo ? `<span class="topic-chip grammar-chip">${gInfo.icon} ${gInfo.short}</span>` : ""}
+                    </div>
                     <p class="sess-hw"><b>BTVN:</b> ${escapeHtml(s.homework)}</p>
 
                     ${s.extraLinks && s.extraLinks.length ? `
@@ -221,7 +251,7 @@
                     <div class="sess-actions">
                       <button type="button" class="btn btn-outline btn-xs open-fc-btn" data-sess="${s.session}">🃏 Flashcard</button>
                       <button type="button" class="btn btn-primary btn-xs open-spiral-btn" data-sess="${s.session}">⚡ Ôn 70-30</button>
-                      ${s.mockTestId ? `<button type="button" class="btn btn-success btn-xs open-mock-btn" data-mock="${s.mockTestId}">🎯 Thi thử</button>` : ""}
+                      ${s.mockTestId ? `<button type="button" class="btn btn-success btn-xs open-mock-btn" data-mock="${s.mockTestId}">🎯 Mở đề thi</button>` : ""}
                     </div>
                   </div>
                   ${s.tetNoteAfter ? `
@@ -236,8 +266,16 @@
       }).join("")}
     `;
 
+    container.querySelector("#btn-start-daily").onclick = () => launchDailyChallenge(container);
     container.querySelector("#hero-spiral-btn").onclick = () => launchSessionSpiral(container, curSess.session);
     container.querySelector("#hero-flash-btn").onclick = () => launchSessionFlashcard(container, curSess.session);
+
+    container.querySelectorAll(".prio-pill").forEach(btn => {
+      btn.onclick = () => {
+        activePriorityFilter = btn.dataset.prio;
+        renderRoadmap(container);
+      };
+    });
 
     container.querySelectorAll(".stage-tab").forEach(btn => {
       btn.onclick = () => {
@@ -261,6 +299,34 @@
         window.MockExam.renderLobby($("#main-content"), btn.dataset.mock);
       };
     });
+  }
+
+  function launchDailyChallenge(container) {
+    const user = window.StorageService.getUser();
+    const qs = window.StudyEngine.generateDailyChallenge();
+    const todayLabel = new Date().toLocaleDateString("vi-VN");
+
+    window.StudyEngine.renderExercise(
+      container,
+      qs,
+      { title: `⚡ Daily Challenge (5 phút) – ${todayLabel}`, isMistakeMode: true },
+      async result => {
+        if (result) {
+          const st = window.StorageService.recordDailyChallengeDone();
+          await window.StorageService.saveResult({
+            Ma_Lop: user.Ma_Lop,
+            Ten_HS: user.Ten_HS,
+            Loai: "BTVN",
+            Ten_Bai_Hoac_De: `Daily Challenge (${todayLabel})`,
+            Tong_Khien_Sao: result.stars,
+            Phan_Tram: result.pct,
+            Cac_Cau_Sai: result.wrongWords.join("; ")
+          });
+          alert(`🔥 Tuyệt vời! Chuỗi ngày học liên tiếp (Streak) của con hiện là ${st.count} ngày! Đã cộng +${result.stars} sao vào Bảng thi đua tháng.`);
+        }
+        renderAppShell();
+      }
+    );
   }
 
   function launchSessionFlashcard(container, sessionNum) {
@@ -324,6 +390,25 @@
         </button>
       </div>
 
+      <h3 style="margin:18px 0 10px;">⭐ 4 Điểm Ngữ pháp Cốt lõi Pre A1 Starters (Đã tinh gọn)</h3>
+      <div class="cards-grid" style="margin-bottom:22px;">
+        ${Object.values(window.CORE_GRAMMAR || {}).map(g => `
+          <div class="card topic-card" style="border-top: 4px solid #8b5cf6">
+            <div class="topic-card-head">
+              <span class="topic-icon">${g.icon}</span>
+              <div>
+                <h3>${g.short}</h3>
+                <div class="muted">${g.questions.length} câu thực hành</div>
+              </div>
+            </div>
+            <p class="muted" style="margin:0;font-size:0.86rem;">${g.rule}</p>
+            <button type="button" class="btn btn-primary btn-sm g-act" data-gid="${g.id}">⚡ Luyện điểm ngữ pháp này</button>
+          </div>
+        `).join("")}
+      </div>
+
+      <h3 style="margin:18px 0 10px;">🗂️ 11 Chủ đề Từ vựng chuẩn Cambridge</h3>
+
       <div class="cards-grid">
         ${topics.map(t => `
           <div class="card topic-card" style="border-top: 4px solid ${t.color}">
@@ -346,6 +431,33 @@
     `;
 
     const user = window.StorageService.getUser();
+
+    container.querySelectorAll(".g-act").forEach(btn => {
+      btn.onclick = () => {
+        const gid = btn.dataset.gid;
+        const g = window.CORE_GRAMMAR[gid];
+        const qs = window.StudyEngine.generateGrammarExercise(gid);
+        window.StudyEngine.renderExercise(
+          container,
+          qs,
+          { title: `Ngữ pháp cốt lõi: ${g ? g.title : gid}` },
+          async result => {
+            if (result) {
+              await window.StorageService.saveResult({
+                Ma_Lop: user.Ma_Lop,
+                Ten_HS: user.Ten_HS,
+                Loai: "BTVN",
+                Ten_Bai_Hoac_De: `Ngữ pháp – ${g ? g.short : gid}`,
+                Tong_Khien_Sao: result.stars,
+                Phan_Tram: result.pct,
+                Cac_Cau_Sai: result.wrongWords.join("; ")
+              });
+            }
+            renderAppShell();
+          }
+        );
+      };
+    });
 
     $("#btn-review-mistakes").onclick = () => {
       const qs = window.StudyEngine.buildMistakeReviewQuestions();

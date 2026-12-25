@@ -117,6 +117,10 @@ window.StudyEngine = (function () {
       items.push(buildQuestionFromWord(w, qKind, allPool));
     });
 
+    // Luôn chèn 2 câu từ 4 điểm ngữ pháp cốt lõi Starters (đã bỏ ngữ pháp thừa)
+    const coreGrammarPool = getAllCoreGrammarQuestions(sess && sess.grammarId ? sess.grammarId : null);
+    coreGrammarPool.slice(0, 2).forEach(gq => items.push(gq));
+
     // Luôn chèn 1-2 câu đánh vần Names / số ở Chặng 1-2
     for (let k = 0; k < needNamesInStage12; k++) {
       if (k % 2 === 0) {
@@ -540,6 +544,99 @@ window.StudyEngine = (function () {
     draw();
   }
 
+  function getAllCoreGrammarQuestions(preferGrammarId = null) {
+    const cg = window.CORE_GRAMMAR || {};
+    let list = [];
+    Object.values(cg).forEach(g => {
+      (g.questions || []).forEach(q => {
+        list.push({
+          id: q.id,
+          tag: `Ngữ pháp cốt lõi • ${g.short}`,
+          kind: "quiz",
+          easy: !!q.easy,
+          word: q.answer,
+          vi: q.vi,
+          pos: "grammar",
+          topicId: g.id,
+          speechText: q.prompt.replace(/___/g, q.answer),
+          prompt: q.prompt,
+          options: shuffle(q.options),
+          answer: q.answer
+        });
+      });
+    });
+    if (preferGrammarId) {
+      const preferred = shuffle(list.filter(x => x.topicId === preferGrammarId));
+      const others = shuffle(list.filter(x => x.topicId !== preferGrammarId));
+      return [...preferred, ...others];
+    }
+    return shuffle(list);
+  }
+
+  function generateGrammarExercise(grammarId) {
+    const cg = window.CORE_GRAMMAR || {};
+    const g = cg[grammarId];
+    if (!g) return getAllCoreGrammarQuestions().slice(0, 8);
+    return shuffle(g.questions).map(q => ({
+      id: q.id,
+      tag: `${g.icon} ${g.short}`,
+      kind: "quiz",
+      word: q.answer,
+      vi: q.vi,
+      pos: "grammar",
+      topicId: g.id,
+      speechText: q.prompt.replace(/___/g, q.answer),
+      prompt: q.prompt,
+      options: shuffle(q.options),
+      answer: q.answer
+    }));
+  }
+
+  /**
+   * Luyện tập hằng ngày (Daily Challenge - 5 phút, 9 câu):
+   * - 3 câu ĐẦU là câu DỄ (tạo đà tự tin, xóa điểm 0)
+   * - 6 câu SAU trộn từ Hộp từ hay quên + 4 điểm ngữ pháp cốt lõi + 11 chủ đề từ vựng
+   */
+  function generateDailyChallenge() {
+    const allPool = getAllVocabFlat();
+    const easyTopicWords = shuffle(getWordsForTopics(["clothes", "food", "toys", "body", "transport"]));
+    const easyGrammar = getAllCoreGrammarQuestions().filter(q => q.easy);
+
+    // 1. 3 câu DỄ lên đầu để bé tự tin tuyệt đối
+    const warmup = [];
+    if (easyTopicWords[0]) {
+      const q1 = buildQuestionFromWord({ ...easyTopicWords[0], isReview: false }, "quiz", allPool);
+      q1.tag = "🌟 Khởi động dễ (Câu 1)";
+      warmup.push(q1);
+    }
+    if (easyGrammar[0]) {
+      const q2 = { ...easyGrammar[0], tag: "🌟 Khởi động dễ (Ngữ pháp)" };
+      warmup.push(q2);
+    }
+    if (easyTopicWords[1]) {
+      const q3 = buildQuestionFromWord({ ...easyTopicWords[1], isReview: false }, "ear_phrase", allPool);
+      q3.tag = "🌟 Khởi động dễ (Nghe nhẹ)";
+      warmup.push(q3);
+    }
+
+    // 2. Lấy tối đa 2 câu từ Hộp từ hay quên (nếu có)
+    const mistakeQs = buildMistakeReviewQuestions().slice(0, 2);
+
+    // 3. Lấy 2 câu từ 4 điểm ngữ pháp cốt lõi
+    const grammarQs = getAllCoreGrammarQuestions()
+      .filter(q => !warmup.some(w => w.id === q.id))
+      .slice(0, 2);
+
+    // 4. Bổ sung từ 11 chủ đề (Quiz + Spelling) cho đủ 9 câu
+    const needed = Math.max(2, 9 - warmup.length - mistakeQs.length - grammarQs.length);
+    const vocabQs = shuffle(allPool).slice(0, needed).map((w, idx) =>
+      buildQuestionFromWord({ ...w, isReview: false }, idx % 2 === 0 ? "spelling" : "quiz", allPool)
+    );
+
+    // Giữ 3 câu dễ ở đầu, xáo trộn 6 câu sau
+    return [...warmup, ...shuffle([...mistakeQs, ...grammarQs, ...vocabQs])];
+  }
+
   function buildMistakeReviewQuestions() {
     const mistakes = window.StorageService.getMistakes();
     const allPool = getAllVocabFlat();
@@ -560,6 +657,8 @@ window.StudyEngine = (function () {
     getWordsForTopics,
     getWordsForSession,
     generateSpiralExercise,
+    generateGrammarExercise,
+    generateDailyChallenge,
     renderFlashcards,
     renderExercise,
     buildMistakeReviewQuestions

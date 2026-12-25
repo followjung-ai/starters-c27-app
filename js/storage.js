@@ -188,6 +188,45 @@ window.StorageService = (function () {
     }
   }
 
+  // ---- Daily Challenge Streak (Chuỗi ngày học liên tiếp) ----
+  function getTodayIso() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function getYesterdayIso() {
+    const d = new Date(Date.now() - 86400000);
+    const pad = n => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  function getStreakInfo() {
+    const map = readJSON("starters_app_streaks_v1", {});
+    const st = map[userKeyPrefix()] || { count: 0, lastDate: "" };
+    const today = getTodayIso();
+    const yest = getYesterdayIso();
+    const doneToday = st.lastDate === today;
+    const activeCount = (st.lastDate === today || st.lastDate === yest) ? st.count : 0;
+    return { count: activeCount, doneToday, lastDate: st.lastDate };
+  }
+
+  function recordDailyChallengeDone() {
+    const map = readJSON("starters_app_streaks_v1", {});
+    const key = userKeyPrefix();
+    const st = map[key] || { count: 0, lastDate: "" };
+    const today = getTodayIso();
+    const yest = getYesterdayIso();
+
+    if (st.lastDate === today) {
+      return { count: st.count, doneToday: true, isNewDay: false };
+    }
+    const newCount = st.lastDate === yest ? (st.count || 0) + 1 : 1;
+    map[key] = { count: newCount, lastDate: today };
+    writeJSON("starters_app_streaks_v1", map);
+    return { count: newCount, doneToday: true, isNewDay: true };
+  }
+
   // ---- Mastered words ----
   function getMasteredWords() {
     const map = readJSON(K.MASTERED, {});
@@ -293,6 +332,8 @@ window.StorageService = (function () {
     recordMistakeReview,
     getMasteredWords,
     markWordMastered,
+    getStreakInfo,
+    recordDailyChallengeDone,
     getRemoteExercises,
     getRemoteMockRows,
     syncFromGas,
