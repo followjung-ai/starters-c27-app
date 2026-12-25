@@ -1,0 +1,468 @@
+/**
+ * Main App Controller – Lộ trình ôn tập & Phòng thi ảo – Starters
+ */
+(function () {
+  let currentTab = "roadmap";
+  let activeStageFilter = 0; // 0 = Tất cả 4 Chặng
+
+  const $ = sel => document.querySelector(sel);
+
+  // Phóng to ảnh đề thi khi bấm vào
+  window.openImageZoom = function (src) {
+    const modal = $("#img-zoom-modal");
+    const img = $("#img-zoom-target");
+    if (!modal || !img) return;
+    img.src = src;
+    modal.classList.remove("hidden");
+  };
+
+  async function init() {
+    // Đóng modal zoom
+    const zoomModal = $("#img-zoom-modal");
+    if (zoomModal) {
+      zoomModal.onclick = () => zoomModal.classList.add("hidden");
+    }
+
+    // Thử đồng bộ nền từ Google Sheets nếu đã cấu hình URL
+    if (window.StorageService.getGasUrl()) {
+      window.StorageService.syncFromGas().then(res => {
+        if (res.ok) refreshCurrentView();
+      });
+    }
+
+    const user = window.StorageService.getUser();
+    if (!user) {
+      renderLoginScreen();
+    } else {
+      renderAppShell();
+    }
+  }
+
+  function renderLoginScreen() {
+    const classes = window.StorageService.getClasses();
+    $("#app-root").innerHTML = `
+      <div class="login-wrap">
+        <div class="card login-card">
+          <div class="brand-badge">🌟 CAMBRIDGE PRE A1 STARTERS</div>
+          <h1>Lộ trình Ôn tập & Phòng thi ảo</h1>
+          <p class="muted">Chọn lớp của con và nhập Họ và Tên để bắt đầu hành trình chinh phục 15 Khiên!</p>
+
+          <div class="form-group">
+            <label for="login-class">🏫 Chọn Lớp học</label>
+            <select id="login-class" class="text-input full-w">
+              ${classes.map(c => `<option value="${c.Ma_Lop}">${c.Ten_Lop} (Buổi hiện tại: Buổi ${c.Buoi_Hien_Tai})</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="login-name">🧒 Họ và Tên học sinh</label>
+            <input type="text" id="login-name" class="text-input full-w" placeholder="VD: Nguyễn Minh Anh" autocomplete="name">
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-enter-app">🚀 Bắt đầu học ngay</button>
+
+          <div class="login-footer">
+            <button type="button" class="btn-link" id="btn-teacher-direct">👩‍🏫 Vào chế độ Giáo viên</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const enter = () => {
+      const maLop = $("#login-class").value;
+      const tenHs = $("#login-name").value.trim();
+      if (!tenHs) {
+        alert("Con hãy nhập Họ và Tên trước khi vào học nhé!");
+        $("#login-name").focus();
+        return;
+      }
+      window.StorageService.setUser({ Ma_Lop: maLop, Ten_HS: tenHs });
+      currentTab = "roadmap";
+      renderAppShell();
+    };
+
+    $("#btn-enter-app").onclick = enter;
+    $("#login-name").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+    $("#btn-teacher-direct").onclick = () => {
+      window.StorageService.setUser({ Ma_Lop: classes[0]?.Ma_Lop || "C27", Ten_HS: "Giáo viên" });
+      currentTab = "teacher";
+      renderAppShell();
+    };
+  }
+
+  function renderAppShell() {
+    const user = window.StorageService.getUser();
+    const classes = window.StorageService.getClasses();
+    const cls = classes.find(c => c.Ma_Lop === user.Ma_Lop) || classes[0];
+    const mistakeCount = window.StorageService.getMistakes().length;
+
+    $("#app-root").innerHTML = `
+      <header class="app-header">
+        <div class="header-left">
+          <div class="logo-title">⭐ Starters <span>15 Khiên</span></div>
+          <div class="user-pill">
+            <span>🧒 <b>${escapeHtml(user.Ten_HS)}</b></span>
+            <span class="dot">•</span>
+            <span>🏫 ${escapeHtml(cls ? cls.Ten_Lop : user.Ma_Lop)} (Buổi ${cls ? cls.Buoi_Hien_Tai : 1})</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="btn btn-outline btn-xs" id="btn-switch-user">Đổi HS / Lớp</button>
+        </div>
+      </header>
+
+      <nav class="app-nav">
+        <button class="nav-btn ${currentTab === "roadmap" ? "active" : ""}" data-tab="roadmap">🗺️ Lộ trình 36 buổi</button>
+        <button class="nav-btn ${currentTab === "vocab" ? "active" : ""}" data-tab="vocab">📚 Từ vựng & Ôn tập ${mistakeCount ? `<span class="nav-badge">${mistakeCount}</span>` : ""}</button>
+        <button class="nav-btn ${currentTab === "mock" ? "active" : ""}" data-tab="mock">🎯 Phòng thi ảo</button>
+        <button class="nav-btn ${currentTab === "leaderboard" ? "active" : ""}" data-tab="leaderboard">🏆 Thi đua tháng</button>
+        <button class="nav-btn ${currentTab === "teacher" ? "active" : ""}" data-tab="teacher">👩‍🏫 Giáo viên</button>
+      </nav>
+
+      <main id="main-content" class="main-container"></main>
+    `;
+
+    $("#btn-switch-user").onclick = () => {
+      window.MockExam.clearTimer();
+      window.SpeechService.stopAllAudio();
+      window.StorageService.clearUser();
+      renderLoginScreen();
+    };
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.onclick = () => {
+        window.MockExam.clearTimer();
+        window.SpeechService.stopAllAudio();
+        currentTab = btn.dataset.tab;
+        renderAppShell();
+      };
+    });
+
+    refreshCurrentView();
+  }
+
+  function refreshCurrentView() {
+    const main = $("#main-content");
+    if (!main) return;
+    if (currentTab === "roadmap") renderRoadmap(main);
+    else if (currentTab === "vocab") renderVocabHub(main);
+    else if (currentTab === "mock") window.MockExam.renderLobby(main);
+    else if (currentTab === "leaderboard") window.LeaderboardService.render(main);
+    else if (currentTab === "teacher") window.TeacherPanel.render(main, () => renderAppShell());
+  }
+
+  // ================= TAB 1: LỘ TRÌNH 36 BUỔI =================
+  function renderRoadmap(container) {
+    const user = window.StorageService.getUser();
+    const classes = window.StorageService.getClasses();
+    const cls = classes.find(c => c.Ma_Lop === user.Ma_Lop) || classes[0];
+    const currentSessNum = Number(cls ? cls.Buoi_Hien_Tai : 6);
+    const curSess = window.ROADMAP_SESSIONS.find(s => s.session === currentSessNum) || window.ROADMAP_SESSIONS[0];
+
+    const stagesToShow = activeStageFilter === 0
+      ? window.ROADMAP_STAGES
+      : window.ROADMAP_STAGES.filter(st => st.id === activeStageFilter);
+
+    container.innerHTML = `
+      <div class="hero-current-session card">
+        <div class="hero-left">
+          <span class="badge badge-accent">📍 BUỔI HIỆN TẠI CỦA LỚP ${escapeHtml(cls ? cls.Ten_Lop : user.Ma_Lop)}</span>
+          <h2>Buổi ${curSess.session} (${curSess.date}): ${escapeHtml(curSess.title)}</h2>
+          <p class="muted">${escapeHtml(curSess.content)}</p>
+          <div class="hw-box">📝 <b>Bài tập về nhà:</b> ${escapeHtml(curSess.homework)}</div>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="hero-spiral-btn">⚡ Luyện Ôn cuốn chiếu 70-30 (Buổi ${curSess.session})</button>
+          <button type="button" class="btn btn-outline" id="hero-flash-btn">🃏 Học Flashcard Buổi ${curSess.session}</button>
+        </div>
+      </div>
+
+      <div class="stage-tabs">
+        <button class="stage-tab ${activeStageFilter === 0 ? "active" : ""}" data-stage="0">Tất cả (36 buổi)</button>
+        ${window.ROADMAP_STAGES.map(st => `
+          <button class="stage-tab ${activeStageFilter === st.id ? "active" : ""}" data-stage="${st.id}">${st.name.split(":")[0]} (${st.range})</button>
+        `).join("")}
+      </div>
+
+      ${stagesToShow.map(st => {
+        const list = window.ROADMAP_SESSIONS.filter(s => s.stage === st.id);
+        return `
+          <div class="stage-section">
+            <div class="stage-header" style="border-left: 5px solid ${st.color}; background: ${st.bg};">
+              <h3>${st.name} <span class="muted">(${st.range})</span></h3>
+              <p class="muted">${st.desc}</p>
+            </div>
+            <div class="sessions-grid">
+              ${list.map(s => {
+                const isCur = s.session === currentSessNum;
+                const isPast = s.session < currentSessNum;
+                const topicChips = (s.topics || []).map(tid => {
+                  const t = window.VOCAB_TOPICS[tid];
+                  return t ? `<span class="topic-chip">${t.icon} ${t.name}</span>` : "";
+                }).join("");
+
+                return `
+                  <div class="card session-card ${isCur ? "session-current" : isPast ? "session-past" : ""}">
+                    <div class="sess-top">
+                      <span class="sess-num">Buổi ${s.session}</span>
+                      <span class="sess-date">${s.date}</span>
+                      ${isCur ? `<span class="badge badge-now">Đang học</span>` : isPast ? `<span class="badge badge-done">Đã qua</span>` : ""}
+                    </div>
+                    <h4>${escapeHtml(s.title)}</h4>
+                    <div class="sess-book muted">${escapeHtml(s.book)}</div>
+                    <div class="topic-chips">${topicChips}</div>
+                    <p class="sess-hw"><b>BTVN:</b> ${escapeHtml(s.homework)}</p>
+
+                    ${s.extraLinks && s.extraLinks.length ? `
+                      <div class="extra-links">
+                        ${s.extraLinks.map(lk => `<a href="${lk.url}" target="_blank" rel="noopener" class="ext-link">🔗 ${escapeHtml(lk.label)}</a>`).join("")}
+                      </div>` : ""}
+
+                    <div class="sess-actions">
+                      <button type="button" class="btn btn-outline btn-xs open-fc-btn" data-sess="${s.session}">🃏 Flashcard</button>
+                      <button type="button" class="btn btn-primary btn-xs open-spiral-btn" data-sess="${s.session}">⚡ Ôn 70-30</button>
+                      ${s.mockTestId ? `<button type="button" class="btn btn-success btn-xs open-mock-btn" data-mock="${s.mockTestId}">🎯 Thi thử</button>` : ""}
+                    </div>
+                  </div>
+                  ${s.tetNoteAfter ? `
+                    <div class="tet-banner">
+                      ${s.tetNoteAfter}
+                    </div>` : ""}
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
+    `;
+
+    container.querySelector("#hero-spiral-btn").onclick = () => launchSessionSpiral(container, curSess.session);
+    container.querySelector("#hero-flash-btn").onclick = () => launchSessionFlashcard(container, curSess.session);
+
+    container.querySelectorAll(".stage-tab").forEach(btn => {
+      btn.onclick = () => {
+        activeStageFilter = Number(btn.dataset.stage);
+        renderRoadmap(container);
+      };
+    });
+
+    container.querySelectorAll(".open-fc-btn").forEach(btn => {
+      btn.onclick = () => launchSessionFlashcard(container, Number(btn.dataset.sess));
+    });
+
+    container.querySelectorAll(".open-spiral-btn").forEach(btn => {
+      btn.onclick = () => launchSessionSpiral(container, Number(btn.dataset.sess));
+    });
+
+    container.querySelectorAll(".open-mock-btn").forEach(btn => {
+      btn.onclick = () => {
+        currentTab = "mock";
+        renderAppShell();
+        window.MockExam.renderLobby($("#main-content"), btn.dataset.mock);
+      };
+    });
+  }
+
+  function launchSessionFlashcard(container, sessionNum) {
+    const sess = window.ROADMAP_SESSIONS.find(s => s.session === sessionNum);
+    const words = window.StudyEngine.getWordsForSession(sessionNum);
+    window.StudyEngine.renderFlashcards(
+      container,
+      words,
+      `Buổi ${sessionNum} – ${sess ? sess.title : ""}`,
+      () => renderAppShell()
+    );
+  }
+
+  function launchSessionSpiral(container, sessionNum) {
+    const user = window.StorageService.getUser();
+    const sess = window.ROADMAP_SESSIONS.find(s => s.session === sessionNum);
+    const qs = window.StudyEngine.generateSpiralExercise(sessionNum, "mixed", 10);
+
+    window.StudyEngine.renderExercise(
+      container,
+      qs,
+      { title: `Ôn cuốn chiếu 70-30 • Buổi ${sessionNum} (${sess ? sess.title : ""})` },
+      async result => {
+        if (result) {
+          await window.StorageService.saveResult({
+            Ma_Lop: user.Ma_Lop,
+            Ten_HS: user.Ten_HS,
+            Loai: "BTVN",
+            Ten_Bai_Hoac_De: `Buổi ${sessionNum} – Ôn cuốn chiếu 70-30`,
+            Tong_Khien_Sao: result.stars,
+            Phan_Tram: result.pct,
+            Cac_Cau_Sai: result.wrongWords.join("; ")
+          });
+        }
+        renderAppShell();
+      }
+    );
+  }
+
+  // ================= TAB 2: KHO TỪ VỰNG 11 CHỦ ĐỀ & HỘP TỪ HAY QUÊN =================
+  function renderVocabHub(container) {
+    const mistakes = window.StorageService.getMistakes();
+    const mastered = window.StorageService.getMasteredWords();
+    const topics = Object.values(window.VOCAB_TOPICS);
+
+    container.innerHTML = `
+      <div class="section-head">
+        <div>
+          <h2>📚 Kho Từ vựng Starters (11 Chủ đề chuẩn Cambridge)</h2>
+          <p class="muted">Đã thuộc <b>${mastered.length}</b> từ • Hộp từ hay quên đang có <b>${mistakes.length}</b> từ cần chinh phục (đúng 2 lần liên tiếp để gỡ).</p>
+        </div>
+      </div>
+
+      <div class="card mistake-box-banner">
+        <div>
+          <h3>📌 Hộp từ hay quên (${mistakes.length} từ)</h3>
+          <p class="muted">Tự động lưu lại các từ con bấm "Cần ôn lại" hoặc làm sai. Chỉ gỡ ra khi con trả lời đúng <b>2 lần liên tiếp</b>!</p>
+        </div>
+        <button type="button" class="btn btn-danger" id="btn-review-mistakes" ${mistakes.length === 0 ? "disabled" : ""}>
+          🔥 Ôn lại câu hay sai (${mistakes.length})
+        </button>
+      </div>
+
+      <div class="cards-grid">
+        ${topics.map(t => `
+          <div class="card topic-card" style="border-top: 4px solid ${t.color}">
+            <div class="topic-card-head">
+              <span class="topic-icon">${t.icon}</span>
+              <div>
+                <h3>${t.name}</h3>
+                <div class="muted">${t.vi} • <b>${t.words.length}</b> từ</div>
+              </div>
+            </div>
+            <div class="btn-row wrap-row">
+              <button type="button" class="btn btn-outline btn-xs t-act" data-tid="${t.id}" data-mode="flashcard">🃏 Flashcard</button>
+              <button type="button" class="btn btn-primary btn-xs t-act" data-tid="${t.id}" data-mode="quiz">📝 Quiz 4 đáp án</button>
+              <button type="button" class="btn btn-outline btn-xs t-act" data-tid="${t.id}" data-mode="ear">🎧 Luyện tai</button>
+              <button type="button" class="btn btn-outline btn-xs t-act" data-tid="${t.id}" data-mode="spelling">🔤 Spelling</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    const user = window.StorageService.getUser();
+
+    $("#btn-review-mistakes").onclick = () => {
+      const qs = window.StudyEngine.buildMistakeReviewQuestions();
+      if (!qs.length) return;
+      window.StudyEngine.renderExercise(
+        container,
+        qs,
+        { title: "Ôn lại Hộp từ hay quên (Đúng 2 lần liên tiếp để gỡ)", isMistakeMode: true },
+        async result => {
+          if (result) {
+            await window.StorageService.saveResult({
+              Ma_Lop: user.Ma_Lop,
+              Ten_HS: user.Ten_HS,
+              Loai: "BTVN",
+              Ten_Bai_Hoac_De: "Ôn Hộp từ hay quên",
+              Tong_Khien_Sao: result.stars,
+              Phan_Tram: result.pct,
+              Cac_Cau_Sai: result.wrongWords.join("; ")
+            });
+          }
+          renderAppShell();
+        }
+      );
+    };
+
+    container.querySelectorAll(".t-act").forEach(btn => {
+      btn.onclick = () => {
+        const tid = btn.dataset.tid;
+        const mode = btn.dataset.mode;
+        const topic = window.VOCAB_TOPICS[tid];
+        if (!topic) return;
+
+        if (mode === "flashcard") {
+          window.StudyEngine.renderFlashcards(
+            container,
+            topic.words.map(w => ({ ...w, topicId: tid })),
+            `${topic.icon} ${topic.name} (${topic.vi})`,
+            () => renderAppShell()
+          );
+          return;
+        }
+
+        const allPool = window.StudyEngine.getAllVocabFlat();
+        const words = topic.words.slice().sort(() => Math.random() - 0.5).slice(0, 10);
+        const qs = words.map(w => {
+          const item = { ...w, topicId: tid, isReview: false };
+          if (tid === "names" && mode === "ear") {
+            return {
+              id: `NAME_${w.word.toLowerCase()}`,
+              tag: "Đánh vần Names",
+              kind: "ear_spell",
+              word: w.word,
+              vi: w.vi,
+              pos: "n",
+              topicId: "names",
+              speechText: w.word,
+              prompt: "Nghe đánh vần tên riêng và gõ lại chính xác:",
+              answer: w.word
+            };
+          }
+          // Dùng generator chuẩn
+          const distractors = allPool.filter(x => x.word !== w.word && x.vi !== w.vi).sort(() => Math.random() - 0.5).slice(0, 3);
+          if (mode === "quiz") {
+            return {
+              id: `Q_${w.word}`, tag: topic.name, kind: "quiz",
+              word: w.word, pos: w.pos, vi: w.vi, topicId: tid, speechText: w.word,
+              prompt: `Nghĩa tiếng Việt của "${w.word}" (${w.pos}) là gì?`,
+              options: [w.vi, ...distractors.map(d => d.vi)].sort(() => Math.random() - 0.5),
+              answer: w.vi
+            };
+          }
+          if (mode === "ear") {
+            return {
+              id: `E_${w.word}`, tag: `Luyện tai • ${topic.name}`, kind: "ear_phrase",
+              word: w.word, pos: w.pos, vi: w.vi, topicId: tid,
+              speechText: `Look at the ${w.word}. ${w.word}.`,
+              prompt: "Nghe giọng Anh-Anh (en-GB) và chọn từ con nghe được:",
+              options: [w.word, ...distractors.map(d => d.word)].sort(() => Math.random() - 0.5),
+              answer: w.word
+            };
+          }
+          return {
+            id: `S_${w.word}`, tag: `Spelling • ${topic.name}`, kind: "spelling",
+            word: w.word, pos: w.pos, vi: w.vi, topicId: tid, speechText: w.word,
+            prompt: `Sắp xếp chữ cái thành từ có nghĩa: "${w.vi}"`,
+            scrambled: w.word.replace(/\s+/g, "").toLowerCase().split("").sort(() => Math.random() - 0.5),
+            answer: w.word
+          };
+        });
+
+        const modeLabel = mode === "quiz" ? "Quiz Từ vựng" : mode === "ear" ? "Luyện tai nghe" : "Spelling";
+        window.StudyEngine.renderExercise(
+          container,
+          qs,
+          { title: `${topic.icon} ${topic.name} – ${modeLabel}` },
+          async result => {
+            if (result) {
+              await window.StorageService.saveResult({
+                Ma_Lop: user.Ma_Lop,
+                Ten_HS: user.Ten_HS,
+                Loai: "BTVN",
+                Ten_Bai_Hoac_De: `${topic.name} – ${modeLabel}`,
+                Tong_Khien_Sao: result.stars,
+                Phan_Tram: result.pct,
+                Cac_Cau_Sai: result.wrongWords.join("; ")
+              });
+            }
+            renderAppShell();
+          }
+        );
+      };
+    });
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();

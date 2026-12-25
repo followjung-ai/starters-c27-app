@@ -1,0 +1,18 @@
+# Bỏ qua thư mục tài liệu gốc nặng (PDF, Excel) không cần đưa lên web
+source_materials/
+*.pdf
+*.xlsx
+*.xls
+
+# Python cache & môi trường
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# File hệ thống & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
