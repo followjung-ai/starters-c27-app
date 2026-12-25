@@ -13,6 +13,7 @@
 
 const SHEETS_SCHEMA = {
   LOP_HOC: ["Ma_Lop", "Ten_Lop", "Buoi_Hien_Tai", "Ngay_Bat_Dau", "Ghi_Chu"],
+  HOC_SINH: ["Ma_Lop", "Ma_HS", "Ten_HS", "Ten_Dang_Nhap_Ngan", "Ghi_Chu"],
   BAI_TAP: [
     "Buoi", "Ten_Bai", "Loai_Bai", "Noi_Dung_Doc", "Cau_Hoi",
     "Dap_An_A", "Dap_An_B", "Dap_An_C", "Dap_An_Dung", "Goi_Y_TV"
@@ -55,7 +56,15 @@ function setupSheets() {
     lopSheet.appendRow(["NEW01", "Starters Mới", 1, "04/01/2027", "Lớp mới khai giảng"]);
   }
 
-  Logger.log("Đã khởi tạo thành công 4 sheet: LOP_HOC, BAI_TAP, DE_THI_AO, KET_QUA!");
+  // Thêm học sinh mẫu nếu sheet HOC_SINH chưa có dữ liệu
+  const hsSheet = ss.getSheetByName("HOC_SINH");
+  if (hsSheet && hsSheet.getLastRow() < 2) {
+    hsSheet.appendRow(["C27", "C27_01", "Nguyễn Minh Anh", "Minh Anh", "PIN:1234"]);
+    hsSheet.appendRow(["C27", "C27_02", "Trần Gia Bảo", "Gia Bảo", "PIN:1234"]);
+    hsSheet.appendRow(["C27", "C27_03", "Lê Khánh Vy", "Khánh Vy", "PIN:1234"]);
+  }
+
+  Logger.log("Đã khởi tạo thành công 5 sheet: LOP_HOC, HOC_SINH, BAI_TAP, DE_THI_AO, KET_QUA!");
 }
 
 function getSheetObjects(sheetName) {
@@ -95,6 +104,7 @@ function doGet(e) {
       return jsonResponse({
         ok: true,
         lop_hoc: getSheetObjects("LOP_HOC"),
+        hoc_sinh: getSheetObjects("HOC_SINH"),
         bai_tap: getSheetObjects("BAI_TAP"),
         de_thi_ao: getSheetObjects("DE_THI_AO"),
         ket_qua: getSheetObjects("KET_QUA")
@@ -173,6 +183,60 @@ function doPost(e) {
         }
       }
       return jsonResponse({ ok: true, action: "delete_class" });
+    }
+
+    if (action === "upsert_student") {
+      let sh = ss.getSheetByName("HOC_SINH");
+      if (!sh) { setupSheets(); sh = ss.getSheetByName("HOC_SINH"); }
+      const d = body.data || {};
+      const values = sh.getDataRange().getValues();
+      let foundRow = -1;
+      for (let i = 1; i < values.length; i++) {
+        if (String(values[i][1]).trim() === String(d.Ma_HS).trim()) {
+          foundRow = i + 1;
+          break;
+        }
+      }
+      const rowData = [
+        d.Ma_Lop || "",
+        d.Ma_HS || "",
+        d.Ten_HS || "",
+        d.Ten_Dang_Nhap_Ngan || "",
+        d.Ghi_Chu || ""
+      ];
+      if (foundRow > 0) {
+        sh.getRange(foundRow, 1, 1, 5).setValues([rowData]);
+      } else {
+        sh.appendRow(rowData);
+      }
+      return jsonResponse({ ok: true, action: "upsert_student" });
+    }
+
+    if (action === "bulk_add_students") {
+      let sh = ss.getSheetByName("HOC_SINH");
+      if (!sh) { setupSheets(); sh = ss.getSheetByName("HOC_SINH"); }
+      const list = body.students || [];
+      if (list.length > 0) {
+        const rows = list.map(function (d) {
+          return [d.Ma_Lop || "", d.Ma_HS || "", d.Ten_HS || "", d.Ten_Dang_Nhap_Ngan || "", d.Ghi_Chu || ""];
+        });
+        sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5).setValues(rows);
+      }
+      return jsonResponse({ ok: true, action: "bulk_add_students", added: list.length });
+    }
+
+    if (action === "delete_student") {
+      const sh = ss.getSheetByName("HOC_SINH");
+      if (sh) {
+        const targetId = String(body.Ma_HS || "").trim();
+        const values = sh.getDataRange().getValues();
+        for (let i = values.length - 1; i >= 1; i--) {
+          if (String(values[i][1]).trim() === targetId) {
+            sh.deleteRow(i + 1);
+          }
+        }
+      }
+      return jsonResponse({ ok: true, action: "delete_student" });
     }
 
     return jsonResponse({ ok: false, error: "Unknown action: " + action });

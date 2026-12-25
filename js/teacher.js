@@ -110,9 +110,53 @@ window.TeacherPanel = (function () {
         </div>
       </div>
 
-      <!-- 2. THỐNG KÊ & XUẤT TỔNG KẾT ZALO -->
+      <!-- 2. QUẢN LÝ DANH SÁCH HỌC SINH THEO LỚP (HOC_SINH) -->
       <div class="card">
-        <h3>📊 2. Thống kê lớp & Xuất tổng kết tháng (Dán Zalo)</h3>
+        <div class="section-head" style="margin-bottom:10px;">
+          <div>
+            <h3>🧒 2. Quản lý Danh sách Học sinh theo Lớp (Sheet <code>HOC_SINH</code>)</h3>
+            <p class="muted" style="margin:0;">Học sinh chỉ được chọn tên từ danh sách này (không gõ tự do) để bảo toàn 100% Streak & Bảng thi đua.</p>
+          </div>
+          <div class="filter-row">
+            <select id="t-stu-class" class="text-input">
+              ${classes.map(c => `<option value="${escapeHtml(c.Ma_Lop)}">${escapeHtml(c.Ten_Lop)} (${escapeHtml(c.Ma_Lop)})</option>`).join("")}
+            </select>
+          </div>
+        </div>
+
+        <label class="toggle-label" style="margin-bottom:14px;background:#f8fafc;padding:10px 12px;border-radius:10px;border:1px solid var(--border);">
+          <input type="checkbox" id="t-pin-toggle" ${window.StorageService.isPinEnabled() ? "checked" : ""}>
+          <span>🔐 <b>Bật mã PIN 4 số khi học sinh chọn tên</b> (Mặc định tắt để bé nhỏ dễ vào; khi bật, PIN lấy theo <code>PIN:xxxx</code> trong cột Ghi chú, mặc định <code>1234</code>).</span>
+        </label>
+
+        <div id="t-stu-table-wrap"></div>
+
+        <div class="cards-grid" style="margin-top:14px;">
+          <div class="card" style="background:#f8fafc;margin-bottom:0;">
+            <h4 style="margin-top:0;">⚡ Dán nhanh nhiều học sinh (mỗi dòng 1 tên)</h4>
+            <textarea id="t-bulk-names" class="text-input full-w" rows="5" placeholder="Nguyễn Minh Anh&#10;Trần Gia Bảo&#10;Lê Khánh Vy&#10;Phạm Bảo Nam"></textarea>
+            <button type="button" class="btn btn-success btn-sm" id="t-bulk-add-btn" style="margin-top:8px;">⚡ Thêm nhanh danh sách vào lớp</button>
+          </div>
+
+          <div class="card" style="background:#f8fafc;margin-bottom:0;">
+            <h4 style="margin-top:0;">✏️ Thêm / Sửa 1 học sinh</h4>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <input type="hidden" id="t-edit-mahs">
+              <input type="text" id="t-edit-ten" class="text-input" placeholder="Họ và Tên đầy đủ (VD: Nguyễn Minh Anh)">
+              <input type="text" id="t-edit-ngan" class="text-input" placeholder="Tên gọi ngắn (VD: Minh Anh - để trống tự tạo)">
+              <input type="text" id="t-edit-ghichu" class="text-input" placeholder="Ghi chú / PIN (VD: PIN:2026)">
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary btn-sm" id="t-save-one-stu">Lưu học sinh</button>
+                <button type="button" class="btn btn-outline btn-sm" id="t-reset-stu-form">Làm mới</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. THỐNG KÊ & XUẤT TỔNG KẾT ZALO -->
+      <div class="card">
+        <h3>📊 3. Thống kê lớp & Xuất tổng kết tháng (Dán Zalo)</h3>
         <div class="filter-row" style="margin-bottom:12px;">
           <select id="t-stat-class" class="text-input">
             ${classes.map(c => `<option value="${c.Ma_Lop}">${c.Ten_Lop} (${c.Ma_Lop})</option>`).join("")}
@@ -200,6 +244,122 @@ window.TeacherPanel = (function () {
       });
       if (onClassesChanged) onClassesChanged();
       renderDashboard(container, onClassesChanged);
+    };
+
+    // ---- Quản lý Học sinh theo Lớp (HOC_SINH) ----
+    const stuClassSel = container.querySelector("#t-stu-class");
+    const stuWrap = container.querySelector("#t-stu-table-wrap");
+    const pinToggle = container.querySelector("#t-pin-toggle");
+
+    pinToggle.onchange = () => {
+      window.StorageService.setPinEnabled(pinToggle.checked);
+    };
+
+    function renderStudentTable() {
+      const maLop = stuClassSel.value;
+      const stus = window.StorageService.getStudents(maLop);
+      if (!stus.length) {
+        stuWrap.innerHTML = `<p class="muted">Lớp <b>${escapeHtml(maLop)}</b> chưa có học sinh nào. Hãy dán danh sách ở khung bên dưới!</p>`;
+        return;
+      }
+      stuWrap.innerHTML = `
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Mã HS</th>
+                <th>Họ và Tên</th>
+                <th>Tên ngắn</th>
+                <th>Ghi chú / PIN</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${stus.map(s => `
+                <tr>
+                  <td><code>${escapeHtml(s.Ma_HS)}</code></td>
+                  <td><b>${escapeHtml(s.Ten_HS)}</b></td>
+                  <td>${escapeHtml(s.Ten_Dang_Nhap_Ngan)}</td>
+                  <td>${escapeHtml(s.Ghi_Chu || "")}</td>
+                  <td>
+                    <button type="button" class="btn btn-outline btn-xs edit-stu-btn" data-id="${escapeHtml(s.Ma_HS)}">Sửa</button>
+                    <button type="button" class="btn btn-danger btn-xs del-stu-btn" data-id="${escapeHtml(s.Ma_HS)}">Xóa</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      stuWrap.querySelectorAll(".edit-stu-btn").forEach(btn => {
+        btn.onclick = () => {
+          const st = stus.find(x => x.Ma_HS === btn.dataset.id);
+          if (!st) return;
+          container.querySelector("#t-edit-mahs").value = st.Ma_HS;
+          container.querySelector("#t-edit-ten").value = st.Ten_HS;
+          container.querySelector("#t-edit-ngan").value = st.Ten_Dang_Nhap_Ngan;
+          container.querySelector("#t-edit-ghichu").value = st.Ghi_Chu;
+          container.querySelector("#t-edit-ten").focus();
+        };
+      });
+
+      stuWrap.querySelectorAll(".del-stu-btn").forEach(btn => {
+        btn.onclick = async () => {
+          if (confirm(`Xóa học sinh mã ${btn.dataset.id}?`)) {
+            await window.StorageService.deleteStudent(btn.dataset.id);
+            renderStudentTable();
+          }
+        };
+      });
+    }
+
+    stuClassSel.onchange = renderStudentTable;
+    renderStudentTable();
+
+    container.querySelector("#t-bulk-add-btn").onclick = async () => {
+      const maLop = stuClassSel.value;
+      const raw = container.querySelector("#t-bulk-names").value;
+      if (!raw.trim()) {
+        alert("Vui lòng dán danh sách tên học sinh (mỗi dòng 1 tên)!");
+        return;
+      }
+      const added = await window.StorageService.bulkAddStudents(maLop, raw);
+      container.querySelector("#t-bulk-names").value = "";
+      renderStudentTable();
+      alert(`✅ Đã thêm ${added.length} học sinh mới vào lớp ${maLop} (và đồng bộ Sheet HOC_SINH)!`);
+    };
+
+    container.querySelector("#t-save-one-stu").onclick = async () => {
+      const maLop = stuClassSel.value;
+      const maHs = container.querySelector("#t-edit-mahs").value.trim();
+      const ten = container.querySelector("#t-edit-ten").value.trim();
+      const ngan = container.querySelector("#t-edit-ngan").value.trim();
+      const note = container.querySelector("#t-edit-ghichu").value.trim();
+      if (!ten) {
+        alert("Vui lòng nhập Họ và Tên học sinh!");
+        return;
+      }
+      await window.StorageService.upsertStudent({
+        Ma_Lop: maLop,
+        Ma_HS: maHs || undefined,
+        Ten_HS: ten,
+        Ten_Dang_Nhap_Ngan: ngan || undefined,
+        Ghi_Chu: note || "PIN:1234"
+      });
+      container.querySelector("#t-edit-mahs").value = "";
+      container.querySelector("#t-edit-ten").value = "";
+      container.querySelector("#t-edit-ngan").value = "";
+      container.querySelector("#t-edit-ghichu").value = "";
+      renderStudentTable();
+      alert("✅ Đã lưu thông tin học sinh!");
+    };
+
+    container.querySelector("#t-reset-stu-form").onclick = () => {
+      container.querySelector("#t-edit-mahs").value = "";
+      container.querySelector("#t-edit-ten").value = "";
+      container.querySelector("#t-edit-ngan").value = "";
+      container.querySelector("#t-edit-ghichu").value = "";
     };
 
     // Thống kê nhanh

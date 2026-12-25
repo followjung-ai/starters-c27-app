@@ -84,6 +84,111 @@ window.StorageService = (function () {
     return list;
   }
 
+  // ---- Students (HOC_SINH) & Optional 4-digit PIN ----
+  function getStudents(maLop = null) {
+    let list = readJSON(K.STUDENTS, null);
+    if (!Array.isArray(list)) {
+      list = (window.APP_CONFIG.DEFAULT_STUDENTS || []).slice();
+      writeJSON(K.STUDENTS, list);
+    }
+    if (maLop) {
+      return list.filter(s => String(s.Ma_Lop) === String(maLop));
+    }
+    return list;
+  }
+
+  function saveStudentsLocal(list) {
+    writeJSON(K.STUDENTS, list);
+  }
+
+  function makeShortName(fullName) {
+    const parts = String(fullName || "").trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return parts.slice(-2).join(" ");
+    return parts[0] || "";
+  }
+
+  function generateStudentId(maLop, existingList) {
+    const prefix = String(maLop || "HS").toUpperCase();
+    let maxNum = 0;
+    (existingList || []).forEach(s => {
+      const m = String(s.Ma_HS || "").match(new RegExp(`^${prefix}_(\\d+)$`, "i"));
+      if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+    });
+    return `${prefix}_${String(maxNum + 1).padStart(2, "0")}`;
+  }
+
+  async function upsertStudent(st) {
+    const list = getStudents();
+    const record = {
+      Ma_Lop: String(st.Ma_Lop || "").trim(),
+      Ma_HS: String(st.Ma_HS || generateStudentId(st.Ma_Lop, list)).trim(),
+      Ten_HS: String(st.Ten_HS || "").trim(),
+      Ten_Dang_Nhap_Ngan: String(st.Ten_Dang_Nhap_Ngan || makeShortName(st.Ten_HS)).trim(),
+      Ghi_Chu: String(st.Ghi_Chu || "").trim()
+    };
+    const idx = list.findIndex(s => s.Ma_HS === record.Ma_HS);
+    if (idx >= 0) list[idx] = record;
+    else list.push(record);
+    saveStudentsLocal(list);
+    await postToGas({ action: "upsert_student", data: record });
+    return list;
+  }
+
+  async function bulkAddStudents(maLop, rawLinesText) {
+    const lines = String(rawLinesText || "")
+      .split(/\r?\n/)
+      .map(l => l.trim())
+      .filter(Boolean);
+    if (!lines.length) return [];
+
+    const list = getStudents();
+    const existingNames = new Set(
+      list.filter(s => s.Ma_Lop === maLop).map(s => s.Ten_HS.toLowerCase())
+    );
+    const added = [];
+
+    lines.forEach(name => {
+      if (existingNames.has(name.toLowerCase())) return;
+      existingNames.add(name.toLowerCase());
+      const st = {
+        Ma_Lop: maLop,
+        Ma_HS: generateStudentId(maLop, [...list, ...added]),
+        Ten_HS: name,
+        Ten_Dang_Nhap_Ngan: makeShortName(name),
+        Ghi_Chu: "PIN:1234"
+      };
+      added.push(st);
+    });
+
+    if (added.length > 0) {
+      const updated = [...list, ...added];
+      saveStudentsLocal(updated);
+      await postToGas({ action: "bulk_add_students", students: added });
+    }
+    return added;
+  }
+
+  async function deleteStudent(maHs) {
+    const list = getStudents().filter(s => s.Ma_HS !== maHs);
+    saveStudentsLocal(list);
+    await postToGas({ action: "delete_student", Ma_HS: maHs });
+    return list;
+  }
+
+  function isPinEnabled() {
+    return localStorage.getItem(K.PIN_ENABLED) === "true";
+  }
+
+  function setPinEnabled(flag) {
+    localStorage.setItem(K.PIN_ENABLED, flag ? "true" : "false");
+  }
+
+  function extractStudentPin(st) {
+    const note = String((st && st.Ghi_Chu) || "");
+    const m = note.match(/PIN\s*[:=]?\s*(\d{4})/i);
+    return m ? m[1] : "1234";
+  }
+
   // ---- Results (KET_QUA) ----
   function getResults() {
     return readJSON(K.RESULTS, []);
@@ -127,7 +232,9 @@ window.StorageService = (function () {
   // ---- Mistake Box (Hộp từ hay quên - gỡ khi đúng 2 lần liên tiếp) ----
   function userKeyPrefix() {
     const u = getUser();
-    return u ? `${u.Ma_Lop}__${u.Ten_HS.toLowerCase()}` : "guest";
+    if (!u) return "guest";
+    if (u.Ma_HS) return `HS__${u.Ma_HS}`;
+    return `${u.Ma_Lop}__${u.Ten_HS.toLowerCase()}`;
   }
 
   function getAllMistakeMaps() {
@@ -279,6 +386,15 @@ window.StorageService = (function () {
           };
         }));
       }
+      if (Array.isArray(json.hoc_sinh) && json.hoc_sinh.length > 0) {
+        saveStudentsLocal(json.hoc_sinh.map(s => ({
+          Ma_Lop: String(s.Ma_Lop || "").trim(),
+          Ma_HS: String(s.Ma_HS || "").trim(),
+          Ten_HS: String(s.Ten_HS || "").trim(),
+          Ten_Dang_Nhap_Ngan: String(s.Ten_Dang_Nhap_Ngan || makeShortName(s.Ten_HS)).trim(),
+          Ghi_Chu: String(s.Ghi_Chu || "").trim()
+        })).filter(s => s.Ma_Lop && s.Ten_HS));
+      }
       if (Array.isArray(json.ket_qua)) {
         writeJSON(K.RESULTS, json.ket_qua);
       }
@@ -324,6 +440,13 @@ window.StorageService = (function () {
     getClasses,
     upsertClass,
     deleteClass,
+    getStudents,
+    upsertStudent,
+    bulkAddStudents,
+    deleteStudent,
+    isPinEnabled,
+    setPinEnabled,
+    extractStudentPin,
     getResults,
     saveResult,
     getCurrentMonthYear,

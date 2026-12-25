@@ -37,10 +37,20 @@ window.APP_CONFIG = {
   // Số lần nghe tối đa ở chế độ Thi thật
   MAX_EXAM_AUDIO_PLAYS: 2,
 
+  // Danh sách học sinh mẫu ban đầu (sẽ tự động đồng bộ từ Sheet HOC_SINH)
+  DEFAULT_STUDENTS: [
+    { Ma_Lop: "C27", Ma_HS: "C27_01", Ten_HS: "Nguyễn Minh Anh", Ten_Dang_Nhap_Ngan: "Minh Anh", Ghi_Chu: "PIN:1234" },
+    { Ma_Lop: "C27", Ma_HS: "C27_02", Ten_HS: "Trần Gia Bảo", Ten_Dang_Nhap_Ngan: "Gia Bảo", Ghi_Chu: "PIN:1234" },
+    { Ma_Lop: "C27", Ma_HS: "C27_03", Ten_HS: "Lê Khánh Vy", Ten_Dang_Nhap_Ngan: "Khánh Vy", Ghi_Chu: "PIN:1234" },
+    { Ma_Lop: "NEW01", Ma_HS: "NEW01_01", Ten_HS: "Phạm Bảo Nam", Ten_Dang_Nhap_Ngan: "Bảo Nam", Ghi_Chu: "PIN:1234" }
+  ],
+
   // Key lưu trữ localStorage
   STORAGE_KEYS: {
     USER: "starters_app_user_v1",
     CLASSES: "starters_app_classes_v1",
+    STUDENTS: "starters_app_students_v1",
+    PIN_ENABLED: "starters_app_pin_enabled_v1",
     RESULTS: "starters_app_results_v1",
     MISTAKES: "starters_app_mistakes_v1",
     MASTERED: "starters_app_mastered_v1",

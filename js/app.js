@@ -41,54 +41,130 @@
 
   function renderLoginScreen() {
     const classes = window.StorageService.getClasses();
-    $("#app-root").innerHTML = `
-      <div class="login-wrap">
-        <div class="card login-card">
-          <div class="brand-badge">🌟 CAMBRIDGE PRE A1 STARTERS</div>
-          <h1>Lộ trình Ôn tập & Phòng thi ảo</h1>
-          <p class="muted">Chọn lớp của con và nhập Họ và Tên để bắt đầu hành trình chinh phục 15 Khiên!</p>
+    const pinRequired = window.StorageService.isPinEnabled();
+    let selectedClass = classes[0] ? classes[0].Ma_Lop : "C27";
+    let selectedStudentId = "";
 
-          <div class="form-group">
-            <label for="login-class">🏫 Chọn Lớp học</label>
-            <select id="login-class" class="text-input full-w">
-              ${classes.map(c => `<option value="${c.Ma_Lop}">${c.Ten_Lop} (Buổi hiện tại: Buổi ${c.Buoi_Hien_Tai})</option>`).join("")}
-            </select>
-          </div>
+    function drawLogin() {
+      const students = window.StorageService.getStudents(selectedClass);
+      if (students.length && !students.some(s => s.Ma_HS === selectedStudentId)) {
+        selectedStudentId = students[0].Ma_HS;
+      } else if (!students.length) {
+        selectedStudentId = "";
+      }
 
-          <div class="form-group">
-            <label for="login-name">🧒 Họ và Tên học sinh</label>
-            <input type="text" id="login-name" class="text-input full-w" placeholder="VD: Nguyễn Minh Anh" autocomplete="name">
-          </div>
+      $("#app-root").innerHTML = `
+        <div class="login-wrap">
+          <div class="card login-card login-card-wide">
+            <div class="brand-badge">🌟 CAMBRIDGE PRE A1 STARTERS</div>
+            <h1>Lộ trình Ôn tập & Phòng thi ảo</h1>
+            <p class="muted">Con chọn <b>Lớp</b> rồi bấm đúng <b>Tên của mình</b> trong danh sách để vào học nhé!</p>
 
-          <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-enter-app">🚀 Bắt đầu học ngay</button>
+            <div class="form-group">
+              <label for="login-class">🏫 Bước 1: Chọn Lớp học</label>
+              <select id="login-class" class="text-input full-w">
+                ${classes.map(c => `<option value="${escapeHtml(c.Ma_Lop)}" ${c.Ma_Lop === selectedClass ? "selected" : ""}>${escapeHtml(c.Ten_Lop)} (Buổi hiện tại: Buổi ${c.Buoi_Hien_Tai})</option>`).join("")}
+              </select>
+            </div>
 
-          <div class="login-footer">
-            <button type="button" class="btn-link" id="btn-teacher-direct">👩‍🏫 Vào chế độ Giáo viên</button>
+            <div class="form-group">
+              <label for="login-student-select">🧒 Bước 2: Chọn đúng Tên của con (${students.length} học sinh)</label>
+              ${students.length === 0 ? `
+                <div class="fb-err">Lớp này chưa có danh sách học sinh. Cô giáo vui lòng vào <b>Chế độ Giáo viên</b> để thêm danh sách học sinh nhé!</div>
+              ` : `
+                <select id="login-student-select" class="text-input full-w" style="margin-bottom:10px;">
+                  ${students.map(s => `<option value="${escapeHtml(s.Ma_HS)}" ${s.Ma_HS === selectedStudentId ? "selected" : ""}>${escapeHtml(s.Ten_HS)} (${escapeHtml(s.Ten_Dang_Nhap_Ngan)})</option>`).join("")}
+                </select>
+                <div class="student-cards-grid">
+                  ${students.map(s => `
+                    <button type="button" class="stu-name-card ${s.Ma_HS === selectedStudentId ? "selected" : ""}" data-id="${escapeHtml(s.Ma_HS)}">
+                      <span class="stu-avatar">🎒</span>
+                      <span class="stu-short">${escapeHtml(s.Ten_Dang_Nhap_Ngan || s.Ten_HS)}</span>
+                      <span class="stu-full">${escapeHtml(s.Ten_HS)}</span>
+                    </button>
+                  `).join("")}
+                </div>
+              `}
+            </div>
+
+            ${pinRequired && students.length ? `
+              <div class="form-group">
+                <label for="login-pin">🔐 Bước 3: Nhập mã PIN 4 số của con</label>
+                <input type="password" id="login-pin" class="text-input full-w" inputmode="numeric" maxlength="4" placeholder="Nhập 4 chữ số PIN...">
+              </div>
+            ` : ""}
+
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-enter-app" ${students.length === 0 ? "disabled" : ""}>🚀 Bắt đầu học ngay</button>
+
+            <div class="login-footer">
+              <button type="button" class="btn-link" id="btn-teacher-direct">👩‍🏫 Vào chế độ Giáo viên</button>
+            </div>
           </div>
         </div>
-      </div>
-    `;
+      `;
 
-    const enter = () => {
-      const maLop = $("#login-class").value;
-      const tenHs = $("#login-name").value.trim();
-      if (!tenHs) {
-        alert("Con hãy nhập Họ và Tên trước khi vào học nhé!");
-        $("#login-name").focus();
-        return;
+      $("#login-class").onchange = e => {
+        selectedClass = e.target.value;
+        selectedStudentId = "";
+        drawLogin();
+      };
+
+      const sel = $("#login-student-select");
+      if (sel) {
+        sel.onchange = e => {
+          selectedStudentId = e.target.value;
+          document.querySelectorAll(".stu-name-card").forEach(card => {
+            card.classList.toggle("selected", card.dataset.id === selectedStudentId);
+          });
+        };
       }
-      window.StorageService.setUser({ Ma_Lop: maLop, Ten_HS: tenHs });
-      currentTab = "roadmap";
-      renderAppShell();
-    };
 
-    $("#btn-enter-app").onclick = enter;
-    $("#login-name").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
-    $("#btn-teacher-direct").onclick = () => {
-      window.StorageService.setUser({ Ma_Lop: classes[0]?.Ma_Lop || "C27", Ten_HS: "Giáo viên" });
-      currentTab = "teacher";
-      renderAppShell();
-    };
+      document.querySelectorAll(".stu-name-card").forEach(card => {
+        card.onclick = () => {
+          selectedStudentId = card.dataset.id;
+          if (sel) sel.value = selectedStudentId;
+          document.querySelectorAll(".stu-name-card").forEach(c => c.classList.remove("selected"));
+          card.classList.add("selected");
+        };
+      });
+
+      const enter = () => {
+        const st = students.find(s => s.Ma_HS === selectedStudentId);
+        if (!st) {
+          alert("Con hãy chọn đúng tên của mình trong danh sách nhé!");
+          return;
+        }
+        if (pinRequired) {
+          const enteredPin = ($("#login-pin")?.value || "").trim();
+          const expectedPin = window.StorageService.extractStudentPin(st);
+          if (enteredPin !== expectedPin) {
+            alert("❌ Mã PIN 4 số chưa đúng! Con kiểm tra lại hoặc hỏi cô giáo nhé.");
+            $("#login-pin")?.focus();
+            return;
+          }
+        }
+        window.StorageService.setUser({
+          Ma_Lop: st.Ma_Lop,
+          Ma_HS: st.Ma_HS,
+          Ten_HS: st.Ten_HS,
+          Ten_Dang_Nhap_Ngan: st.Ten_Dang_Nhap_Ngan
+        });
+        currentTab = "roadmap";
+        renderAppShell();
+      };
+
+      $("#btn-enter-app").onclick = enter;
+      if ($("#login-pin")) {
+        $("#login-pin").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+      }
+      $("#btn-teacher-direct").onclick = () => {
+        window.StorageService.setUser({ Ma_Lop: classes[0]?.Ma_Lop || "C27", Ma_HS: "TEACHER", Ten_HS: "Giáo viên" });
+        currentTab = "teacher";
+        renderAppShell();
+      };
+    }
+
+    drawLogin();
   }
 
   function renderAppShell() {
