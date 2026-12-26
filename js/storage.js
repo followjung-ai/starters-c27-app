@@ -442,7 +442,17 @@ window.StorageService = (function () {
         })).filter(s => s.Ma_Lop && s.Ten_HS));
       }
       if (Array.isArray(json.ket_qua)) {
-        writeJSON(K.RESULTS, json.ket_qua);
+        const normResults = json.ket_qua.map(r => {
+          let ym = String(r.Thang_Nam || "");
+          if (/^\d{4}-\d{2}-\d{2}T/.test(ym)) {
+            const d = new Date(ym);
+            if (!isNaN(d.getTime())) {
+              ym = `${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+            }
+          }
+          return { ...r, Thang_Nam: ym };
+        });
+        writeJSON(K.RESULTS, normResults);
       }
       if (Array.isArray(json.bai_tap)) {
         writeJSON(K.REMOTE_EXERCISES, json.bai_tap);
