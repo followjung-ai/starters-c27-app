@@ -440,7 +440,7 @@ window.DayRunner = (function () {
               </div>
               <div class="step1-clips-list">
                 ${sp.step1Clips.map((c, idx) => {
-                  const sel = state.s1Ans[c.id] || "";
+                  const selIdx = state.s1Ans[c.id];
                   const st = state.s1Chk[c.id] || "";
                   return `
                     <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}">
@@ -454,7 +454,13 @@ window.DayRunner = (function () {
                       </div>
                       <div class="q-script-box hidden">${formatBold(c.scriptEn)}</div>
                       <div class="eq-options-col">
-                        ${c.optionsVi.map((opt, oi) => `<button type="button" class="eq-choice-btn d4-s1-opt ${sel === opt ? "selected" : ""}" data-cid="${c.id}" data-val="${escapeAttr(opt)}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}</button>`).join("")}
+                        ${c.optionsVi.map((opt, oi) => {
+                          const isChosen = String(selIdx) === String(oi) || selIdx === opt;
+                          let optCls = isChosen ? "selected" : "";
+                          if (isChosen && st === "correct") optCls = "selected opt-correct";
+                          else if (isChosen && st === "wrong") optCls = "selected opt-wrong";
+                          return `<button type="button" class="eq-choice-btn d4-s1-opt ${optCls}" data-cid="${c.id}" data-oidx="${oi}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
+                        }).join("")}
                       </div>
                     </div>`;
                 }).join("")}
@@ -474,7 +480,8 @@ window.DayRunner = (function () {
               window.SpeechService.startMp3SegmentLoop({
                 audioUrl: sp.audioUrl, startSec: c.start, endSec: c.end,
                 scriptText: (c.scriptEn || "").replace(/\*\*/g, ""),
-                rate: state.rate, pauseMs: 2500, isNameSpelling: !!c.isNameSpelling, spellWord: c.spellWord || ""
+                rate: state.rate, pauseMs: 2500, isNameSpelling: !!c.isNameSpelling, spellWord: c.spellWord || "",
+                buttonEl: btn
               });
             };
           });
@@ -490,8 +497,9 @@ window.DayRunner = (function () {
           rootEl.querySelectorAll(".d4-s1-opt").forEach(b => {
             b.onclick = () => {
               window.SpeechService.stopAllAudio();
-              state.s1Ans[b.dataset.cid] = b.dataset.val;
-              rootEl.querySelectorAll(`.d4-s1-opt[data-cid="${b.dataset.cid}"]`).forEach(x => x.classList.remove("selected"));
+              state.s1Ans[b.dataset.cid] = Number(b.dataset.oidx);
+              delete state.s1Chk[b.dataset.cid];
+              rootEl.querySelectorAll(`.d4-s1-opt[data-cid="${b.dataset.cid}"]`).forEach(x => x.classList.remove("selected", "opt-correct", "opt-wrong"));
               b.classList.add("selected");
               save();
             };
@@ -500,7 +508,9 @@ window.DayRunner = (function () {
             window.SpeechService.stopAllAudio();
             let ok = 0;
             sp.step1Clips.forEach(c => {
-              const isOk = state.s1Ans[c.id] === c.answerVi;
+              const correctIdx = c.optionsVi.indexOf(c.answerVi);
+              const chosen = state.s1Ans[c.id];
+              const isOk = (chosen !== undefined && chosen !== "" && (Number(chosen) === correctIdx || chosen === c.answerVi));
               state.s1Chk[c.id] = isOk ? "correct" : "wrong";
               if (isOk) ok++;
             });

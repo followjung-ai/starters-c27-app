@@ -544,7 +544,8 @@ window.MockExam = (function () {
 
               <div class="step1-clips-list">
                 ${p.step1Clips.map((c, idx) => {
-                  const sel = state.step1Answers[c.id] || "";
+                  const selIdx = state.step1Answers[c.id];
+                  const correctIdx = c.optionsVi.indexOf(c.answerVi);
                   const st = state.step1Checked[c.id] || "";
                   return `
                     <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}" data-cid="${c.id}">
@@ -558,11 +559,17 @@ window.MockExam = (function () {
                       </div>
                       <div class="q-script-box hidden">${formatBold(c.scriptEn)}</div>
                       <div class="eq-options-col">
-                        ${c.optionsVi.map((opt, oi) => `
-                          <button type="button" class="eq-choice-btn s1-opt-btn ${sel === opt ? "selected" : ""}" data-cid="${c.id}" data-val="${escapeAttr(opt)}">
-                            ${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}
-                          </button>
-                        `).join("")}
+                        ${c.optionsVi.map((opt, oi) => {
+                          const isChosen = String(selIdx) === String(oi) || selIdx === opt;
+                          let optCls = isChosen ? "selected" : "";
+                          if (isChosen && st === "correct") optCls = "selected opt-correct";
+                          else if (isChosen && st === "wrong") optCls = "selected opt-wrong";
+                          return `
+                            <button type="button" class="eq-choice-btn s1-opt-btn ${optCls}" data-cid="${c.id}" data-oidx="${oi}">
+                              ${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}
+                            </button>
+                          `;
+                        }).join("")}
                       </div>
                     </div>
                   `;
@@ -619,7 +626,7 @@ window.MockExam = (function () {
         };
       });
 
-      // Bind sự kiện cho Bước 1 (Gated Listening)
+      // Bind sự kiện cho Bước 1 (Gated Listening) — dùng Singleton Audio + so sánh chuẩn 1 chỉ số duy nhất (oidx)
       container.querySelectorAll(".s1-play-loop").forEach(btn => {
         btn.onclick = () => {
           const pObj = test.listening.parts.find(x => x.part === Number(btn.dataset.part));
@@ -633,7 +640,8 @@ window.MockExam = (function () {
             rate: state.clipRate,
             pauseMs: 2500,
             isNameSpelling: !!cObj.isNameSpelling,
-            spellWord: cObj.spellWord || ""
+            spellWord: cObj.spellWord || "",
+            buttonEl: btn
           });
         };
       });
@@ -663,10 +671,12 @@ window.MockExam = (function () {
 
       container.querySelectorAll(".s1-opt-btn").forEach(btn => {
         btn.onclick = () => {
-          window.SpeechService.stopAllAudio(); // Dừng lặp ngay khi bé chọn đáp án
+          window.SpeechService.stopAllAudio();
           const cid = btn.dataset.cid;
-          state.step1Answers[cid] = btn.dataset.val;
-          container.querySelectorAll(`.s1-opt-btn[data-cid="${cid}"]`).forEach(b => b.classList.remove("selected"));
+          state.step1Answers[cid] = Number(btn.dataset.oidx);
+          // Xóa trạng thái chấm cũ khi bé chọn lại đáp án khác
+          delete state.step1Checked[cid];
+          container.querySelectorAll(`.s1-opt-btn[data-cid="${cid}"]`).forEach(b => b.classList.remove("selected", "opt-correct", "opt-wrong"));
           btn.classList.add("selected");
           persistDraft();
         };
@@ -680,7 +690,9 @@ window.MockExam = (function () {
           if (!pObj || !pObj.step1Clips) return;
           let ok = 0;
           pObj.step1Clips.forEach(c => {
-            const isOk = state.step1Answers[c.id] === c.answerVi;
+            const correctIdx = c.optionsVi.indexOf(c.answerVi);
+            const chosen = state.step1Answers[c.id];
+            const isOk = (chosen !== undefined && chosen !== "" && (Number(chosen) === correctIdx || chosen === c.answerVi));
             state.step1Checked[c.id] = isOk ? "correct" : "wrong";
             if (isOk) ok++;
           });

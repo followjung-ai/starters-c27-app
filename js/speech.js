@@ -6,6 +6,9 @@
 window.SpeechService = (function () {
   let cachedGbVoice = null;
   let activeAudio = null;
+  let activeButtonEl = null;
+  let activeButtonIdleText = "";
+  let playbackToken = 0; // Singleton generation token: ngăn 100% chồng audio / chồng timer lặp!
 
   function pickGbVoice() {
     if (!("speechSynthesis" in window)) return null;
@@ -43,20 +46,44 @@ window.SpeechService = (function () {
     return s.replace(/\s+/g, " ").trim();
   }
 
+  function resetActiveButton() {
+    if (activeButtonEl) {
+      activeButtonEl.classList.remove("is-playing-btn");
+      if (activeButtonIdleText) activeButtonEl.textContent = activeButtonIdleText;
+      activeButtonEl = null;
+      activeButtonIdleText = "";
+    }
+  }
+
+  function markActiveButton(btnEl, playingLabel) {
+    resetActiveButton();
+    if (btnEl) {
+      activeButtonEl = btnEl;
+      activeButtonIdleText = btnEl.dataset.idleText || btnEl.textContent;
+      btnEl.dataset.idleText = activeButtonIdleText;
+      btnEl.classList.add("is-playing-btn");
+      if (playingLabel) btnEl.textContent = playingLabel;
+    }
+  }
+
   function stopLoop() {
     isLooping = false;
     if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
   }
 
   function stopSpeech() {
+    playbackToken++;
     stopLoop();
     if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
+    if (segTimer) { clearTimeout(segTimer); segTimer = null; }
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
+    resetActiveButton();
   }
 
-  function speakOnce(text, rate = 1.0, onEnd = null) {
+  function speakOnce(text, rate = 1.0, onEnd = null, token = null) {
+    const myToken = token !== null ? token : playbackToken;
     if (!("speechSynthesis" in window)) {
       if (onEnd) onEnd();
       return;
@@ -75,27 +102,31 @@ window.SpeechService = (function () {
     const voice = cachedGbVoice || pickGbVoice();
     if (voice) utter.voice = voice;
     if (onEnd) {
-      utter.onend = onEnd;
-      utter.onerror = onEnd;
+      const done = () => { if (myToken === playbackToken) onEnd(); };
+      utter.onend = done;
+      utter.onerror = done;
     }
     window.speechSynthesis.speak(utter);
   }
 
   function speak(text, rate = 1.0, onEnd = null) {
-    stopLoop();
-    speakOnce(text, rate, onEnd);
+    stopAllAudio();
+    const myToken = playbackToken;
+    speakOnce(text, rate, onEnd, myToken);
   }
 
   /**
    * Chỉ đọc phần đánh vần chậm rãi từng chữ cái (0.78x - 0.85x)
    */
-  function spellLettersOnly(word, rate = 0.78, onEnd = null) {
+  function spellLettersOnly(word, rate = 0.78, onEnd = null, token = null) {
+    const myToken = token !== null ? token : (++playbackToken);
     const letters = String(word || "").replace(/[^a-zA-Z]/g, "").toUpperCase().split("");
-    if (!letters.length) { if (onEnd) onEnd(); return; }
+    if (!letters.length) { if (onEnd && myToken === playbackToken) onEnd(); return; }
     if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     let i = 0;
     function nextLetter() {
+      if (myToken !== playbackToken) return;
       if (i >= letters.length) {
         if (onEnd) onEnd();
         return;
@@ -107,9 +138,10 @@ window.SpeechService = (function () {
       const v = cachedGbVoice || pickGbVoice();
       if (v) u.voice = v;
       u.onend = () => {
+        if (myToken !== playbackToken) return;
         spellTimer = setTimeout(nextLetter, 220);
       };
-      u.onerror = nextLetter;
+      u.onerror = () => { if (myToken === playbackToken) nextLetter(); };
       window.speechSynthesis.speak(u);
     }
     nextLetter();
@@ -119,9 +151,10 @@ window.SpeechService = (function () {
    * Chuẩn thi Cambridge Starters cho nhóm Names:
    * Đọc cả tên -> nghỉ ~600ms -> đánh vần chậm rãi từng chữ cái (0.78x)
    */
-  function spellWordOnce(word, rate = 0.8, onEnd = null) {
+  function spellWordOnce(word, rate = 0.8, onEnd = null, token = null) {
+    const myToken = token !== null ? token : playbackToken;
     const clean = cleanEnglishForTTS(word);
-    if (!clean) { if (onEnd) onEnd(); return; }
+    if (!clean) { if (onEnd && myToken === playbackToken) onEnd(); return; }
     if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(clean);
@@ -130,43 +163,41 @@ window.SpeechService = (function () {
     const v = cachedGbVoice || pickGbVoice();
     if (v) u.voice = v;
     u.onend = () => {
+      if (myToken !== playbackToken) return;
       spellTimer = setTimeout(() => {
-        spellLettersOnly(clean, 0.78, onEnd);
+        if (myToken !== playbackToken) return;
+        spellLettersOnly(clean, 0.78, onEnd, myToken);
       }, 600);
     };
-    u.onerror = () => spellLettersOnly(clean, 0.78, onEnd);
+    u.onerror = () => { if (myToken === playbackToken) spellLettersOnly(clean, 0.78, onEnd, myToken); };
     window.speechSynthesis.speak(u);
   }
 
   function spellWord(word, rate = 0.8, onEnd = null) {
-    stopLoop();
-    spellWordOnce(word, rate, onEnd);
+    stopAllAudio();
+    const myToken = playbackToken;
+    spellWordOnce(word, rate, onEnd, myToken);
   }
 
-  /**
-   * Tự động phát & lặp liên tục (Autoplay + Auto-Repeat Loop) với khoảng nghỉ 2.5 giây:
-   * - Chỉ đọc tiếng Anh (audio_text_en)
-   * - Nếu mode === "spell" (Names): Đọc cả tên -> nghỉ 0.6s -> đánh vần chậm -> nghỉ 2.5s -> lặp lại
-   * - Nếu mode === "normal": Đọc tiếng Anh -> nghỉ 2.5s -> lặp lại
-   * Tự dừng khi học sinh chọn đáp án hoặc bấm [Tạm dừng lặp].
-   */
   function startAutoLoop(text, opts = {}) {
-    stopSpeech();
+    stopAllAudio();
+    const myToken = playbackToken;
     const clean = cleanEnglishForTTS(text);
     if (!clean) return;
     const rate = opts.rate || 0.9;
-    const mode = opts.mode || "normal"; // "normal" | "spell"
+    const mode = opts.mode || "normal";
     const pauseMs = opts.pauseMs || 2500;
     isLooping = true;
+    if (opts.buttonEl) markActiveButton(opts.buttonEl, "🔊 Đang lặp...");
 
     function cycle() {
-      if (!isLooping) return;
+      if (!isLooping || myToken !== playbackToken) return;
       const afterSpeak = () => {
-        if (!isLooping) return;
+        if (!isLooping || myToken !== playbackToken) return;
         loopTimer = setTimeout(cycle, pauseMs);
       };
-      if (mode === "spell") spellWordOnce(clean, Math.min(0.85, rate), afterSpeak);
-      else speakOnce(clean, rate, afterSpeak);
+      if (mode === "spell") spellWordOnce(clean, Math.min(0.85, rate), afterSpeak, myToken);
+      else speakOnce(clean, rate, afterSpeak, myToken);
     }
 
     cycle();
@@ -177,24 +208,36 @@ window.SpeechService = (function () {
   }
 
   function stopAllAudio() {
-    stopSpeech();
+    playbackToken++;
+    stopLoop();
+    if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
+    if (segTimer) { clearTimeout(segTimer); segTimer = null; }
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
     if (activeAudio) {
       try {
         activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio.src = "";
       } catch {}
+      activeAudio = null;
     }
+    resetActiveButton();
   }
 
-  /**
-   * Phát đoạn cắt lẻ (segment start -> end) của file .mp3 gốc;
-   * nếu chưa có timestamp segment hoặc lỗi MP3, tự động đọc đúng câu script bằng giọng en-GB.
-   */
   let segTimer = null;
   function playQuestionClip(opts) {
-    // opts: { audioUrl, startSec, endSec, scriptText, rate, onEnd }
     stopAllAudio();
-    if (segTimer) { clearTimeout(segTimer); segTimer = null; }
+    const myToken = playbackToken;
     const rate = opts.rate || 1.0;
+    if (opts.buttonEl) markActiveButton(opts.buttonEl, "🔊 Đang phát...");
+
+    const finish = () => {
+      if (myToken !== playbackToken) return;
+      resetActiveButton();
+      if (opts.onEnd) opts.onEnd();
+    };
 
     if (opts.audioUrl && typeof opts.startSec === "number" && typeof opts.endSec === "number" && opts.endSec > opts.startSec) {
       try {
@@ -202,15 +245,18 @@ window.SpeechService = (function () {
         activeAudio = audio;
         audio.playbackRate = rate;
         const startPlay = () => {
+          if (myToken !== playbackToken) { try { audio.pause(); } catch {} return; }
           try { audio.currentTime = opts.startSec; } catch {}
           const durationMs = ((opts.endSec - opts.startSec) / rate) * 1000;
           audio.play().then(() => {
+            if (myToken !== playbackToken) { try { audio.pause(); } catch {} return; }
             segTimer = setTimeout(() => {
+              if (myToken !== playbackToken) return;
               try { audio.pause(); } catch {}
-              if (opts.onEnd) opts.onEnd();
+              finish();
             }, durationMs);
           }).catch(() => {
-            speakOnce(opts.scriptText || "", rate, opts.onEnd);
+            if (myToken === playbackToken) speakOnce(opts.scriptText || "", rate, finish, myToken);
           });
         };
         if (audio.readyState >= 1) startPlay();
@@ -218,46 +264,58 @@ window.SpeechService = (function () {
         return;
       } catch {}
     }
-    speakOnce(opts.scriptText || "", rate, opts.onEnd);
+    speakOnce(opts.scriptText || "", rate, finish, myToken);
   }
 
   /**
-   * Tự động phát & lặp lại liên tục 1 đoạn cắt lẻ [startSec -> endSec] từ file MP3 gốc
-   * sau khoảng nghỉ 2.5s cho tới khi bé chọn đáp án hoặc bấm [Tạm dừng lặp].
+   * Singleton MP3 Segment Looper:
+   * Bấm nghe câu mới -> lập tức hủy hoàn toàn audio & timer của câu cũ (nhờ playbackToken),
+   * reset nút câu cũ về trạng thái chưa phát, chỉ phát duy nhất 1 câu tại 1 thời điểm!
    */
   function startMp3SegmentLoop(opts) {
-    // opts: { audioUrl, startSec, endSec, scriptText, rate, pauseMs, isNameSpelling, spellWord }
     stopAllAudio();
+    const myToken = playbackToken;
     const rate = opts.rate || 0.85;
     const pauseMs = opts.pauseMs || 2500;
     isLooping = true;
+    if (opts.buttonEl) markActiveButton(opts.buttonEl, "🔊 Đang lặp...");
 
     if (opts.isNameSpelling && opts.spellWord) {
-      startAutoLoop(opts.spellWord, { mode: "spell", rate: Math.min(0.85, rate), pauseMs });
+      function spellCycle() {
+        if (!isLooping || myToken !== playbackToken) return;
+        spellWordOnce(opts.spellWord, Math.min(0.85, rate), () => {
+          if (!isLooping || myToken !== playbackToken) return;
+          loopTimer = setTimeout(spellCycle, pauseMs);
+        }, myToken);
+      }
+      spellCycle();
       return;
     }
 
     function cycle() {
-      if (!isLooping) return;
+      if (!isLooping || myToken !== playbackToken) return;
       if (opts.audioUrl && typeof opts.startSec === "number" && typeof opts.endSec === "number" && opts.endSec > opts.startSec) {
         try {
           const audio = new Audio(opts.audioUrl);
           activeAudio = audio;
           audio.playbackRate = rate;
           const runSeg = () => {
-            if (!isLooping) return;
+            if (!isLooping || myToken !== playbackToken) { try { audio.pause(); } catch {} return; }
             try { audio.currentTime = opts.startSec; } catch {}
             const durationMs = ((opts.endSec - opts.startSec) / rate) * 1000;
             audio.play().then(() => {
+              if (!isLooping || myToken !== playbackToken) { try { audio.pause(); } catch {} return; }
               segTimer = setTimeout(() => {
+                if (myToken !== playbackToken) return;
                 try { audio.pause(); } catch {}
-                if (!isLooping) return;
+                if (!isLooping || myToken !== playbackToken) return;
                 loopTimer = setTimeout(cycle, pauseMs);
               }, durationMs);
             }).catch(() => {
+              if (myToken !== playbackToken) return;
               speakOnce(opts.scriptText || "", rate, () => {
-                if (isLooping) loopTimer = setTimeout(cycle, pauseMs);
-              });
+                if (isLooping && myToken === playbackToken) loopTimer = setTimeout(cycle, pauseMs);
+              }, myToken);
             });
           };
           if (audio.readyState >= 1) runSeg();
@@ -266,8 +324,8 @@ window.SpeechService = (function () {
         } catch {}
       }
       speakOnce(opts.scriptText || "", rate, () => {
-        if (isLooping) loopTimer = setTimeout(cycle, pauseMs);
-      });
+        if (isLooping && myToken === playbackToken) loopTimer = setTimeout(cycle, pauseMs);
+      }, myToken);
     }
 
     cycle();
