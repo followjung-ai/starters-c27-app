@@ -1031,3 +1031,23 @@ body {
 .s1-clip-item.eq-correct { background: #f0fdf4; border-color: #22c55e; border-width: 2px; }
 .s1-clip-item.eq-wrong { background: #fef2f2; border-color: #ef4444; border-width: 2px; }
 .step1-footer { margin-top: 14px; }
+
+/* ===== 4-Skill Straight-Line Stepper (?day=1..36) ===== */
+.day-4skill-stepper {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 10px;
+}
+.d4-pill {
+  background: #fff;
+  border: 2px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.d4-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.d4-pill.done { background: #dcfce7; color: #166534; border-color: #86efac; }

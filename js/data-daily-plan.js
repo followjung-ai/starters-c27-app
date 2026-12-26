@@ -1,41 +1,62 @@
 /**
- * Lịch ôn cuốn chiếu 30 ngày sẵn sàng (?day=1 ... ?day=30)
- * Tận dụng toàn bộ kho từ vựng 11 chủ đề, 4 điểm ngữ pháp cốt lõi, Names/Numbers & Succeed -> Authentic.
+ * Chuỗi giao BTVN 36 buổi (?day=1 -> ?day=36) — MỖI BUỔI ĐỦ 4 KỸ NĂNG MINI (12–15 phút):
+ *   1. Listening (3–4p)  |  2. Reading (2–3p)  |  3. Writing (2–3p)  |  4. Speaking (2–3p)
+ * - Buổi 1–10: Từ vựng 11 chủ đề + Nghe đánh vần Names/Numbers + 4 ngữ pháp cốt lõi
+ * - Buổi 11–26: Cày chắc từng Part của Succeed in Starters (khóa 2 bước: Bước 1 nghe lẻ -> Bước 2 tương tác 2D)
+ *     + Buổi 11–14: Part 1 (Nối dây 2D nút tròn 1–5)
+ *     + Buổi 15–18: Part 2 (Nghe tên & số)
+ *     + Buổi 19–22: Part 3 (Trắc nghiệm A/B/C)
+ *     + Buổi 23–26: Part 4 (Tô màu 2D nút tròn 1–5)
+ * - Buổi 27–36: Thực chiến Authentic Starters & tổng ôn câu hay sai
  */
-window.DAILY_PLAN_30 = [
-  // ===== NGÀY 1 – 10: Từ vựng 11 chủ đề + Nghe đánh vần Names/Numbers + 4 điểm ngữ pháp cốt lõi =====
-  { day: 1, phase: "Giai đoạn 1 (Ngày 1–10)", title: "Clothes (Quần áo) + Đánh vần Names", topics: ["clothes", "names"], grammar: "plurals", focus: "vocab_names", mockRef: "SUCCEED_T1" },
-  { day: 2, phase: "Giai đoạn 1 (Ngày 1–10)", title: "Sports (Thể thao) + a/an & Số nhiều", topics: ["sports"], grammar: "plurals", focus: "vocab_grammar", mockRef: "SUCCEED_T1" },
-  { day: 3, phase: "Giai đoạn 1 (Ngày 1–10)", title: "Food & Drink (Phần 1) + Nghe số đếm 1–20", topics: ["food"], grammar: "plurals", focus: "vocab_names", mockRef: "SUCCEED_T2" },
-  { day: 4, phase: "Giai đoạn 1 (Ngày 1–10)", title: "The Home (Ngôi nhà) + Giới từ vị trí", topics: ["home"], grammar: "prepositions", focus: "vocab_grammar", mockRef: "SUCCEED_T2" },
-  { day: 5, phase: "Giai đoạn 1 (Ngày 1–10)", title: "Family & Friends + Hỏi-Đáp ngắn 1–3 từ", topics: ["family", "names"], grammar: "short_qa", focus: "vocab_names", mockRef: "SUCCEED_T3" },
-  { day: 6, phase: "Giai đoạn 1 (Ngày 1–10)", title: "The World Around Us + Hiện tại tiếp diễn (V-ing)", topics: ["world"], grammar: "present_continuous", focus: "vocab_grammar", mockRef: "SUCCEED_T3" },
-  { day: 7, phase: "Giai đoạn 1 (Ngày 1–10)", title: "The Face & Body + Danh từ số nhiều đặc biệt", topics: ["body"], grammar: "plurals", focus: "vocab_grammar", mockRef: "SUCCEED_T4" },
-  { day: 8, phase: "Giai đoạn 1 (Ngày 1–10)", title: "School (Trường học) + Giới từ vị trí", topics: ["school"], grammar: "prepositions", focus: "vocab_grammar", mockRef: "SUCCEED_T4" },
-  { day: 9, phase: "Giai đoạn 1 (Ngày 1–10)", title: "Toys & Transport + Hiện tại tiếp diễn", topics: ["toys", "transport"], grammar: "present_continuous", focus: "vocab_grammar", mockRef: "SUCCEED_T5" },
-  { day: 10, phase: "Giai đoạn 1 (Ngày 1–10)", title: "Tổng ôn 11 Chủ đề + 4 Ngữ pháp cốt lõi & Names", topics: ["clothes", "food", "home", "names"], grammar: "short_qa", focus: "vocab_names", mockRef: "SUCCEED_T5" },
+window.DAILY_PLAN_36 = [
+  // ===== BUỔI 1–10: NỀN TẢNG 11 CHỦ ĐỀ + NAMES/NUMBERS + 4 NGỮ PHÁP LÕI =====
+  { day: 1, phase: "Buổi 1–10 • Nền tảng", title: "Clothes + Đánh vần Names", topics: ["clothes", "names"], grammar: "plurals", listenMode: "vocab_names", readType: "tickcross", writeType: "spelling", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 2, phase: "Buổi 1–10 • Nền tảng", title: "Sports + a/an & Số nhiều", topics: ["sports", "names"], grammar: "plurals", listenMode: "vocab_names", readType: "yesno", writeType: "spelling", speakScene: "images/scenes/park_S_scene.png" },
+  { day: 3, phase: "Buổi 1–10 • Nền tảng", title: "Food & Drink + Nghe số đếm 1–20", topics: ["food"], grammar: "plurals", listenMode: "vocab_numbers", readType: "grammar", writeType: "short1", speakScene: "images/scenes/mock01_L_p1.png" },
+  { day: 4, phase: "Buổi 1–10 • Nền tảng", title: "The Home + Giới từ vị trí", topics: ["home"], grammar: "prepositions", listenMode: "vocab_names", readType: "tickcross", writeType: "spelling", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 5, phase: "Buổi 1–10 • Nền tảng", title: "Family & Friends + Hỏi-Đáp ngắn", topics: ["family", "names"], grammar: "short_qa", listenMode: "vocab_names", readType: "yesno", writeType: "short1", speakScene: "images/scenes/succeed_t1_L_p1.png" },
+  { day: 6, phase: "Buổi 1–10 • Nền tảng", title: "The World Around Us + is/are + V-ing", topics: ["world"], grammar: "present_continuous", listenMode: "vocab_numbers", readType: "grammar", writeType: "spelling", speakScene: "images/scenes/mock01_RW_p2.png" },
+  { day: 7, phase: "Buổi 1–10 • Nền tảng", title: "Face & Body + Số nhiều đặc biệt", topics: ["body"], grammar: "plurals", listenMode: "vocab_names", readType: "tickcross", writeType: "short1", speakScene: "images/scenes/park_S_scene.png" },
+  { day: 8, phase: "Buổi 1–10 • Nền tảng", title: "School + Giới từ vị trí", topics: ["school"], grammar: "prepositions", listenMode: "vocab_numbers", readType: "yesno", writeType: "spelling", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 9, phase: "Buổi 1–10 • Nền tảng", title: "Toys & Transport + Hiện tại tiếp diễn", topics: ["toys", "transport"], grammar: "present_continuous", listenMode: "vocab_names", readType: "grammar", writeType: "spelling", speakScene: "images/scenes/succeed_t1_L_p1.png" },
+  { day: 10, phase: "Buổi 1–10 • Nền tảng", title: "Tổng ôn 11 Chủ đề + 4 Ngữ pháp cốt lõi", topics: ["clothes", "food", "home", "names"], grammar: "short_qa", listenMode: "vocab_names", readType: "yesno", writeType: "short1", speakScene: "images/scenes/park_S_scene.png" },
 
-  // ===== NGÀY 11 – 20: Listening cắt lẻ từng câu (0.75x->1x) + Reading Part 1–5 có Highlight từ khóa =====
-  { day: 11, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Listening Part 1 (Nối tên) + Reading Part 1 (Tick/Cross)", topics: ["clothes", "family"], grammar: "present_continuous", focus: "listening_reading", mockRef: "MOCK_01", partIndex: 1 },
-  { day: 12, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Listening Part 2 (Đánh vần Names & Số) + Spelling R&W Part 3", topics: ["names", "toys"], grammar: "plurals", focus: "listening_reading", mockRef: "MOCK_01", partIndex: 2 },
-  { day: 13, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Listening Part 3 (Trắc nghiệm A/B/C) + Reading Part 2 (Yes/No)", topics: ["sports", "food"], grammar: "prepositions", focus: "listening_reading", mockRef: "MOCK_01", partIndex: 3 },
-  { day: 14, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Listening Part 4 (Tô màu vị trí) + Reading Part 4 (Điền từ)", topics: ["home", "body"], grammar: "prepositions", focus: "listening_reading", mockRef: "MOCK_01", partIndex: 4 },
-  { day: 15, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Reading Part 5 (Trả lời 1 từ) + Ôn Hỏi-Đáp ngắn", topics: ["world", "school"], grammar: "short_qa", focus: "listening_reading", mockRef: "MOCK_01", partIndex: 5 },
-  { day: 16, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Luyện Nghe tách câu (Succeed Test 1) + R&W Highlight", topics: ["clothes", "home"], grammar: "prepositions", focus: "listening_reading", mockRef: "SUCCEED_T1", partIndex: 1 },
-  { day: 17, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Luyện Đánh vần Names (Succeed Test 2) + Spelling", topics: ["names", "transport"], grammar: "plurals", focus: "listening_reading", mockRef: "SUCCEED_T2", partIndex: 2 },
-  { day: 18, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Luyện Nghe A/B/C (Succeed Test 3) + V-ing", topics: ["sports", "world"], grammar: "present_continuous", focus: "listening_reading", mockRef: "SUCCEED_T3", partIndex: 3 },
-  { day: 19, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Luyện Nghe Tô màu (Succeed Test 4) + Giới từ vị trí", topics: ["home", "toys"], grammar: "prepositions", focus: "listening_reading", mockRef: "SUCCEED_T4", partIndex: 4 },
-  { day: 20, phase: "Giai đoạn 2 (Ngày 11–20)", title: "Tổng hợp Listening & Reading Part 1–5 (Succeed Test 5)", topics: ["food", "school", "body"], grammar: "short_qa", focus: "listening_reading", mockRef: "SUCCEED_T5", partIndex: 5 },
+  // ===== BUỔI 11–14: SUCCEED PART 1 (NỐI DÂY 2D — KHÓA 2 BƯỚC) =====
+  { day: 11, phase: "Buổi 11–14 • Succeed P1", title: "Succeed P1 (Nối tên 2 bước) + Clothes", topics: ["clothes", "family"], grammar: "present_continuous", listenMode: "succeed_p1", mockRef: "SUCCEED_T1", readType: "tickcross", writeType: "spelling", speakScene: "images/scenes/succeed_t1_L_p1.png" },
+  { day: 12, phase: "Buổi 11–14 • Succeed P1", title: "Succeed P1 (Nối tên 2 bước) + Sports", topics: ["sports", "names"], grammar: "present_continuous", listenMode: "succeed_p1", mockRef: "SUCCEED_T1", readType: "yesno", writeType: "short1", speakScene: "images/scenes/succeed_t1_L_p1.png" },
+  { day: 13, phase: "Buổi 11–14 • Succeed P1", title: "Succeed P1 (Nối tên 2 bước) + Toys", topics: ["toys", "clothes"], grammar: "prepositions", listenMode: "succeed_p1", mockRef: "SUCCEED_T1", readType: "grammar", writeType: "spelling", speakScene: "images/scenes/park_L_p1.png" },
+  { day: 14, phase: "Buổi 11–14 • Succeed P1", title: "Succeed P1 (Nối tên 2 bước) + World", topics: ["world", "family"], grammar: "present_continuous", listenMode: "succeed_p1", mockRef: "SUCCEED_T1", readType: "tickcross", writeType: "short1", speakScene: "images/scenes/park_L_p1.png" },
 
-  // ===== NGÀY 21 – 30: Xoay vòng bộ đề Succeed -> Authentic Starters 1–4 =====
-  { day: 21, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Succeed Test 6 (L + R&W)", topics: ["clothes", "sports"], grammar: "present_continuous", focus: "exam_rotation", mockRef: "SUCCEED_T6" },
-  { day: 22, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Succeed Test 7 (L + R&W)", topics: ["food", "home"], grammar: "prepositions", focus: "exam_rotation", mockRef: "SUCCEED_T7" },
-  { day: 23, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Succeed Test 8 (L + R&W)", topics: ["family", "school"], grammar: "short_qa", focus: "exam_rotation", mockRef: "SUCCEED_T8" },
-  { day: 24, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Authentic Starters 1 – Test 1", topics: ["toys", "transport"], grammar: "plurals", focus: "exam_rotation", mockRef: "AUTH1_T1" },
-  { day: 25, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Authentic Starters 1 – Test 2", topics: ["world", "body"], grammar: "present_continuous", focus: "exam_rotation", mockRef: "AUTH1_T2" },
-  { day: 26, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Authentic Starters 2 – Test 1", topics: ["clothes", "food"], grammar: "prepositions", focus: "exam_rotation", mockRef: "AUTH2_T1" },
-  { day: 27, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Authentic Starters 2 – Test 2", topics: ["home", "family"], grammar: "short_qa", focus: "exam_rotation", mockRef: "AUTH2_T2" },
-  { day: 28, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Authentic Starters 3 – Test 1", topics: ["sports", "school"], grammar: "plurals", focus: "exam_rotation", mockRef: "AUTH3_T1" },
-  { day: 29, phase: "Giai đoạn 3 (Ngày 21–30)", title: "Thực chiến Authentic Starters 4 – Test 1", topics: ["toys", "transport", "names"], grammar: "present_continuous", focus: "exam_rotation", mockRef: "AUTH4_T1" },
-  { day: 30, phase: "Giai đoạn 3 (Ngày 21–30)", title: "TỔNG ÔN VỀ ĐÍCH 15 KHIÊN (Final Test)", topics: ["clothes", "food", "home", "school", "names"], grammar: "short_qa", focus: "exam_rotation", mockRef: "FINAL_TEST" }
+  // ===== BUỔI 15–18: SUCCEED PART 2 (NGHE TÊN & SỐ — KHÓA 2 BƯỚC) =====
+  { day: 15, phase: "Buổi 15–18 • Succeed P2", title: "Succeed P2 (Đánh vần Tên & Số) + School", topics: ["names", "school"], grammar: "short_qa", listenMode: "succeed_p2", mockRef: "SUCCEED_T1", readType: "yesno", writeType: "spelling", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 16, phase: "Buổi 15–18 • Succeed P2", title: "Succeed P2 (Đánh vần Tên & Số) + Toys", topics: ["names", "toys"], grammar: "plurals", listenMode: "succeed_p2", mockRef: "SUCCEED_T1", readType: "grammar", writeType: "short1", speakScene: "images/scenes/park_S_scene.png" },
+  { day: 17, phase: "Buổi 15–18 • Succeed P2", title: "Succeed P2 (Đánh vần Tên & Số) + Family", topics: ["names", "family"], grammar: "short_qa", listenMode: "succeed_p2", mockRef: "SUCCEED_T1", readType: "tickcross", writeType: "spelling", speakScene: "images/scenes/mock01_L_p1.png" },
+  { day: 18, phase: "Buổi 15–18 • Succeed P2", title: "Succeed P2 (Đánh vần Tên & Số) + Home", topics: ["names", "home"], grammar: "prepositions", listenMode: "succeed_p2", mockRef: "SUCCEED_T1", readType: "yesno", writeType: "short1", speakScene: "images/scenes/mock01_S_scene.png" },
+
+  // ===== BUỔI 19–22: SUCCEED PART 3 (TRẮC NGHIỆM A/B/C — KHÓA 2 BƯỚC) =====
+  { day: 19, phase: "Buổi 19–22 • Succeed P3", title: "Succeed P3 (Nghe A/B/C) + Food & Drink", topics: ["food", "world"], grammar: "short_qa", listenMode: "succeed_p3", mockRef: "SUCCEED_T1", readType: "grammar", writeType: "spelling", speakScene: "images/scenes/mock01_RW_p2.png" },
+  { day: 20, phase: "Buổi 19–22 • Succeed P3", title: "Succeed P3 (Nghe A/B/C) + Sports", topics: ["sports", "body"], grammar: "present_continuous", listenMode: "succeed_p3", mockRef: "SUCCEED_T1", readType: "tickcross", writeType: "short1", speakScene: "images/scenes/park_S_scene.png" },
+  { day: 21, phase: "Buổi 19–22 • Succeed P3", title: "Succeed P3 (Nghe A/B/C) + Transport", topics: ["transport", "world"], grammar: "plurals", listenMode: "succeed_p3", mockRef: "SUCCEED_T1", readType: "yesno", writeType: "spelling", speakScene: "images/scenes/mock01_RW_p5.png" },
+  { day: 22, phase: "Buổi 19–22 • Succeed P3", title: "Succeed P3 (Nghe A/B/C) + Home", topics: ["home", "food"], grammar: "prepositions", listenMode: "succeed_p3", mockRef: "SUCCEED_T1", readType: "grammar", writeType: "short1", speakScene: "images/scenes/mock01_S_scene.png" },
+
+  // ===== BUỔI 23–26: SUCCEED PART 4 (TÔ MÀU 2D — KHÓA 2 BƯỚC) =====
+  { day: 23, phase: "Buổi 23–26 • Succeed P4", title: "Succeed P4 (Tô màu 2 bước) + Giới từ", topics: ["home", "toys"], grammar: "prepositions", listenMode: "succeed_p4", mockRef: "SUCCEED_T1", readType: "tickcross", writeType: "spelling", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 24, phase: "Buổi 23–26 • Succeed P4", title: "Succeed P4 (Tô màu 2 bước) + School", topics: ["school", "home"], grammar: "prepositions", listenMode: "succeed_p4", mockRef: "SUCCEED_T1", readType: "yesno", writeType: "short1", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 25, phase: "Buổi 23–26 • Succeed P4", title: "Succeed P4 (Tô màu 2 bước) + Clothes", topics: ["clothes", "body"], grammar: "plurals", listenMode: "succeed_p4", mockRef: "SUCCEED_T1", readType: "grammar", writeType: "spelling", speakScene: "images/scenes/succeed_t1_L_p1.png" },
+  { day: 26, phase: "Buổi 23–26 • Succeed P4", title: "Succeed P4 (Tô màu 2 bước) + Tổng ôn", topics: ["home", "world", "toys"], grammar: "prepositions", listenMode: "succeed_p4", mockRef: "SUCCEED_T1", readType: "yesno", writeType: "short1", speakScene: "images/scenes/park_S_scene.png" },
+
+  // ===== BUỔI 27–36: AUTHENTIC STARTERS & TỔNG ÔN CÂU HAY SAI =====
+  { day: 27, phase: "Buổi 27–36 • Authentic", title: "Authentic 1 – Mini 4 kỹ năng (Test 1)", topics: ["clothes", "food"], grammar: "plurals", listenMode: "authentic", mockRef: "AUTH1_T1", readType: "tickcross", writeType: "spelling", speakScene: "images/scenes/mock01_L_p1.png" },
+  { day: 28, phase: "Buổi 27–36 • Authentic", title: "Authentic 1 – Mini 4 kỹ năng (Test 2)", topics: ["sports", "home"], grammar: "prepositions", listenMode: "authentic", mockRef: "AUTH1_T2", readType: "yesno", writeType: "short1", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 29, phase: "Buổi 27–36 • Authentic", title: "Authentic 1 – Mini 4 kỹ năng (Test 3)", topics: ["family", "world"], grammar: "present_continuous", listenMode: "authentic", mockRef: "AUTH1_T3", readType: "grammar", writeType: "spelling", speakScene: "images/scenes/mock01_RW_p2.png" },
+  { day: 30, phase: "Buổi 27–36 • Authentic", title: "Authentic 2 – Mini 4 kỹ năng (Test 1)", topics: ["body", "school"], grammar: "short_qa", listenMode: "authentic", mockRef: "AUTH2_T1", readType: "tickcross", writeType: "short1", speakScene: "images/scenes/park_S_scene.png" },
+  { day: 31, phase: "Buổi 27–36 • Authentic", title: "Authentic 2 – Mini 4 kỹ năng (Test 2)", topics: ["toys", "transport"], grammar: "plurals", listenMode: "authentic", mockRef: "AUTH2_T2", readType: "yesno", writeType: "spelling", speakScene: "images/scenes/succeed_t1_L_p1.png" },
+  { day: 32, phase: "Buổi 27–36 • Authentic", title: "Authentic 3 – Mini 4 kỹ năng (Test 1)", topics: ["food", "home", "names"], grammar: "prepositions", listenMode: "authentic", mockRef: "AUTH3_T1", readType: "grammar", writeType: "short1", speakScene: "images/scenes/mock01_RW_p5.png" },
+  { day: 33, phase: "Buổi 27–36 • Authentic", title: "Authentic 3 – Mini 4 kỹ năng (Test 2)", topics: ["clothes", "sports"], grammar: "present_continuous", listenMode: "authentic", mockRef: "AUTH3_T2", readType: "tickcross", writeType: "spelling", speakScene: "images/scenes/park_L_p1.png" },
+  { day: 34, phase: "Buổi 27–36 • Authentic", title: "Authentic 4 – Mini 4 kỹ năng (Test 1)", topics: ["school", "toys", "names"], grammar: "short_qa", listenMode: "authentic", mockRef: "AUTH4_T1", readType: "yesno", writeType: "short1", speakScene: "images/scenes/mock01_S_scene.png" },
+  { day: 35, phase: "Buổi 27–36 • Authentic", title: "Authentic 4 – Mini 4 kỹ năng (Test 2)", topics: ["world", "transport", "body"], grammar: "prepositions", listenMode: "authentic", mockRef: "AUTH4_T2", readType: "grammar", writeType: "spelling", speakScene: "images/scenes/park_S_scene.png" },
+  { day: 36, phase: "Buổi 27–36 • Về đích", title: "VỀ ĐÍCH 15 KHIÊN – Tổng ôn 4 kỹ năng", topics: ["clothes", "food", "home", "school", "names"], grammar: "short_qa", listenMode: "authentic", mockRef: "FINAL_TEST", readType: "yesno", writeType: "short1", speakScene: "images/scenes/succeed_t1_L_p1.png" }
 ];
+
+window.DAILY_PLAN_30 = window.DAILY_PLAN_36;

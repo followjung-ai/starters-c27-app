@@ -154,26 +154,26 @@ window.TeacherPanel = (function () {
         </div>
       </div>
 
-      <!-- 3. LỊCH ÔN TẬP 30 NGÀY (?day=X) COPY LINK GỬI ZALO -->
+      <!-- 3. CHUỖI GIAO BTVN 36 BUỔI ĐỦ 4 KỸ NĂNG (?day=1 -> ?day=36) COPY LINK GỬI ZALO -->
       <div class="card">
-        <h3>📅 3. Lịch ôn tập 30 ngày sẵn sàng (Copy link <code>?day=X</code> gửi Zalo)</h3>
-        <p class="muted">Cùng 1 link <code>?day=X</code> — khi bé chọn tên, hệ thống tự chia độ khó theo <b>Trình độ</b> & tự thêm <b>Phần Luyện thi ⭐</b> cho bé có đăng ký thi!</p>
-        <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
+        <h3>📅 3. Chuỗi giao BTVN 36 buổi – Đủ 4 Kỹ năng (Copy link <code>?day=X</code> gửi Zalo)</h3>
+        <p class="muted">Mỗi buổi gồm đủ <b>Listening + Reading + Writing + Speaking</b> (~12–15 phút). Cùng 1 link <code>?day=X</code> tự cá nhân hóa theo <b>Trình độ</b> & cộng thêm <b>Phần Luyện thi ⭐</b> cho bé đăng ký thi!</p>
+        <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Ngày</th>
-                <th>Hôm nay ôn gì</th>
-                <th>Số câu (Yếu / TB / Khá)</th>
+                <th>Buổi</th>
+                <th>Nội dung 4 kỹ năng hôm nay</th>
+                <th>Giai đoạn</th>
                 <th>Link gửi Zalo</th>
               </tr>
             </thead>
             <tbody>
-              ${(window.DAILY_PLAN_30 || []).map(d => `
+              ${(window.DAILY_PLAN_36 || []).map(d => `
                 <tr>
-                  <td><b>Ngày ${d.day}</b></td>
-                  <td>${escapeHtml(d.title)} <span class="muted">(${escapeHtml(d.phase)})</span></td>
-                  <td>7 / 9 / 11 câu (+5 nếu ★Thi)</td>
+                  <td><b>Buổi ${d.day}</b></td>
+                  <td>${escapeHtml(d.title)} <span class="muted">(🎧+📖+✍️+🎤)</span></td>
+                  <td><span class="badge">${escapeHtml(d.phase)}</span></td>
                   <td><button type="button" class="btn btn-primary btn-xs copy-day-link" data-day="${d.day}" data-title="${escapeHtml(d.title)}">📋 Copy link gửi Zalo</button></td>
                 </tr>
               `).join("")}
@@ -456,10 +456,10 @@ window.TeacherPanel = (function () {
       btn.onclick = async () => {
         const day = btn.dataset.day;
         const title = btn.dataset.title;
-        const msg = `📚 BÀI TẬP NGÀY ${day} – ${title}\n👉 Các con bấm link, chọn Lớp và chọn đúng Tên của mình để làm bài (5 phút):\n${baseAppUrl}?day=${day}`;
+        const msg = `📚 BTVN BUỔI ${day}/36 (ĐỦ 4 KỸ NĂNG: Nghe – Đọc – Viết – Nói)\n📌 Chủ đề: ${title}\n👉 Các con bấm link, chọn Lớp và chọn đúng Tên của mình để làm bài (~12–15 phút):\n${baseAppUrl}?day=${day}`;
         try {
           await navigator.clipboard.writeText(msg);
-          alert(`✅ Đã copy tin nhắn + link Ngày ${day} để dán thẳng vào nhóm Zalo!`);
+          alert(`✅ Đã copy tin nhắn + link Buổi ${day} để dán thẳng vào nhóm Zalo!`);
         } catch {
           prompt("Copy link gửi Zalo:", msg);
         }
