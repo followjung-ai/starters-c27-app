@@ -13,7 +13,7 @@
 
 const SHEETS_SCHEMA = {
   LOP_HOC: ["Ma_Lop", "Ten_Lop", "Buoi_Hien_Tai", "Ngay_Bat_Dau", "Ghi_Chu"],
-  HOC_SINH: ["Ma_Lop", "Ma_HS", "Ten_HS", "Ten_Dang_Nhap_Ngan", "Ghi_Chu"],
+  HOC_SINH: ["Ma_Lop", "Ma_HS", "Ten_HS", "Ten_Dang_Nhap_Ngan", "Trinh_Do", "Dang_Ky_Thi", "Ghi_Chu"],
   BAI_TAP: [
     "Buoi", "Ten_Bai", "Loai_Bai", "Noi_Dung_Doc", "Cau_Hoi",
     "Dap_An_A", "Dap_An_B", "Dap_An_C", "Dap_An_Dung", "Goi_Y_TV"
@@ -59,9 +59,9 @@ function setupSheets() {
   // Thêm học sinh mẫu nếu sheet HOC_SINH chưa có dữ liệu
   const hsSheet = ss.getSheetByName("HOC_SINH");
   if (hsSheet && hsSheet.getLastRow() < 2) {
-    hsSheet.appendRow(["C27", "C27_01", "Nguyễn Minh Anh", "Minh Anh", "PIN:1234"]);
-    hsSheet.appendRow(["C27", "C27_02", "Trần Gia Bảo", "Gia Bảo", "PIN:1234"]);
-    hsSheet.appendRow(["C27", "C27_03", "Lê Khánh Vy", "Khánh Vy", "PIN:1234"]);
+    hsSheet.appendRow(["C27", "C27_01", "Nguyễn Minh Anh", "Minh Anh", "Kha", "CO", "PIN:1234"]);
+    hsSheet.appendRow(["C27", "C27_02", "Trần Gia Bảo", "Gia Bảo", "Trung_Binh", "CO", "PIN:1234"]);
+    hsSheet.appendRow(["C27", "C27_03", "Lê Khánh Vy", "Khánh Vy", "Yeu", "KHONG", "PIN:1234"]);
   }
 
   Logger.log("Đã khởi tạo thành công 5 sheet: LOP_HOC, HOC_SINH, BAI_TAP, DE_THI_AO, KET_QUA!");
@@ -202,10 +202,12 @@ function doPost(e) {
         d.Ma_HS || "",
         d.Ten_HS || "",
         d.Ten_Dang_Nhap_Ngan || "",
+        d.Trinh_Do || "Trung_Binh",
+        d.Dang_Ky_Thi || "KHONG",
         d.Ghi_Chu || ""
       ];
       if (foundRow > 0) {
-        sh.getRange(foundRow, 1, 1, 5).setValues([rowData]);
+        sh.getRange(foundRow, 1, 1, 7).setValues([rowData]);
       } else {
         sh.appendRow(rowData);
       }
@@ -218,9 +220,17 @@ function doPost(e) {
       const list = body.students || [];
       if (list.length > 0) {
         const rows = list.map(function (d) {
-          return [d.Ma_Lop || "", d.Ma_HS || "", d.Ten_HS || "", d.Ten_Dang_Nhap_Ngan || "", d.Ghi_Chu || ""];
+          return [
+            d.Ma_Lop || "",
+            d.Ma_HS || "",
+            d.Ten_HS || "",
+            d.Ten_Dang_Nhap_Ngan || "",
+            d.Trinh_Do || "Trung_Binh",
+            d.Dang_Ky_Thi || "KHONG",
+            d.Ghi_Chu || ""
+          ];
         });
-        sh.getRange(sh.getLastRow() + 1, 1, rows.length, 5).setValues(rows);
+        sh.getRange(sh.getLastRow() + 1, 1, rows.length, 7).setValues(rows);
       }
       return jsonResponse({ ok: true, action: "bulk_add_students", added: list.length });
     }

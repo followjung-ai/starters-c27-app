@@ -814,3 +814,148 @@ body {
 .inst-ok { background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; }
 .inst-err { background: #fee2e2; color: #991b1b; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 900; }
 .eq-svg-val { font-size: 0.88rem; }
+
+/* ===== 2D Cartoon Scene Hotspots + 1-Line Straight Runner (?day=X) ===== */
+.scene-box {
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.name-chips-row {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.name-chip-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 2px solid #3b82f6;
+  background: #fff;
+  color: #1e3a8a;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.name-chip-btn.active { background: #2563eb; color: #fff; transform: scale(1.06); }
+.name-chip-btn.used { background: #dbeafe; }
+
+.scene-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #eff6ff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.scene-stage-bw { background: #ffffff; }
+.scene-bg-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.scene-lines-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.scene-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  gap: 6px;
+  background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 12px, #f1f5f9 12px, #f1f5f9 24px);
+}
+.ph-icon { font-size: 2.2rem; }
+.scene-placeholder-sm {
+  background: #f8fafc;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #475569;
+  margin: 8px 0;
+}
+.rw-scene-wrap { margin: 10px 0 14px; text-align: center; }
+.rw-scene-img { max-width: 100%; max-height: 360px; border-radius: 12px; border: 2px solid var(--border); }
+
+.hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2.5px solid #2563eb;
+  background: rgba(255, 255, 255, 0.94);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.78rem;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+}
+.hs-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+}
+.hotspot-pin.hs-active { border-color: #1d4ed8; background: #dbeafe; }
+.hotspot-pin.hs-ok { border-color: #16a34a; background: #dcfce7; }
+.hotspot-pin.hs-err { border-color: #dc2626; background: #fee2e2; }
+.hotspot-pin.hs-example { border-style: dashed; border-color: #64748b; opacity: 0.9; cursor: default; }
+.hs-tag { color: #1e3a8a; font-weight: 900; }
+.hs-hint { color: #475569; }
+
+.colour-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 82px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  border: 2.5px solid #0f172a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.76rem;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+.colour-pin.hs-ok { border-color: #16a34a; border-width: 3px; }
+.colour-pin.hs-err { border-color: #dc2626; border-width: 3px; }
+.cp-col { background: rgba(255,255,255,0.88); padding: 1px 6px; border-radius: 6px; font-size: 0.72rem; }
+
+/* 1-Line Straight Mode (?day=X) */
+.straight-shell { max-width: 720px; margin: 0 auto; padding: 16px; min-height: 100vh; }
+.straight-topbar {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+.straight-user { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.straight-progress-wrap { margin-bottom: 14px; }

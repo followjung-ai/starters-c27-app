@@ -5,6 +5,11 @@
   let currentTab = "roadmap";
   let activeStageFilter = 0; // 0 = Tất cả 4 Chặng
   let activePriorityFilter = "all"; // all | p1 | p2 | p3
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlDayNum = parseInt(urlParams.get("day"), 10) || 0;
+  const urlIsReview = urlParams.get("review") === "1";
+  const urlStudentId = urlParams.get("hs") || "";
+  const urlClassCode = urlParams.get("class") || "";
 
   const $ = sel => document.querySelector(sel);
 
@@ -31,8 +36,23 @@
       });
     }
 
+    // Nếu mở link ôn bù riêng (?review=1&hs=...) -> tự chọn đúng học sinh và vào thẳng 1 đường thẳng
+    if (urlIsReview && urlStudentId) {
+      const allStus = window.StorageService.getStudents();
+      const found = allStus.find(s => s.Ma_HS === urlStudentId);
+      if (found) {
+        window.StorageService.setUser(found);
+        window.DayRunner.launch($("#app-root"), {
+          mode: "review",
+          student: found,
+          onExit: () => { window.location.href = window.location.pathname; }
+        });
+        return;
+      }
+    }
+
     const user = window.StorageService.getUser();
-    if (!user) {
+    if (!user || urlDayNum > 0) {
       renderLoginScreen();
     } else {
       renderAppShell();
@@ -147,8 +167,19 @@
           Ma_Lop: st.Ma_Lop,
           Ma_HS: st.Ma_HS,
           Ten_HS: st.Ten_HS,
-          Ten_Dang_Nhap_Ngan: st.Ten_Dang_Nhap_Ngan
+          Ten_Dang_Nhap_Ngan: st.Ten_Dang_Nhap_Ngan,
+          Trinh_Do: st.Trinh_Do || "Trung_Binh",
+          Dang_Ky_Thi: st.Dang_Ky_Thi || "KHONG"
         });
+        if (urlDayNum > 0 && window.DayRunner) {
+          window.DayRunner.launch($("#app-root"), {
+            mode: "day",
+            dayNum: urlDayNum,
+            student: st,
+            onExit: () => { window.location.href = window.location.pathname; }
+          });
+          return;
+        }
         currentTab = "roadmap";
         renderAppShell();
       };

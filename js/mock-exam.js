@@ -473,8 +473,8 @@ window.MockExam = (function () {
           <h3>🎧 ${escapeHtml(p.title)}</h3>
           <p class="muted">${escapeHtml(p.instruction || "")}</p>
           <div class="audio-slot" id="audio-slot-${p.part}"></div>
-          ${p.svgPart1 ? `<div class="svg-canvas-slot" id="svg-p1-slot-${p.part}"></div>` : ""}
-          ${p.svgPart4 ? `<div class="svg-canvas-slot" id="svg-p4-slot-${p.part}"></div>` : ""}
+          ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
+          ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
           <div class="exam-questions">
             ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], state.checkedL[q.id], { step, clipRate: state.clipRate, audioUrl: p.audioUrl })).join("")}
           </div>
@@ -512,13 +512,14 @@ window.MockExam = (function () {
           }
         }
 
-        // Mount Part 1 SVG Line-Matching
-        if (p.svgPart1 && window.SvgScenes) {
-          const p1Slot = container.querySelector(`#svg-p1-slot-${p.part}`);
+        // Mount Part 1: Ảnh 2D Cartoon + Hotspot x%, y% (KHÔNG vẽ người tròn SVG)
+        if (p.part === 1 && window.SceneRenderer) {
+          const p1Slot = container.querySelector(`#scene-p1-slot-${p.part}`);
+          const sceneKey = test.id === "MOCK_01" ? "mock01_L_p1" : "park_L_p1";
+          const idPrefix = test.id === "MOCK_01" ? "L1" : `${test.id}_L1`;
           const p1Saved = {};
           p.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
-          const cfg = { ...p.svgPart1, checkState: state.checkedL };
-          window.SvgScenes.mountPart1Matcher(p1Slot, cfg, p1Saved, newMatches => {
+          window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, step === 3, newMatches => {
             p.questions.forEach(q => {
               state.answersL[q.id] = newMatches[q.id] || "";
               state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
@@ -527,13 +528,14 @@ window.MockExam = (function () {
           });
         }
 
-        // Mount Part 4 SVG Colouring
-        if (p.svgPart4 && window.SvgScenes) {
-          const p4Slot = container.querySelector(`#svg-p4-slot-${p.part}`);
+        // Mount Part 4: Ảnh 2D nét đen nền trắng + Bảng màu tô trực tiếp
+        if (p.part === 4 && window.SceneRenderer) {
+          const p4Slot = container.querySelector(`#scene-p4-slot-${p.part}`);
+          const sceneKey = test.id === "MOCK_01" ? "mock01_L_p4" : "livingroom_L_p4";
+          const idPrefix = test.id === "MOCK_01" ? "L4" : `${test.id}_L4`;
           const p4Saved = {};
           p.questions.forEach(q => { if (state.answersL[q.id]) p4Saved[q.id] = state.answersL[q.id]; });
-          const cfg = { ...p.svgPart4, checkState: state.checkedL };
-          window.SvgScenes.mountPart4Colouring(p4Slot, cfg, p4Saved, newColours => {
+          window.SceneRenderer.mountPart4Scene(p4Slot, sceneKey, idPrefix, p4Saved, state.checkedL, step === 3, newColours => {
             p.questions.forEach(q => {
               state.answersL[q.id] = newColours[q.id] || "";
               state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
@@ -604,18 +606,22 @@ window.MockExam = (function () {
         </div>
       `;
 
-      const partsHtml = test.readingWriting.parts.map(p => `
+      const partsHtml = test.readingWriting.parts.map(p => {
+        const sceneImg = (test.id === "MOCK_01" && p.part === 2) ? "images/scenes/mock01_RW_p2.png"
+          : (test.id === "MOCK_01" && p.part === 5) ? "images/scenes/mock01_RW_p5.png" : "";
+        return `
         <div class="card exam-part-card">
           <h3>📖 ${escapeHtml(p.title)}</h3>
           <p class="muted">${escapeHtml(p.instruction || "")}</p>
-          ${p.rwBanner && window.SvgScenes ? window.SvgScenes.renderSimpleVectorCard(p.rwBanner.title, p.rwBanner.icons) : ""}
+          ${sceneImg && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(sceneImg, p.rwBanner ? p.rwBanner.title : "") : ""}
           ${p.wordBank ? `<div class="word-bank"><b>Kho từ:</b> ${p.wordBank.map(w => `<span class="wb-chip">${w}</span>`).join("")}</div>` : ""}
           ${p.passage ? `<div class="passage-box">${state.rwLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>` : ""}
           <div class="exam-questions">
             ${p.questions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], state.checkedRW[q.id], { lightHints: state.rwLightHints })).join("")}
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       renderShell(`
         ${hintsBar}

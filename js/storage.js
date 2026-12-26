@@ -124,6 +124,8 @@ window.StorageService = (function () {
       Ma_HS: String(st.Ma_HS || generateStudentId(st.Ma_Lop, list)).trim(),
       Ten_HS: String(st.Ten_HS || "").trim(),
       Ten_Dang_Nhap_Ngan: String(st.Ten_Dang_Nhap_Ngan || makeShortName(st.Ten_HS)).trim(),
+      Trinh_Do: String(st.Trinh_Do || "Trung_Binh").trim(),
+      Dang_Ky_Thi: String(st.Dang_Ky_Thi || "KHONG").trim().toUpperCase(),
       Ghi_Chu: String(st.Ghi_Chu || "").trim()
     };
     const idx = list.findIndex(s => s.Ma_HS === record.Ma_HS);
@@ -155,6 +157,8 @@ window.StorageService = (function () {
         Ma_HS: generateStudentId(maLop, [...list, ...added]),
         Ten_HS: name,
         Ten_Dang_Nhap_Ngan: makeShortName(name),
+        Trinh_Do: "Trung_Binh",
+        Dang_Ky_Thi: "KHONG",
         Ghi_Chu: "PIN:1234"
       };
       added.push(st);
@@ -275,12 +279,16 @@ window.StorageService = (function () {
     let list = getMistakes();
     const idx = list.findIndex(x => x.id === itemId);
     if (idx < 0) return { graduated: false, streak: 0, remaining: list.length };
+    const today = getTodayIso();
 
     if (isCorrect) {
-      list[idx].streak = (list[idx].streak || 0) + 1;
+      // Chỉ tăng chuỗi đúng khi làm đúng ở 2 ngày khác nhau liên tiếp
+      if (list[idx].lastCorrectDate !== today) {
+        list[idx].streak = (list[idx].streak || 0) + 1;
+        list[idx].lastCorrectDate = today;
+      }
       list[idx].updatedAt = Date.now();
       if (list[idx].streak >= 2) {
-        // Đúng 2 lần liên tiếp -> gỡ khỏi Hộp từ hay quên!
         list.splice(idx, 1);
         saveMistakes(list);
         return { graduated: true, streak: 2, remaining: list.length };
@@ -289,10 +297,46 @@ window.StorageService = (function () {
       return { graduated: false, streak: list[idx].streak, remaining: list.length };
     } else {
       list[idx].streak = 0;
+      list[idx].lastCorrectDate = "";
       list[idx].updatedAt = Date.now();
       saveMistakes(list);
       return { graduated: false, streak: 0, remaining: list.length };
     }
+  }
+
+  function getMistakesForStudent(maHs) {
+    const map = getAllMistakeMaps();
+    return map[`HS__${maHs}`] || [];
+  }
+
+  function getStudentWeakSummary(maHs) {
+    const list = getMistakesForStudent(maHs);
+    if (!list.length) return "Ổn định ✅";
+    const counts = {};
+    list.forEach(m => {
+      const k = m.topicId || m.pos || "Từ vựng";
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+    return `${top[0]} (${list.length} câu cần ôn)`;
+  }
+
+  // ---- Lưu tạm tiến độ làm bài ?day=X ----
+  function getDayProgress(dayKey) {
+    const map = readJSON("starters_day_progress_v1", {});
+    return map[`${userKeyPrefix()}__${dayKey}`] || null;
+  }
+
+  function saveDayProgress(dayKey, stateObj) {
+    const map = readJSON("starters_day_progress_v1", {});
+    map[`${userKeyPrefix()}__${dayKey}`] = { ...stateObj, savedAt: Date.now() };
+    writeJSON("starters_day_progress_v1", map);
+  }
+
+  function clearDayProgress(dayKey) {
+    const map = readJSON("starters_day_progress_v1", {});
+    delete map[`${userKeyPrefix()}__${dayKey}`];
+    writeJSON("starters_day_progress_v1", map);
   }
 
   // ---- Daily Challenge Streak (Chuỗi ngày học liên tiếp) ----
@@ -392,6 +436,8 @@ window.StorageService = (function () {
           Ma_HS: String(s.Ma_HS || "").trim(),
           Ten_HS: String(s.Ten_HS || "").trim(),
           Ten_Dang_Nhap_Ngan: String(s.Ten_Dang_Nhap_Ngan || makeShortName(s.Ten_HS)).trim(),
+          Trinh_Do: String(s.Trinh_Do || "Trung_Binh").trim(),
+          Dang_Ky_Thi: String(s.Dang_Ky_Thi || "KHONG").trim().toUpperCase(),
           Ghi_Chu: String(s.Ghi_Chu || "").trim()
         })).filter(s => s.Ma_Lop && s.Ten_HS));
       }
@@ -451,8 +497,13 @@ window.StorageService = (function () {
     saveResult,
     getCurrentMonthYear,
     getMistakes,
+    getMistakesForStudent,
+    getStudentWeakSummary,
     addMistake,
     recordMistakeReview,
+    getDayProgress,
+    saveDayProgress,
+    clearDayProgress,
     getMasteredWords,
     markWordMastered,
     getStreakInfo,

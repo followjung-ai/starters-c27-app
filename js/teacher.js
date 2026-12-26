@@ -154,9 +154,50 @@ window.TeacherPanel = (function () {
         </div>
       </div>
 
-      <!-- 3. THỐNG KÊ & XUẤT TỔNG KẾT ZALO -->
+      <!-- 3. LỊCH ÔN TẬP 30 NGÀY (?day=X) COPY LINK GỬI ZALO -->
       <div class="card">
-        <h3>📊 3. Thống kê lớp & Xuất tổng kết tháng (Dán Zalo)</h3>
+        <h3>📅 3. Lịch ôn tập 30 ngày sẵn sàng (Copy link <code>?day=X</code> gửi Zalo)</h3>
+        <p class="muted">Cùng 1 link <code>?day=X</code> — khi bé chọn tên, hệ thống tự chia độ khó theo <b>Trình độ</b> & tự thêm <b>Phần Luyện thi ⭐</b> cho bé có đăng ký thi!</p>
+        <div class="table-wrap" style="max-height:320px;overflow-y:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>Hôm nay ôn gì</th>
+                <th>Số câu (Yếu / TB / Khá)</th>
+                <th>Link gửi Zalo</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${(window.DAILY_PLAN_30 || []).map(d => `
+                <tr>
+                  <td><b>Ngày ${d.day}</b></td>
+                  <td>${escapeHtml(d.title)} <span class="muted">(${escapeHtml(d.phase)})</span></td>
+                  <td>7 / 9 / 11 câu (+5 nếu ★Thi)</td>
+                  <td><button type="button" class="btn btn-primary btn-xs copy-day-link" data-day="${d.day}" data-title="${escapeHtml(d.title)}">📋 Copy link gửi Zalo</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 4. CHẾ ĐỘ CĂN TỌA ĐỘ HOTSPOT (images/scenes/) -->
+      <div class="card">
+        <h3>🎯 4. Chế độ căn tọa độ điểm chạm ảnh 2D (<code>images/scenes/</code>)</h3>
+        <p class="muted">Chọn tranh bên dưới rồi bấm trực tiếp lên vị trí nhân vật/đồ vật trên ảnh để lấy nhanh tọa độ <code>{ x, y }</code> (%) dán vào <code>js/scene-hotspots.js</code>.</p>
+        <div class="filter-row" style="margin-bottom:10px;">
+          <select id="t-cal-scene" class="text-input">
+            ${Object.entries(window.SCENE_HOTSPOTS || {}).map(([k, v]) => `<option value="${k}">${k} — ${escapeHtml(v.title)}</option>`).join("")}
+          </select>
+          <span id="t-cal-output" class="badge badge-accent">Bấm lên ảnh để lấy tọa độ x%, y%</span>
+        </div>
+        <div id="t-cal-stage" class="calibrator-stage"></div>
+      </div>
+
+      <!-- 5. THỐNG KÊ & XUẤT TỔNG KẾT ZALO -->
+      <div class="card">
+        <h3>📊 5. Thống kê lớp & Xuất tổng kết tháng (Dán Zalo)</h3>
         <div class="filter-row" style="margin-bottom:12px;">
           <select id="t-stat-class" class="text-input">
             ${classes.map(c => `<option value="${c.Ma_Lop}">${c.Ten_Lop} (${c.Ma_Lop})</option>`).join("")}
@@ -258,6 +299,7 @@ window.TeacherPanel = (function () {
     function renderStudentTable() {
       const maLop = stuClassSel.value;
       const stus = window.StorageService.getStudents(maLop);
+      const baseUrl = window.location.origin + window.location.pathname;
       if (!stus.length) {
         stuWrap.innerHTML = `<p class="muted">Lớp <b>${escapeHtml(maLop)}</b> chưa có học sinh nào. Hãy dán danh sách ở khung bên dưới!</p>`;
         return;
@@ -269,28 +311,74 @@ window.TeacherPanel = (function () {
               <tr>
                 <th>Mã HS</th>
                 <th>Họ và Tên</th>
-                <th>Tên ngắn</th>
-                <th>Ghi chú / PIN</th>
+                <th>Trình độ</th>
+                <th>★ Đăng ký thi</th>
+                <th>Phần hay sai nhất</th>
                 <th>Thao tác</th>
               </tr>
             </thead>
             <tbody>
-              ${stus.map(s => `
-                <tr>
-                  <td><code>${escapeHtml(s.Ma_HS)}</code></td>
-                  <td><b>${escapeHtml(s.Ten_HS)}</b></td>
-                  <td>${escapeHtml(s.Ten_Dang_Nhap_Ngan)}</td>
-                  <td>${escapeHtml(s.Ghi_Chu || "")}</td>
-                  <td>
-                    <button type="button" class="btn btn-outline btn-xs edit-stu-btn" data-id="${escapeHtml(s.Ma_HS)}">Sửa</button>
-                    <button type="button" class="btn btn-danger btn-xs del-stu-btn" data-id="${escapeHtml(s.Ma_HS)}">Xóa</button>
-                  </td>
-                </tr>
-              `).join("")}
+              ${stus.map(s => {
+                const isExam = String(s.Dang_Ky_Thi || "KHONG").toUpperCase() === "CO";
+                const weak = window.StorageService.getStudentWeakSummary(s.Ma_HS);
+                return `
+                  <tr>
+                    <td><code>${escapeHtml(s.Ma_HS)}</code></td>
+                    <td><b>${escapeHtml(s.Ten_HS)}</b> ${isExam ? `<span class="badge badge-gold">★ Thi</span>` : ""}</td>
+                    <td>
+                      <select class="text-input quick-level-sel" data-id="${escapeHtml(s.Ma_HS)}" style="padding:4px 8px;font-size:0.84rem;">
+                        <option value="Yeu" ${s.Trinh_Do === "Yeu" ? "selected" : ""}>Yếu</option>
+                        <option value="Trung_Binh" ${!s.Trinh_Do || s.Trinh_Do === "Trung_Binh" ? "selected" : ""}>Trung bình</option>
+                        <option value="Kha" ${s.Trinh_Do === "Kha" ? "selected" : ""}>Khá</option>
+                      </select>
+                    </td>
+                    <td>
+                      <label style="cursor:pointer;font-weight:800;font-size:0.85rem;">
+                        <input type="checkbox" class="quick-exam-chk" data-id="${escapeHtml(s.Ma_HS)}" ${isExam ? "checked" : ""}> ★ Thi
+                      </label>
+                    </td>
+                    <td style="font-size:0.84rem;">${escapeHtml(weak)}</td>
+                    <td>
+                      <button type="button" class="btn btn-primary btn-xs copy-review-btn" data-id="${escapeHtml(s.Ma_HS)}" data-lop="${escapeHtml(s.Ma_Lop)}">📋 Link ôn bù</button>
+                      <button type="button" class="btn btn-outline btn-xs edit-stu-btn" data-id="${escapeHtml(s.Ma_HS)}">Sửa</button>
+                      <button type="button" class="btn btn-danger btn-xs del-stu-btn" data-id="${escapeHtml(s.Ma_HS)}">Xóa</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
             </tbody>
           </table>
         </div>
       `;
+
+      stuWrap.querySelectorAll(".quick-level-sel").forEach(sel => {
+        sel.onchange = async () => {
+          const st = stus.find(x => x.Ma_HS === sel.dataset.id);
+          if (!st) return;
+          await window.StorageService.upsertStudent({ ...st, Trinh_Do: sel.value });
+        };
+      });
+
+      stuWrap.querySelectorAll(".quick-exam-chk").forEach(chk => {
+        chk.onchange = async () => {
+          const st = stus.find(x => x.Ma_HS === chk.dataset.id);
+          if (!st) return;
+          await window.StorageService.upsertStudent({ ...st, Dang_Ky_Thi: chk.checked ? "CO" : "KHONG" });
+          renderStudentTable();
+        };
+      });
+
+      stuWrap.querySelectorAll(".copy-review-btn").forEach(btn => {
+        btn.onclick = async () => {
+          const link = `${baseUrl}?review=1&hs=${encodeURIComponent(btn.dataset.id)}&class=${encodeURIComponent(btn.dataset.lop)}`;
+          try {
+            await navigator.clipboard.writeText(link);
+            alert(`✅ Đã copy link ôn bù riêng:\n${link}`);
+          } catch {
+            prompt("Copy link ôn bù riêng cho phụ huynh:", link);
+          }
+        };
+      });
 
       stuWrap.querySelectorAll(".edit-stu-btn").forEach(btn => {
         btn.onclick = () => {
@@ -361,6 +449,52 @@ window.TeacherPanel = (function () {
       container.querySelector("#t-edit-ngan").value = "";
       container.querySelector("#t-edit-ghichu").value = "";
     };
+
+    // ---- Copy link ?day=X gửi Zalo ----
+    const baseAppUrl = window.location.origin + window.location.pathname;
+    container.querySelectorAll(".copy-day-link").forEach(btn => {
+      btn.onclick = async () => {
+        const day = btn.dataset.day;
+        const title = btn.dataset.title;
+        const msg = `📚 BÀI TẬP NGÀY ${day} – ${title}\n👉 Các con bấm link, chọn Lớp và chọn đúng Tên của mình để làm bài (5 phút):\n${baseAppUrl}?day=${day}`;
+        try {
+          await navigator.clipboard.writeText(msg);
+          alert(`✅ Đã copy tin nhắn + link Ngày ${day} để dán thẳng vào nhóm Zalo!`);
+        } catch {
+          prompt("Copy link gửi Zalo:", msg);
+        }
+      };
+    });
+
+    // ---- Chế độ căn tọa độ Hotspot ----
+    const calSel = container.querySelector("#t-cal-scene");
+    const calStage = container.querySelector("#t-cal-stage");
+    const calOut = container.querySelector("#t-cal-output");
+
+    function renderCalibrator() {
+      const cfg = (window.SCENE_HOTSPOTS || {})[calSel.value];
+      if (!cfg) return;
+      calStage.innerHTML = `
+        <div class="scene-stage" id="cal-click-area" style="cursor:crosshair;">
+          <img src="${cfg.image}" alt="${escapeHtml(cfg.title)}" class="scene-bg-img"
+            onerror="this.outerHTML='<div class=\\'scene-placeholder\\'>🖼️ Chưa có ảnh <code>${cfg.image}</code> — Bạn vẫn có thể bấm thử trên khung 16:9 này để xem tọa độ x%, y%!</div>'">
+          ${(cfg.hotspots || []).map((h, i) => `<div class="hotspot-pin" style="left:${h.x}%;top:${h.y}%;pointer-events:none;"><span class="hs-dot">${i}</span></div>`).join("")}
+        </div>
+      `;
+      const area = calStage.querySelector("#cal-click-area");
+      area.onclick = async e => {
+        const rect = area.getBoundingClientRect();
+        const x = Math.round(((e.clientX - rect.left) / rect.width) * 1000) / 10;
+        const y = Math.round(((e.clientY - rect.top) / rect.height) * 1000) / 10;
+        const snippet = `{ x: ${x}, y: ${y} }`;
+        calOut.textContent = `Tọa độ vừa bấm: ${snippet} (đã copy)`;
+        try { await navigator.clipboard.writeText(snippet); } catch {}
+      };
+    }
+    if (calSel && calStage) {
+      calSel.onchange = renderCalibrator;
+      renderCalibrator();
+    }
 
     // Thống kê nhanh
     const statClassEl = container.querySelector("#t-stat-class");

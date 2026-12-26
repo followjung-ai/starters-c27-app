@@ -386,10 +386,10 @@ window.StudyEngine = (function () {
       } else if (q.kind === "ear_spell" || q.kind === "ear_number") {
         bodyHtml = `
           <div class="q-audio-bar">
-            <button type="button" class="btn btn-primary" id="q-play">🔊 Nghe đánh vần (en-GB)</button>
-            <button type="button" class="btn btn-outline btn-xs" id="q-speed">${speed === 1 ? "1x" : "0.75x"}</button>
+            <button type="button" class="btn btn-primary" id="q-play">🔊 Nghe ${q.kind === "ear_spell" ? "tên & đánh vần" : "số đếm"} (en-GB)</button>
+            ${q.kind === "ear_spell" ? `<button type="button" class="btn btn-outline btn-sm" id="q-spell-only">🔤 Nghe lại phần đánh vần</button>` : `<button type="button" class="btn btn-outline btn-xs" id="q-speed">${speed === 1 ? "1x" : "0.75x"}</button>`}
           </div>
-          <div class="q-prompt">${q.prompt}</div>
+          <div class="q-prompt">${q.prompt_vi || q.prompt}</div>
           <div class="input-answer-row">
             <input type="text" id="q-input" class="text-input" placeholder="Gõ câu trả lời tại đây..." autocomplete="off">
             <button type="button" class="btn btn-primary" id="q-submit">Kiểm tra</button>
@@ -436,11 +436,14 @@ window.StudyEngine = (function () {
 
       const playBtn = container.querySelector("#q-play");
       const speedBtn = container.querySelector("#q-speed");
+      const spellOnlyBtn = container.querySelector("#q-spell-only");
+      const audioEn = q.audio_text_en || q.speechText || q.word || "";
       const playAudio = () => {
-        if (q.kind === "ear_spell") window.SpeechService.spellWord(q.speechText, speed * 0.9);
-        else window.SpeechService.speak(q.speechText, speed);
+        if (q.kind === "ear_spell") window.SpeechService.spellWord(audioEn, 0.8);
+        else window.SpeechService.speak(audioEn, speed);
       };
       if (playBtn) playBtn.onclick = playAudio;
+      if (spellOnlyBtn) spellOnlyBtn.onclick = () => window.SpeechService.spellLettersOnly(audioEn, 0.78);
       if (speedBtn) {
         speedBtn.onclick = () => {
           speed = speed === 1.0 ? 0.75 : 1.0;
@@ -558,8 +561,10 @@ window.StudyEngine = (function () {
           vi: q.vi,
           pos: "grammar",
           topicId: g.id,
-          speechText: q.prompt.replace(/___/g, q.answer),
-          prompt: q.prompt,
+          prompt_vi: q.prompt_vi || q.prompt,
+          prompt: q.prompt_vi || q.prompt,
+          audio_text_en: q.audio_text_en || q.answer,
+          speechText: q.audio_text_en || q.answer,
           options: shuffle(q.options),
           answer: q.answer
         });
@@ -585,8 +590,10 @@ window.StudyEngine = (function () {
       vi: q.vi,
       pos: "grammar",
       topicId: g.id,
-      speechText: q.prompt.replace(/___/g, q.answer),
-      prompt: q.prompt,
+      prompt_vi: q.prompt_vi || q.prompt,
+      prompt: q.prompt_vi || q.prompt,
+      audio_text_en: q.audio_text_en || q.answer,
+      speechText: q.audio_text_en || q.answer,
       options: shuffle(q.options),
       answer: q.answer
     }));

@@ -24,7 +24,25 @@ window.SpeechService = (function () {
     pickGbVoice();
   }
 
+  let spellTimer = null;
+
+  /**
+   * Lọc sạch chuỗi trước khi đọc giọng Anh-Anh (en-GB):
+   * TUYỆT ĐỐI loại bỏ ký tự tiếng Việt có dấu, dấu gạch dưới ___, ký tự markdown ** và emoji.
+   */
+  function cleanEnglishForTTS(raw) {
+    let s = String(raw || "");
+    s = s.replace(/\*\*/g, " ");
+    s = s.replace(/_+/g, " ");
+    // Loại bỏ mọi từ chứa ký tự tiếng Việt có dấu để đảm bảo 100% không đọc tiếng Việt
+    s = s.replace(/\S*[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ]\S*/g, " ");
+    // Giữ lại chữ cái Latin, số, dấu câu cơ bản
+    s = s.replace(/[^a-zA-Z0-9\s.,?!'-]/g, " ");
+    return s.replace(/\s+/g, " ").trim();
+  }
+
   function stopSpeech() {
+    if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -32,12 +50,16 @@ window.SpeechService = (function () {
 
   function speak(text, rate = 1.0, onEnd = null) {
     if (!("speechSynthesis" in window)) {
-      alert("Trình duyệt chưa hỗ trợ Web Speech API. Vui lòng dùng Chrome, Edge hoặc Safari.");
+      if (onEnd) onEnd();
+      return;
+    }
+    const clean = cleanEnglishForTTS(text);
+    if (!clean) {
       if (onEnd) onEnd();
       return;
     }
     stopSpeech();
-    const utter = new SpeechSynthesisUtterance(String(text));
+    const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = "en-GB";
     utter.rate = rate;
     utter.pitch = 1.0;
@@ -50,9 +72,54 @@ window.SpeechService = (function () {
     window.speechSynthesis.speak(utter);
   }
 
-  function spellWord(word, rate = 0.85) {
-    const letters = String(word).replace(/[^a-zA-Z0-9]/g, "").toUpperCase().split("").join(" . ");
-    speak(`${word}. ${letters}.`, rate);
+  /**
+   * Chỉ đọc phần đánh vần chậm rãi từng chữ cái (0.78x - 0.85x)
+   */
+  function spellLettersOnly(word, rate = 0.78, onEnd = null) {
+    const letters = String(word || "").replace(/[^a-zA-Z]/g, "").toUpperCase().split("");
+    if (!letters.length) { if (onEnd) onEnd(); return; }
+    stopSpeech();
+    let i = 0;
+    function nextLetter() {
+      if (i >= letters.length) {
+        if (onEnd) onEnd();
+        return;
+      }
+      const ch = letters[i++];
+      const u = new SpeechSynthesisUtterance(ch);
+      u.lang = "en-GB";
+      u.rate = rate;
+      const v = cachedGbVoice || pickGbVoice();
+      if (v) u.voice = v;
+      u.onend = () => {
+        spellTimer = setTimeout(nextLetter, 220);
+      };
+      u.onerror = nextLetter;
+      window.speechSynthesis.speak(u);
+    }
+    nextLetter();
+  }
+
+  /**
+   * Chuẩn thi Cambridge Starters cho nhóm Names:
+   * Đọc cả tên -> nghỉ ~600ms -> đánh vần chậm rãi từng chữ cái (0.78x)
+   */
+  function spellWord(word, rate = 0.8, onEnd = null) {
+    const clean = cleanEnglishForTTS(word);
+    if (!clean) { if (onEnd) onEnd(); return; }
+    stopSpeech();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.lang = "en-GB";
+    u.rate = Math.min(1.0, Math.max(0.75, rate));
+    const v = cachedGbVoice || pickGbVoice();
+    if (v) u.voice = v;
+    u.onend = () => {
+      spellTimer = setTimeout(() => {
+        spellLettersOnly(clean, 0.78, onEnd);
+      }, 600);
+    };
+    u.onerror = () => spellLettersOnly(clean, 0.78, onEnd);
+    window.speechSynthesis.speak(u);
   }
 
   function stopAllAudio() {
@@ -267,8 +334,10 @@ window.SpeechService = (function () {
   }
 
   return {
+    cleanEnglishForTTS,
     speak,
     spellWord,
+    spellLettersOnly,
     stopSpeech,
     stopAllAudio,
     playQuestionClip,
