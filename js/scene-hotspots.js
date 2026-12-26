@@ -1,12 +1,10 @@
 /**
  * Quản lý ảnh minh họa 2D Cartoon (images/scenes/<ten-file>.png) + Điểm chạm Hotspot (x%, y%)
- * ĐÃ BỎ HOÀN TOÀN hình vẽ người/vật bằng hình tròn SVG sơ sài.
- * - Nếu ảnh 2D chưa tạo/chưa tải lên: hiện khung giữ chỗ gọn gàng (placeholder) hướng dẫn xem IMAGE_PROMPTS.md.
- * - Toàn bộ tọa độ hotspot (x%, y%) tách riêng tại window.SCENE_HOTSPOTS để giáo viên dễ căn chỉnh
- *   bằng công cụ [Chế độ căn tọa độ] trong Tab Giáo viên.
+ * - BỎ hoàn toàn ghi chú chữ tiếng Việt đè trên tranh -> chỉ dùng nút tròn nhỏ gọn đánh số (1..5, ★)
+ * - Tự tính tọa độ thực (getBoundingClientRect + ResizeObserver) để đường dây nối SVG luôn dính chuẩn tâm
+ *   Tên nhân vật <-> tâm nút tròn trên mọi màn hình điện thoại / iPad / máy tính!
  */
 window.SCENE_HOTSPOTS = {
-  // Mock Test 01 - Listening Part 1 (Nối tên)
   mock01_L_p1: {
     image: "images/scenes/mock01_L_p1.png",
     title: "Bữa tiệc sinh nhật (Mock Test 01 – Part 1)",
@@ -20,30 +18,28 @@ window.SCENE_HOTSPOTS = {
       { id: "Mark", label: "Mark" }
     ],
     hotspots: [
-      { id: "L1_EX", x: 15, y: 52, label: "Cô bé cầm máy ảnh", isExample: true, exampleName: "Eva" },
-      { id: "L1_1", x: 58, y: 48, label: "Cô bé tóc vàng cạnh bánh" },
-      { id: "L1_2", x: 84, y: 66, label: "Cậu bé đeo kính uống cam" },
-      { id: "L1_3", x: 30, y: 34, label: "Cậu bé áo xanh cầm điện thoại" },
-      { id: "L1_4", x: 44, y: 46, label: "Phụ nữ đeo kính bưng bánh" },
-      { id: "L1_5", x: 72, y: 52, label: "Cậu bé mũ xanh đang ăn" }
+      { id: "L1_EX", x: 15, y: 52, isExample: true, exampleName: "Eva" },
+      { id: "L1_1", x: 58, y: 48 },
+      { id: "L1_2", x: 84, y: 66 },
+      { id: "L1_3", x: 30, y: 34 },
+      { id: "L1_4", x: 44, y: 46 },
+      { id: "L1_5", x: 72, y: 52 }
     ]
   },
 
-  // Mock Test 01 - Listening Part 4 (Tô màu)
   mock01_L_p4: {
     image: "images/scenes/mock01_L_p4.png",
     title: "Phòng khách tô màu Robot (Mock Test 01 – Part 4)",
     hotspots: [
-      { id: "L4_EX", x: 14, y: 68, label: "Next to boy", isExample: true, exampleColor: "orange" },
-      { id: "L4_1", x: 50, y: 68, label: "Under the table" },
-      { id: "L4_2", x: 80, y: 38, label: "Under the lamp" },
-      { id: "L4_3", x: 32, y: 78, label: "Between boy & dog" },
-      { id: "L4_4", x: 22, y: 26, label: "Behind the sofa" },
-      { id: "L4_5", x: 50, y: 38, label: "On the table" }
+      { id: "L4_EX", x: 14, y: 68, isExample: true, exampleColor: "orange" },
+      { id: "L4_1", x: 50, y: 68 },
+      { id: "L4_2", x: 80, y: 38 },
+      { id: "L4_3", x: 32, y: 78 },
+      { id: "L4_4", x: 22, y: 26 },
+      { id: "L4_5", x: 50, y: 38 }
     ]
   },
 
-  // Succeed / Authentic - Listening Part 1 (Công viên)
   park_L_p1: {
     image: "images/scenes/park_L_p1.png",
     title: "Bối cảnh công viên (Listening Part 1)",
@@ -57,26 +53,25 @@ window.SCENE_HOTSPOTS = {
       { id: "Sam", label: "Sam" }
     ],
     hotspots: [
-      { id: "P1_EX", x: 14, y: 50, label: "Chơi đàn ghi-ta", isExample: true, exampleName: "Sue" },
-      { id: "P1_1", x: 32, y: 64, label: "Đạp xe xanh lá" },
-      { id: "P1_2", x: 48, y: 38, label: "Đang ăn kem" },
-      { id: "P1_3", x: 66, y: 34, label: "Thả diều đỏ" },
-      { id: "P1_4", x: 84, y: 52, label: "Đọc sách dưới cây" },
-      { id: "P1_5", x: 62, y: 72, label: "Đang đá bóng" }
+      { id: "P1_EX", x: 14, y: 50, isExample: true, exampleName: "Sue" },
+      { id: "P1_1", x: 32, y: 64 },
+      { id: "P1_2", x: 48, y: 38 },
+      { id: "P1_3", x: 66, y: 34 },
+      { id: "P1_4", x: 84, y: 52 },
+      { id: "P1_5", x: 62, y: 72 }
     ]
   },
 
-  // Succeed / Authentic - Listening Part 4 (Tô màu)
   livingroom_L_p4: {
     image: "images/scenes/livingroom_L_p4.png",
     title: "Phòng khách tô màu (Listening Part 4)",
     hotspots: [
-      { id: "P4_EX", x: 14, y: 68, label: "Next to boy", isExample: true, exampleColor: "orange" },
-      { id: "P4_1", x: 50, y: 68, label: "Under the table" },
-      { id: "P4_2", x: 80, y: 38, label: "Under the lamp" },
-      { id: "P4_3", x: 32, y: 78, label: "Between boy & dog" },
-      { id: "P4_4", x: 22, y: 26, label: "Behind the sofa" },
-      { id: "P4_5", x: 50, y: 38, label: "On the table" }
+      { id: "P4_EX", x: 14, y: 68, isExample: true, exampleColor: "orange" },
+      { id: "P4_1", x: 50, y: 68 },
+      { id: "P4_2", x: 80, y: 38 },
+      { id: "P4_3", x: 32, y: 78 },
+      { id: "P4_4", x: 22, y: 26 },
+      { id: "P4_5", x: 50, y: 38 }
     ]
   }
 };
@@ -101,98 +96,120 @@ window.SceneRenderer = (function () {
   }
 
   /**
-   * Listening Part 1: Ảnh 2D Cartoon + Hotspot x%, y% + Nối dây trực tiếp
-   * @param {boolean} hideHints - Ẩn nhãn gợi ý tiếng Việt khi ở Bước 3 (thi thật)
+   * Listening Part 1: Nút tròn gọn chỉ hiện số (1..5, ★) + đường nối SVG tính đúng tọa độ pixel theo kích thước thật
    */
   function mountPart1Scene(containerEl, sceneKey, idPrefix, savedMatches, checkState, hideHints, onChange) {
     const cfg = window.SCENE_HOTSPOTS[sceneKey] || window.SCENE_HOTSPOTS.park_L_p1;
     const names = cfg.names || [];
-    const hotspots = (cfg.hotspots || []).map((h, idx) => ({
-      ...h,
-      qid: h.isExample ? h.id : (idPrefix ? `${idPrefix}_${idx}` : h.id)
-    }));
+    let numCounter = 0;
+    const hotspots = (cfg.hotspots || []).map(h => {
+      if (h.isExample) return { ...h, qid: h.id, numLabel: "★" };
+      numCounter++;
+      return { ...h, qid: idPrefix ? `${idPrefix}_${numCounter}` : h.id, numLabel: String(numCounter) };
+    });
 
     const matches = { ...(savedMatches || {}) };
     const history = [];
     let selectedNameId = null;
     let imgMissing = false;
+    let resizeObs = null;
 
-    function draw() {
-      const topNames = names.slice(0, Math.ceil(names.length / 2));
-      const botNames = names.slice(Math.ceil(names.length / 2));
+    function redrawLines() {
+      const area = containerEl.querySelector(".scene-connect-area");
+      const svg = containerEl.querySelector(".scene-lines-overlay");
+      if (!area || !svg) return;
+      const areaRect = area.getBoundingClientRect();
+      if (!areaRect.width || !areaRect.height) return;
 
-      // Tọa độ % cho đường dây nối (overlay SVG chỉ vẽ đường thẳng nối, KHÔNG vẽ người tròn)
-      const namePos = {};
-      topNames.forEach((n, i) => { namePos[n.id] = { x: ((i + 0.5) / topNames.length) * 100, y: 2 }; });
-      botNames.forEach((n, i) => { namePos[n.id] = { x: ((i + 0.5) / botNames.length) * 100, y: 98 }; });
+      svg.setAttribute("viewBox", `0 0 ${areaRect.width} ${areaRect.height}`);
+      const lines = [];
 
-      const linesHtml = hotspots.map(h => {
+      hotspots.forEach(h => {
         const nid = h.isExample ? h.exampleName : matches[h.qid];
-        if (!nid || !namePos[nid]) return "";
-        const np = namePos[nid];
+        if (!nid) return;
+        const nameEl = area.querySelector(`.name-chip-btn[data-nid="${nid}"]`);
+        const pinEl = area.querySelector(`.hotspot-pin[data-qid="${h.qid}"]`);
+        if (!nameEl || !pinEl) return;
+
+        const nr = nameEl.getBoundingClientRect();
+        const pr = pinEl.getBoundingClientRect();
+
+        const x1 = nr.left + nr.width / 2 - areaRect.left;
+        const y1 = nr.top + nr.height / 2 - areaRect.top;
+        const x2 = pr.left + pr.width / 2 - areaRect.left;
+        const y2 = pr.top + pr.height / 2 - areaRect.top;
+
         const st = checkState && checkState[h.qid];
         const stroke = h.isExample ? "#64748b" : st === "correct" ? "#16a34a" : st === "wrong" ? "#dc2626" : "#2563eb";
-        const dash = h.isExample ? `stroke-dasharray="2 1.5"` : "";
-        return `<line x1="${np.x}" y1="${np.y}" x2="${h.x}" y2="${h.y}" stroke="${stroke}" stroke-width="0.9" stroke-linecap="round" ${dash} />`;
-      }).join("");
+        const dash = h.isExample ? `stroke-dasharray="6 4"` : "";
+        lines.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" ${dash} />`);
+      });
+
+      svg.innerHTML = lines.join("");
+    }
+
+    function draw() {
+      if (resizeObs) { try { resizeObs.disconnect(); } catch {} }
+      const topNames = names.slice(0, Math.ceil(names.length / 2));
+      const botNames = names.slice(Math.ceil(names.length / 2));
 
       containerEl.innerHTML = `
         <div class="scene-box">
           <div class="svg-toolbar">
-            <span class="svg-guide">👆 Bấm chọn <b>Tên nhân vật</b> (trên/dưới) → bấm vào <b>điểm chạm trên tranh</b> để nối dây!</span>
+            <span class="svg-guide">👆 Bấm chọn <b>Tên nhân vật</b> → bấm vào <b>nút số (1–5)</b> trên tranh để nối dây!</span>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-xs" id="sc-undo">↩ Hoàn tác</button>
-              <button type="button" class="btn btn-outline btn-xs" id="sc-clear">🗑 Xóa hết dây</button>
+              <button type="button" class="btn btn-outline btn-xs" id="sc-clear">🗑 Xóa dây</button>
             </div>
           </div>
 
-          <!-- Hàng tên trên -->
-          <div class="name-chips-row">
-            ${topNames.map(n => renderNameChip(n)).join("")}
-          </div>
+          <div class="scene-connect-area">
+            <svg class="scene-lines-overlay" preserveAspectRatio="none"></svg>
 
-          <!-- Khung ảnh 2D 16:9 + Hotspot chạm + Đường dây nối -->
-          <div class="scene-stage">
-            ${imgMissing ? `
-              <div class="scene-placeholder">
-                <div class="ph-icon">🖼️</div>
-                <div><b>Chưa có ảnh 2D:</b> <code>${cfg.image}</code></div>
-                <div class="muted">Xem prompt tạo ảnh trong <code>IMAGE_PROMPTS.md</code> rồi lưu vào thư mục <code>images/scenes/</code>. Bé vẫn có thể bấm các điểm chạm bên dưới để làm bài!</div>
-              </div>
-            ` : `<img src="${cfg.image}" alt="${cfg.title}" class="scene-bg-img" id="sc-bg-img">`}
+            <div class="name-chips-row">
+              ${topNames.map(n => renderNameChip(n)).join("")}
+            </div>
 
-            <svg class="scene-lines-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
-              ${linesHtml}
-            </svg>
+            <div class="scene-stage">
+              ${imgMissing ? `
+                <div class="scene-placeholder">
+                  <div class="ph-icon">🖼️</div>
+                  <div><b>Chưa có ảnh 2D:</b> <code>${cfg.image}</code></div>
+                </div>
+              ` : `<img src="${cfg.image}" alt="${cfg.title}" class="scene-bg-img" id="sc-bg-img">`}
 
-            ${hotspots.map((h, i) => {
-              const matched = h.isExample ? h.exampleName : matches[h.qid];
-              const st = checkState && checkState[h.qid];
-              const cls = st === "correct" ? "hs-ok" : st === "wrong" ? "hs-err" : matched ? "hs-active" : "";
-              return `
-                <button type="button" class="hotspot-pin ${cls} ${h.isExample ? "hs-example" : ""}"
-                  data-qid="${h.qid}" style="left:${h.x}%;top:${h.y}%;" title="${hideHints ? `Vị trí ${i}` : h.label}">
-                  <span class="hs-dot">${h.isExample ? "★" : i}</span>
-                  ${matched ? `<span class="hs-tag">${matched}</span>` : (!hideHints ? `<span class="hs-hint">${h.label}</span>` : "")}
-                </button>
-              `;
-            }).join("")}
-          </div>
+              ${hotspots.map(h => {
+                const matched = h.isExample ? h.exampleName : matches[h.qid];
+                const st = checkState && checkState[h.qid];
+                const cls = st === "correct" ? "hs-ok" : st === "wrong" ? "hs-err" : matched ? "hs-active" : "";
+                return `
+                  <button type="button" class="hotspot-pin hotspot-circle ${cls} ${h.isExample ? "hs-example" : ""}"
+                    data-qid="${h.qid}" style="left:${h.x}%;top:${h.y}%;" aria-label="Điểm ${h.numLabel}">
+                    <span class="hs-num">${h.numLabel}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
 
-          <!-- Hàng tên dưới -->
-          <div class="name-chips-row">
-            ${botNames.map(n => renderNameChip(n)).join("")}
+            <div class="name-chips-row">
+              ${botNames.map(n => renderNameChip(n)).join("")}
+            </div>
           </div>
         </div>
       `;
 
       const bgImg = containerEl.querySelector("#sc-bg-img");
       if (bgImg) {
-        bgImg.onerror = () => {
-          imgMissing = true;
-          draw();
-        };
+        bgImg.onload = redrawLines;
+        bgImg.onerror = () => { imgMissing = true; draw(); };
       }
+
+      const area = containerEl.querySelector(".scene-connect-area");
+      if (area && typeof ResizeObserver !== "undefined") {
+        resizeObs = new ResizeObserver(() => requestAnimationFrame(redrawLines));
+        resizeObs.observe(area);
+      }
+      requestAnimationFrame(redrawLines);
 
       containerEl.querySelectorAll(".name-chip-btn").forEach(btn => {
         btn.onclick = () => {
@@ -212,7 +229,7 @@ window.SceneRenderer = (function () {
               if (onChange) onChange({ ...matches });
               draw();
             } else {
-              alert("Con hãy bấm chọn 1 Tên nhân vật ở hàng trên hoặc dưới trước, rồi bấm vào điểm chạm trên tranh nhé!");
+              alert("Con hãy bấm chọn 1 Tên nhân vật trước, rồi bấm vào nút số trên tranh nhé!");
             }
             return;
           }
@@ -253,14 +270,16 @@ window.SceneRenderer = (function () {
   }
 
   /**
-   * Listening Part 4: Ảnh 2D nét đen nền trắng + Bảng màu + Điểm chạm tô màu (x%, y%)
+   * Listening Part 4: Ảnh 2D nét đen nền trắng + Bảng màu + Nút tròn đánh số gọn gàng (không chữ che tranh)
    */
   function mountPart4Scene(containerEl, sceneKey, idPrefix, savedColours, checkState, hideHints, onChange) {
     const cfg = window.SCENE_HOTSPOTS[sceneKey] || window.SCENE_HOTSPOTS.livingroom_L_p4;
-    const hotspots = (cfg.hotspots || []).map((h, idx) => ({
-      ...h,
-      qid: h.isExample ? h.id : (idPrefix ? `${idPrefix}_${idx}` : h.id)
-    }));
+    let numCounter = 0;
+    const hotspots = (cfg.hotspots || []).map(h => {
+      if (h.isExample) return { ...h, qid: h.id, numLabel: "★" };
+      numCounter++;
+      return { ...h, qid: idPrefix ? `${idPrefix}_${numCounter}` : h.id, numLabel: String(numCounter) };
+    });
 
     const colours = { ...(savedColours || {}) };
     let activeColor = PALETTE_COLORS[0];
@@ -270,8 +289,8 @@ window.SceneRenderer = (function () {
       containerEl.innerHTML = `
         <div class="scene-box">
           <div class="svg-toolbar">
-            <span class="svg-guide">🎨 Chọn màu ở bảng bên dưới → bấm trực tiếp vào <b>điểm chạm đồ vật trên tranh</b> để tô màu!</span>
-            <button type="button" class="btn btn-outline btn-xs" id="sc4-clear">🗑 Xóa hết màu</button>
+            <span class="svg-guide">🎨 Chọn màu ở bảng bên dưới → bấm trực tiếp vào <b>nút số (1–5)</b> trên tranh để tô màu!</span>
+            <button type="button" class="btn btn-outline btn-xs" id="sc4-clear">🗑 Xóa màu</button>
           </div>
 
           <div class="palette-bar">
@@ -288,21 +307,20 @@ window.SceneRenderer = (function () {
               <div class="scene-placeholder">
                 <div class="ph-icon">🎨</div>
                 <div><b>Chưa có ảnh tô màu 2D:</b> <code>${cfg.image}</code></div>
-                <div class="muted">Xem prompt tạo ảnh nét đen nền trắng trong <code>IMAGE_PROMPTS.md</code> rồi lưu vào <code>images/scenes/</code>. Bé vẫn có thể bấm các ô tô màu bên dưới!</div>
               </div>
             ` : `<img src="${cfg.image}" alt="${cfg.title}" class="scene-bg-img" id="sc4-bg-img">`}
 
-            ${hotspots.map((h, i) => {
+            ${hotspots.map(h => {
               const curCol = h.isExample ? h.exampleColor : (colours[h.qid] || "");
               const fillHex = curCol ? colorHex(curCol) : "#ffffff";
               const st = checkState && checkState[h.qid];
               const cls = st === "correct" ? "hs-ok" : st === "wrong" ? "hs-err" : "";
+              const darkText = !curCol || ["white", "yellow", "pink", "orange"].includes(curCol);
               return `
-                <button type="button" class="colour-pin ${cls} ${h.isExample ? "hs-example" : ""}"
-                  data-qid="${h.qid}" style="left:${h.x}%;top:${h.y}%;background:${fillHex};" title="${hideHints ? `Vị trí ${i}` : h.label}">
-                  <span class="cp-num">${h.isExample ? "Ví dụ" : `#${i}`}</span>
-                  ${!hideHints ? `<span class="cp-lbl">${h.label}</span>` : ""}
-                  ${curCol ? `<span class="cp-col">${curCol}</span>` : ""}
+                <button type="button" class="colour-pin colour-circle ${cls} ${h.isExample ? "hs-example" : ""}"
+                  data-qid="${h.qid}" style="left:${h.x}%;top:${h.y}%;background:${fillHex};color:${darkText ? "#0f172a" : "#ffffff"};"
+                  aria-label="Tô màu điểm ${h.numLabel}">
+                  <span>${h.numLabel}</span>
                 </button>
               `;
             }).join("")}
@@ -312,10 +330,7 @@ window.SceneRenderer = (function () {
 
       const bgImg = containerEl.querySelector("#sc4-bg-img");
       if (bgImg) {
-        bgImg.onerror = () => {
-          imgMissing = true;
-          draw();
-        };
+        bgImg.onerror = () => { imgMissing = true; draw(); };
       }
 
       containerEl.querySelectorAll(".pal-btn").forEach(btn => {
@@ -346,15 +361,12 @@ window.SceneRenderer = (function () {
     draw();
   }
 
-  /**
-   * Ảnh minh họa 2D đơn giản cho Reading & Writing / Speaking (hiện placeholder gọn nếu chưa tạo ảnh)
-   */
   function renderSceneImageBox(imagePath, caption) {
     if (!imagePath) return "";
     return `
       <div class="rw-scene-wrap">
         <img src="${imagePath}" alt="${caption || ""}" class="rw-scene-img"
-          onerror="this.outerHTML='<div class=\\'scene-placeholder-sm\\'>🖼️ Khung ảnh 2D: <code>${imagePath}</code> (Xem <code>IMAGE_PROMPTS.md</code>)</div>'">
+          onerror="this.outerHTML='<div class=\\'scene-placeholder-sm\\'>🖼️ Khung ảnh 2D: <code>${imagePath}</code></div>'">
         ${caption ? `<div class="muted" style="text-align:center;margin-top:6px;">${caption}</div>` : ""}
       </div>
     `;

@@ -282,10 +282,21 @@ window.MockExam = (function () {
     return out;
   }
 
-  function renderLobby(container, preselectTestId = null) {
+  function renderLobby(container, preselectTestId = null, autoOpenTestId = null, autoSkill = "L") {
     clearTimer();
     window.SpeechService.stopAllAudio();
     const tests = getAvailableTests();
+
+    if (autoOpenTestId) {
+      const found = tests.find(t => t.id === autoOpenTestId);
+      if (found) {
+        startExamSession(container, found, autoSkill);
+        return;
+      }
+    }
+
+    // Xóa trạng thái đề đang mở khi quay về sảnh chọn đề
+    if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", skill: "" });
 
     if (preselectTestId) activeSeriesFilter = "all";
 
@@ -361,25 +372,52 @@ window.MockExam = (function () {
     });
   }
 
-  function startExamSession(container, test) {
+  function startExamSession(container, test, initialSkill = "L") {
+    const draftKey = `starters_mock_draft_${test.id}`;
+    let savedDraft = {};
+    try { savedDraft = JSON.parse(localStorage.getItem(draftKey) || "{}"); } catch {}
+
     const state = {
       test,
-      listeningStep: 2,     // Mặc định Bước 2 (cắt lẻ từng câu + Hiện chữ + chấm ngay) để xóa điểm 0
-      clipRate: 0.75,       // Tốc độ nghe từng câu (0.75x / 1x)
-      rwLightHints: true,
-      activeSkill: "L",
-      answersL: {},
-      answersRW: {},
-      checkedL: {},         // { qid: "correct" | "wrong" }
-      checkedRW: {},        // { qid: "correct" | "wrong" }
-      speakingDone: {},
+      listeningStep: savedDraft.listeningStep || 2,
+      clipRate: savedDraft.clipRate || 0.75,
+      rwLightHints: savedDraft.rwLightHints !== undefined ? savedDraft.rwLightHints : true,
+      activeSkill: initialSkill || "L",
+      answersL: savedDraft.answersL || {},
+      answersRW: savedDraft.answersRW || {},
+      checkedL: savedDraft.checkedL || {},
+      checkedRW: savedDraft.checkedRW || {},
+      speakingDone: savedDraft.speakingDone || {},
       speakingRecordings: {},
-      scoreL: null,
-      scoreRW: null,
+      scoreL: savedDraft.scoreL || null,
+      scoreRW: savedDraft.scoreRW || null,
       scoreS: null,
-      wrongItems: [],
+      wrongItems: savedDraft.wrongItems || [],
       remainingSec: window.APP_CONFIG.EXAM_TIMERS.L
     };
+
+    function persistDraft() {
+      try {
+        localStorage.setItem(draftKey, JSON.stringify({
+          listeningStep: state.listeningStep,
+          clipRate: state.clipRate,
+          rwLightHints: state.rwLightHints,
+          answersL: state.answersL,
+          answersRW: state.answersRW,
+          checkedL: state.checkedL,
+          checkedRW: state.checkedRW,
+          speakingDone: state.speakingDone,
+          scoreL: state.scoreL,
+          scoreRW: state.scoreRW,
+          wrongItems: state.wrongItems
+        }));
+      } catch {}
+    }
+
+    function syncUrlSkill(sk) {
+      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: test.id, skill: sk });
+      persistDraft();
+    }
 
     function startCountdown(seconds) {
       clearTimer();
@@ -436,6 +474,7 @@ window.MockExam = (function () {
 
       container.querySelector("#exam-exit").onclick = () => {
         if (confirm("Con muốn thoát phòng thi? Kết quả chưa nộp sẽ không được lưu.")) {
+          try { localStorage.removeItem(draftKey); } catch {}
           renderLobby(container);
         }
       };
@@ -444,6 +483,7 @@ window.MockExam = (function () {
     // ---- 1. LISTENING (SVG NỐI DÂY PART 1 + SVG TÔ MÀU PART 4 + CẮT LẺ TỪNG CÂU + HIỆN CHỮ) ----
     function renderListening() {
       state.activeSkill = "L";
+      syncUrlSkill("L");
       window.SpeechService.stopAllAudio();
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.L);
 
@@ -595,6 +635,7 @@ window.MockExam = (function () {
     // ---- 2. READING & WRITING (SVG BANNERS + GỢI Ý NHẸ + CHẤM NGAY TỪNG CÂU) ----
     function renderRW() {
       state.activeSkill = "RW";
+      syncUrlSkill("RW");
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.RW);
 
       const hintsBar = `
@@ -650,6 +691,7 @@ window.MockExam = (function () {
     // ---- 3. SPEAKING ----
     function renderSpeaking() {
       state.activeSkill = "S";
+      syncUrlSkill("S");
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
 
       let totalPrompts = 0;
@@ -759,6 +801,8 @@ window.MockExam = (function () {
     // ---- 4. CERTIFICATE ----
     async function renderCertificate() {
       state.activeSkill = "CERT";
+      try { localStorage.removeItem(draftKey); } catch {}
+      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", skill: "" });
       clearTimer();
 
       const sL = state.scoreL ? state.scoreL.shields : 1;
@@ -875,11 +919,12 @@ window.MockExam = (function () {
           const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
           checkedMap[qid] = st;
           updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+          persistDraft();
         };
       });
 
       root.querySelectorAll(".eq-input").forEach(inp => {
-        inp.oninput = () => { answerMap[inp.dataset.qid] = inp.value; };
+        inp.oninput = () => { answerMap[inp.dataset.qid] = inp.value; persistDraft(); };
       });
 
       root.querySelectorAll(".eq-select").forEach(sel => {
@@ -889,6 +934,7 @@ window.MockExam = (function () {
           const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
           checkedMap[qid] = st;
           updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+          persistDraft();
         };
       });
 
@@ -898,11 +944,14 @@ window.MockExam = (function () {
           const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
           checkedMap[qid] = st;
           updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+          persistDraft();
         };
       });
     }
 
-    renderListening();
+    if (state.activeSkill === "RW") renderRW();
+    else if (state.activeSkill === "S") renderSpeaking();
+    else renderListening();
   }
 
   function renderExamQuestion(q, skill, numIdx, currentVal, checkStatus, opts = {}) {

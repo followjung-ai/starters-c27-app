@@ -5,11 +5,60 @@
   let currentTab = "roadmap";
   let activeStageFilter = 0; // 0 = Tất cả 4 Chặng
   let activePriorityFilter = "all"; // all | p1 | p2 | p3
+  let activeMockTestId = "";
+  let activeMockSkill = "L";
+  const NAV_STORAGE_KEY = "starters_nav_state_v1";
+
   const urlParams = new URLSearchParams(window.location.search);
   const urlDayNum = parseInt(urlParams.get("day"), 10) || 0;
   const urlIsReview = urlParams.get("review") === "1";
   const urlStudentId = urlParams.get("hs") || "";
-  const urlClassCode = urlParams.get("class") || "";
+
+  // Lưu & khôi phục trạng thái màn hình hiện tại qua URL hash + localStorage (chống văng về trang chủ khi F5)
+  function readSavedNavState() {
+    const hash = (window.location.hash || "").replace(/^#/, "");
+    if (hash) {
+      const hp = new URLSearchParams(hash);
+      const tab = hp.get("tab");
+      if (tab) {
+        return {
+          tab,
+          testId: hp.get("test") || "",
+          skill: hp.get("skill") || "L"
+        };
+      }
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(NAV_STORAGE_KEY) || "null");
+      if (saved && saved.tab) return saved;
+    } catch {}
+    return { tab: "roadmap", testId: "", skill: "L" };
+  }
+
+  function setNavState(next) {
+    const merged = {
+      tab: next.tab || currentTab || "roadmap",
+      testId: next.testId !== undefined ? next.testId : activeMockTestId,
+      skill: next.skill !== undefined ? next.skill : activeMockSkill
+    };
+    currentTab = merged.tab;
+    activeMockTestId = merged.testId;
+    activeMockSkill = merged.skill || "L";
+    try { localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(merged)); } catch {}
+
+    const hp = new URLSearchParams();
+    hp.set("tab", merged.tab);
+    if (merged.tab === "mock" && merged.testId) {
+      hp.set("test", merged.testId);
+      hp.set("skill", merged.skill || "L");
+    }
+    const newHash = "#" + hp.toString();
+    if (window.location.hash !== newHash) {
+      history.replaceState(null, "", window.location.pathname + window.location.search + newHash);
+    }
+  }
+
+  window.AppNav = { setNavState, readSavedNavState };
 
   const $ = sel => document.querySelector(sel);
 
@@ -52,9 +101,22 @@
     }
 
     const user = window.StorageService.getUser();
-    if (!user || urlDayNum > 0) {
+    if (!user) {
       renderLoginScreen();
+    } else if (urlDayNum > 0 && window.DayRunner) {
+      // Nếu đã đăng nhập mà bấm F5 trên link ?day=X -> giữ nguyên đúng bài Ngày X (tự hiện Làm tiếp)
+      window.DayRunner.launch($("#app-root"), {
+        mode: "day",
+        dayNum: urlDayNum,
+        student: user,
+        onExit: () => { window.location.href = window.location.pathname; }
+      });
     } else {
+      // Khôi phục đúng tab / đề thi ảo đang đứng trước khi F5
+      const nav = readSavedNavState();
+      currentTab = nav.tab || "roadmap";
+      activeMockTestId = nav.testId || "";
+      activeMockSkill = nav.skill || "L";
       renderAppShell();
     }
   }
@@ -241,7 +303,7 @@
       btn.onclick = () => {
         window.MockExam.clearTimer();
         window.SpeechService.stopAllAudio();
-        currentTab = btn.dataset.tab;
+        setNavState({ tab: btn.dataset.tab, testId: "", skill: "L" });
         renderAppShell();
       };
     });
@@ -254,7 +316,7 @@
     if (!main) return;
     if (currentTab === "roadmap") renderRoadmap(main);
     else if (currentTab === "vocab") renderVocabHub(main);
-    else if (currentTab === "mock") window.MockExam.renderLobby(main);
+    else if (currentTab === "mock") window.MockExam.renderLobby(main, null, activeMockTestId || null, activeMockSkill || "L");
     else if (currentTab === "leaderboard") window.LeaderboardService.render(main);
     else if (currentTab === "teacher") window.TeacherPanel.render(main, () => renderAppShell());
   }
