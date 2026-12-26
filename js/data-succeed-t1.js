@@ -273,8 +273,17 @@ window.SUCCEED_TEST_1 = {
       {
         part: 2,
         title: "Part 2: Look and read. Write YES or NO (Classroom)",
-        instruction: "Quan sát bức tranh lớp học bên dưới và chọn YES (Đúng) hoặc NO (Sai) cho mỗi câu.",
+        instruction: "Bước 1: Hiểu nghĩa 5 câu tiếng Anh trước (ẩn tranh). Đạt ≥80% sẽ mở khóa Bước 2 để nhìn tranh lớp học mới và chọn YES / NO!",
         sceneImage: "images/scenes/succeed_t1_RW_p2.png",
+        step1Title: "🔒 Bước 1 / 2: Hiểu đúng nghĩa từng câu nhận định (đạt ≥80% để mở khóa tranh lớp học)",
+        step2ButtonText: "🔓 Tiếp tục → Mở khóa Bước 2: Nhìn tranh chọn YES/NO",
+        step1Prep: [
+          { id: "RW2_P1", promptEn: "A girl has got a pencil and a ruler.", audioEn: "A girl has got a pencil and a ruler.", optionsVi: ["Một bạn gái có một cây bút chì và một cái thước kẻ.", "Một bạn trai có một quyển sách và cục tẩy.", "Cô giáo đang cầm một cái thước kẻ."], answerVi: "Một bạn gái có một cây bút chì và một cái thước kẻ." },
+          { id: "RW2_P2", promptEn: "The teacher is eating a banana.", audioEn: "The teacher is eating a banana.", optionsVi: ["Cô giáo đang cầm một quả táo đỏ.", "Cô giáo đang ăn một quả chuối.", "Cô giáo đang viết lên bảng."], answerVi: "Cô giáo đang ăn một quả chuối." },
+          { id: "RW2_P3", promptEn: "A boy is writing numbers on the board.", audioEn: "A boy is writing numbers on the board.", optionsVi: ["Một bạn trai đang đọc sách ở bàn.", "Một bạn gái đang vẽ tranh trên bảng.", "Một bạn trai đang viết các con số lên bảng."], answerVi: "Một bạn trai đang viết các con số lên bảng." },
+          { id: "RW2_P4", promptEn: "A girl is holding a helicopter.", audioEn: "A girl is holding a helicopter.", optionsVi: ["Một bạn gái đang cầm một chiếc máy bay trực thăng.", "Một bạn gái đang cầm một quả bóng bay.", "Một bạn trai đang chơi ô tô đồ chơi."], answerVi: "Một bạn gái đang cầm một chiếc máy bay trực thăng." },
+          { id: "RW2_P5", promptEn: "Three people are wearing glasses.", audioEn: "Three people are wearing glasses.", optionsVi: ["Có hai người đang đội mũ.", "Có ba người đang đeo kính mắt.", "Có năm bạn nhỏ đang ngồi học."], answerVi: "Có ba người đang đeo kính mắt." }
+        ],
         questions: [
           { id: "ST1_RW2_1", type: "yesno", prompt: "1. A girl has got a pencil and a ruler.", answer: "no" },
           { id: "ST1_RW2_2", type: "yesno", prompt: "2. The teacher is eating a banana.", answer: "no" },
@@ -298,16 +307,23 @@ window.SUCCEED_TEST_1 = {
       {
         part: 4,
         title: "Part 4: Read this. Choose a word from the box (Parks)",
-        instruction: "Bước 1: Hiểu nghĩa kho từ vựng trước. Đạt ≥80% sẽ mở khóa Bước 2 để điền từ vào đoạn văn!",
+        instruction: "Bước 1: Hoàn thành Phần 1A (từ vựng kho từ) + Phần 1B (hiểu cụm từ & câu ngữ cảnh). Đạt ≥80% sẽ mở khóa Bước 2 điền từ!",
         sceneImage: "images/scenes/succeed_t1_RW_p4.png",
-        step1Title: "🔒 Bước 1 / 2: Khởi động hiểu nghĩa các từ trong kho từ (đạt ≥80% để mở khóa bài đọc)",
+        step1Title: "🔒 Bước 1 / 2: Phần 1A (Kho từ) + Phần 1B (Hiểu cụm từ & câu ngữ cảnh) — Đạt ≥80% để mở khóa Bước 2",
+        step2ButtonText: "🔓 Tiếp tục → Mở khóa Bước 2: Đọc đoạn văn & điền từ",
         step1Prep: [
-          { id: "RW4_P1", promptEn: "trees", optionsVi: ["những cái cây", "những ngôi nhà", "những đôi giày"], answerVi: "những cái cây" },
-          { id: "RW4_P2", promptEn: "flowers", optionsVi: ["những chú chó", "những bông hoa", "những con diều"], answerVi: "những bông hoa" },
-          { id: "RW4_P3", promptEn: "frogs", optionsVi: ["những con mèo", "những con vịt", "những con ếch"], answerVi: "những con ếch" },
-          { id: "RW4_P4", promptEn: "kites", optionsVi: ["những con diều", "những quả bóng", "những chiếc xe đạp"], answerVi: "những con diều" },
-          { id: "RW4_P5", promptEn: "tennis", optionsVi: ["bóng đá", "quần vợt (tennis)", "bơi lội"], answerVi: "quần vợt (tennis)" },
-          { id: "RW4_P6", promptEn: "children", optionsVi: ["giáo viên", "trẻ em / các bạn nhỏ", "bố mẹ"], answerVi: "trẻ em / các bạn nhỏ" }
+          // Phần 1A: Hiểu nhanh từ khó/mới trong kho từ
+          { id: "RW4_A1", section: "1A", sectionTitle: "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ", promptEn: "trees", audioEn: "trees", optionsVi: ["những cái cây", "những ngôi nhà", "những đôi giày"], answerVi: "những cái cây" },
+          { id: "RW4_A2", section: "1A", promptEn: "flowers", audioEn: "flowers", optionsVi: ["những chú chó", "những bông hoa", "những con diều"], answerVi: "những bông hoa" },
+          { id: "RW4_A3", section: "1A", promptEn: "frogs", audioEn: "frogs", optionsVi: ["những con mèo", "những con vịt", "những con ếch"], answerVi: "những con ếch" },
+          { id: "RW4_A4", section: "1A", promptEn: "kites", audioEn: "kites", optionsVi: ["những con diều", "những quả bóng", "những chiếc xe đạp"], answerVi: "những con diều" },
+          { id: "RW4_A5", section: "1A", promptEn: "tennis", audioEn: "tennis", optionsVi: ["bóng đá", "quần vợt (tennis)", "bơi lội"], answerVi: "quần vợt (tennis)" },
+          // Phần 1B: Hiểu cụm từ & nghĩa câu chứa chỗ trống (KHÔNG lộ đáp án tiếng Anh!)
+          { id: "RW4_B1", section: "1B", sectionTitle: "Phần 1B – Hiểu cụm từ & nghĩa câu chứa chỗ trống (tuyệt đối không lộ đáp án)", promptEn: "Parks are **nice places for children to play**.", audioEn: "Parks are nice places for children to play.", optionsVi: ["Công viên là những nơi tuyệt vời cho trẻ em vui chơi.", "Công viên chỉ dành cho người lớn đi bộ.", "Trường học là nơi có rất nhiều bàn ghế."], answerVi: "Công viên là những nơi tuyệt vời cho trẻ em vui chơi." },
+          { id: "RW4_B2", section: "1B", promptEn: "In a park, there are **big green ___** and **pretty ___**.", audioEn: "In a park, there are big green and pretty things.", optionsVi: ["Trong nhà có một cái bàn nhỏ và hai cái ghế.", "Trong công viên có những ... lớn màu xanh lá và những ... xinh đẹp.", "Trên bầu trời có rất nhiều đám mây trắng."], answerVi: "Trong công viên có những ... lớn màu xanh lá và những ... xinh đẹp." },
+          { id: "RW4_B3", section: "1B", promptEn: "Sometimes there is **water with green ___ in it**.", audioEn: "Sometimes there is water with green animals in it.", optionsVi: ["Đôi khi có mặt nước với những ... màu xanh lá ở trong đó.", "Đôi khi trời mưa to nên không ai đi chơi.", "Trong công viên có một hồ bơi màu đỏ."], answerVi: "Đôi khi có mặt nước với những ... màu xanh lá ở trong đó." },
+          { id: "RW4_B4", section: "1B", promptEn: "**On windy days**, kids **fly ___**.", audioEn: "On windy days, kids fly them in the sky.", optionsVi: ["Vào những ngày nắng nóng, các bạn nhỏ đi bơi.", "Vào những ngày có gió, các bạn nhỏ thả ...", "Vào buổi tối, các bạn nhỏ đi ngủ sớm."], answerVi: "Vào những ngày có gió, các bạn nhỏ thả ..." },
+          { id: "RW4_B5", section: "1B", promptEn: "Kids **play sports like ___**.", audioEn: "Kids play sports.", optionsVi: ["Các bạn nhỏ ăn sáng trước khi đi học.", "Các bạn nhỏ vẽ tranh trong phòng khách.", "Các bạn nhỏ chơi các môn thể thao như ..."], answerVi: "Các bạn nhỏ chơi các môn thể thao như ..." }
         ],
         wordBank: ["children (ví dụ)", "trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"],
         passage: "Parks are nice places for <b>children</b> to play. In a park, there are big green <b>(1) _____</b> and pretty <b>(2) _____</b>. Sometimes there is water with green <b>(3) _____</b> in it. On windy days, kids fly <b>(4) _____</b> and play sports like <b>(5) _____</b>.",

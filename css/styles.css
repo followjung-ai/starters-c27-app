@@ -1119,3 +1119,15 @@ body {
 @media (max-width: 720px) {
   .story-3grid { grid-template-columns: 1fr; }
 }
+
+/* ===== R&W Step 1 Subsection Headers (1A / 1B) ===== */
+.rw-prep-sec-head {
+  background: #eff6ff;
+  border-left: 4px solid var(--primary);
+  color: #1e3a8a;
+  font-weight: 900;
+  font-size: 0.94rem;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 6px;
+}

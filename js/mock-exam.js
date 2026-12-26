@@ -871,11 +871,14 @@ window.MockExam = (function () {
                 ${p.step1Prep.map((it, idx) => {
                   const selIdx = state.rwStep1Answers[it.id];
                   const st = state.rwStep1Checked[it.id] || "";
+                  const secHeader = it.sectionTitle ? `<div class="rw-prep-sec-head">${escapeHtml(it.sectionTitle)}</div>` : "";
+                  const enAudio = it.audioEn || it.promptEn.replace(/\*\*/g, "").replace(/_+/g, " ");
                   return `
+                    ${secHeader}
                     <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}">
                       <div class="q-clip-bar">
-                        <strong style="font-size:1.05rem;">${idx + 1}. "${escapeHtml(it.promptEn)}"</strong>
-                        <button type="button" class="btn btn-outline btn-xs rw-prep-speak" data-en="${escapeAttr(it.promptEn)}">🔊 Nghe (en-GB)</button>
+                        <strong style="font-size:1.02rem;">${idx + 1}. ${formatBold(escapeHtml(it.promptEn))}</strong>
+                        <button type="button" class="btn btn-primary btn-xs rw-prep-speak" data-en="${escapeAttr(enAudio)}">▶ Nghe câu (en-GB)</button>
                         ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Chọn lại nhé!</span>` : ""}
                       </div>
                       <div class="eq-options-col">
@@ -898,7 +901,7 @@ window.MockExam = (function () {
                 ${isUnlocked ? `
                   <div class="fb-ok" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
                     <span>🎉 Đạt yêu cầu Bước 1 (${okP}/${totalP} câu)! Bước 2 đã được mở khóa!</span>
-                    <button type="button" class="btn btn-success rw-goto-s2" data-part="${p.part}">🔓 Tiếp tục → Mở khóa Bước 2: Làm bài đọc</button>
+                    <button type="button" class="btn btn-success rw-goto-s2" data-part="${p.part}">${escapeHtml(p.step2ButtonText || "🔓 Tiếp tục → Mở khóa Bước 2: Làm bài đọc")}</button>
                   </div>` : ""}
               </div>
             </div>
