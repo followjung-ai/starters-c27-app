@@ -1102,9 +1102,10 @@ window.MockExam = (function () {
       const qMap = {};
       parts.forEach(p => (p.questions || []).forEach(q => { qMap[q.id] = q; }));
 
-      root.querySelectorAll(".eq-choice-btn").forEach(btn => {
+      root.querySelectorAll(".eq-choice-btn[data-qid]").forEach(btn => {
         btn.onclick = () => {
           const qid = btn.dataset.qid;
+          if (!qid || !qMap[qid]) return;
           answerMap[qid] = btn.dataset.val;
           root.querySelectorAll(`.eq-choice-btn[data-qid="${qid}"]`).forEach(b => b.classList.remove("selected"));
           btn.classList.add("selected");
