@@ -190,11 +190,11 @@ window.SUCCEED_TEST_1 = {
           }
         ],
         questions: [
-          { id: "ST1_L3_1", audioSegment: { start: 41.9, end: 60.0 }, prompt: "1. What can **Bill** see at the beach?", options: ["A. ⛵ A boat (con thuyền)", "B. 🕷️ A spider (con nhện)", "C. 🐚 A shell (vỏ sò)"], answer: "C", script: "No, I can see a **shell**." },
-          { id: "ST1_L3_2", audioSegment: { start: 66.1, end: 79.0 }, prompt: "2. What is **May** doing?", options: ["A. 🎤 Singing in the living room", "B. 🍳 Singing in the kitchen", "C. 🎨 Drawing a picture in the living room"], answer: "A", script: "She's in the **living room**. She's **singing**." },
-          { id: "ST1_L3_3", audioSegment: { start: 85.3, end: 104.0 }, prompt: "3. What is **Jill** playing with?", options: ["A. 🐸 A frog", "B. 🐊 A crocodile", "C. 🦒 A giraffe"], answer: "C", script: "Oh, well, is it a **giraffe**? Yes, it is." },
-          { id: "ST1_L3_4", audioSegment: { start: 110.0, end: 129.0 }, prompt: "4. What is **Ben** having for breakfast?", options: ["A. 🥛🥭 Milk and a mango", "B. 🧃🥭 Juice and a mango", "C. 🧃🍌 Juice and a banana"], answer: "A", script: "A **mango**... Do you want some **milk**? OK." },
-          { id: "ST1_L3_5", audioSegment: { start: 134.5, end: 150.2 }, prompt: "5. What sport does **Pat** want to play?", options: ["A. 🎾 Tennis", "B. 🏀 Basketball", "C. ⚽ Football"], answer: "B", script: "No, let's play **basketball**." }
+          { id: "ST1_L3_1", image: "images/scenes/succeed_t1_L_p3_q1.png", audioSegment: { start: 41.9, end: 60.0 }, prompt: "1. What can **Bill** see at the beach?", options: ["A", "B", "C"], answer: "C", script: "No, I can see a **shell**." },
+          { id: "ST1_L3_2", image: "images/scenes/succeed_t1_L_p3_q2.png", audioSegment: { start: 66.1, end: 79.0 }, prompt: "2. What is **May** doing?", options: ["A", "B", "C"], answer: "A", script: "She's in the **living room**. She's **singing**." },
+          { id: "ST1_L3_3", image: "images/scenes/succeed_t1_L_p3_q3.png", audioSegment: { start: 85.3, end: 104.0 }, prompt: "3. What is **Jill** playing with?", options: ["A", "B", "C"], answer: "C", script: "Oh, well, is it a **giraffe**? Yes, it is." },
+          { id: "ST1_L3_4", image: "images/scenes/succeed_t1_L_p3_q4.png", audioSegment: { start: 110.0, end: 129.0 }, prompt: "4. What is **Ben** having for breakfast?", options: ["A", "B", "C"], answer: "A", script: "A **mango**... Do you want some **milk**? OK." },
+          { id: "ST1_L3_5", image: "images/scenes/succeed_t1_L_p3_q5.png", audioSegment: { start: 134.5, end: 150.2 }, prompt: "5. What sport does **Pat** want to play?", options: ["A", "B", "C"], answer: "B", script: "No, let's play **basketball**." }
         ]
       },
 
@@ -255,69 +255,93 @@ window.SUCCEED_TEST_1 = {
     ]
   },
 
-  // ==================== READING & WRITING (100% CHÍNH XÁC TỪ SÁCH SUCCEED TEST 1) ====================
+  // ==================== READING & WRITING (100% CHÍNH XÁC TỪ SÁCH SUCCEED TEST 1 — KHÔNG LỘ ĐÁP ÁN) ====================
   readingWriting: {
     parts: [
       {
         part: 1,
         title: "Part 1: Look and read. Put a tick (✓) or a cross (✗)",
-        instruction: "Nhìn hình và chọn ✓ (Đúng) hoặc ✗ (Sai).",
+        instruction: "Nhìn hình minh họa và chọn ✓ (Đúng) hoặc ✗ (Sai).",
         questions: [
-          { id: "ST1_RW1_1", type: "tickcross", prompt: "1. 🌳 This is a tree.", answer: "tick", hintVi: "Hình vẽ một cái cây (tree)." },
-          { id: "ST1_RW1_2", type: "tickcross", prompt: "2. 👒 This is a skirt.", answer: "cross", hintVi: "Hình vẽ một chiếc mũ (hat), không phải chân váy (skirt)." },
-          { id: "ST1_RW1_3", type: "tickcross", prompt: "3. 🐍🐍 These are tigers.", answer: "cross", hintVi: "Hình vẽ hai con rắn (snakes), không phải hổ (tigers)." },
-          { id: "ST1_RW1_4", type: "tickcross", prompt: "4. 👶 This is a baby.", answer: "tick", hintVi: "Hình vẽ một em bé (baby)." },
-          { id: "ST1_RW1_5", type: "tickcross", prompt: "5. 🐐🐐 These are goats.", answer: "tick", hintVi: "Hình vẽ hai con dê (goats)." }
+          { id: "ST1_RW1_1", type: "tickcross", image: "images/scenes/succeed_t1_RW_p1_1.png", prompt: "1. This is a tree.", answer: "tick" },
+          { id: "ST1_RW1_2", type: "tickcross", image: "images/scenes/succeed_t1_RW_p1_2.png", prompt: "2. This is a skirt.", answer: "cross" },
+          { id: "ST1_RW1_3", type: "tickcross", image: "images/scenes/succeed_t1_RW_p1_3.png", prompt: "3. These are tigers.", answer: "cross" },
+          { id: "ST1_RW1_4", type: "tickcross", image: "images/scenes/succeed_t1_RW_p1_4.png", prompt: "4. This is a baby.", answer: "tick" },
+          { id: "ST1_RW1_5", type: "tickcross", image: "images/scenes/succeed_t1_RW_p1_5.png", prompt: "5. These are goats.", answer: "tick" }
         ]
       },
       {
         part: 2,
         title: "Part 2: Look and read. Write YES or NO (Classroom)",
-        instruction: "Dựa vào tranh lớp học Succeed Test 1 (cô giáo đeo kính cầm táo đỏ, cậu bé viết số lên bảng, cô bé áo xanh cầm bóng bay cam, cậu bé đeo kính ngồi bàn giữa cầm bút chì không có thước, cô bé đeo kính đi cạnh bàn đầu) chọn YES hoặc NO.",
+        instruction: "Quan sát bức tranh lớp học bên dưới và chọn YES (Đúng) hoặc NO (Sai) cho mỗi câu.",
+        sceneImage: "images/scenes/succeed_t1_RW_p2.png",
         questions: [
-          { id: "ST1_RW2_1", type: "yesno", prompt: "1. A girl has got a pencil and a ruler.", answer: "no", hintVi: "Bạn ngồi giữa chỉ cầm bút chì, không có thước kẻ." },
-          { id: "ST1_RW2_2", type: "yesno", prompt: "2. The teacher is eating a banana.", answer: "no", hintVi: "Cô giáo cầm quả táo đỏ (apple), không ăn chuối." },
-          { id: "ST1_RW2_3", type: "yesno", prompt: "3. A boy is writing numbers on the board.", answer: "yes", hintVi: "Cậu bé áo đỏ đang viết phép tính số lên bảng đen." },
-          { id: "ST1_RW2_4", type: "yesno", prompt: "4. A girl is holding a helicopter.", answer: "no", hintVi: "Bạn gái áo xanh đang cầm bóng bay (balloon), không phải trực thăng." },
-          { id: "ST1_RW2_5", type: "yesno", prompt: "5. Three people are wearing glasses.", answer: "yes", hintVi: "Có 3 người đeo kính: cô giáo + bạn gái tóc vàng + bạn ngồi bàn giữa." }
+          { id: "ST1_RW2_1", type: "yesno", prompt: "1. A girl has got a pencil and a ruler.", answer: "no" },
+          { id: "ST1_RW2_2", type: "yesno", prompt: "2. The teacher is eating a banana.", answer: "no" },
+          { id: "ST1_RW2_3", type: "yesno", prompt: "3. A boy is writing numbers on the board.", answer: "yes" },
+          { id: "ST1_RW2_4", type: "yesno", prompt: "4. A girl is holding a helicopter.", answer: "no" },
+          { id: "ST1_RW2_5", type: "yesno", prompt: "5. Three people are wearing glasses.", answer: "yes" }
         ]
       },
       {
         part: 3,
-        title: "Part 3: Spelling – Sắp xếp chữ cái (Chủ đề Clothes)",
-        instruction: "Nhìn các chữ cái xáo trộn từ Succeed Test 1 Part 3 và gõ đúng từ tiếng Anh.",
+        title: "Part 3: Spelling – Look at the pictures and write the words",
+        instruction: "Nhìn tranh và các chữ cái xáo trộn, gõ đúng từ tiếng Anh.",
         questions: [
-          { id: "ST1_RW3_1", type: "input", prompt: "1. 👗 (s, e, r, d, s) – Váy liền", answer: "dress", hintVi: "5 chữ cái bắt đầu bằng d." },
-          { id: "ST1_RW3_2", type: "input", prompt: "2. 🧦 (k, s, c, o) – Chiếc tất/vớ", answer: "sock", hintVi: "4 chữ cái bắt đầu bằng s." },
-          { id: "ST1_RW3_3", type: "input", prompt: "3. 👖 (s, u, t, r, e, o, r, s) – Quần dài", answer: "trousers", hintVi: "8 chữ cái bắt đầu bằng t." },
-          { id: "ST1_RW3_4", type: "input", prompt: "4. 🩳 (k, r, i, s, t) – Chân váy", answer: "skirt", hintVi: "5 chữ cái bắt đầu bằng s." },
-          { id: "ST1_RW3_5", type: "input", prompt: "5. 🧥 (c, a, t, k, e, j) – Áo khoác", answer: "jacket", hintVi: "6 chữ cái bắt đầu bằng j." }
+          { id: "ST1_RW3_1", type: "input", image: "images/scenes/succeed_t1_RW_p3_1.png", prompt: "1. (s, e, r, d, s)", answer: "dress" },
+          { id: "ST1_RW3_2", type: "input", image: "images/scenes/succeed_t1_RW_p3_2.png", prompt: "2. (k, s, c, o)", answer: "sock" },
+          { id: "ST1_RW3_3", type: "input", image: "images/scenes/succeed_t1_RW_p3_3.png", prompt: "3. (s, u, t, r, e, o, r, s)", answer: "trousers" },
+          { id: "ST1_RW3_4", type: "input", image: "images/scenes/succeed_t1_RW_p3_4.png", prompt: "4. (k, r, i, s, t)", answer: "skirt" },
+          { id: "ST1_RW3_5", type: "input", image: "images/scenes/succeed_t1_RW_p3_5.png", prompt: "5. (c, a, t, k, e, j)", answer: "jacket" }
         ]
       },
       {
         part: 4,
         title: "Part 4: Read this. Choose a word from the box (Parks)",
-        instruction: "Chọn từ đúng trong kho từ Succeed Test 1 Part 4 điền vào đoạn văn về Công viên (Parks).",
+        instruction: "Bước 1: Hiểu nghĩa kho từ vựng trước. Đạt ≥80% sẽ mở khóa Bước 2 để điền từ vào đoạn văn!",
+        sceneImage: "images/scenes/succeed_t1_RW_p4.png",
+        step1Title: "🔒 Bước 1 / 2: Khởi động hiểu nghĩa các từ trong kho từ (đạt ≥80% để mở khóa bài đọc)",
+        step1Prep: [
+          { id: "RW4_P1", promptEn: "trees", optionsVi: ["những cái cây", "những ngôi nhà", "những đôi giày"], answerVi: "những cái cây" },
+          { id: "RW4_P2", promptEn: "flowers", optionsVi: ["những chú chó", "những bông hoa", "những con diều"], answerVi: "những bông hoa" },
+          { id: "RW4_P3", promptEn: "frogs", optionsVi: ["những con mèo", "những con vịt", "những con ếch"], answerVi: "những con ếch" },
+          { id: "RW4_P4", promptEn: "kites", optionsVi: ["những con diều", "những quả bóng", "những chiếc xe đạp"], answerVi: "những con diều" },
+          { id: "RW4_P5", promptEn: "tennis", optionsVi: ["bóng đá", "quần vợt (tennis)", "bơi lội"], answerVi: "quần vợt (tennis)" },
+          { id: "RW4_P6", promptEn: "children", optionsVi: ["giáo viên", "trẻ em / các bạn nhỏ", "bố mẹ"], answerVi: "trẻ em / các bạn nhỏ" }
+        ],
         wordBank: ["children (ví dụ)", "trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"],
         passage: "Parks are nice places for <b>children</b> to play. In a park, there are big green <b>(1) _____</b> and pretty <b>(2) _____</b>. Sometimes there is water with green <b>(3) _____</b> in it. On windy days, kids fly <b>(4) _____</b> and play sports like <b>(5) _____</b>.",
         questions: [
-          { id: "ST1_RW4_1", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (1): big green _____", answer: "trees", hintVi: "Những cái cây xanh lớn (trees)." },
-          { id: "ST1_RW4_2", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (2): and pretty _____", answer: "flowers", hintVi: "Những bông hoa xinh đẹp (flowers)." },
-          { id: "ST1_RW4_3", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (3): water with green _____", answer: "frogs", hintVi: "Những chú ếch xanh (frogs)." },
-          { id: "ST1_RW4_4", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (4): kids fly _____", answer: "kites", hintVi: "Thả những con diều (kites)." },
-          { id: "ST1_RW4_5", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (5): play sports like _____", answer: "tennis", hintVi: "Môn thể thao quần vợt (tennis)." }
+          { id: "ST1_RW4_1", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (1): big green _____", answer: "trees" },
+          { id: "ST1_RW4_2", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (2): and pretty _____", answer: "flowers" },
+          { id: "ST1_RW4_3", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (3): water with green _____", answer: "frogs" },
+          { id: "ST1_RW4_4", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (4): kids fly _____", answer: "kites" },
+          { id: "ST1_RW4_5", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (5): play sports like _____", answer: "tennis" }
         ]
       },
       {
         part: 5,
         title: "Part 5: Story Pictures – Write ONE-word answers",
-        instruction: "Dựa vào 3 tranh câu chuyện dọn phòng khách Succeed Test 1 (tranh 1: cậu bé đang đọc sách; tranh 2: mẹ đứng lên ghế lau tủ, tường có 4 bức tranh; tranh 3: cô bé chỉ vào con chuột đang chạy) trả lời ĐÚNG 1 TỪ.",
+        instruction: "Bước 1: Hiểu nghĩa 5 câu hỏi tiếng Anh trước. Đạt ≥80% sẽ mở khóa Bước 2 (3 tranh câu chuyện) để trả lời 1 từ!",
+        storyImages: [
+          { src: "images/scenes/succeed_t1_RW_p5_1.png", label: "Picture 1 (Tranh 1)" },
+          { src: "images/scenes/succeed_t1_RW_p5_2.png", label: "Picture 2 (Tranh 2)" },
+          { src: "images/scenes/succeed_t1_RW_p5_3.png", label: "Picture 3 (Tranh 3)" }
+        ],
+        step1Title: "🔒 Bước 1 / 2: Hiểu đúng nghĩa của từng câu hỏi (đạt ≥80% để mở khóa 3 tranh câu chuyện)",
+        step1Prep: [
+          { id: "RW5_P1", promptEn: "What is the boy doing?", optionsVi: ["Cậu bé đang làm gì?", "Cậu bé đang ở đâu?", "Cậu bé mấy tuổi?"], answerVi: "Cậu bé đang làm gì?" },
+          { id: "RW5_P2", promptEn: "What is the woman standing on?", optionsVi: ["Người phụ nữ đang cầm gì?", "Người phụ nữ đang đứng trên cái gì?", "Người phụ nữ mặc áo màu gì?"], answerVi: "Người phụ nữ đang đứng trên cái gì?" },
+          { id: "RW5_P3", promptEn: "How many pictures are there on the wall?", optionsVi: ["Bức tranh trên tường màu gì?", "Ai đang vẽ tranh?", "Có bao nhiêu bức tranh trên tường?"], answerVi: "Có bao nhiêu bức tranh trên tường?" },
+          { id: "RW5_P4", promptEn: "Who's pointing?", optionsVi: ["Ai đang chỉ tay?", "Ai đang ngồi?", "Ai đang ngủ?"], answerVi: "Ai đang chỉ tay?" },
+          { id: "RW5_P5", promptEn: "What's the mouse doing?", optionsVi: ["Con chuột màu gì?", "Con chuột đang làm gì?", "Có mấy con chuột?"], answerVi: "Con chuột đang làm gì?" }
+        ],
         questions: [
-          { id: "ST1_RW5_1", type: "input", prompt: "1. What is the boy doing? → _____", answer: "reading", hintVi: "Cậu bé đang đọc sách (reading)." },
-          { id: "ST1_RW5_2", type: "input", prompt: "2. What is the woman standing on? → a _____", answer: "chair", hintVi: "Cái ghế (chair)." },
-          { id: "ST1_RW5_3", type: "input", prompt: "3. How many pictures are there on the wall? → _____", answer: "4", altAnswers: ["four"], hintVi: "4 bức tranh (four / 4)." },
-          { id: "ST1_RW5_4", type: "input", prompt: "4. Who's pointing? → the _____", answer: "girl", hintVi: "Cô bé (girl)." },
-          { id: "ST1_RW5_5", type: "input", prompt: "5. What's the mouse doing? → _____", answer: "running", hintVi: "Con chuột đang chạy (running)." }
+          { id: "ST1_RW5_1", type: "input", prompt: "1. What is the boy doing? (Picture 1) → _____", answer: "reading" },
+          { id: "ST1_RW5_2", type: "input", prompt: "2. What is the woman standing on? (Picture 2) → a _____", answer: "chair" },
+          { id: "ST1_RW5_3", type: "input", prompt: "3. How many pictures are there on the wall? (Picture 2) → _____", answer: "4", altAnswers: ["four"] },
+          { id: "ST1_RW5_4", type: "input", prompt: "4. Who's pointing? (Picture 3) → the _____", answer: "girl" },
+          { id: "ST1_RW5_5", type: "input", prompt: "5. What's the mouse doing? (Picture 3) → _____", answer: "running" }
         ]
       }
     ]

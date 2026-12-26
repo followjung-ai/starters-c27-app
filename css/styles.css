@@ -1068,3 +1068,54 @@ body {
   color: #ffffff !important;
   box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.28);
 }
+
+/* ===== Bidirectional Picking Ring, Question Artwork & 3-Panel Story Grid ===== */
+.hotspot-pin.hotspot-circle.hs-picking {
+  background: #f59e0b !important;
+  color: #0f172a !important;
+  border-color: #0f172a !important;
+  transform: translate(-50%, -50%) scale(1.18);
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35);
+}
+.q-item-img-wrap {
+  margin: 8px 0 10px;
+  text-align: center;
+}
+.q-item-img {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #fff;
+  cursor: zoom-in;
+}
+.story-3grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.story-card {
+  background: #f8fafc;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 6px;
+  text-align: center;
+}
+.story-lbl {
+  font-weight: 900;
+  font-size: 0.82rem;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.story-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: zoom-in;
+  display: block;
+}
+@media (max-width: 720px) {
+  .story-3grid { grid-template-columns: 1fr; }
+}

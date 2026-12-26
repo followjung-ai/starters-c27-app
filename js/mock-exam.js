@@ -390,11 +390,15 @@ window.MockExam = (function () {
       answersRW: savedDraft.answersRW || {},
       checkedL: savedDraft.checkedL || {},
       checkedRW: savedDraft.checkedRW || {},
-      // 2-Step Gated Listening state per part (Bước 1 nghe hiểu câu lẻ -> Mở khóa Bước 2)
-      step1Answers: savedDraft.step1Answers || {},   // { clipId: selectedVi }
-      step1Checked: savedDraft.step1Checked || {},   // { clipId: "correct" | "wrong" }
-      partStage: savedDraft.partStage || {},         // { partNum: 1 | 2 }
-      partUnlocked: savedDraft.partUnlocked || {},   // { partNum: true | false }
+      // 2-Step Gated Listening & Reading state per part
+      step1Answers: savedDraft.step1Answers || {},
+      step1Checked: savedDraft.step1Checked || {},
+      partStage: savedDraft.partStage || {},
+      partUnlocked: savedDraft.partUnlocked || {},
+      rwStep1Answers: savedDraft.rwStep1Answers || {},
+      rwStep1Checked: savedDraft.rwStep1Checked || {},
+      rwStage: savedDraft.rwStage || {},
+      rwUnlocked: savedDraft.rwUnlocked || {},
       speakingDone: savedDraft.speakingDone || {},
       speakingRecordings: {},
       scoreL: savedDraft.scoreL || null,
@@ -418,6 +422,10 @@ window.MockExam = (function () {
           step1Checked: state.step1Checked,
           partStage: state.partStage,
           partUnlocked: state.partUnlocked,
+          rwStep1Answers: state.rwStep1Answers,
+          rwStep1Checked: state.rwStep1Checked,
+          rwStage: state.rwStage,
+          rwUnlocked: state.rwUnlocked,
           speakingDone: state.speakingDone,
           scoreL: state.scoreL,
           scoreRW: state.scoreRW,
@@ -824,7 +832,7 @@ window.MockExam = (function () {
       });
     }
 
-    // ---- 2. READING & WRITING (SVG BANNERS + GỢI Ý NHẸ + CHẤM NGAY TỪNG CÂU) ----
+    // ---- 2. READING & WRITING (ẢNH 2D + 2 BƯỚC KHÓA MỞ CHO PART 4 & 5 + KHÔNG LỘ ĐÁP ÁN) ----
     function renderRW() {
       state.activeSkill = "RW";
       syncUrlSkill("RW");
@@ -834,19 +842,86 @@ window.MockExam = (function () {
         <div class="card exam-mode-bar">
           <label class="toggle-label">
             <input type="checkbox" id="rw-light-hints-toggle" ${state.rwLightHints ? "checked" : ""}>
-            <span>💡 <b>Bật chế độ "Gợi ý nhẹ" (Reading & Writing)</b> — Tự động in đậm/highlight từ khóa chính (<code>a/an</code>, giới từ, <code>is/are + V-ing</code>, từ hỏi) & hiện gợi ý ngắn giúp bé không bỏ trống câu nào.</span>
+            <span>💡 <b>Bật Highlight từ khóa chính</b> (Chỉ tô vàng từ khóa ngữ pháp như <code>a/an</code>, giới từ, <code>is/are + V-ing</code>, từ hỏi — tuyệt đối không lộ đáp án).</span>
           </label>
         </div>
       `;
 
       const partsHtml = test.readingWriting.parts.map(p => {
-        const sceneImg = (test.id === "MOCK_01" && p.part === 2) ? "images/scenes/mock01_RW_p2.png"
-          : (test.id === "MOCK_01" && p.part === 5) ? "images/scenes/mock01_RW_p5.png" : "";
+        const hasGatedPrep = Array.isArray(p.step1Prep) && p.step1Prep.length > 0;
+        const curStage = hasGatedPrep ? (state.rwStage[p.part] || 1) : 2;
+        const isUnlocked = !!state.rwUnlocked[p.part];
+
+        if (hasGatedPrep && curStage === 1) {
+          const totalP = p.step1Prep.length;
+          const okP = p.step1Prep.filter(it => state.rwStep1Checked[it.id] === "correct").length;
+          const anyChk = p.step1Prep.some(it => !!state.rwStep1Checked[it.id]);
+
+          return `
+            <div class="card exam-part-card gated-step1-card">
+              <div class="gated-head">
+                <div>
+                  <h3>📖 ${escapeHtml(p.title)}</h3>
+                  <span class="badge badge-accent">${escapeHtml(p.step1Title || "🔒 Bước 1 / 2: Khởi động hiểu nghĩa (đạt ≥80% để mở khóa Bước 2)")}</span>
+                </div>
+                ${isUnlocked ? `<button type="button" class="btn btn-success btn-sm rw-goto-s2" data-part="${p.part}">🔓 Sang Bước 2 →</button>` : ""}
+              </div>
+
+              <div class="step1-clips-list">
+                ${p.step1Prep.map((it, idx) => {
+                  const selIdx = state.rwStep1Answers[it.id];
+                  const st = state.rwStep1Checked[it.id] || "";
+                  return `
+                    <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}">
+                      <div class="q-clip-bar">
+                        <strong style="font-size:1.05rem;">${idx + 1}. "${escapeHtml(it.promptEn)}"</strong>
+                        <button type="button" class="btn btn-outline btn-xs rw-prep-speak" data-en="${escapeAttr(it.promptEn)}">🔊 Nghe (en-GB)</button>
+                        ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Chọn lại nhé!</span>` : ""}
+                      </div>
+                      <div class="eq-options-col">
+                        ${it.optionsVi.map((opt, oi) => {
+                          const isChosen = String(selIdx) === String(oi);
+                          let cls = isChosen ? "selected" : "";
+                          if (isChosen && st === "correct") cls = "selected opt-correct";
+                          else if (isChosen && st === "wrong") cls = "selected opt-wrong";
+                          return `<button type="button" class="eq-choice-btn rw-prep-opt ${cls}" data-pid="${it.id}" data-oidx="${oi}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
+                        }).join("")}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="step1-footer">
+                <button type="button" class="btn btn-primary rw-verify-s1" data-part="${p.part}">✅ OK - Kiểm tra Bước 1</button>
+                ${anyChk && !isUnlocked ? `<div class="fb-err" style="margin-top:10px;">Con đúng <b>${okP}/${totalP}</b> câu (cần ≥80%). Hãy xem lại các câu báo đỏ rồi bấm kiểm tra lại nhé!</div>` : ""}
+                ${isUnlocked ? `
+                  <div class="fb-ok" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span>🎉 Đạt yêu cầu Bước 1 (${okP}/${totalP} câu)! Bước 2 đã được mở khóa!</span>
+                    <button type="button" class="btn btn-success rw-goto-s2" data-part="${p.part}">🔓 Tiếp tục → Mở khóa Bước 2: Làm bài đọc</button>
+                  </div>` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        const sceneImg = p.sceneImage || ((test.id === "MOCK_01" && p.part === 2) ? "images/scenes/mock01_RW_p2.png" : (test.id === "MOCK_01" && p.part === 5) ? "images/scenes/mock01_RW_p5.png" : "");
+        const storyHtml = Array.isArray(p.storyImages) && p.storyImages.length
+          ? `<div class="story-3grid">${p.storyImages.map(si => `<div class="story-card"><div class="story-lbl">${escapeHtml(si.label)}</div><img src="${si.src}" alt="${escapeAttr(si.label)}" class="story-img" onclick="window.openImageZoom('${si.src}')"></div>`).join("")}</div>`
+          : "";
+
         return `
         <div class="card exam-part-card">
-          <h3>📖 ${escapeHtml(p.title)}</h3>
+          <div class="gated-head">
+            <div>
+              <h3>📖 ${escapeHtml(p.title)}</h3>
+              ${hasGatedPrep ? `<span class="badge badge-done">🔓 Bước 2 / 2: Vào đề thật (Không lộ đáp án)</span>` : ""}
+            </div>
+            ${hasGatedPrep ? `<button type="button" class="btn btn-outline btn-xs rw-back-s1" data-part="${p.part}">← Quay lại Bước 1</button>` : ""}
+          </div>
           <p class="muted">${escapeHtml(p.instruction || "")}</p>
-          ${sceneImg && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(sceneImg, p.rwBanner ? p.rwBanner.title : "") : ""}
+          ${sceneImg && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(sceneImg, "") : ""}
+          ${storyHtml}
           ${p.wordBank ? `<div class="word-bank"><b>Kho từ:</b> ${p.wordBank.map(w => `<span class="wb-chip">${w}</span>`).join("")}</div>` : ""}
           ${p.passage ? `<div class="passage-box">${state.rwLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>` : ""}
           <div class="exam-questions">
@@ -866,8 +941,48 @@ window.MockExam = (function () {
 
       container.querySelector("#rw-light-hints-toggle").onchange = e => {
         state.rwLightHints = e.target.checked;
+        persistDraft();
         renderRW();
       };
+
+      // Bind Bước 1 R&W (single-choice index)
+      container.querySelectorAll(".rw-prep-speak").forEach(btn => {
+        btn.onclick = () => window.SpeechService.speak(btn.dataset.en, 0.9);
+      });
+      container.querySelectorAll(".rw-prep-opt").forEach(btn => {
+        btn.onclick = () => {
+          const pid = btn.dataset.pid;
+          state.rwStep1Answers[pid] = Number(btn.dataset.oidx);
+          delete state.rwStep1Checked[pid];
+          container.querySelectorAll(`.rw-prep-opt[data-pid="${pid}"]`).forEach(b => b.classList.remove("selected", "opt-correct", "opt-wrong"));
+          btn.classList.add("selected");
+          persistDraft();
+        };
+      });
+      container.querySelectorAll(".rw-verify-s1").forEach(btn => {
+        btn.onclick = () => {
+          const pNum = Number(btn.dataset.part);
+          const pObj = test.readingWriting.parts.find(x => x.part === pNum);
+          if (!pObj || !pObj.step1Prep) return;
+          let ok = 0;
+          pObj.step1Prep.forEach(it => {
+            const correctIdx = it.optionsVi.indexOf(it.answerVi);
+            const chosen = state.rwStep1Answers[it.id];
+            const isOk = chosen !== undefined && chosen !== "" && Number(chosen) === correctIdx;
+            state.rwStep1Checked[it.id] = isOk ? "correct" : "wrong";
+            if (isOk) ok++;
+          });
+          if (Math.round((ok / pObj.step1Prep.length) * 100) >= 80) state.rwUnlocked[pNum] = true;
+          persistDraft();
+          renderRW();
+        };
+      });
+      container.querySelectorAll(".rw-goto-s2").forEach(btn => {
+        btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 2; persistDraft(); renderRW(); };
+      });
+      container.querySelectorAll(".rw-back-s1").forEach(btn => {
+        btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 1; persistDraft(); renderRW(); };
+      });
 
       bindQuestionInputs(container, state.answersRW, state.checkedRW, test.readingWriting.parts, "RW");
 
@@ -1174,8 +1289,9 @@ window.MockExam = (function () {
       </div>
     `;
 
-    const rwHintInline = (skill === "RW" && opts.lightHints && q.hintVi)
-      ? `<div class="rw-inline-hint">💡 Gợi ý nhẹ: ${escapeHtml(q.hintVi)}</div>`
+    // ĐÃ BỎ HOÀN TOÀN dòng gợi ý tiếng Việt lộ đáp án ở Reading & Writing!
+    const qImgHtml = q.image
+      ? `<div class="q-item-img-wrap"><img src="${q.image}" alt="Hình minh họa" class="q-item-img" onclick="window.openImageZoom('${q.image}')"></div>`
       : "";
 
     let inputHtml = "";
@@ -1219,8 +1335,8 @@ window.MockExam = (function () {
       <div class="eq-item ${statusClass}" data-qid="${q.id}">
         <div class="eq-prompt">${promptHtml}</div>
         ${clipBar}
+        ${qImgHtml}
         ${inputHtml}
-        ${rwHintInline}
       </div>`;
   }
 

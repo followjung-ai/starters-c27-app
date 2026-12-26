@@ -147,6 +147,7 @@ window.SceneRenderer = (function () {
     const matches = { ...(savedMatches || {}) };
     const history = [];
     let selectedNameId = null;
+    let selectedPinId = null;
     let imgMissing = false;
     let resizeObs = null;
 
@@ -192,7 +193,7 @@ window.SceneRenderer = (function () {
       containerEl.innerHTML = `
         <div class="scene-box">
           <div class="svg-toolbar">
-            <span class="svg-guide">👆 Bấm chọn <b>Tên nhân vật</b> → bấm vào <b>nút số (1–5)</b> trên tranh để nối dây!</span>
+            <span class="svg-guide">👆 Bấm chọn <b>Tên ↔ Số (1–5)</b> theo chiều nào cũng được để nối dây!</span>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-xs" id="sc-undo">↩ Hoàn tác</button>
               <button type="button" class="btn btn-outline btn-xs" id="sc-clear">🗑 Xóa dây</button>
@@ -216,8 +217,9 @@ window.SceneRenderer = (function () {
 
               ${hotspots.map(h => {
                 const matched = h.isExample ? h.exampleName : matches[h.qid];
+                const isPicking = selectedPinId === h.qid;
                 const st = checkState && checkState[h.qid];
-                const cls = st === "correct" ? "hs-ok" : st === "wrong" ? "hs-err" : matched ? "hs-active" : "";
+                const cls = isPicking ? "hs-picking" : st === "correct" ? "hs-ok" : st === "wrong" ? "hs-err" : matched ? "hs-active" : "";
                 return `
                   <button type="button" class="hotspot-pin hotspot-circle ${cls} ${h.isExample ? "hs-example" : ""}"
                     data-qid="${h.qid}" style="left:${h.x}%;top:${h.y}%;" aria-label="Điểm ${h.numLabel}">
@@ -247,9 +249,24 @@ window.SceneRenderer = (function () {
       }
       requestAnimationFrame(redrawLines);
 
+      function connectPair(qid, nid) {
+        Object.keys(matches).forEach(k => { if (matches[k] === nid) delete matches[k]; });
+        matches[qid] = nid;
+        history.push(qid);
+        selectedNameId = null;
+        selectedPinId = null;
+        if (onChange) onChange({ ...matches });
+        draw();
+      }
+
       containerEl.querySelectorAll(".name-chip-btn").forEach(btn => {
         btn.onclick = () => {
           const nid = btn.dataset.nid;
+          if (selectedPinId) {
+            // Chiều ngược: Bé bấm nút số (1-5) trước -> giờ bấm Tên nhân vật -> tự nối dây ngay!
+            connectPair(selectedPinId, nid);
+            return;
+          }
           selectedNameId = selectedNameId === nid ? null : nid;
           draw();
         };
@@ -259,21 +276,13 @@ window.SceneRenderer = (function () {
         btn.onclick = () => {
           if (btn.classList.contains("hs-example")) return;
           const qid = btn.dataset.qid;
-          if (!selectedNameId) {
-            if (matches[qid]) {
-              delete matches[qid];
-              if (onChange) onChange({ ...matches });
-              draw();
-            } else {
-              alert("Con hãy bấm chọn 1 Tên nhân vật trước, rồi bấm vào nút số trên tranh nhé!");
-            }
+          if (selectedNameId) {
+            // Chiều xuôi: Bé bấm Tên nhân vật trước -> giờ bấm nút số -> tự nối dây ngay!
+            connectPair(qid, selectedNameId);
             return;
           }
-          Object.keys(matches).forEach(k => { if (matches[k] === selectedNameId) delete matches[k]; });
-          matches[qid] = selectedNameId;
-          history.push(qid);
-          selectedNameId = null;
-          if (onChange) onChange({ ...matches });
+          // Không báo alert nữa! Chọn/bỏ chọn nút số mượt mà để bé bấm tiếp Tên nhân vật
+          selectedPinId = selectedPinId === qid ? null : qid;
           draw();
         };
       });
@@ -282,6 +291,8 @@ window.SceneRenderer = (function () {
         const last = history.pop();
         if (last) {
           delete matches[last];
+          selectedNameId = null;
+          selectedPinId = null;
           if (onChange) onChange({ ...matches });
           draw();
         }
@@ -291,6 +302,7 @@ window.SceneRenderer = (function () {
         Object.keys(matches).forEach(k => delete matches[k]);
         history.length = 0;
         selectedNameId = null;
+        selectedPinId = null;
         if (onChange) onChange({ ...matches });
         draw();
       };
