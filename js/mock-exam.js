@@ -255,6 +255,9 @@ window.MockExam = (function () {
 
   function getAvailableTests() {
     const detailedMap = {};
+    if (window.SUCCEED_TEST_1) {
+      detailedMap[window.SUCCEED_TEST_1.id] = window.SUCCEED_TEST_1;
+    }
     (window.DEFAULT_MOCK_TESTS || []).forEach(t => {
       detailedMap[t.id] = {
         ...t,
@@ -387,6 +390,11 @@ window.MockExam = (function () {
       answersRW: savedDraft.answersRW || {},
       checkedL: savedDraft.checkedL || {},
       checkedRW: savedDraft.checkedRW || {},
+      // 2-Step Gated Listening state per part (Bước 1 nghe hiểu câu lẻ -> Mở khóa Bước 2)
+      step1Answers: savedDraft.step1Answers || {},   // { clipId: selectedVi }
+      step1Checked: savedDraft.step1Checked || {},   // { clipId: "correct" | "wrong" }
+      partStage: savedDraft.partStage || {},         // { partNum: 1 | 2 }
+      partUnlocked: savedDraft.partUnlocked || {},   // { partNum: true | false }
       speakingDone: savedDraft.speakingDone || {},
       speakingRecordings: {},
       scoreL: savedDraft.scoreL || null,
@@ -406,6 +414,10 @@ window.MockExam = (function () {
           answersRW: state.answersRW,
           checkedL: state.checkedL,
           checkedRW: state.checkedRW,
+          step1Answers: state.step1Answers,
+          step1Checked: state.step1Checked,
+          partStage: state.partStage,
+          partUnlocked: state.partUnlocked,
           speakingDone: state.speakingDone,
           scoreL: state.scoreL,
           scoreRW: state.scoreRW,
@@ -508,18 +520,88 @@ window.MockExam = (function () {
         </div>
       `;
 
-      const partsHtml = test.listening.parts.map(p => `
-        <div class="card exam-part-card">
-          <h3>🎧 ${escapeHtml(p.title)}</h3>
-          <p class="muted">${escapeHtml(p.instruction || "")}</p>
-          <div class="audio-slot" id="audio-slot-${p.part}"></div>
-          ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
-          ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
-          <div class="exam-questions">
-            ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], state.checkedL[q.id], { step, clipRate: state.clipRate, audioUrl: p.audioUrl })).join("")}
+      const partsHtml = test.listening.parts.map(p => {
+        const hasGatedStep1 = Array.isArray(p.step1Clips) && p.step1Clips.length > 0;
+        const curStage = hasGatedStep1 ? (state.partStage[p.part] || 1) : 2;
+        const isUnlocked = !!state.partUnlocked[p.part];
+
+        if (hasGatedStep1 && curStage === 1) {
+          // CHỈ HIỆN BƯỚC 1 (ẨN HOÀN TOÀN BƯỚC 2 CHO TỚI KHI ĐẠT ≥ 80%)
+          const totalC = p.step1Clips.length;
+          const okC = p.step1Clips.filter(c => state.step1Checked[c.id] === "correct").length;
+          const anyChecked = p.step1Clips.some(c => !!state.step1Checked[c.id]);
+
+          return `
+            <div class="card exam-part-card gated-step1-card" data-part="${p.part}">
+              <div class="gated-head">
+                <div>
+                  <h3>🎧 ${escapeHtml(p.title)}</h3>
+                  <span class="badge badge-accent">🔒 Bước 1 / 2: Nghe hiểu từng câu thoại nhỏ (đạt ≥80% để mở khóa Bước 2)</span>
+                </div>
+                ${isUnlocked ? `<button type="button" class="btn btn-success btn-sm goto-step2-btn" data-part="${p.part}">🔓 Sang Bước 2 →</button>` : ""}
+              </div>
+              <p class="muted" style="margin:6px 0 12px;">Bấm <b>▶ Nghe câu</b> (tự lặp lại sau mỗi 2.5s, chỉnh được tốc độ 0.75x/1x) rồi chọn nghĩa tiếng Việt đúng. Chọn xong hết bấm <b>OK - Kiểm tra Bước 1</b>!</p>
+
+              <div class="step1-clips-list">
+                ${p.step1Clips.map((c, idx) => {
+                  const sel = state.step1Answers[c.id] || "";
+                  const st = state.step1Checked[c.id] || "";
+                  return `
+                    <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}" data-cid="${c.id}">
+                      <div class="q-clip-bar">
+                        <button type="button" class="btn btn-primary btn-xs s1-play-loop" data-part="${p.part}" data-cid="${c.id}">▶ Nghe câu ${idx + 1} (tự lặp)</button>
+                        <button type="button" class="btn btn-outline btn-xs s1-speed-btn">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>
+                        <button type="button" class="btn btn-outline btn-xs s1-stop-btn">⏸ Tạm dừng lặp</button>
+                        ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs s1-spell-btn" data-word="${escapeAttr(c.spellWord || "")}">🔤 Nghe lại đánh vần</button>` : ""}
+                        <button type="button" class="btn btn-outline btn-xs s1-script-btn">👁 Hiện chữ tiếng Anh</button>
+                        ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
+                      </div>
+                      <div class="q-script-box hidden">${formatBold(c.scriptEn)}</div>
+                      <div class="eq-options-col">
+                        ${c.optionsVi.map((opt, oi) => `
+                          <button type="button" class="eq-choice-btn s1-opt-btn ${sel === opt ? "selected" : ""}" data-cid="${c.id}" data-val="${escapeAttr(opt)}">
+                            ${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}
+                          </button>
+                        `).join("")}
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="step1-footer">
+                <button type="button" class="btn btn-primary s1-verify-btn" data-part="${p.part}">✅ OK - Kiểm tra Bước 1</button>
+                ${anyChecked && !isUnlocked ? `<div class="fb-err" style="margin-top:10px;">Con đúng <b>${okC}/${totalC}</b> câu (cần ≥80%). Hãy nghe lại các câu báo đỏ rồi bấm <b>OK - Kiểm tra Bước 1</b> nhé!</div>` : ""}
+                ${isUnlocked ? `
+                  <div class="fb-ok" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <span>🎉 Đạt yêu cầu Bước 1 (${okC}/${totalC} câu)! Bước 2 đã được mở khóa!</span>
+                    <button type="button" class="btn btn-success goto-step2-btn" data-part="${p.part}">🔓 Tiếp tục → Mở khóa Bước 2</button>
+                  </div>` : ""}
+              </div>
+            </div>
+          `;
+        }
+
+        // BƯỚC 2: HIỆN TRANH 2D + TƯƠNG TÁC NỐI DÂY / TÔ MÀU / ĐIỀN ĐÁP ÁN
+        return `
+          <div class="card exam-part-card">
+            <div class="gated-head">
+              <div>
+                <h3>🎧 ${escapeHtml(p.title)}</h3>
+                ${hasGatedStep1 ? `<span class="badge badge-done">🔓 Bước 2 / 2: Nghe đoạn & Làm bài tương tác</span>` : ""}
+              </div>
+              ${hasGatedStep1 ? `<button type="button" class="btn btn-outline btn-xs back-step1-btn" data-part="${p.part}">← Quay lại Bước 1</button>` : ""}
+            </div>
+            <p class="muted">${escapeHtml(p.instruction || "")}</p>
+            <div class="audio-slot" id="audio-slot-${p.part}"></div>
+            ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
+            ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
+            <div class="exam-questions">
+              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], state.checkedL[q.id], { step, clipRate: state.clipRate, audioUrl: p.audioUrl })).join("")}
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       renderShell(`
         ${scaffoldBar}
@@ -537,7 +619,99 @@ window.MockExam = (function () {
         };
       });
 
-      // Mount full-part MP3 audio players + SVG Part 1 & Part 4 canvases
+      // Bind sự kiện cho Bước 1 (Gated Listening)
+      container.querySelectorAll(".s1-play-loop").forEach(btn => {
+        btn.onclick = () => {
+          const pObj = test.listening.parts.find(x => x.part === Number(btn.dataset.part));
+          const cObj = pObj && (pObj.step1Clips || []).find(c => c.id === btn.dataset.cid);
+          if (!cObj) return;
+          window.SpeechService.startMp3SegmentLoop({
+            audioUrl: pObj.audioUrl,
+            startSec: cObj.start,
+            endSec: cObj.end,
+            scriptText: (cObj.scriptEn || "").replace(/\*\*/g, ""),
+            rate: state.clipRate,
+            pauseMs: 2500,
+            isNameSpelling: !!cObj.isNameSpelling,
+            spellWord: cObj.spellWord || ""
+          });
+        };
+      });
+
+      container.querySelectorAll(".s1-stop-btn").forEach(btn => {
+        btn.onclick = () => window.SpeechService.stopAllAudio();
+      });
+
+      container.querySelectorAll(".s1-speed-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.clipRate = state.clipRate === 0.75 ? 1.0 : 0.75;
+          container.querySelectorAll(".s1-speed-btn").forEach(b => { b.textContent = state.clipRate === 0.75 ? "0.75x" : "1x"; });
+          persistDraft();
+        };
+      });
+
+      container.querySelectorAll(".s1-spell-btn").forEach(btn => {
+        btn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          window.SpeechService.spellLettersOnly(btn.dataset.word, 0.78);
+        };
+      });
+
+      container.querySelectorAll(".s1-script-btn").forEach(btn => {
+        btn.onclick = () => btn.closest(".s1-clip-item").querySelector(".q-script-box")?.classList.toggle("hidden");
+      });
+
+      container.querySelectorAll(".s1-opt-btn").forEach(btn => {
+        btn.onclick = () => {
+          window.SpeechService.stopAllAudio(); // Dừng lặp ngay khi bé chọn đáp án
+          const cid = btn.dataset.cid;
+          state.step1Answers[cid] = btn.dataset.val;
+          container.querySelectorAll(`.s1-opt-btn[data-cid="${cid}"]`).forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          persistDraft();
+        };
+      });
+
+      container.querySelectorAll(".s1-verify-btn").forEach(btn => {
+        btn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          const pNum = Number(btn.dataset.part);
+          const pObj = test.listening.parts.find(x => x.part === pNum);
+          if (!pObj || !pObj.step1Clips) return;
+          let ok = 0;
+          pObj.step1Clips.forEach(c => {
+            const isOk = state.step1Answers[c.id] === c.answerVi;
+            state.step1Checked[c.id] = isOk ? "correct" : "wrong";
+            if (isOk) ok++;
+          });
+          const pct = Math.round((ok / pObj.step1Clips.length) * 100);
+          if (pct >= 80) state.partUnlocked[pNum] = true;
+          persistDraft();
+          renderListening();
+        };
+      });
+
+      container.querySelectorAll(".goto-step2-btn").forEach(btn => {
+        btn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          const pNum = Number(btn.dataset.part);
+          state.partStage[pNum] = 2;
+          persistDraft();
+          renderListening();
+        };
+      });
+
+      container.querySelectorAll(".back-step1-btn").forEach(btn => {
+        btn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          const pNum = Number(btn.dataset.part);
+          state.partStage[pNum] = 1;
+          persistDraft();
+          renderListening();
+        };
+      });
+
+      // Mount full-part MP3 audio players + 2D Scene Hotspots cho các phần đang ở Bước 2
       test.listening.parts.forEach(p => {
         const slot = container.querySelector(`#audio-slot-${p.part}`);
         if (slot) {
@@ -552,36 +726,42 @@ window.MockExam = (function () {
           }
         }
 
-        // Mount Part 1: Ảnh 2D Cartoon + Hotspot x%, y% (KHÔNG vẽ người tròn SVG)
+        // Mount Part 1: Ảnh 2D Cartoon + Nút tròn đánh số
         if (p.part === 1 && window.SceneRenderer) {
           const p1Slot = container.querySelector(`#scene-p1-slot-${p.part}`);
-          const sceneKey = test.id === "MOCK_01" ? "mock01_L_p1" : "park_L_p1";
-          const idPrefix = test.id === "MOCK_01" ? "L1" : `${test.id}_L1`;
-          const p1Saved = {};
-          p.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
-          window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, step === 3, newMatches => {
-            p.questions.forEach(q => {
-              state.answersL[q.id] = newMatches[q.id] || "";
-              state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
-              updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+          if (p1Slot) {
+            const sceneKey = p.sceneKey || (test.id === "MOCK_01" ? "mock01_L_p1" : "park_L_p1");
+            const idPrefix = p.idPrefix || (test.id === "MOCK_01" ? "L1" : `${test.id}_L1`);
+            const p1Saved = {};
+            p.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
+            window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, step === 3, newMatches => {
+              p.questions.forEach(q => {
+                state.answersL[q.id] = newMatches[q.id] || "";
+                state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
+                updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+              });
+              persistDraft();
             });
-          });
+          }
         }
 
         // Mount Part 4: Ảnh 2D nét đen nền trắng + Bảng màu tô trực tiếp
         if (p.part === 4 && window.SceneRenderer) {
           const p4Slot = container.querySelector(`#scene-p4-slot-${p.part}`);
-          const sceneKey = test.id === "MOCK_01" ? "mock01_L_p4" : "livingroom_L_p4";
-          const idPrefix = test.id === "MOCK_01" ? "L4" : `${test.id}_L4`;
-          const p4Saved = {};
-          p.questions.forEach(q => { if (state.answersL[q.id]) p4Saved[q.id] = state.answersL[q.id]; });
-          window.SceneRenderer.mountPart4Scene(p4Slot, sceneKey, idPrefix, p4Saved, state.checkedL, step === 3, newColours => {
-            p.questions.forEach(q => {
-              state.answersL[q.id] = newColours[q.id] || "";
-              state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
-              updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+          if (p4Slot) {
+            const sceneKey = p.sceneKey || (test.id === "MOCK_01" ? "mock01_L_p4" : "livingroom_L_p4");
+            const idPrefix = p.idPrefix || (test.id === "MOCK_01" ? "L4" : `${test.id}_L4`);
+            const p4Saved = {};
+            p.questions.forEach(q => { if (state.answersL[q.id]) p4Saved[q.id] = state.answersL[q.id]; });
+            window.SceneRenderer.mountPart4Scene(p4Slot, sceneKey, idPrefix, p4Saved, state.checkedL, step === 3, newColours => {
+              p.questions.forEach(q => {
+                state.answersL[q.id] = newColours[q.id] || "";
+                state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
+                updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+              });
+              persistDraft();
             });
-          });
+          }
         }
       });
 

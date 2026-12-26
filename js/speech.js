@@ -201,20 +201,76 @@ window.SpeechService = (function () {
         const audio = new Audio(opts.audioUrl);
         activeAudio = audio;
         audio.playbackRate = rate;
-        audio.currentTime = opts.startSec;
-        const durationMs = ((opts.endSec - opts.startSec) / rate) * 1000;
-        audio.play().then(() => {
-          segTimer = setTimeout(() => {
-            try { audio.pause(); } catch {}
-            if (opts.onEnd) opts.onEnd();
-          }, durationMs);
-        }).catch(() => {
-          speak(opts.scriptText || "", rate, opts.onEnd);
-        });
+        const startPlay = () => {
+          try { audio.currentTime = opts.startSec; } catch {}
+          const durationMs = ((opts.endSec - opts.startSec) / rate) * 1000;
+          audio.play().then(() => {
+            segTimer = setTimeout(() => {
+              try { audio.pause(); } catch {}
+              if (opts.onEnd) opts.onEnd();
+            }, durationMs);
+          }).catch(() => {
+            speakOnce(opts.scriptText || "", rate, opts.onEnd);
+          });
+        };
+        if (audio.readyState >= 1) startPlay();
+        else audio.addEventListener("loadedmetadata", startPlay, { once: true });
         return;
       } catch {}
     }
-    speak(opts.scriptText || "", rate, opts.onEnd);
+    speakOnce(opts.scriptText || "", rate, opts.onEnd);
+  }
+
+  /**
+   * Tự động phát & lặp lại liên tục 1 đoạn cắt lẻ [startSec -> endSec] từ file MP3 gốc
+   * sau khoảng nghỉ 2.5s cho tới khi bé chọn đáp án hoặc bấm [Tạm dừng lặp].
+   */
+  function startMp3SegmentLoop(opts) {
+    // opts: { audioUrl, startSec, endSec, scriptText, rate, pauseMs, isNameSpelling, spellWord }
+    stopAllAudio();
+    const rate = opts.rate || 0.85;
+    const pauseMs = opts.pauseMs || 2500;
+    isLooping = true;
+
+    if (opts.isNameSpelling && opts.spellWord) {
+      startAutoLoop(opts.spellWord, { mode: "spell", rate: Math.min(0.85, rate), pauseMs });
+      return;
+    }
+
+    function cycle() {
+      if (!isLooping) return;
+      if (opts.audioUrl && typeof opts.startSec === "number" && typeof opts.endSec === "number" && opts.endSec > opts.startSec) {
+        try {
+          const audio = new Audio(opts.audioUrl);
+          activeAudio = audio;
+          audio.playbackRate = rate;
+          const runSeg = () => {
+            if (!isLooping) return;
+            try { audio.currentTime = opts.startSec; } catch {}
+            const durationMs = ((opts.endSec - opts.startSec) / rate) * 1000;
+            audio.play().then(() => {
+              segTimer = setTimeout(() => {
+                try { audio.pause(); } catch {}
+                if (!isLooping) return;
+                loopTimer = setTimeout(cycle, pauseMs);
+              }, durationMs);
+            }).catch(() => {
+              speakOnce(opts.scriptText || "", rate, () => {
+                if (isLooping) loopTimer = setTimeout(cycle, pauseMs);
+              });
+            });
+          };
+          if (audio.readyState >= 1) runSeg();
+          else audio.addEventListener("loadedmetadata", runSeg, { once: true });
+          return;
+        } catch {}
+      }
+      speakOnce(opts.scriptText || "", rate, () => {
+        if (isLooping) loopTimer = setTimeout(cycle, pauseMs);
+      });
+    }
+
+    cycle();
   }
 
   // ---- MediaRecorder cho Speaking ----
@@ -398,6 +454,7 @@ window.SpeechService = (function () {
     stopSpeech,
     stopAllAudio,
     playQuestionClip,
+    startMp3SegmentLoop,
     startRecording,
     stopRecording,
     mountAudioPlayer

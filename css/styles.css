@@ -1010,3 +1010,24 @@ body {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
   z-index: 7;
 }
+
+/* ===== 2-Step Gated Listening (Bước 1 khóa mở -> Bước 2) ===== */
+.gated-step1-card { border-left: 5px solid #f59e0b; }
+.gated-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.gated-head h3 { margin: 0 0 6px; }
+.step1-clips-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+.s1-clip-item {
+  background: #f8fafc;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+}
+.s1-clip-item.eq-correct { background: #f0fdf4; border-color: #22c55e; border-width: 2px; }
+.s1-clip-item.eq-wrong { background: #fef2f2; border-color: #ef4444; border-width: 2px; }
+.step1-footer { margin-top: 14px; }

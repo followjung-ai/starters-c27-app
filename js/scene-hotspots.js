@@ -5,6 +5,42 @@
  *   Tên nhân vật <-> tâm nút tròn trên mọi màn hình điện thoại / iPad / máy tính!
  */
 window.SCENE_HOTSPOTS = {
+  // ===== SUCCEED IN STARTERS – TEST 1 (100% ĐÚNG ĐỀ THẬT & TỌA ĐỘ ĐÃ ĐO TRÊN ẢNH 2D) =====
+  succeed_t1_L_p1: {
+    image: "images/scenes/succeed_t1_L_p1.png",
+    title: "Succeed in Starters – Test 1 (Listening Part 1)",
+    names: [
+      { id: "Alice", label: "Alice" },
+      { id: "Nick", label: "Nick" },
+      { id: "Matt", label: "Matt" },
+      { id: "Dan", label: "Dan" },
+      { id: "Tom", label: "Tom" },
+      { id: "Bill", label: "Bill" },
+      { id: "Jill", label: "Jill" }
+    ],
+    hotspots: [
+      { id: "ST1_L1_EX", x: 14, y: 56, isExample: true, exampleName: "Nick" },
+      { id: "ST1_L1_1", x: 59, y: 63 },
+      { id: "ST1_L1_2", x: 49, y: 69 },
+      { id: "ST1_L1_3", x: 28, y: 78 },
+      { id: "ST1_L1_4", x: 82, y: 72 },
+      { id: "ST1_L1_5", x: 71, y: 48 }
+    ]
+  },
+
+  succeed_t1_L_p4: {
+    image: "images/scenes/succeed_t1_L_p4.png",
+    title: "Succeed in Starters – Test 1 (Listening Part 4 – 6 Cats)",
+    hotspots: [
+      { id: "ST1_L4_EX", x: 21, y: 68, isExample: true, exampleColor: "red" },
+      { id: "ST1_L4_1", x: 93, y: 44 },
+      { id: "ST1_L4_2", x: 76, y: 82 },
+      { id: "ST1_L4_3", x: 11, y: 55 },
+      { id: "ST1_L4_4", x: 40, y: 54 },
+      { id: "ST1_L4_5", x: 54, y: 62 }
+    ]
+  },
+
   mock01_L_p1: {
     image: "images/scenes/mock01_L_p1.png",
     title: "Bữa tiệc sinh nhật (Mock Test 01 – Part 1)",

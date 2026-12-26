@@ -1,0 +1,404 @@
+/**
+ * ĐỀ CHUẨN 100% TỪ SÁCH GỐC: Succeed in Starters – Practice Test 1
+ * - Audio MP3 gốc: audio/succeed_t1_L_p1.mp3 .. p4.mp3 (cắt đúng mốc start -> end bằng faster-whisper)
+ * - Script & Đáp án: 100% từ succeed in starters key_.pdf (trang 3, 4, 19, 27)
+ * - Ảnh minh họa 2D: images/scenes/succeed_t1_L_p1.png & succeed_t1_L_p4.png
+ */
+window.SUCCEED_TEST_1 = {
+  id: "SUCCEED_T1",
+  series: "Succeed in Starters (8 Practice Tests)",
+  seriesKey: "succeed",
+  name: "Succeed in Starters – Test 1 (Chuẩn 100% Audio gốc)",
+  subtitle: "2 Bước có khóa mở (Nghe câu lẻ → Nối dây/Tô màu 2D) • Đúng 100% MP3 & Đáp án gốc",
+  badge: "⭐ Chuẩn MP3 gốc + 2 Bước",
+  listening: {
+    parts: [
+      // ==================== PART 1 ====================
+      {
+        part: 1,
+        title: "Part 1: Listen and draw lines (Phố có 7 bạn nhỏ)",
+        instruction: "Bước 1: Nghe hiểu từng câu thoại ngắn từ MP3 gốc. Qua Bước 1 (≥80%) sẽ mở khóa tranh 2D để nối tên!",
+        audioUrl: "audio/succeed_t1_L_p1.mp3",
+        sceneKey: "succeed_t1_L_p1",
+        idPrefix: "ST1_L1",
+        fallbackSpeech: "This is Alice, she is wearing a red dress and brown boots. Jill is sitting next to Alice reading a book. Tom is sitting next to the dog. Dan is the boy with the skateboard wearing a hat. Matt has got black hair and he is running.",
+        step1Clips: [
+          {
+            id: "ST1_L1_C1",
+            start: 86.7, end: 99.6,
+            scriptEn: "Who's the girl in the **brown boots**? Is she wearing a **red dress**? Yes, she is. This is **Alice**.",
+            optionsVi: [
+              "Alice là cô bé mặc váy đỏ và đi bốt màu nâu",
+              "Alice đang ngồi đọc sách trên đường",
+              "Alice đang chơi bóng đá với chú chó"
+            ],
+            answerVi: "Alice là cô bé mặc váy đỏ và đi bốt màu nâu"
+          },
+          {
+            id: "ST1_L1_C2",
+            start: 103.4, end: 112.0,
+            scriptEn: "And the girl **next to Alice** is **Jill**. Is Jill **reading a book**? Yes, she loves reading.",
+            optionsVi: [
+              "Jill đang chạy bộ trên vỉa hè",
+              "Jill là cô bé ngồi cạnh Alice và đang đọc sách",
+              "Jill đang đi ván trượt màu đỏ"
+            ],
+            answerVi: "Jill là cô bé ngồi cạnh Alice và đang đọc sách"
+          },
+          {
+            id: "ST1_L1_C3",
+            start: 121.8, end: 132.5,
+            scriptEn: "Yes, that's **Tom's dog**. Is **Tom** **sitting next to the dog**? Yes, that's right, he's looking at him.",
+            optionsVi: [
+              "Tom đang đá quả bóng màu trắng đen",
+              "Tom đang đội mũ xanh lá cây",
+              "Tom đang ngồi cạnh chú chó và nhìn nó"
+            ],
+            answerVi: "Tom đang ngồi cạnh chú chó và nhìn nó"
+          },
+          {
+            id: "ST1_L1_C4",
+            start: 137.1, end: 150.5,
+            scriptEn: "Who's the boy with the **skateboard**? Is this boy **wearing a hat**? Yes. That's my friend **Dan**.",
+            optionsVi: [
+              "Dan là cậu bé đội mũ và đang đi ván trượt",
+              "Dan là cậu bé tóc đen đang chạy",
+              "Dan đang ngồi đọc sách cạnh Alice"
+            ],
+            answerVi: "Dan là cậu bé đội mũ và đang đi ván trượt"
+          },
+          {
+            id: "ST1_L1_C5",
+            start: 155.7, end: 171.2,
+            scriptEn: "And what's that boy's name? He's **running**. Oh, he's got **black hair**. His name's **Matt**.",
+            optionsVi: [
+              "Matt là cậu bé tóc nâu đang ngồi",
+              "Matt là cậu bé tóc đen đang chạy",
+              "Matt là cậu bé đang đá bóng"
+            ],
+            answerVi: "Matt là cậu bé tóc đen đang chạy"
+          }
+        ],
+        questions: [
+          { id: "ST1_L1_1", type: "svg_match", audioSegment: { start: 80.5, end: 99.8 }, prompt: "Câu 1: Nối tên cho điểm **số 1** trên tranh", script: "Who's the girl in the **brown boots**? Is she wearing a **red dress**? Yes. This is **Alice**.", answer: "Alice" },
+          { id: "ST1_L1_2", type: "svg_match", audioSegment: { start: 103.4, end: 114.0 }, prompt: "Câu 2: Nối tên cho điểm **số 2** trên tranh", script: "And the girl **next to Alice** is **Jill**. Is Jill **reading a book**? Yes, she loves reading.", answer: "Jill" },
+          { id: "ST1_L1_3", type: "svg_match", audioSegment: { start: 119.2, end: 133.0 }, prompt: "Câu 3: Nối tên cho điểm **số 3** trên tranh", script: "Yes, that's **Tom's dog**. Is **Tom sitting next to the dog**? Yes, that's right.", answer: "Tom" },
+          { id: "ST1_L1_4", type: "svg_match", audioSegment: { start: 137.1, end: 151.0 }, prompt: "Câu 4: Nối tên cho điểm **số 4** trên tranh", script: "Who's the boy with the **skateboard**? Wearing a **hat**? Yes, that's my friend **Dan**.", answer: "Dan" },
+          { id: "ST1_L1_5", type: "svg_match", audioSegment: { start: 155.7, end: 171.5 }, prompt: "Câu 5: Nối tên cho điểm **số 5** trên tranh", script: "He's **running**. He's got **black hair**. His name's **Matt**.", answer: "Matt" }
+        ]
+      },
+
+      // ==================== PART 2 ====================
+      {
+        part: 2,
+        title: "Part 2: Listen and write a name or a number (Tom & robot Alex)",
+        instruction: "Bước 1: Nghe hiểu từng câu hỏi về robot Alex và gia đình Tom. Qua Bước 1 sẽ mở khóa Bước 2 để điền tên & số!",
+        audioUrl: "audio/succeed_t1_L_p2.mp3",
+        fallbackSpeech: "Question 1: Alex is three years old. Question 2: Tom's sister is Lucy, L U C Y. Question 3: Tom has eight friends at school. Question 4: Alex's friend is Sue, S U E. Question 5: Alex can write fifteen numbers.",
+        step1Clips: [
+          {
+            id: "ST1_L2_C1",
+            start: 49.0, end: 62.5,
+            scriptEn: "And **how old** is your robot? He's **three** years old. Sorry, how old is Alex? **Three**.",
+            optionsVi: ["Con robot Alex 3 tuổi", "Con robot Alex 10 tuổi", "Con robot Alex 8 tuổi"],
+            answerVi: "Con robot Alex 3 tuổi"
+          },
+          {
+            id: "ST1_L2_C2",
+            start: 69.5, end: 82.0,
+            isNameSpelling: true,
+            spellWord: "Lucy",
+            scriptEn: "Have you got a sister? Yes. Her name is **Lucy**. Is that **L - U - C - Y**? That's right.",
+            optionsVi: ["Chị/em gái của Tom tên là Lucy", "Chị/em gái của Tom tên là Sue", "Chị/em gái của Tom tên là Alex"],
+            answerVi: "Chị/em gái của Tom tên là Lucy"
+          },
+          {
+            id: "ST1_L2_C3",
+            start: 90.0, end: 103.5,
+            scriptEn: "Have you got many friends at school? Yes, lots. I have **eight** friends. **Eight**! That is a lot.",
+            optionsVi: ["Tom có 15 người bạn ở trường", "Tom có 8 người bạn ở trường", "Tom có 3 người bạn ở trường"],
+            answerVi: "Tom có 8 người bạn ở trường"
+          },
+          {
+            id: "ST1_L2_C4",
+            start: 112.5, end: 131.5,
+            isNameSpelling: true,
+            spellWord: "Sue",
+            scriptEn: "Has Alex got a friend? Yes. His friend's name is **Sue**. How do you spell that? **S - U - E**.",
+            optionsVi: ["Bạn của robot Alex tên là Tom", "Bạn của robot Alex tên là Lucy", "Bạn của robot Alex tên là Sue"],
+            answerVi: "Bạn của robot Alex tên là Sue"
+          },
+          {
+            id: "ST1_L2_C5",
+            start: 136.0, end: 154.0,
+            scriptEn: "What can Alex do? He can **write numbers**. How many numbers can he write? **Fifteen**.",
+            optionsVi: ["Alex có thể viết được 15 con số", "Alex có thể viết được 5 con số", "Alex có thể viết được 10 con số"],
+            answerVi: "Alex có thể viết được 15 con số"
+          }
+        ],
+        questions: [
+          { id: "ST1_L2_1", type: "input", audioSegment: { start: 49.0, end: 62.5 }, prompt: "1. How old is the robot (**Alex**)?", script: "He's **three** years old.", answer: "3", altAnswers: ["three"] },
+          { id: "ST1_L2_2", type: "input", isNameSpelling: true, spellWord: "Lucy", audioSegment: { start: 69.5, end: 82.0 }, prompt: "2. What is **Tom's sister's** name?", script: "Her name is **Lucy** (**L-U-C-Y**).", answer: "Lucy", altAnswers: ["lucy"] },
+          { id: "ST1_L2_3", type: "input", audioSegment: { start: 90.0, end: 103.5 }, prompt: "3. How many **friends** has Tom got at school?", script: "I have **eight** friends.", answer: "8", altAnswers: ["eight"] },
+          { id: "ST1_L2_4", type: "input", isNameSpelling: true, spellWord: "Sue", audioSegment: { start: 112.5, end: 131.5 }, prompt: "4. What is **Alex's friend's** name?", script: "His friend's name is **Sue** (**S-U-E**).", answer: "Sue", altAnswers: ["sue"] },
+          { id: "ST1_L2_5", type: "input", audioSegment: { start: 136.0, end: 154.0 }, prompt: "5. How many **numbers** can Alex write?", script: "He can write **fifteen** numbers.", answer: "15", altAnswers: ["fifteen"] }
+        ]
+      },
+
+      // ==================== PART 3 ====================
+      {
+        part: 3,
+        title: "Part 3: Listen and tick (✓) A, B or C",
+        instruction: "Bước 1: Nghe hiểu 5 đoạn hội thoại ngắn từ MP3 gốc. Qua Bước 1 sẽ mở khóa Bước 2 để chọn đáp án A, B hoặc C!",
+        audioUrl: "audio/succeed_t1_L_p3.mp3",
+        fallbackSpeech: "1. Bill can see a shell. 2. May is singing in the living room. 3. Jill is playing with a giraffe. 4. Ben is having a mango and milk. 5. Pat wants to play basketball.",
+        step1Clips: [
+          {
+            id: "ST1_L3_C1",
+            start: 47.7, end: 60.0,
+            scriptEn: "Can you see a boat? No. Can you see a spider? No, I can see a **shell**.",
+            optionsVi: ["Bill nhìn thấy một vỏ sò (shell) ở bãi biển", "Bill nhìn thấy một con thuyền ở bãi biển", "Bill nhìn thấy một con nhện ở bãi biển"],
+            answerVi: "Bill nhìn thấy một vỏ sò (shell) ở bãi biển"
+          },
+          {
+            id: "ST1_L3_C2",
+            start: 70.7, end: 79.0,
+            scriptEn: "Is May in the kitchen? No, she's in the **living room**. Is she drawing? No, she's **singing**.",
+            optionsVi: ["May đang vẽ tranh trong phòng khách", "May đang hát trong phòng khách", "May đang hát trong nhà bếp"],
+            answerVi: "May đang hát trong phòng khách"
+          },
+          {
+            id: "ST1_L3_C3",
+            start: 90.6, end: 104.0,
+            scriptEn: "Is it a frog or a crocodile? No, it's not green like them. Is it a **giraffe**? Yes, it is.",
+            optionsVi: ["Jill đang chơi với một con ếch", "Jill đang chơi với một con cá sấu", "Jill đang chơi với một con hươu cao cổ"],
+            answerVi: "Jill đang chơi với một con hươu cao cổ"
+          },
+          {
+            id: "ST1_L3_C4",
+            start: 113.0, end: 129.0,
+            scriptEn: "Do you want a banana or a **mango**? A **mango**. We haven't got any juice. Do you want some **milk**? OK.",
+            optionsVi: ["Ben ăn xoài và uống sữa", "Ben ăn xoài và uống nước cam ép", "Ben ăn chuối và uống nước ép"],
+            answerVi: "Ben ăn xoài và uống sữa"
+          },
+          {
+            id: "ST1_L3_C5",
+            start: 138.4, end: 150.2,
+            scriptEn: "Pat, do you want to play tennis? No. Do you want to play football? No, let's play **basketball**.",
+            optionsVi: ["Pat muốn chơi quần vợt (tennis)", "Pat muốn chơi bóng rổ (basketball)", "Pat muốn chơi bóng đá (football)"],
+            answerVi: "Pat muốn chơi bóng rổ (basketball)"
+          }
+        ],
+        questions: [
+          { id: "ST1_L3_1", audioSegment: { start: 41.9, end: 60.0 }, prompt: "1. What can **Bill** see at the beach?", options: ["A. ⛵ A boat (con thuyền)", "B. 🕷️ A spider (con nhện)", "C. 🐚 A shell (vỏ sò)"], answer: "C", script: "No, I can see a **shell**." },
+          { id: "ST1_L3_2", audioSegment: { start: 66.1, end: 79.0 }, prompt: "2. What is **May** doing?", options: ["A. 🎤 Singing in the living room", "B. 🍳 Singing in the kitchen", "C. 🎨 Drawing a picture in the living room"], answer: "A", script: "She's in the **living room**. She's **singing**." },
+          { id: "ST1_L3_3", audioSegment: { start: 85.3, end: 104.0 }, prompt: "3. What is **Jill** playing with?", options: ["A. 🐸 A frog", "B. 🐊 A crocodile", "C. 🦒 A giraffe"], answer: "C", script: "Oh, well, is it a **giraffe**? Yes, it is." },
+          { id: "ST1_L3_4", audioSegment: { start: 110.0, end: 129.0 }, prompt: "4. What is **Ben** having for breakfast?", options: ["A. 🥛🥭 Milk and a mango", "B. 🧃🥭 Juice and a mango", "C. 🧃🍌 Juice and a banana"], answer: "A", script: "A **mango**... Do you want some **milk**? OK." },
+          { id: "ST1_L3_5", audioSegment: { start: 134.5, end: 150.2 }, prompt: "5. What sport does **Pat** want to play?", options: ["A. 🎾 Tennis", "B. 🏀 Basketball", "C. ⚽ Football"], answer: "B", script: "No, let's play **basketball**." }
+        ]
+      },
+
+      // ==================== PART 4 ====================
+      {
+        part: 4,
+        title: "Part 4: Listen and colour the cats (Tô màu 5 chú mèo)",
+        instruction: "Bước 1: Nghe hiểu vị trí & màu sắc từng chú mèo từ MP3 gốc. Qua Bước 1 sẽ mở khóa tranh nét đen nền trắng để bé tô màu!",
+        audioUrl: "audio/succeed_t1_L_p4.mp3",
+        sceneKey: "succeed_t1_L_p4",
+        idPrefix: "ST1_L4",
+        fallbackSpeech: "1. Colour the cat next to the computer grey. 2. Colour the cat in front of the radio green. 3. Colour the cat under the painting yellow. 4. Colour the cat between the piano and the bookcase purple. 5. Colour the cat sitting on the toy cow brown.",
+        step1Clips: [
+          {
+            id: "ST1_L4_C1",
+            start: 38.9, end: 56.0,
+            scriptEn: "Do you see the cat **next to the computer**? Can I colour it **grey**? Yes, colour it **grey**.",
+            optionsVi: ["Tô màu XÁM (grey) cho chú mèo bên cạnh máy tính", "Tô màu XANH LÁ cho chú mèo bên cạnh máy tính", "Tô màu ĐỎ cho chú mèo trên bàn"],
+            answerVi: "Tô màu XÁM (grey) cho chú mèo bên cạnh máy tính"
+          },
+          {
+            id: "ST1_L4_C2",
+            start: 70.5, end: 85.0,
+            scriptEn: "Can you see the cat **in front of the radio**? Well, colour it **green**.",
+            optionsVi: ["Tô màu VÀNG cho chú mèo phía trước đài radio", "Tô màu XANH LÁ (green) cho chú mèo phía trước đài radio", "Tô màu TÍM cho chú mèo sau đài radio"],
+            answerVi: "Tô màu XANH LÁ (green) cho chú mèo phía trước đài radio"
+          },
+          {
+            id: "ST1_L4_C3",
+            start: 100.1, end: 114.5,
+            scriptEn: "Do you see the cat **under the painting**? Would you like to colour that cat **yellow**? OK.",
+            optionsVi: ["Tô màu NÂU cho chú mèo dưới bức tranh", "Tô màu XÁM cho chú mèo dưới bức tranh", "Tô màu VÀNG (yellow) cho chú mèo dưới bức tranh"],
+            answerVi: "Tô màu VÀNG (yellow) cho chú mèo dưới bức tranh"
+          },
+          {
+            id: "ST1_L4_C4",
+            start: 129.0, end: 147.0,
+            scriptEn: "There's a cat **between the piano and the bookcase**. Can I colour it **purple**? Yes, you can.",
+            optionsVi: ["Tô màu TÍM (purple) cho chú mèo giữa đàn piano và tủ sách", "Tô màu ĐỎ cho chú mèo trên đàn piano", "Tô màu XANH DƯƠNG cho chú mèo trong tủ sách"],
+            answerVi: "Tô màu TÍM (purple) cho chú mèo giữa đàn piano và tủ sách"
+          },
+          {
+            id: "ST1_L4_C5",
+            start: 161.4, end: 181.0,
+            scriptEn: "Do you see the **toy cow**? Yes, there's a cat **sitting on it**. Colour that cat **brown**.",
+            optionsVi: ["Tô màu XANH LÁ cho chú mèo ngồi trên con bò đồ chơi", "Tô màu NÂU (brown) cho chú mèo ngồi trên con bò đồ chơi", "Tô màu VÀNG cho chú mèo cạnh con bò"],
+            answerVi: "Tô màu NÂU (brown) cho chú mèo ngồi trên con bò đồ chơi"
+          }
+        ],
+        questions: [
+          { id: "ST1_L4_1", type: "svg_colour", audioSegment: { start: 38.9, end: 56.0 }, prompt: "Câu 1: Tô màu chú mèo **số 1** (next to the computer)", script: "Colour the cat **next to the computer** **grey**.", answer: "grey" },
+          { id: "ST1_L4_2", type: "svg_colour", audioSegment: { start: 70.5, end: 85.0 }, prompt: "Câu 2: Tô màu chú mèo **số 2** (in front of the radio)", script: "Colour the cat **in front of the radio** **green**.", answer: "green" },
+          { id: "ST1_L4_3", type: "svg_colour", audioSegment: { start: 100.1, end: 114.5 }, prompt: "Câu 3: Tô màu chú mèo **số 3** (under the painting)", script: "Colour the cat **under the painting** **yellow**.", answer: "yellow" },
+          { id: "ST1_L4_4", type: "svg_colour", audioSegment: { start: 129.0, end: 147.0 }, prompt: "Câu 4: Tô màu chú mèo **số 4** (between the piano and the bookcase)", script: "Colour the cat **between the piano and the bookcase** **purple**.", answer: "purple" },
+          { id: "ST1_L4_5", type: "svg_colour", audioSegment: { start: 161.4, end: 181.0 }, prompt: "Câu 5: Tô màu chú mèo **số 5** (sitting on the toy cow)", script: "Colour the cat **sitting on the toy cow** **brown**.", answer: "brown" }
+        ]
+      }
+    ]
+  },
+
+  // ==================== READING & WRITING (100% CHÍNH XÁC TỪ SÁCH SUCCEED TEST 1) ====================
+  readingWriting: {
+    parts: [
+      {
+        part: 1,
+        title: "Part 1: Look and read. Put a tick (✓) or a cross (✗)",
+        instruction: "Nhìn hình và chọn ✓ (Đúng) hoặc ✗ (Sai).",
+        questions: [
+          { id: "ST1_RW1_1", type: "tickcross", prompt: "1. 🌳 This is a tree.", answer: "tick", hintVi: "Hình vẽ một cái cây (tree)." },
+          { id: "ST1_RW1_2", type: "tickcross", prompt: "2. 👒 This is a skirt.", answer: "cross", hintVi: "Hình vẽ một chiếc mũ (hat), không phải chân váy (skirt)." },
+          { id: "ST1_RW1_3", type: "tickcross", prompt: "3. 🐍🐍 These are tigers.", answer: "cross", hintVi: "Hình vẽ hai con rắn (snakes), không phải hổ (tigers)." },
+          { id: "ST1_RW1_4", type: "tickcross", prompt: "4. 👶 This is a baby.", answer: "tick", hintVi: "Hình vẽ một em bé (baby)." },
+          { id: "ST1_RW1_5", type: "tickcross", prompt: "5. 🐐🐐 These are goats.", answer: "tick", hintVi: "Hình vẽ hai con dê (goats)." }
+        ]
+      },
+      {
+        part: 2,
+        title: "Part 2: Look and read. Write YES or NO (Classroom)",
+        instruction: "Dựa vào tranh lớp học Succeed Test 1 (cô giáo đeo kính cầm táo đỏ, cậu bé viết số lên bảng, cô bé áo xanh cầm bóng bay cam, cậu bé đeo kính ngồi bàn giữa cầm bút chì không có thước, cô bé đeo kính đi cạnh bàn đầu) chọn YES hoặc NO.",
+        questions: [
+          { id: "ST1_RW2_1", type: "yesno", prompt: "1. A girl has got a pencil and a ruler.", answer: "no", hintVi: "Bạn ngồi giữa chỉ cầm bút chì, không có thước kẻ." },
+          { id: "ST1_RW2_2", type: "yesno", prompt: "2. The teacher is eating a banana.", answer: "no", hintVi: "Cô giáo cầm quả táo đỏ (apple), không ăn chuối." },
+          { id: "ST1_RW2_3", type: "yesno", prompt: "3. A boy is writing numbers on the board.", answer: "yes", hintVi: "Cậu bé áo đỏ đang viết phép tính số lên bảng đen." },
+          { id: "ST1_RW2_4", type: "yesno", prompt: "4. A girl is holding a helicopter.", answer: "no", hintVi: "Bạn gái áo xanh đang cầm bóng bay (balloon), không phải trực thăng." },
+          { id: "ST1_RW2_5", type: "yesno", prompt: "5. Three people are wearing glasses.", answer: "yes", hintVi: "Có 3 người đeo kính: cô giáo + bạn gái tóc vàng + bạn ngồi bàn giữa." }
+        ]
+      },
+      {
+        part: 3,
+        title: "Part 3: Spelling – Sắp xếp chữ cái (Chủ đề Clothes)",
+        instruction: "Nhìn các chữ cái xáo trộn từ Succeed Test 1 Part 3 và gõ đúng từ tiếng Anh.",
+        questions: [
+          { id: "ST1_RW3_1", type: "input", prompt: "1. 👗 (s, e, r, d, s) – Váy liền", answer: "dress", hintVi: "5 chữ cái bắt đầu bằng d." },
+          { id: "ST1_RW3_2", type: "input", prompt: "2. 🧦 (k, s, c, o) – Chiếc tất/vớ", answer: "sock", hintVi: "4 chữ cái bắt đầu bằng s." },
+          { id: "ST1_RW3_3", type: "input", prompt: "3. 👖 (s, u, t, r, e, o, r, s) – Quần dài", answer: "trousers", hintVi: "8 chữ cái bắt đầu bằng t." },
+          { id: "ST1_RW3_4", type: "input", prompt: "4. 🩳 (k, r, i, s, t) – Chân váy", answer: "skirt", hintVi: "5 chữ cái bắt đầu bằng s." },
+          { id: "ST1_RW3_5", type: "input", prompt: "5. 🧥 (c, a, t, k, e, j) – Áo khoác", answer: "jacket", hintVi: "6 chữ cái bắt đầu bằng j." }
+        ]
+      },
+      {
+        part: 4,
+        title: "Part 4: Read this. Choose a word from the box (Parks)",
+        instruction: "Chọn từ đúng trong kho từ Succeed Test 1 Part 4 điền vào đoạn văn về Công viên (Parks).",
+        wordBank: ["children (ví dụ)", "trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"],
+        passage: "Parks are nice places for <b>children</b> to play. In a park, there are big green <b>(1) _____</b> and pretty <b>(2) _____</b>. Sometimes there is water with green <b>(3) _____</b> in it. On windy days, kids fly <b>(4) _____</b> and play sports like <b>(5) _____</b>.",
+        questions: [
+          { id: "ST1_RW4_1", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (1): big green _____", answer: "trees", hintVi: "Những cái cây xanh lớn (trees)." },
+          { id: "ST1_RW4_2", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (2): and pretty _____", answer: "flowers", hintVi: "Những bông hoa xinh đẹp (flowers)." },
+          { id: "ST1_RW4_3", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (3): water with green _____", answer: "frogs", hintVi: "Những chú ếch xanh (frogs)." },
+          { id: "ST1_RW4_4", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (4): kids fly _____", answer: "kites", hintVi: "Thả những con diều (kites)." },
+          { id: "ST1_RW4_5", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (5): play sports like _____", answer: "tennis", hintVi: "Môn thể thao quần vợt (tennis)." }
+        ]
+      },
+      {
+        part: 5,
+        title: "Part 5: Story Pictures – Write ONE-word answers",
+        instruction: "Dựa vào 3 tranh câu chuyện dọn phòng khách Succeed Test 1 (tranh 1: cậu bé đang đọc sách; tranh 2: mẹ đứng lên ghế lau tủ, tường có 4 bức tranh; tranh 3: cô bé chỉ vào con chuột đang chạy) trả lời ĐÚNG 1 TỪ.",
+        questions: [
+          { id: "ST1_RW5_1", type: "input", prompt: "1. What is the boy doing? → _____", answer: "reading", hintVi: "Cậu bé đang đọc sách (reading)." },
+          { id: "ST1_RW5_2", type: "input", prompt: "2. What is the woman standing on? → a _____", answer: "chair", hintVi: "Cái ghế (chair)." },
+          { id: "ST1_RW5_3", type: "input", prompt: "3. How many pictures are there on the wall? → _____", answer: "4", altAnswers: ["four"], hintVi: "4 bức tranh (four / 4)." },
+          { id: "ST1_RW5_4", type: "input", prompt: "4. Who's pointing? → the _____", answer: "girl", hintVi: "Cô bé (girl)." },
+          { id: "ST1_RW5_5", type: "input", prompt: "5. What's the mouse doing? → _____", answer: "running", hintVi: "Con chuột đang chạy (running)." }
+        ]
+      }
+    ]
+  },
+
+  // ==================== SPEAKING (100% CHÍNH XÁC TỪ KEY TRANG 19) ====================
+  speaking: {
+    parts: [
+      {
+        part: 1,
+        title: "Part 1: Kitchen Scene & Object Cards (Succeed Test 1)",
+        prompts: [
+          {
+            id: "ST1_S1_1",
+            questionHtml: "Look at this. This is a kitchen. **Where's the cake?** **Where's the clock?**",
+            speechText: "Look at this. This is a kitchen. Where is the cake? Where is the clock?",
+            hintVi: "Chỉ vào cái bánh (cake) trên bàn và đồng hồ (clock) trên tường.",
+            sampleAnswer: "Here is the cake on the table. Here is the clock on the wall."
+          },
+          {
+            id: "ST1_S1_2",
+            questionHtml: "Put the **horse** **under the chair**. Put the **coconut** **in front of the bread**. Put the **baseball** **between the two children**.",
+            speechText: "Put the horse under the chair. Put the coconut in front of the bread. Put the baseball between the two children.",
+            hintVi: "Luyện 3 giới từ vị trí: under the chair, in front of the bread, between the two children.",
+            sampleAnswer: "The horse is under the chair. The coconut is in front of the bread."
+          }
+        ]
+      },
+      {
+        part: 2,
+        title: "Part 2: Scene Details (Monkeys, Girl, Boy)",
+        prompts: [
+          {
+            id: "ST1_S2_1",
+            questionHtml: "**What's this?** (monkey) **What colour is it?** **How many monkeys are there?**",
+            speechText: "What is this? What colour is it? How many monkeys are there?",
+            hintVi: "Con khỉ (monkey), màu nâu (brown), có 2 con (two).",
+            sampleAnswer: "It's a monkey. It's brown. There are two monkeys."
+          },
+          {
+            id: "ST1_S2_2",
+            questionHtml: "**What's the girl doing?** **Tell me about this boy.**",
+            speechText: "What is the girl doing? Tell me about this boy.",
+            hintVi: "Cô bé đang vẽ (drawing). Cậu bé đang ngồi trên sàn và đi giày xanh lá.",
+            sampleAnswer: "The girl is drawing. The boy is sitting on the floor. He's wearing green shoes."
+          }
+        ]
+      },
+      {
+        part: 3,
+        title: "Part 3: Object Cards (Apple, Cow, Egg, Basketball)",
+        prompts: [
+          {
+            id: "ST1_S3_1",
+            questionHtml: "**Do you like eating apples?** **What's your favourite fruit?**",
+            speechText: "Do you like eating apples? What is your favourite fruit?",
+            hintVi: "Trả lời ngắn: Yes, I do / No, I don't. My favourite fruit is...",
+            sampleAnswer: "Yes, I do. My favourite fruit is pears / mangoes."
+          },
+          {
+            id: "ST1_S3_2",
+            questionHtml: "**Do you play basketball?** **Which sport do you like playing?**",
+            speechText: "Do you play basketball? Which sport do you like playing?",
+            hintVi: "Con có chơi bóng rổ không? Con thích chơi môn nào?",
+            sampleAnswer: "Yes, I do. I like playing table tennis / football."
+          }
+        ]
+      },
+      {
+        part: 4,
+        title: "Part 4: Personal Questions (Garden, Home, Friends)",
+        prompts: [
+          {
+            id: "ST1_S4_1",
+            questionHtml: "**Do you have a garden at your house?** **Where do you live?** **Who do you play with?**",
+            speechText: "Do you have a garden at your house? Where do you live? Who do you play with?",
+            hintVi: "Nhà con có vườn không? Con sống ở đâu? Con chơi với ai?",
+            sampleAnswer: "Yes, I do. I live in Hanoi. I play with my friends and my brother."
+          }
+        ]
+      }
+    ]
+  }
+};
