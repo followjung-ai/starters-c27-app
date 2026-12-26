@@ -249,6 +249,7 @@ window.DayRunner = (function () {
           <div class="q-audio-bar">
             <button type="button" class="btn btn-primary btn-sm" id="lq-play">🔊 Nghe tên & đánh vần</button>
             <button type="button" class="btn btn-outline btn-sm" id="lq-spell-only">🔤 Nghe lại phần đánh vần</button>
+            <button type="button" class="btn btn-outline btn-xs" id="lq-loop-toggle">⏸ Tạm dừng lặp</button>
           </div>
         `;
       } else if (audioText) {
@@ -256,6 +257,7 @@ window.DayRunner = (function () {
           <div class="q-audio-bar">
             <button type="button" class="btn btn-primary btn-sm" id="lq-play">▶ Nghe câu ${idx + 1}</button>
             ${!isStep3 ? `<button type="button" class="btn btn-outline btn-xs" id="lq-speed">${speed <= 0.8 ? "0.75x" : "1x"}</button>` : `<span class="badge">Thi thật 1x (tối đa 2 lượt)</span>`}
+            ${!isStep3 ? `<button type="button" class="btn btn-outline btn-xs" id="lq-loop-toggle">⏸ Tạm dừng lặp</button>` : ""}
             ${!isStep3 && q.script ? `<button type="button" class="btn btn-outline btn-xs" id="lq-script-btn">👁 Hiện chữ</button>` : ""}
           </div>
           ${!isStep3 && q.script ? `<div id="lq-script-box" class="q-script-box hidden">${q.script.replace(/\*\*(.+?)\*\*/g, "<strong class='kw-bold'>$1</strong>")}</div>` : ""}
@@ -325,28 +327,49 @@ window.DayRunner = (function () {
       };
 
       const playBtn = rootEl.querySelector("#lq-play");
-      if (playBtn) {
-        playBtn.onclick = () => {
-          if (isStep3) {
-            playCounts[q.id] = (playCounts[q.id] || 0) + 1;
-            if (playCounts[q.id] > 2) {
-              alert("Chế độ Luyện thi Bước 3 chỉ nghe tối đa 2 lần nhé!");
-              return;
-            }
+      const loopBtn = rootEl.querySelector("#lq-loop-toggle");
+      const loopMode = q.kind === "ear_spell" ? "spell" : "normal";
+
+      const startDayLoop = () => {
+        if (!audioText) return;
+        if (isStep3) {
+          playCounts[q.id] = (playCounts[q.id] || 0) + 1;
+          if (playCounts[q.id] > 2) {
+            alert("Chế độ Luyện thi Bước 3 chỉ nghe tối đa 2 lần nhé!");
+            return;
           }
-          if (q.kind === "ear_spell") window.SpeechService.spellWord(audioText, 0.8);
-          else window.SpeechService.speak(audioText, speed);
-        };
-      }
+          window.SpeechService.speak(audioText, 1.0);
+          return;
+        }
+        window.SpeechService.startAutoLoop(audioText, { mode: loopMode, rate: speed, pauseMs: 2500 });
+        if (loopBtn) loopBtn.textContent = "⏸ Tạm dừng lặp";
+      };
+
+      if (playBtn) playBtn.onclick = startDayLoop;
       const spellOnlyBtn = rootEl.querySelector("#lq-spell-only");
       if (spellOnlyBtn) {
-        spellOnlyBtn.onclick = () => window.SpeechService.spellLettersOnly(audioText, 0.78);
+        spellOnlyBtn.onclick = () => {
+          window.SpeechService.stopLoop();
+          if (loopBtn) loopBtn.textContent = "▶ Bật lặp";
+          window.SpeechService.spellLettersOnly(audioText, 0.78);
+        };
+      }
+      if (loopBtn) {
+        loopBtn.onclick = () => {
+          if (window.SpeechService.getLoopState()) {
+            window.SpeechService.stopSpeech();
+            loopBtn.textContent = "▶ Bật lặp";
+          } else {
+            startDayLoop();
+          }
+        };
       }
       const speedBtn = rootEl.querySelector("#lq-speed");
       if (speedBtn) {
         speedBtn.onclick = () => {
           speed = speed <= 0.8 ? 1.0 : 0.75;
           speedBtn.textContent = speed <= 0.8 ? "0.75x" : "1x";
+          startDayLoop();
         };
       }
       const scriptBtn = rootEl.querySelector("#lq-script-btn");
@@ -354,7 +377,21 @@ window.DayRunner = (function () {
         scriptBtn.onclick = () => rootEl.querySelector("#lq-script-box")?.classList.toggle("hidden");
       }
 
+      // Tự động phát & lặp liên tục (trừ Bước 3 thi thật chỉ tự phát 1 lần)
+      if (audioText) {
+        setTimeout(() => {
+          if (isStep3) {
+            playCounts[q.id] = 1;
+            window.SpeechService.speak(audioText, 1.0);
+          } else {
+            startDayLoop();
+          }
+        }, 220);
+      }
+
       function handleAnswer(userVal) {
+        window.SpeechService.stopSpeech();
+        if (loopBtn) loopBtn.textContent = "▶ Nghe lại";
         const norm = s => String(s || "").trim().toLowerCase().replace(/\s+/g, "");
         const accepted = [q.answer, ...(q.altAnswers || [])].map(norm);
         const ok = accepted.includes(norm(userVal));

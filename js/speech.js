@@ -25,6 +25,8 @@ window.SpeechService = (function () {
   }
 
   let spellTimer = null;
+  let loopTimer = null;
+  let isLooping = false;
 
   /**
    * Lọc sạch chuỗi trước khi đọc giọng Anh-Anh (en-GB):
@@ -41,14 +43,20 @@ window.SpeechService = (function () {
     return s.replace(/\s+/g, " ").trim();
   }
 
+  function stopLoop() {
+    isLooping = false;
+    if (loopTimer) { clearTimeout(loopTimer); loopTimer = null; }
+  }
+
   function stopSpeech() {
+    stopLoop();
     if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
   }
 
-  function speak(text, rate = 1.0, onEnd = null) {
+  function speakOnce(text, rate = 1.0, onEnd = null) {
     if (!("speechSynthesis" in window)) {
       if (onEnd) onEnd();
       return;
@@ -58,7 +66,8 @@ window.SpeechService = (function () {
       if (onEnd) onEnd();
       return;
     }
-    stopSpeech();
+    if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
+    window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(clean);
     utter.lang = "en-GB";
     utter.rate = rate;
@@ -72,13 +81,19 @@ window.SpeechService = (function () {
     window.speechSynthesis.speak(utter);
   }
 
+  function speak(text, rate = 1.0, onEnd = null) {
+    stopLoop();
+    speakOnce(text, rate, onEnd);
+  }
+
   /**
    * Chỉ đọc phần đánh vần chậm rãi từng chữ cái (0.78x - 0.85x)
    */
   function spellLettersOnly(word, rate = 0.78, onEnd = null) {
     const letters = String(word || "").replace(/[^a-zA-Z]/g, "").toUpperCase().split("");
     if (!letters.length) { if (onEnd) onEnd(); return; }
-    stopSpeech();
+    if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     let i = 0;
     function nextLetter() {
       if (i >= letters.length) {
@@ -104,10 +119,11 @@ window.SpeechService = (function () {
    * Chuẩn thi Cambridge Starters cho nhóm Names:
    * Đọc cả tên -> nghỉ ~600ms -> đánh vần chậm rãi từng chữ cái (0.78x)
    */
-  function spellWord(word, rate = 0.8, onEnd = null) {
+  function spellWordOnce(word, rate = 0.8, onEnd = null) {
     const clean = cleanEnglishForTTS(word);
     if (!clean) { if (onEnd) onEnd(); return; }
-    stopSpeech();
+    if (spellTimer) { clearTimeout(spellTimer); spellTimer = null; }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(clean);
     u.lang = "en-GB";
     u.rate = Math.min(1.0, Math.max(0.75, rate));
@@ -120,6 +136,44 @@ window.SpeechService = (function () {
     };
     u.onerror = () => spellLettersOnly(clean, 0.78, onEnd);
     window.speechSynthesis.speak(u);
+  }
+
+  function spellWord(word, rate = 0.8, onEnd = null) {
+    stopLoop();
+    spellWordOnce(word, rate, onEnd);
+  }
+
+  /**
+   * Tự động phát & lặp liên tục (Autoplay + Auto-Repeat Loop) với khoảng nghỉ 2.5 giây:
+   * - Chỉ đọc tiếng Anh (audio_text_en)
+   * - Nếu mode === "spell" (Names): Đọc cả tên -> nghỉ 0.6s -> đánh vần chậm -> nghỉ 2.5s -> lặp lại
+   * - Nếu mode === "normal": Đọc tiếng Anh -> nghỉ 2.5s -> lặp lại
+   * Tự dừng khi học sinh chọn đáp án hoặc bấm [Tạm dừng lặp].
+   */
+  function startAutoLoop(text, opts = {}) {
+    stopSpeech();
+    const clean = cleanEnglishForTTS(text);
+    if (!clean) return;
+    const rate = opts.rate || 0.9;
+    const mode = opts.mode || "normal"; // "normal" | "spell"
+    const pauseMs = opts.pauseMs || 2500;
+    isLooping = true;
+
+    function cycle() {
+      if (!isLooping) return;
+      const afterSpeak = () => {
+        if (!isLooping) return;
+        loopTimer = setTimeout(cycle, pauseMs);
+      };
+      if (mode === "spell") spellWordOnce(clean, Math.min(0.85, rate), afterSpeak);
+      else speakOnce(clean, rate, afterSpeak);
+    }
+
+    cycle();
+  }
+
+  function getLoopState() {
+    return isLooping;
   }
 
   function stopAllAudio() {
@@ -338,6 +392,9 @@ window.SpeechService = (function () {
     speak,
     spellWord,
     spellLettersOnly,
+    startAutoLoop,
+    stopLoop,
+    getLoopState,
     stopSpeech,
     stopAllAudio,
     playQuestionClip,

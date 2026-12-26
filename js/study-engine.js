@@ -375,10 +375,11 @@ window.StudyEngine = (function () {
       if (q.kind === "quiz" || q.kind === "ear_phrase") {
         bodyHtml = `
           <div class="q-audio-bar">
-            <button type="button" class="btn btn-primary btn-sm" id="q-play">🔊 Nghe giọng Anh-Anh</button>
+            <button type="button" class="btn btn-primary btn-sm" id="q-play">🔊 Nghe lại (en-GB)</button>
             <button type="button" class="btn btn-outline btn-xs" id="q-speed">${speed === 1 ? "1x" : "0.75x"}</button>
+            <button type="button" class="btn btn-outline btn-xs" id="q-loop-toggle">⏸ Tạm dừng lặp</button>
           </div>
-          <div class="q-prompt">${q.prompt}</div>
+          <div class="q-prompt">${q.prompt_vi || q.prompt}</div>
           <div class="options-grid">
             ${q.options.map((opt, i) => `<button type="button" class="opt-btn" data-val="${escapeHtml(opt)}">${String.fromCharCode(65 + i)}. ${escapeHtml(opt)}</button>`).join("")}
           </div>
@@ -388,6 +389,7 @@ window.StudyEngine = (function () {
           <div class="q-audio-bar">
             <button type="button" class="btn btn-primary" id="q-play">🔊 Nghe ${q.kind === "ear_spell" ? "tên & đánh vần" : "số đếm"} (en-GB)</button>
             ${q.kind === "ear_spell" ? `<button type="button" class="btn btn-outline btn-sm" id="q-spell-only">🔤 Nghe lại phần đánh vần</button>` : `<button type="button" class="btn btn-outline btn-xs" id="q-speed">${speed === 1 ? "1x" : "0.75x"}</button>`}
+            <button type="button" class="btn btn-outline btn-xs" id="q-loop-toggle">⏸ Tạm dừng lặp</button>
           </div>
           <div class="q-prompt">${q.prompt_vi || q.prompt}</div>
           <div class="input-answer-row">
@@ -401,8 +403,9 @@ window.StudyEngine = (function () {
           <div class="q-audio-bar">
             <button type="button" class="btn btn-primary btn-sm" id="q-play">🔊 Nghe phát âm gợi ý</button>
             <button type="button" class="btn btn-outline btn-xs" id="q-speed">${speed === 1 ? "1x" : "0.75x"}</button>
+            <button type="button" class="btn btn-outline btn-xs" id="q-loop-toggle">⏸ Tạm dừng lặp</button>
           </div>
-          <div class="q-prompt">${q.prompt}</div>
+          <div class="q-prompt">${q.prompt_vi || q.prompt}</div>
           <div class="spelling-box">
             <div class="spelling-target" id="sp-target"><span class="muted">Bấm các chữ cái bên dưới...</span></div>
             <div class="spelling-tiles" id="sp-tiles">
@@ -432,31 +435,59 @@ window.StudyEngine = (function () {
         </div>
       `;
 
-      container.querySelector("#ex-quit").onclick = () => onComplete && onComplete(null);
+      container.querySelector("#ex-quit").onclick = () => {
+        window.SpeechService.stopAllAudio();
+        if (onComplete) onComplete(null);
+      };
 
       const playBtn = container.querySelector("#q-play");
       const speedBtn = container.querySelector("#q-speed");
       const spellOnlyBtn = container.querySelector("#q-spell-only");
+      const loopBtn = container.querySelector("#q-loop-toggle");
       const audioEn = q.audio_text_en || q.speechText || q.word || "";
-      const playAudio = () => {
-        if (q.kind === "ear_spell") window.SpeechService.spellWord(audioEn, 0.8);
-        else window.SpeechService.speak(audioEn, speed);
+      const loopMode = q.kind === "ear_spell" ? "spell" : "normal";
+
+      const startLoop = () => {
+        if (!audioEn) return;
+        window.SpeechService.startAutoLoop(audioEn, { mode: loopMode, rate: speed, pauseMs: 2500 });
+        if (loopBtn) loopBtn.textContent = "⏸ Tạm dừng lặp";
       };
-      if (playBtn) playBtn.onclick = playAudio;
-      if (spellOnlyBtn) spellOnlyBtn.onclick = () => window.SpeechService.spellLettersOnly(audioEn, 0.78);
+
+      if (playBtn) playBtn.onclick = startLoop;
+      if (spellOnlyBtn) {
+        spellOnlyBtn.onclick = () => {
+          window.SpeechService.stopLoop();
+          if (loopBtn) loopBtn.textContent = "▶ Bật lặp";
+          window.SpeechService.spellLettersOnly(audioEn, 0.78);
+        };
+      }
+      if (loopBtn) {
+        loopBtn.onclick = () => {
+          if (window.SpeechService.getLoopState()) {
+            window.SpeechService.stopSpeech();
+            loopBtn.textContent = "▶ Bật lặp";
+          } else {
+            startLoop();
+          }
+        };
+      }
       if (speedBtn) {
         speedBtn.onclick = () => {
           speed = speed === 1.0 ? 0.75 : 1.0;
           speedBtn.textContent = speed === 1 ? "1x" : "0.75x";
-          playAudio();
+          startLoop();
         };
       }
 
-      if (q.kind === "ear_phrase" || q.kind === "ear_spell" || q.kind === "ear_number") {
-        setTimeout(playAudio, 200);
+      // TỰ ĐỘNG PHÁT & LẶP LIÊN TỤC (Autoplay + Loop 2.5s) cho mọi câu có audio_text_en
+      if (audioEn) {
+        setTimeout(startLoop, 220);
       }
 
       function handleAnswer(userAns) {
+        // Dừng lặp ngay khi học sinh chọn đáp án xong
+        window.SpeechService.stopSpeech();
+        if (loopBtn) loopBtn.textContent = "▶ Nghe lại";
         const norm = s => String(s || "").trim().toLowerCase().replace(/\s+/g, "");
         const accepted = [q.answer, ...(q.altAnswers || [])].map(norm);
         const isCorrect = accepted.includes(norm(userAns));

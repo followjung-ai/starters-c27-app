@@ -653,9 +653,14 @@ window.MockExam = (function () {
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
 
       let totalPrompts = 0;
-      const partsHtml = test.speaking.parts.map(p => `
+      const partsHtml = test.speaking.parts.map(p => {
+        const spImg = (p.part === 1 || p.part === 2)
+          ? (test.id === "MOCK_01" ? "images/scenes/mock01_S_scene.png" : "images/scenes/park_S_scene.png")
+          : "";
+        return `
         <div class="card exam-part-card">
           <h3>🎤 ${escapeHtml(p.title)}</h3>
+          ${spImg && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(spImg, "") : ""}
           <div class="speaking-prompts">
             ${p.prompts.map(pr => {
               totalPrompts++;
@@ -683,7 +688,8 @@ window.MockExam = (function () {
             }).join("")}
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       renderShell(`
         <div class="card info-banner">
