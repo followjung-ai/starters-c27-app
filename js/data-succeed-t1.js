@@ -190,11 +190,71 @@ window.SUCCEED_TEST_1 = {
           }
         ],
         questions: [
-          { id: "ST1_L3_1", image: "images/scenes/succeed_t1_L_p3_q1.png", audioSegment: { start: 41.9, end: 60.0 }, prompt: "1. What can **Bill** see at the beach?", options: ["A", "B", "C"], answer: "C", script: "No, I can see a **shell**." },
-          { id: "ST1_L3_2", image: "images/scenes/succeed_t1_L_p3_q2.png", audioSegment: { start: 66.1, end: 79.0 }, prompt: "2. What is **May** doing?", options: ["A", "B", "C"], answer: "A", script: "She's in the **living room**. She's **singing**." },
-          { id: "ST1_L3_3", image: "images/scenes/succeed_t1_L_p3_q3.png", audioSegment: { start: 85.3, end: 104.0 }, prompt: "3. What is **Jill** playing with?", options: ["A", "B", "C"], answer: "C", script: "Oh, well, is it a **giraffe**? Yes, it is." },
-          { id: "ST1_L3_4", image: "images/scenes/succeed_t1_L_p3_q4.png", audioSegment: { start: 110.0, end: 129.0 }, prompt: "4. What is **Ben** having for breakfast?", options: ["A", "B", "C"], answer: "A", script: "A **mango**... Do you want some **milk**? OK." },
-          { id: "ST1_L3_5", image: "images/scenes/succeed_t1_L_p3_q5.png", audioSegment: { start: 134.5, end: 150.2 }, prompt: "5. What sport does **Pat** want to play?", options: ["A", "B", "C"], answer: "B", script: "No, let's play **basketball**." }
+          {
+            id: "ST1_L3_1",
+            audioSegment: { start: 41.9, end: 60.0 },
+            prompt: "1. What can **Bill** see at the beach?",
+            optionImages: [
+              { letter: "A", src: "images/scenes/succeed_t1_L_p3_q1_A.png" },
+              { letter: "B", src: "images/scenes/succeed_t1_L_p3_q1_B.png" },
+              { letter: "C", src: "images/scenes/succeed_t1_L_p3_q1_C.png" }
+            ],
+            options: ["A", "B", "C"],
+            answer: "C",
+            script: "No, I can see a **shell**."
+          },
+          {
+            id: "ST1_L3_2",
+            audioSegment: { start: 66.1, end: 79.0 },
+            prompt: "2. What is **May** doing?",
+            optionImages: [
+              { letter: "A", src: "images/scenes/succeed_t1_L_p3_q2_A.png" },
+              { letter: "B", src: "images/scenes/succeed_t1_L_p3_q2_B.png" },
+              { letter: "C", src: "images/scenes/succeed_t1_L_p3_q2_C.png" }
+            ],
+            options: ["A", "B", "C"],
+            answer: "A",
+            script: "She's in the **living room**. She's **singing**."
+          },
+          {
+            id: "ST1_L3_3",
+            audioSegment: { start: 85.3, end: 104.0 },
+            prompt: "3. What is **Jill** playing with?",
+            optionImages: [
+              { letter: "A", src: "images/scenes/succeed_t1_L_p3_q3_A.png" },
+              { letter: "B", src: "images/scenes/succeed_t1_L_p3_q3_B.png" },
+              { letter: "C", src: "images/scenes/succeed_t1_L_p3_q3_C.png" }
+            ],
+            options: ["A", "B", "C"],
+            answer: "C",
+            script: "Oh, well, is it a **giraffe**? Yes, it is."
+          },
+          {
+            id: "ST1_L3_4",
+            audioSegment: { start: 110.0, end: 129.0 },
+            prompt: "4. What is **Ben** having for breakfast?",
+            optionImages: [
+              { letter: "A", src: "images/scenes/succeed_t1_L_p3_q4_A.png" },
+              { letter: "B", src: "images/scenes/succeed_t1_L_p3_q4_B.png" },
+              { letter: "C", src: "images/scenes/succeed_t1_L_p3_q4_C.png" }
+            ],
+            options: ["A", "B", "C"],
+            answer: "A",
+            script: "A **mango**... Do you want some **milk**? OK."
+          },
+          {
+            id: "ST1_L3_5",
+            audioSegment: { start: 134.5, end: 150.2 },
+            prompt: "5. What sport does **Pat** want to play?",
+            optionImages: [
+              { letter: "A", src: "images/scenes/succeed_t1_L_p3_q5_A.png" },
+              { letter: "B", src: "images/scenes/succeed_t1_L_p3_q5_B.png" },
+              { letter: "C", src: "images/scenes/succeed_t1_L_p3_q5_C.png" }
+            ],
+            options: ["A", "B", "C"],
+            answer: "B",
+            script: "No, let's play **basketball**."
+          }
         ]
       },
 

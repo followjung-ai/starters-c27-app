@@ -1248,10 +1248,14 @@ window.MockExam = (function () {
           const qid = btn.dataset.qid;
           if (!qid || !qMap[qid]) return;
           answerMap[qid] = btn.dataset.val;
-          root.querySelectorAll(`.eq-choice-btn[data-qid="${qid}"]`).forEach(b => b.classList.remove("selected"));
-          btn.classList.add("selected");
           const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
           checkedMap[qid] = st;
+          root.querySelectorAll(`.eq-choice-btn[data-qid="${qid}"]`).forEach(b => {
+            b.classList.remove("selected", "opt-correct", "opt-wrong");
+          });
+          btn.classList.add("selected");
+          if (st === "correct") btn.classList.add("opt-correct");
+          else if (st === "wrong") btn.classList.add("opt-wrong");
           updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
           persistDraft();
         };
@@ -1368,12 +1372,34 @@ window.MockExam = (function () {
           <input type="text" class="text-input eq-input ${q.isWordBankInput ? "eq-wb-input" : ""}" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="${escapeAttr(q.placeholder || "Gõ đáp án...")}" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button type="button" class="btn btn-outline btn-xs q-check-btn" data-qid="${q.id}">✓ Kiểm tra</button>
         </div>`;
+    } else if (Array.isArray(q.optionImages) && q.optionImages.length > 0) {
+      inputHtml = `
+        <div class="p3-cards-grid">
+          ${q.optionImages.map(opt => {
+            const isSel = val === opt.letter;
+            let cls = isSel ? "selected" : "";
+            if (isSel && checkStatus === "correct") cls += " opt-correct";
+            else if (isSel && checkStatus === "wrong") cls += " opt-wrong";
+            return `
+              <button type="button" class="eq-choice-btn p3-img-card ${cls}" data-qid="${q.id}" data-val="${opt.letter}" aria-label="Chọn đáp án ${opt.letter}">
+                <span class="p3-letter-badge">${opt.letter}</span>
+                <div class="p3-card-img-wrap">
+                  <img src="${opt.src}" alt="Đáp án ${opt.letter}" class="p3-card-img" loading="lazy">
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>`;
     } else {
       inputHtml = `
         <div class="eq-options-col">
           ${(q.options || []).map((opt, idx) => {
             const letter = ["A", "B", "C", "D"][idx] || opt;
-            return `<button type="button" class="eq-choice-btn ${val === letter ? "selected" : ""}" data-qid="${q.id}" data-val="${letter}">${escapeHtml(opt)}</button>`;
+            const isSel = val === letter;
+            let cls = isSel ? "selected" : "";
+            if (isSel && checkStatus === "correct") cls += " opt-correct";
+            else if (isSel && checkStatus === "wrong") cls += " opt-wrong";
+            return `<button type="button" class="eq-choice-btn ${cls}" data-qid="${q.id}" data-val="${letter}">${escapeHtml(opt)}</button>`;
           }).join("")}
         </div>`;
     }
