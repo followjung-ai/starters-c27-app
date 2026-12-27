@@ -474,13 +474,16 @@ window.MockExam = (function () {
       const showClock = state.activeSkill === "L" ? state.listeningStep === 3 : (state.activeSkill === "RW" || state.activeSkill === "S");
       container.innerHTML = `
         <div class="exam-topbar">
-          <div>
-            <strong>${escapeHtml(test.name)}</strong>
-            <div class="muted">Hình minh họa SVG trực quan • Chấm đúng/sai ngay từng câu</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="exam-back-lobby">← Danh sách đề</button>
+            <div>
+              <strong>${escapeHtml(test.name)}</strong>
+              <div class="muted">Hình minh họa trực quan • Chấm đúng/sai ngay từng câu</div>
+            </div>
           </div>
           <div class="exam-topbar-right">
             ${showClock ? `<div class="clock-pill">⏱️ <span id="exam-clock">${formatClock(state.remainingSec)}</span></div>` : ""}
-            <button type="button" class="btn btn-outline btn-sm" id="exam-exit">Thoát đề</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exam-exit">Làm lại / Thoát</button>
           </div>
         </div>
 
@@ -494,8 +497,13 @@ window.MockExam = (function () {
         <div id="exam-body">${contentHtml}</div>
       `;
 
+      container.querySelector("#exam-back-lobby").onclick = () => {
+        persistDraft();
+        renderLobby(container);
+      };
+
       container.querySelector("#exam-exit").onclick = () => {
-        if (confirm("Con muốn thoát phòng thi? Kết quả chưa nộp sẽ không được lưu.")) {
+        if (confirm("Con muốn xóa bài làm dở và quay về danh sách đề?")) {
           try { localStorage.removeItem(draftKey); } catch {}
           renderLobby(container);
         }

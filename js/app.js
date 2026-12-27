@@ -35,7 +35,7 @@
     return { tab: "roadmap", testId: "", skill: "L" };
   }
 
-  function setNavState(next) {
+  function setNavState(next, opts = {}) {
     const validTabs = ["roadmap", "vocab", "mock", "leaderboard", "teacher"];
     const nextTab = (next && next.tab && validTabs.includes(next.tab)) ? next.tab : (currentTab || "roadmap");
     const merged = {
@@ -57,7 +57,12 @@
     const newHash = "#" + hp.toString();
     try {
       if (window.location.hash !== newHash) {
-        history.replaceState(null, "", window.location.pathname + window.location.search + newHash);
+        const nextUrl = window.location.pathname + window.location.search + newHash;
+        if (opts && opts.replace) {
+          history.replaceState(merged, "", nextUrl);
+        } else {
+          history.pushState(merged, "", nextUrl);
+        }
       }
     } catch {}
   }
@@ -86,29 +91,35 @@
       }
     }, true);
 
-    // Khóa chặt hashchange: KHÔNG bao giờ để hash rỗng làm văng về trang chủ
-    window.addEventListener("hashchange", () => {
+    // Đồng bộ nút Back / Forward của trình duyệt (popstate + hashchange)
+    function handleBrowserNav() {
       try {
         const raw = (window.location.hash || "").replace(/^#/, "");
         const hp = new URLSearchParams(raw);
         const tab = hp.get("tab");
         const validTabs = ["roadmap", "vocab", "mock", "leaderboard", "teacher"];
         if (!tab || !validTabs.includes(tab)) {
-          setNavState({ tab: currentTab || "roadmap" });
+          setNavState({ tab: currentTab || "roadmap" }, { replace: true });
           return;
         }
         const testId = hp.get("test") || "";
         const skill = hp.get("skill") || "L";
-        if (tab !== currentTab || (tab === "mock" && (testId !== activeMockTestId || skill !== activeMockSkill))) {
+        const changed = (tab !== currentTab) || (tab === "mock" && (testId !== activeMockTestId || skill !== activeMockSkill));
+        if (changed) {
+          if (window.MockExam) window.MockExam.clearTimer();
+          if (window.SpeechService) window.SpeechService.stopAllAudio();
           currentTab = tab;
           activeMockTestId = testId;
           activeMockSkill = skill;
+          try { localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify({ tab, testId, skill })); } catch {}
           if (window.StorageService.getUser()) renderAppShell();
         }
       } catch (err) {
-        console.warn("hashchange guard:", err);
+        console.warn("browser nav guard:", err);
       }
-    });
+    }
+    window.addEventListener("popstate", handleBrowserNav);
+    window.addEventListener("hashchange", handleBrowserNav);
 
     // Đóng modal zoom
     const zoomModal = $("#img-zoom-modal");
