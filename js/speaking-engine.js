@@ -29,6 +29,30 @@ window.SpeakingEngine = (function () {
       };
     }
 
+    if (step.evalType === "describe") {
+      const descKeywords = [
+        ...(Array.isArray(step.keywords) ? step.keywords : []),
+        "painting", "paint", "drawing", "draw", "sitting", "sit", "standing", "floor",
+        "wearing", "happy", "smiling", "smile", "boy", "girl", "he is", "he's", "she is", "she's"
+      ];
+      const hit = descKeywords.some(kw => {
+        const k = kw.toLowerCase();
+        return words.includes(k) || norm.includes(k);
+      });
+      if (hit) {
+        return {
+          transcript: clean,
+          status: "ok",
+          message: "✅ Giỏi lắm! Con miêu tả đúng về bạn ấy rồi!"
+        };
+      }
+      return {
+        transcript: clean,
+        status: "warn",
+        message: "💡 Con thử miêu tả thêm về hành động, quần áo hoặc màu sắc của bạn ấy nhé!"
+      };
+    }
+
     if (step.evalType === "fixed" && Array.isArray(step.keywords) && step.keywords.length) {
       const hit = step.keywords.some(kw => {
         const k = kw.toLowerCase();
@@ -299,7 +323,7 @@ window.SpeakingEngine = (function () {
             <div class="sp-grade-msg">${escapeHtml(gradedInfo.message)}</div>
             ${(!isExam && step.sampleAnswer) ? `
               <div class="sp-sample-reveal">
-                <div class="sp-sample-head">💡 <b>Gợi ý câu trả lời mẫu:</b> <i>“${escapeHtml(step.sampleAnswer)}”</i></div>
+                <div class="sp-sample-head">💡 <b>Gợi ý thêm câu trả lời mẫu:</b> <i>“${escapeHtml(step.sampleAnswer)}”</i></div>
                 <div class="btn-row" style="margin-top:6px;">
                   <button type="button" class="btn btn-primary btn-xs" id="sp-play-sample">▶ Nghe mẫu (en-GB)</button>
                   <button type="button" class="btn btn-outline btn-xs" id="sp-retry-rec">🔴 Thu âm lại</button>

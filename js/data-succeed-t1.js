@@ -597,9 +597,13 @@ window.SUCCEED_TEST_1 = {
           examinerEn: "Tell me about this boy.",
           questionVi: "Hãy kể cho cô nghe về bạn trai này (bạn đang làm gì / mặc gì?).",
           backupEn: "Where is he sitting? What colour are his shoes?",
-          evalType: "fixed",
-          keywords: ["floor", "sit", "sitting", "green", "shoe", "shoes", "draw", "drawing", "blue", "purple", "shirt"],
-          hintVi: "Nói 1–2 câu về cậu bé: đang ngồi trên sàn (sitting on the floor) và đi giày màu xanh lá (wearing green shoes).",
+          evalType: "describe",
+          keywords: [
+            "painting", "paint", "drawing", "draw", "sitting", "sit", "floor",
+            "green shoes", "shoes", "shoe", "green", "blue", "purple", "t-shirt", "tshirt", "shirt", "shorts", "brown hair", "hair",
+            "happy", "smiling", "smile", "boy", "he is", "he's", "hes", "wearing"
+          ],
+          hintVi: "Con có thể nói bất kỳ đặc điểm nào đúng trên tranh: đang vẽ/tô màu (painting/drawing), ngồi trên sàn (sitting on the floor), đi giày xanh lá (green shoes), mặc áo xanh/tím...",
           sampleAnswer: "He's sitting on the floor. He's wearing green shoes."
         },
         {
