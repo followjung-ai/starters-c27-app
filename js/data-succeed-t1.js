@@ -535,18 +535,38 @@ window.SUCCEED_TEST_1 = {
           placeHintVi: "Kéo thả thẻ quả bóng chày đặt ở giữa hai bạn nhỏ (between the two children)."
         },
         {
-          id: "SP_P2_MONKEYS",
-          partLabel: "Part 2: Chi tiết tranh (1/3 – Monkeys)",
+          id: "SP_P2_MONKEYS_1",
+          partLabel: "Part 2: Chi tiết tranh (Monkeys – Câu 1/3)",
           mode: "scene_speak",
           highlightKey: "monkeys",
-          examinerEn: "Now, look at these. What's this? What colour is it? How many monkeys are there?",
-          backupEn: "Is it a monkey? Is it brown? Are there two monkeys?",
-          hintVi: "Trả lời 3 ý: con khỉ (monkey), màu nâu (brown), có 2 con (two).",
-          sampleAnswer: "It's a monkey. It's brown. There are two monkeys."
+          examinerEn: "Now, what's this?",
+          backupEn: "Is it a monkey?",
+          hintVi: "Đây là con khỉ (monkey).",
+          sampleAnswer: "It's a monkey."
+        },
+        {
+          id: "SP_P2_MONKEYS_2",
+          partLabel: "Part 2: Chi tiết tranh (Monkeys – Câu 2/3)",
+          mode: "scene_speak",
+          highlightKey: "monkeys",
+          examinerEn: "What colour is it?",
+          backupEn: "Is it brown?",
+          hintVi: "Màu nâu (brown).",
+          sampleAnswer: "It's brown."
+        },
+        {
+          id: "SP_P2_MONKEYS_3",
+          partLabel: "Part 2: Chi tiết tranh (Monkeys – Câu 3/3)",
+          mode: "scene_speak",
+          highlightKey: "monkeys",
+          examinerEn: "How many monkeys are there?",
+          backupEn: "Are there two? Three?",
+          hintVi: "Đếm số con khỉ trong tranh: 2 con (two).",
+          sampleAnswer: "Two. / There are two monkeys."
         },
         {
           id: "SP_P2_GIRL",
-          partLabel: "Part 2: Chi tiết tranh (2/3 – Girl)",
+          partLabel: "Part 2: Chi tiết tranh (Girl)",
           mode: "scene_speak",
           highlightKey: "girl",
           examinerEn: "What's the girl doing?",
@@ -556,7 +576,7 @@ window.SUCCEED_TEST_1 = {
         },
         {
           id: "SP_P2_BOY",
-          partLabel: "Part 2: Chi tiết tranh (3/3 – Boy)",
+          partLabel: "Part 2: Chi tiết tranh (Boy)",
           mode: "scene_speak",
           highlightKey: "boy",
           examinerEn: "Tell me about this boy.",
@@ -565,53 +585,151 @@ window.SUCCEED_TEST_1 = {
           sampleAnswer: "He's sitting on the floor. He's wearing green shoes."
         },
         {
-          id: "SP_P3_APPLE",
-          partLabel: "Part 3.1: Object Card – Apple",
+          id: "SP_P3_APPLE_1",
+          partLabel: "Part 3.1: Object Card – Apple (Câu 1/3)",
           mode: "card_speak",
           cardImage: "images/scenes/obj_apple.png",
-          examinerEn: "What's this? Do you like eating apples? What's your favourite fruit?",
-          backupEn: "Is it an apple? Yes or no? Do you like bananas or mangoes?",
-          hintVi: "Quả táo (an apple). Trả lời thích/không thích và kể tên 1 loại quả con thích nhất.",
-          sampleAnswer: "It's an apple. Yes, I do. My favourite fruit is mango."
+          examinerEn: "What's this?",
+          backupEn: "Is it an apple?",
+          hintVi: "Đây là quả táo (an apple).",
+          sampleAnswer: "It's an apple."
         },
         {
-          id: "SP_P3_COW",
-          partLabel: "Part 3.2: Object Card – Cow",
+          id: "SP_P3_APPLE_2",
+          partLabel: "Part 3.1: Object Card – Apple (Câu 2/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_apple.png",
+          examinerEn: "Do you like eating apples?",
+          backupEn: "Yes or no?",
+          hintVi: "Con có thích ăn táo không? (Yes, I do. / No, I don't.)",
+          sampleAnswer: "Yes, I do."
+        },
+        {
+          id: "SP_P3_APPLE_3",
+          partLabel: "Part 3.1: Object Card – Apple (Câu 3/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_apple.png",
+          examinerEn: "What's your favourite fruit?",
+          backupEn: "Do you like bananas or mangoes?",
+          hintVi: "Kể tên 1 loại trái cây con thích nhất.",
+          sampleAnswer: "My favourite fruit is mango."
+        },
+        {
+          id: "SP_P3_COW_1",
+          partLabel: "Part 3.2: Object Card – Cow (Câu 1/3)",
           mode: "card_speak",
           cardImage: "images/scenes/obj_cow.png",
-          examinerEn: "What's this? Do you have a pet? Which animal do you want to have?",
-          backupEn: "Is it a cow? Have you got a dog or a cat?",
-          hintVi: "Con bò (a cow). Trả lời con có thú cưng không và muốn nuôi con vật nào.",
-          sampleAnswer: "It's a cow. No, I don't. I want to have a dog."
+          examinerEn: "What's this?",
+          backupEn: "Is it a cow?",
+          hintVi: "Đây là con bò (a cow).",
+          sampleAnswer: "It's a cow."
         },
         {
-          id: "SP_P3_EGG",
-          partLabel: "Part 3.3: Object Card – Egg",
+          id: "SP_P3_COW_2",
+          partLabel: "Part 3.2: Object Card – Cow (Câu 2/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_cow.png",
+          examinerEn: "Do you have a pet?",
+          backupEn: "Have you got a dog or a cat?",
+          hintVi: "Con có nuôi thú cưng không? (Yes, I do. / No, I don't.)",
+          sampleAnswer: "No, I don't."
+        },
+        {
+          id: "SP_P3_COW_3",
+          partLabel: "Part 3.2: Object Card – Cow (Câu 3/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_cow.png",
+          examinerEn: "Which animal do you want to have?",
+          backupEn: "Do you want a dog or a cat?",
+          hintVi: "Con muốn nuôi con vật nào?",
+          sampleAnswer: "I want to have a dog."
+        },
+        {
+          id: "SP_P3_EGG_1",
+          partLabel: "Part 3.3: Object Card – Egg (Câu 1/3)",
           mode: "card_speak",
           cardImage: "images/scenes/obj_egg.png",
-          examinerEn: "What's this? Do you like eating eggs? What do you eat for breakfast?",
-          backupEn: "Is it an egg? Do you eat bread or noodles for breakfast?",
-          hintVi: "Quả trứng (an egg). Trả lời có thích ăn trứng không và bữa sáng con hay ăn gì.",
-          sampleAnswer: "It's an egg. Yes, I do. I eat bread and eggs for breakfast."
+          examinerEn: "What's this?",
+          backupEn: "Is it an egg?",
+          hintVi: "Đây là quả trứng (an egg).",
+          sampleAnswer: "It's an egg."
         },
         {
-          id: "SP_P3_BASKETBALL",
-          partLabel: "Part 3.4: Object Card – Basketball",
+          id: "SP_P3_EGG_2",
+          partLabel: "Part 3.3: Object Card – Egg (Câu 2/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_egg.png",
+          examinerEn: "Do you like eating eggs?",
+          backupEn: "Yes or no?",
+          hintVi: "Con có thích ăn trứng không? (Yes, I do. / No, I don't.)",
+          sampleAnswer: "Yes, I do."
+        },
+        {
+          id: "SP_P3_EGG_3",
+          partLabel: "Part 3.3: Object Card – Egg (Câu 3/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_egg.png",
+          examinerEn: "What do you eat for breakfast?",
+          backupEn: "Do you eat bread or noodles for breakfast?",
+          hintVi: "Bữa sáng con hay ăn món gì?",
+          sampleAnswer: "I eat bread and eggs."
+        },
+        {
+          id: "SP_P3_BASKETBALL_1",
+          partLabel: "Part 3.4: Object Card – Basketball (Câu 1/3)",
           mode: "card_speak",
           cardImage: "images/scenes/obj_basketball.png",
-          examinerEn: "What's this? Do you play basketball? Which sport do you like playing?",
-          backupEn: "Is it a basketball? Do you like football or badminton?",
-          hintVi: "Quả bóng rổ (a basketball). Trả lời con có chơi bóng rổ không và môn thể thao con thích.",
-          sampleAnswer: "It's a basketball. No, I don't. I like playing football."
+          examinerEn: "What's this?",
+          backupEn: "Is it a basketball?",
+          hintVi: "Đây là quả bóng rổ (a basketball).",
+          sampleAnswer: "It's a basketball."
         },
         {
-          id: "SP_P4_PERSONAL",
-          partLabel: "Part 4: Câu hỏi cá nhân (Personal Questions)",
+          id: "SP_P3_BASKETBALL_2",
+          partLabel: "Part 3.4: Object Card – Basketball (Câu 2/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_basketball.png",
+          examinerEn: "Do you play basketball?",
+          backupEn: "Yes or no?",
+          hintVi: "Con có chơi bóng rổ không? (Yes, I do. / No, I don't.)",
+          sampleAnswer: "No, I don't."
+        },
+        {
+          id: "SP_P3_BASKETBALL_3",
+          partLabel: "Part 3.4: Object Card – Basketball (Câu 3/3)",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_basketball.png",
+          examinerEn: "Which sport do you like playing?",
+          backupEn: "Do you like football or badminton?",
+          hintVi: "Con thích chơi môn thể thao nào?",
+          sampleAnswer: "I like playing football."
+        },
+        {
+          id: "SP_P4_1",
+          partLabel: "Part 4: Câu hỏi cá nhân (Câu 1/3)",
           mode: "speak",
-          examinerEn: "Now, do you have a garden at your house? Where do you live? Who do you play with?",
-          backupEn: "Do you live in a house or a flat? Do you play with your friends?",
-          hintVi: "Nhà con có vườn không? Con sống ở đâu? Con hay chơi cùng ai (my friends / my brother / my sister)?",
-          sampleAnswer: "No, I don't. I live in a house. I play with my friends."
+          examinerEn: "Now, do you have a garden at your house?",
+          backupEn: "Is there a garden at your house?",
+          hintVi: "Nhà con có vườn không? (Yes, I do. / No, I don't.)",
+          sampleAnswer: "No, I don't."
+        },
+        {
+          id: "SP_P4_2",
+          partLabel: "Part 4: Câu hỏi cá nhân (Câu 2/3)",
+          mode: "speak",
+          examinerEn: "Where do you live?",
+          backupEn: "Do you live in a house or a flat?",
+          hintVi: "Con sống ở đâu? (I live in a house / flat in ...)",
+          sampleAnswer: "I live in a house."
+        },
+        {
+          id: "SP_P4_3",
+          partLabel: "Part 4: Câu hỏi cá nhân (Câu 3/3)",
+          mode: "speak",
+          examinerEn: "Who do you play with?",
+          backupEn: "Do you play with your friends or your brother?",
+          hintVi: "Con hay chơi cùng ai? (my friends / my brother / my sister)",
+          sampleAnswer: "I play with my friends."
         },
         {
           id: "SP_CLOSING",
