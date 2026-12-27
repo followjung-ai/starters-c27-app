@@ -36,10 +36,12 @@
   }
 
   function setNavState(next) {
+    const validTabs = ["roadmap", "vocab", "mock", "leaderboard", "teacher"];
+    const nextTab = (next && next.tab && validTabs.includes(next.tab)) ? next.tab : (currentTab || "roadmap");
     const merged = {
-      tab: next.tab || currentTab || "roadmap",
-      testId: next.testId !== undefined ? next.testId : activeMockTestId,
-      skill: next.skill !== undefined ? next.skill : activeMockSkill
+      tab: nextTab,
+      testId: next && next.testId !== undefined ? next.testId : activeMockTestId,
+      skill: next && next.skill !== undefined ? next.skill : activeMockSkill
     };
     currentTab = merged.tab;
     activeMockTestId = merged.testId;
@@ -53,9 +55,11 @@
       hp.set("skill", merged.skill || "L");
     }
     const newHash = "#" + hp.toString();
-    if (window.location.hash !== newHash) {
-      history.replaceState(null, "", window.location.pathname + window.location.search + newHash);
-    }
+    try {
+      if (window.location.hash !== newHash) {
+        history.replaceState(null, "", window.location.pathname + window.location.search + newHash);
+      }
+    } catch {}
   }
 
   window.AppNav = { setNavState, readSavedNavState };
@@ -72,17 +76,59 @@
   };
 
   async function init() {
+    // Chặn toàn bộ hành vi submit form hoặc click <a href="#"> gây reload trang mất trạng thái
+    document.addEventListener("submit", e => { e.preventDefault(); }, true);
+    document.addEventListener("click", e => {
+      const a = e.target && e.target.closest ? e.target.closest("a") : null;
+      if (a) {
+        const href = (a.getAttribute("href") || "").trim();
+        if (href === "#" || href === "") e.preventDefault();
+      }
+    }, true);
+
+    // Khóa chặt hashchange: KHÔNG bao giờ để hash rỗng làm văng về trang chủ
+    window.addEventListener("hashchange", () => {
+      try {
+        const raw = (window.location.hash || "").replace(/^#/, "");
+        const hp = new URLSearchParams(raw);
+        const tab = hp.get("tab");
+        const validTabs = ["roadmap", "vocab", "mock", "leaderboard", "teacher"];
+        if (!tab || !validTabs.includes(tab)) {
+          setNavState({ tab: currentTab || "roadmap" });
+          return;
+        }
+        const testId = hp.get("test") || "";
+        const skill = hp.get("skill") || "L";
+        if (tab !== currentTab || (tab === "mock" && (testId !== activeMockTestId || skill !== activeMockSkill))) {
+          currentTab = tab;
+          activeMockTestId = testId;
+          activeMockSkill = skill;
+          if (window.StorageService.getUser()) renderAppShell();
+        }
+      } catch (err) {
+        console.warn("hashchange guard:", err);
+      }
+    });
+
     // Đóng modal zoom
     const zoomModal = $("#img-zoom-modal");
     if (zoomModal) {
       zoomModal.onclick = () => zoomModal.classList.add("hidden");
     }
 
-    // Thử đồng bộ nền từ Google Sheets nếu đã cấu hình URL
+    // Thử đồng bộ nền từ Google Sheets (KHÔNG ghi đè màn hình nếu đang làm bài hoặc đang ở Chế độ Giáo viên!)
     if (window.StorageService.getGasUrl()) {
-      window.StorageService.syncFromGas().then(res => {
-        if (res.ok) refreshCurrentView();
-      });
+      window.StorageService.syncFromGas()
+        .then(res => {
+          if (!res || !res.ok) return;
+          const activeEl = document.activeElement;
+          const isTyping = activeEl && /^(INPUT|TEXTAREA|SELECT)$/i.test(activeEl.tagName);
+          const isBusyView = currentTab === "teacher" || currentTab === "mock" || currentTab === "vocab" || !!document.querySelector(".exam-topbar, .exercise-card, .flashcard-scene");
+          if (!isTyping && !isBusyView && window.StorageService.getUser()) {
+            refreshCurrentView();
+          }
+        })
+        .catch(err => console.warn("Background GAS sync skipped:", err));
     }
 
     // Nếu mở link ôn bù riêng (?review=1&hs=...) -> tự chọn đúng học sinh và vào thẳng 1 đường thẳng
@@ -242,17 +288,17 @@
           });
           return;
         }
-        currentTab = "roadmap";
+        setNavState({ tab: "roadmap", testId: "", skill: "L" });
         renderAppShell();
       };
 
       $("#btn-enter-app").onclick = enter;
       if ($("#login-pin")) {
-        $("#login-pin").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+        $("#login-pin").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); enter(); } });
       }
       $("#btn-teacher-direct").onclick = () => {
         window.StorageService.setUser({ Ma_Lop: classes[0]?.Ma_Lop || "C27", Ma_HS: "TEACHER", Ten_HS: "Giáo viên" });
-        currentTab = "teacher";
+        setNavState({ tab: "teacher", testId: "", skill: "L" });
         renderAppShell();
       };
     }
@@ -282,11 +328,11 @@
       </header>
 
       <nav class="app-nav">
-        <button class="nav-btn ${currentTab === "roadmap" ? "active" : ""}" data-tab="roadmap">🗺️ Lộ trình 36 buổi</button>
-        <button class="nav-btn ${currentTab === "vocab" ? "active" : ""}" data-tab="vocab">📚 Từ vựng & Ôn tập ${mistakeCount ? `<span class="nav-badge">${mistakeCount}</span>` : ""}</button>
-        <button class="nav-btn ${currentTab === "mock" ? "active" : ""}" data-tab="mock">🎯 Phòng thi ảo</button>
-        <button class="nav-btn ${currentTab === "leaderboard" ? "active" : ""}" data-tab="leaderboard">🏆 Thi đua tháng</button>
-        <button class="nav-btn ${currentTab === "teacher" ? "active" : ""}" data-tab="teacher">👩‍🏫 Giáo viên</button>
+        <button type="button" class="nav-btn ${currentTab === "roadmap" ? "active" : ""}" data-tab="roadmap">🗺️ Lộ trình 36 buổi</button>
+        <button type="button" class="nav-btn ${currentTab === "vocab" ? "active" : ""}" data-tab="vocab">📚 Từ vựng & Ôn tập ${mistakeCount ? `<span class="nav-badge">${mistakeCount}</span>` : ""}</button>
+        <button type="button" class="nav-btn ${currentTab === "mock" ? "active" : ""}" data-tab="mock">🎯 Phòng thi ảo</button>
+        <button type="button" class="nav-btn ${currentTab === "leaderboard" ? "active" : ""}" data-tab="leaderboard">🏆 Thi đua tháng</button>
+        <button type="button" class="nav-btn ${currentTab === "teacher" ? "active" : ""}" data-tab="teacher">👩‍🏫 Giáo viên</button>
       </nav>
 
       <main id="main-content" class="main-container"></main>
@@ -365,16 +411,16 @@
 
       <!-- 3 ƯU TIÊN TINH GỌN -->
       <div class="priority-bar">
-        <button class="prio-pill ${activePriorityFilter === "all" ? "active" : ""}" data-prio="all">🎯 Tất cả 3 Ưu tiên</button>
+        <button type="button" class="prio-pill ${activePriorityFilter === "all" ? "active" : ""}" data-prio="all">🎯 Tất cả 3 Ưu tiên</button>
         ${(window.ROADMAP_PRIORITIES || []).map(p => `
-          <button class="prio-pill ${activePriorityFilter === p.id ? "active" : ""}" data-prio="${p.id}">${p.icon} ${p.label}</button>
+          <button type="button" class="prio-pill ${activePriorityFilter === p.id ? "active" : ""}" data-prio="${p.id}">${p.icon} ${p.label}</button>
         `).join("")}
       </div>
 
       <div class="stage-tabs">
-        <button class="stage-tab ${activeStageFilter === 0 ? "active" : ""}" data-stage="0">Tất cả (36 buổi)</button>
+        <button type="button" class="stage-tab ${activeStageFilter === 0 ? "active" : ""}" data-stage="0">Tất cả (36 buổi)</button>
         ${window.ROADMAP_STAGES.map(st => `
-          <button class="stage-tab ${activeStageFilter === st.id ? "active" : ""}" data-stage="${st.id}">${st.name.split(":")[0]} (${st.range})</button>
+          <button type="button" class="stage-tab ${activeStageFilter === st.id ? "active" : ""}" data-stage="${st.id}">${st.name.split(":")[0]} (${st.range})</button>
         `).join("")}
       </div>
 

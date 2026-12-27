@@ -238,8 +238,8 @@ window.StudyEngine = (function () {
             <h3>Hoàn thành bộ Flashcard!</h3>
             <p>Con đã ôn <b>${words.length}</b> từ (Đã thuộc: <b>${knownCount}</b> từ).</p>
             <div class="btn-row">
-              <button class="btn btn-primary" id="fc-restart">🔄 Lật lại từ đầu</button>
-              <button class="btn btn-outline" id="fc-back">← Quay lại</button>
+              <button type="button" class="btn btn-primary" id="fc-restart">🔄 Lật lại từ đầu</button>
+              <button type="button" class="btn btn-outline" id="fc-back">← Quay lại</button>
             </div>
           </div>`;
         container.querySelector("#fc-restart").onclick = () => { idx = 0; knownCount = 0; flipped = false; draw(); };
@@ -255,8 +255,8 @@ window.StudyEngine = (function () {
             <span class="muted">Thẻ ${idx + 1} / ${words.length} • Chạm vào thẻ để lật xem nghĩa</span>
           </div>
           <div class="btn-row">
-            <button class="btn btn-outline btn-sm" id="fc-speed">Tốc độ: ${speed === 1 ? "1x" : "0.75x"}</button>
-            <button class="btn btn-outline btn-sm" id="fc-exit">Đóng</button>
+            <button type="button" class="btn btn-outline btn-sm" id="fc-speed">Tốc độ: ${speed === 1 ? "1x" : "0.75x"}</button>
+            <button type="button" class="btn btn-outline btn-sm" id="fc-exit">Đóng</button>
           </div>
         </div>
 
@@ -350,7 +350,7 @@ window.StudyEngine = (function () {
               ? `<p class="muted">Đã tự động lưu <b>${wrongList.length}</b> câu sai vào <b>Hộp từ hay quên</b> để bé ôn lại.</p>`
               : `<p class="success-text">Tuyệt vời! Bé không sai câu nào!</p>`}
             <div class="btn-row">
-              <button class="btn btn-primary" id="ex-finish-btn">Lưu điểm & Quay lại</button>
+              <button type="button" class="btn btn-primary" id="ex-finish-btn">Lưu điểm & Quay lại</button>
             </div>
           </div>`;
 

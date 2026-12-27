@@ -22,21 +22,29 @@ window.StorageService = (function () {
   }
 
   function getGasUrl() {
-    const saved = localStorage.getItem(K.GAS_URL);
-    return (saved !== null ? saved : window.APP_CONFIG.GAS_WEBAPP_URL || "").trim();
+    try {
+      const saved = localStorage.getItem(K.GAS_URL);
+      return (saved !== null ? saved : window.APP_CONFIG.GAS_WEBAPP_URL || "").trim();
+    } catch {
+      return (window.APP_CONFIG.GAS_WEBAPP_URL || "").trim();
+    }
   }
 
   function setGasUrl(url) {
-    localStorage.setItem(K.GAS_URL, (url || "").trim());
+    try { localStorage.setItem(K.GAS_URL, (url || "").trim()); } catch {}
   }
 
   function getTeacherPassword() {
-    return localStorage.getItem(K.TEACHER_PASS) || window.APP_CONFIG.DEFAULT_TEACHER_PASS;
+    try {
+      return localStorage.getItem(K.TEACHER_PASS) || window.APP_CONFIG.DEFAULT_TEACHER_PASS;
+    } catch {
+      return window.APP_CONFIG.DEFAULT_TEACHER_PASS;
+    }
   }
 
   function setTeacherPassword(newPass) {
     if (newPass && newPass.trim().length >= 4) {
-      localStorage.setItem(K.TEACHER_PASS, newPass.trim());
+      try { localStorage.setItem(K.TEACHER_PASS, newPass.trim()); } catch {}
       return true;
     }
     return false;
@@ -52,7 +60,7 @@ window.StorageService = (function () {
   }
 
   function clearUser() {
-    localStorage.removeItem(K.USER);
+    try { localStorage.removeItem(K.USER); } catch {}
   }
 
   // ---- Classes (LOP_HOC) ----

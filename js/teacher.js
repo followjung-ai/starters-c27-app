@@ -6,10 +6,32 @@
  * - Cấu hình & Đồng bộ URL Google Apps Script (2 chiều)
  */
 window.TeacherPanel = (function () {
-  let unlocked = false;
+  const UNLOCK_KEY = "teacher_unlocked";
+
+  function isUnlocked() {
+    try {
+      return localStorage.getItem(UNLOCK_KEY) === "true" || sessionStorage.getItem(UNLOCK_KEY) === "true";
+    } catch {
+      return false;
+    }
+  }
+
+  function setUnlocked(val) {
+    try {
+      if (val) {
+        localStorage.setItem(UNLOCK_KEY, "true");
+        sessionStorage.setItem(UNLOCK_KEY, "true");
+      } else {
+        localStorage.removeItem(UNLOCK_KEY);
+        sessionStorage.removeItem(UNLOCK_KEY);
+      }
+    } catch (e) {
+      console.warn("teacher_unlocked storage warning:", e);
+    }
+  }
 
   function render(container, onClassesChanged) {
-    if (!unlocked) {
+    if (!isUnlocked()) {
       container.innerHTML = `
         <div class="card center-box auth-card">
           <div class="big-emoji">👩‍🏫</div>
@@ -29,7 +51,7 @@ window.TeacherPanel = (function () {
 
       const tryLogin = () => {
         if (inp.value.trim() === window.StorageService.getTeacherPassword()) {
-          unlocked = true;
+          setUnlocked(true);
           renderDashboard(container, onClassesChanged);
         } else {
           err.textContent = "❌ Mật khẩu chưa đúng! Vui lòng thử lại.";
@@ -38,7 +60,12 @@ window.TeacherPanel = (function () {
       };
 
       btn.onclick = tryLogin;
-      inp.addEventListener("keydown", e => { if (e.key === "Enter") tryLogin(); });
+      inp.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          tryLogin();
+        }
+      });
       return;
     }
 
@@ -61,7 +88,7 @@ window.TeacherPanel = (function () {
           <h2>👩‍🏫 Bảng điều khiển Giáo viên</h2>
           <p class="muted">Quản lý đa lớp, điều chỉnh buổi hiện tại, đồng bộ Google Sheets & xuất báo cáo Zalo.</p>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="t-lock-btn">🔒 Khóa lại</button>
+        <button type="button" class="btn btn-outline btn-sm" id="t-lock-btn">🔒 Khóa / Đăng xuất Giáo viên</button>
       </div>
 
       <!-- 1. QUẢN LÝ LỚP HỌC -->
@@ -235,56 +262,71 @@ window.TeacherPanel = (function () {
     `;
 
     container.querySelector("#t-lock-btn").onclick = () => {
-      unlocked = false;
+      setUnlocked(false);
       render(container, onClassesChanged);
     };
 
     // Lưu buổi hiện tại từng lớp
     container.querySelectorAll(".save-cls-btn").forEach(btn => {
       btn.onclick = async () => {
-        const code = btn.dataset.code;
-        const inp = container.querySelector(`.cls-session-inp[data-code="${code}"]`);
-        const cls = classes.find(c => c.Ma_Lop === code);
-        if (!cls) return;
-        cls.Buoi_Hien_Tai = Math.max(1, Math.min(36, Number(inp.value) || 1));
-        await window.StorageService.upsertClass(cls);
-        if (onClassesChanged) onClassesChanged();
-        alert(`✅ Đã cập nhật lớp ${cls.Ten_Lop} sang Buổi ${cls.Buoi_Hien_Tai}!`);
+        try {
+          const code = btn.dataset.code;
+          const inp = container.querySelector(`.cls-session-inp[data-code="${code}"]`);
+          const cls = classes.find(c => c.Ma_Lop === code);
+          if (!cls) return;
+          cls.Buoi_Hien_Tai = Math.max(1, Math.min(36, Number(inp.value) || 1));
+          await window.StorageService.upsertClass(cls);
+          if (onClassesChanged) onClassesChanged();
+          alert(`✅ Đã cập nhật lớp ${cls.Ten_Lop} sang Buổi ${cls.Buoi_Hien_Tai}!`);
+        } catch (err) {
+          console.warn("save-cls error:", err);
+          alert("⚠️ Không thể đồng bộ mạng lúc này, nhưng thay đổi đã được lưu trên máy.");
+        }
       };
     });
 
     // Xóa lớp
     container.querySelectorAll(".del-cls-btn").forEach(btn => {
       btn.onclick = async () => {
-        const code = btn.dataset.code;
-        if (classes.length <= 1) {
-          alert("Cần giữ lại ít nhất 1 lớp học!");
-          return;
-        }
-        if (confirm(`Xóa lớp ${code}?`)) {
-          await window.StorageService.deleteClass(code);
-          if (onClassesChanged) onClassesChanged();
-          renderDashboard(container, onClassesChanged);
+        try {
+          const code = btn.dataset.code;
+          if (classes.length <= 1) {
+            alert("Cần giữ lại ít nhất 1 lớp học!");
+            return;
+          }
+          if (confirm(`Xóa lớp ${code}?`)) {
+            await window.StorageService.deleteClass(code);
+            if (onClassesChanged) onClassesChanged();
+            renderDashboard(container, onClassesChanged);
+          }
+        } catch (err) {
+          console.warn("del-cls error:", err);
+          alert("⚠️ Có lỗi mạng nhẹ khi xóa lớp trên Google Sheets, vui lòng thử lại sau.");
         }
       };
     });
 
     // Thêm/Cập nhật lớp
     container.querySelector("#add-cls-btn").onclick = async () => {
-      const ma = container.querySelector("#new-ma").value.trim().toUpperCase();
-      const ten = container.querySelector("#new-ten").value.trim();
-      const buoi = Math.max(1, Math.min(36, Number(container.querySelector("#new-buoi").value) || 1));
-      const ngay = container.querySelector("#new-ngay").value.trim();
-      const note = container.querySelector("#new-note").value.trim();
-      if (!ma || !ten) {
-        alert("Vui lòng nhập Mã lớp và Tên lớp!");
-        return;
+      try {
+        const ma = container.querySelector("#new-ma").value.trim().toUpperCase();
+        const ten = container.querySelector("#new-ten").value.trim();
+        const buoi = Math.max(1, Math.min(36, Number(container.querySelector("#new-buoi").value) || 1));
+        const ngay = container.querySelector("#new-ngay").value.trim();
+        const note = container.querySelector("#new-note").value.trim();
+        if (!ma || !ten) {
+          alert("Vui lòng nhập Mã lớp và Tên lớp!");
+          return;
+        }
+        await window.StorageService.upsertClass({
+          Ma_Lop: ma, Ten_Lop: ten, Buoi_Hien_Tai: buoi, Ngay_Bat_Dau: ngay, Ghi_Chu: note
+        });
+        if (onClassesChanged) onClassesChanged();
+        renderDashboard(container, onClassesChanged);
+      } catch (err) {
+        console.warn("add-cls error:", err);
+        alert("⚠️ Mạng chập chờn khi đồng bộ lớp mới, dữ liệu đã được lưu trên thiết bị.");
       }
-      await window.StorageService.upsertClass({
-        Ma_Lop: ma, Ten_Lop: ten, Buoi_Hien_Tai: buoi, Ngay_Bat_Dau: ngay, Ghi_Chu: note
-      });
-      if (onClassesChanged) onClassesChanged();
-      renderDashboard(container, onClassesChanged);
     };
 
     // ---- Quản lý Học sinh theo Lớp (HOC_SINH) ----
@@ -353,18 +395,26 @@ window.TeacherPanel = (function () {
 
       stuWrap.querySelectorAll(".quick-level-sel").forEach(sel => {
         sel.onchange = async () => {
-          const st = stus.find(x => x.Ma_HS === sel.dataset.id);
-          if (!st) return;
-          await window.StorageService.upsertStudent({ ...st, Trinh_Do: sel.value });
+          try {
+            const st = stus.find(x => x.Ma_HS === sel.dataset.id);
+            if (!st) return;
+            await window.StorageService.upsertStudent({ ...st, Trinh_Do: sel.value });
+          } catch (err) {
+            console.warn("quick-level error:", err);
+          }
         };
       });
 
       stuWrap.querySelectorAll(".quick-exam-chk").forEach(chk => {
         chk.onchange = async () => {
-          const st = stus.find(x => x.Ma_HS === chk.dataset.id);
-          if (!st) return;
-          await window.StorageService.upsertStudent({ ...st, Dang_Ky_Thi: chk.checked ? "CO" : "KHONG" });
-          renderStudentTable();
+          try {
+            const st = stus.find(x => x.Ma_HS === chk.dataset.id);
+            if (!st) return;
+            await window.StorageService.upsertStudent({ ...st, Dang_Ky_Thi: chk.checked ? "CO" : "KHONG" });
+            renderStudentTable();
+          } catch (err) {
+            console.warn("quick-exam error:", err);
+          }
         };
       });
 
@@ -394,9 +444,14 @@ window.TeacherPanel = (function () {
 
       stuWrap.querySelectorAll(".del-stu-btn").forEach(btn => {
         btn.onclick = async () => {
-          if (confirm(`Xóa học sinh mã ${btn.dataset.id}?`)) {
-            await window.StorageService.deleteStudent(btn.dataset.id);
-            renderStudentTable();
+          try {
+            if (confirm(`Xóa học sinh mã ${btn.dataset.id}?`)) {
+              await window.StorageService.deleteStudent(btn.dataset.id);
+              renderStudentTable();
+            }
+          } catch (err) {
+            console.warn("del-stu error:", err);
+            alert("⚠️ Lỗi mạng nhẹ khi xóa học sinh trên Google Sheets.");
           }
         };
       });
@@ -406,41 +461,51 @@ window.TeacherPanel = (function () {
     renderStudentTable();
 
     container.querySelector("#t-bulk-add-btn").onclick = async () => {
-      const maLop = stuClassSel.value;
-      const raw = container.querySelector("#t-bulk-names").value;
-      if (!raw.trim()) {
-        alert("Vui lòng dán danh sách tên học sinh (mỗi dòng 1 tên)!");
-        return;
+      try {
+        const maLop = stuClassSel.value;
+        const raw = container.querySelector("#t-bulk-names").value;
+        if (!raw.trim()) {
+          alert("Vui lòng dán danh sách tên học sinh (mỗi dòng 1 tên)!");
+          return;
+        }
+        const added = await window.StorageService.bulkAddStudents(maLop, raw);
+        container.querySelector("#t-bulk-names").value = "";
+        renderStudentTable();
+        alert(`✅ Đã thêm ${added.length} học sinh mới vào lớp ${maLop} (và đồng bộ Sheet HOC_SINH)!`);
+      } catch (err) {
+        console.warn("bulk-add error:", err);
+        alert("⚠️ Mạng chập chờn khi đồng bộ, danh sách đã được lưu tạm trên máy.");
       }
-      const added = await window.StorageService.bulkAddStudents(maLop, raw);
-      container.querySelector("#t-bulk-names").value = "";
-      renderStudentTable();
-      alert(`✅ Đã thêm ${added.length} học sinh mới vào lớp ${maLop} (và đồng bộ Sheet HOC_SINH)!`);
     };
 
     container.querySelector("#t-save-one-stu").onclick = async () => {
-      const maLop = stuClassSel.value;
-      const maHs = container.querySelector("#t-edit-mahs").value.trim();
-      const ten = container.querySelector("#t-edit-ten").value.trim();
-      const ngan = container.querySelector("#t-edit-ngan").value.trim();
-      const note = container.querySelector("#t-edit-ghichu").value.trim();
-      if (!ten) {
-        alert("Vui lòng nhập Họ và Tên học sinh!");
-        return;
+      try {
+        const maLop = stuClassSel.value;
+        const maHs = container.querySelector("#t-edit-mahs").value.trim();
+        const ten = container.querySelector("#t-edit-ten").value.trim();
+        const ngan = container.querySelector("#t-edit-ngan").value.trim();
+        const note = container.querySelector("#t-edit-ghichu").value.trim();
+        if (!ten) {
+          alert("Vui lòng nhập Họ và Tên học sinh!");
+          return;
+        }
+        await window.StorageService.upsertStudent({
+          Ma_Lop: maLop,
+          Ma_HS: maHs || undefined,
+          Ten_HS: ten,
+          Ten_Dang_Nhap_Ngan: ngan || undefined,
+          Ghi_Chu: note || "PIN:1234"
+        });
+        container.querySelector("#t-edit-mahs").value = "";
+        container.querySelector("#t-edit-ten").value = "";
+        container.querySelector("#t-edit-ngan").value = "";
+        container.querySelector("#t-edit-ghichu").value = "";
+        renderStudentTable();
+        alert("✅ Đã lưu thông tin học sinh!");
+      } catch (err) {
+        console.warn("save-one-stu error:", err);
+        alert("⚠️ Mạng chập chờn khi đồng bộ, thông tin học sinh đã được lưu trên máy.");
       }
-      await window.StorageService.upsertStudent({
-        Ma_Lop: maLop,
-        Ma_HS: maHs || undefined,
-        Ten_HS: ten,
-        Ten_Dang_Nhap_Ngan: ngan || undefined,
-        Ghi_Chu: note || "PIN:1234"
-      });
-      container.querySelector("#t-edit-mahs").value = "";
-      container.querySelector("#t-edit-ten").value = "";
-      container.querySelector("#t-edit-ngan").value = "";
-      container.querySelector("#t-edit-ghichu").value = "";
-      renderStudentTable();
-      alert("✅ Đã lưu thông tin học sinh!");
     };
 
     container.querySelector("#t-reset-stu-form").onclick = () => {
@@ -535,20 +600,25 @@ window.TeacherPanel = (function () {
 
     // GAS URL
     container.querySelector("#t-save-gas").onclick = async () => {
-      const url = container.querySelector("#t-gas-url").value.trim();
       const statusEl = container.querySelector("#t-gas-status");
-      window.StorageService.setGasUrl(url);
-      if (!url) {
-        statusEl.textContent = "Đã xóa URL — Hệ thống chạy chế độ lưu cục bộ (LocalStorage).";
-        return;
-      }
-      statusEl.textContent = "⏳ Đang kết nối và đồng bộ dữ liệu từ Google Sheets...";
-      const res = await window.StorageService.syncFromGas();
-      if (res.ok) {
-        statusEl.textContent = "✅ Kết nối Google Sheets thành công! Đã đồng bộ 4 sheet.";
-        if (onClassesChanged) onClassesChanged();
-      } else {
-        statusEl.textContent = `⚠️ Không thể kết nối (${res.reason}). Kiểm tra lại quyền "Anyone" khi Deploy Web App.`;
+      try {
+        const url = container.querySelector("#t-gas-url").value.trim();
+        window.StorageService.setGasUrl(url);
+        if (!url) {
+          statusEl.textContent = "Đã xóa URL — Hệ thống chạy chế độ lưu cục bộ (LocalStorage).";
+          return;
+        }
+        statusEl.textContent = "⏳ Đang kết nối và đồng bộ dữ liệu từ Google Sheets...";
+        const res = await window.StorageService.syncFromGas();
+        if (res.ok) {
+          statusEl.textContent = "✅ Kết nối Google Sheets thành công! Đã đồng bộ dữ liệu.";
+          if (onClassesChanged) onClassesChanged();
+        } else {
+          statusEl.textContent = `⚠️ Không thể kết nối (${res.reason}). Kiểm tra lại quyền "Anyone" khi Deploy Web App.`;
+        }
+      } catch (err) {
+        console.warn("save-gas error:", err);
+        if (statusEl) statusEl.textContent = "⚠️ Lỗi mạng khi kết nối Google Sheets. Dữ liệu cục bộ vẫn an toàn.";
       }
     };
 

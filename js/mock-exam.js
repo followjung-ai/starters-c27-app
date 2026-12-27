@@ -332,7 +332,7 @@ window.MockExam = (function () {
       </div>
 
       <div class="stage-tabs">
-        ${filterBtns.map(f => `<button class="stage-tab ${activeSeriesFilter === f.key ? "active" : ""}" data-skey="${f.key}">${f.label}</button>`).join("")}
+        ${filterBtns.map(f => `<button type="button" class="stage-tab ${activeSeriesFilter === f.key ? "active" : ""}" data-skey="${f.key}">${f.label}</button>`).join("")}
       </div>
 
       ${Object.entries(groups).map(([seriesName, list]) => `
