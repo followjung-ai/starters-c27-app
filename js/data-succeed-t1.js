@@ -453,9 +453,14 @@ window.SUCCEED_TEST_1 = {
         between_children:  { x: 15, y: 74 }
       },
       part1Cards: [
-        { id: "horse",    label: "horse",    image: "images/scenes/obj_horse.png" },
-        { id: "coconut",  label: "coconut",  image: "images/scenes/obj_coconut.png" },
-        { id: "baseball", label: "baseball", image: "images/scenes/obj_baseball.png" }
+        { id: "horse",      label: "horse",      image: "images/scenes/obj_horse.png" },
+        { id: "coconut",    label: "coconut",    image: "images/scenes/obj_coconut.png" },
+        { id: "baseball",   label: "baseball",   image: "images/scenes/obj_baseball.png" },
+        { id: "apple",      label: "apple",      image: "images/scenes/obj_apple.png" },
+        { id: "cow",        label: "cow",        image: "images/scenes/obj_cow.png" },
+        { id: "egg",        label: "egg",        image: "images/scenes/obj_egg.png" },
+        { id: "basketball", label: "basketball", image: "images/scenes/obj_basketball.png" },
+        { id: "burger",     label: "burger",     image: "images/scenes/obj_burger.png" }
       ],
       steps: [
         {

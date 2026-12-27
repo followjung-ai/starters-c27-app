@@ -1597,10 +1597,19 @@ body {
 }
 .sp-tray-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 440px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 560px;
   margin: 0 auto;
+}
+@media (max-width: 520px) {
+  .sp-tray-grid {
+    gap: 6px;
+  }
+  .sp-obj-card {
+    padding: 4px;
+    border-radius: 10px;
+  }
 }
 .sp-obj-card {
   position: relative;

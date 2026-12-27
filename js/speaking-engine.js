@@ -50,11 +50,23 @@ window.SpeakingEngine = (function () {
         stepIdx: 0,
         doneMap: {},      // stepId -> true
         subPhase: {},     // for pick_and_place: stepId -> "pick" | "place" | "done"
-        placedCards: {}   // dropZoneKey -> cardId
+        placedCards: {},  // dropZoneKey -> cardId
+        cardOrder: null   // shuffled card IDs for this session
       };
     }
     const sp = state.spInteractive;
     if (sp.stepIdx < 0 || sp.stepIdx >= steps.length) sp.stepIdx = 0;
+
+    // Xáo trộn thứ tự 8 thẻ Object Cards mỗi phiên làm bài mới (Fisher-Yates)
+    const allP1Cards = config.part1Cards || [];
+    if (!Array.isArray(sp.cardOrder) || sp.cardOrder.length !== allP1Cards.length) {
+      const ids = allP1Cards.map(c => c.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      sp.cardOrder = ids;
+    }
 
     let activeRecordingId = null;
     let selectedCardId = null;
@@ -146,16 +158,18 @@ window.SpeakingEngine = (function () {
         }
       }
 
-      // Build Part 1 Object Cards Tray
+      // Build Part 1 Object Cards Tray (8 cards in shuffled order, 2 rows x 4 cols)
       let trayHtml = "";
       if (showCardTray) {
-        const cards = config.part1Cards || [];
+        const cardById = {};
+        (config.part1Cards || []).forEach(c => { cardById[c.id] = c; });
+        const cards = (sp.cardOrder || []).map(id => cardById[id]).filter(Boolean);
         const placedIds = new Set(Object.values(sp.placedCards || {}));
         trayHtml = `
           <div class="sp-tray-wrap">
             <div class="sp-tray-title">
               ${curPhase === "pick"
-                ? "👇 Bước 1: Chạm chọn đúng thẻ đồ vật giám khảo vừa hỏi:"
+                ? `👇 Bước 1: Tìm và chạm đúng thẻ đồ vật giám khảo vừa hỏi (trong ${cards.length} thẻ):`
                 : curPhase === "place"
                   ? "✋ Bước 2: Kéo thả thẻ đang sáng vào ĐÚNG VỊ TRÍ trên tranh (hoặc chạm thẻ rồi chạm thẳng lên tranh):"
                   : "✅ Con đã đặt thẻ chính xác rồi!"}
@@ -395,7 +409,7 @@ window.SpeakingEngine = (function () {
                 playChime(false);
                 cardEl.classList.add("sp-wrong-flash");
                 setTimeout(() => cardEl.classList.remove("sp-wrong-flash"), 450);
-                showFb(false, "❌ Chưa phải thẻ đó rồi! Con nghe lại tên đồ vật rồi chọn lại nhé.");
+                showFb(false, "❌ Chưa đúng, con tìm lại nhé!");
               }
             };
           } else if (curPhase === "place" && cid === step.cardId) {
