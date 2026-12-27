@@ -913,8 +913,10 @@ window.MockExam = (function () {
           ? `<div class="story-3grid">${p.storyImages.map(si => `<div class="story-card"><div class="story-lbl">${escapeHtml(si.label)}</div><img src="${si.src}" alt="${escapeAttr(si.label)}" class="story-img" onclick="window.openImageZoom('${si.src}')"></div>`).join("")}</div>`
           : "";
 
+        const wordBankHtml = renderWordBank(p.wordBank, p.questions, state.answersRW);
+
         return `
-        <div class="card exam-part-card">
+        <div class="card exam-part-card" data-rw-part="${p.part}">
           <div class="gated-head">
             <div>
               <h3>📖 ${escapeHtml(p.title)}</h3>
@@ -925,7 +927,7 @@ window.MockExam = (function () {
           <p class="muted">${escapeHtml(p.instruction || "")}</p>
           ${sceneImg && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(sceneImg, "") : ""}
           ${storyHtml}
-          ${p.wordBank ? `<div class="word-bank"><b>Kho từ:</b> ${p.wordBank.map(w => `<span class="wb-chip">${w}</span>`).join("")}</div>` : ""}
+          ${wordBankHtml}
           ${p.passage ? `<div class="passage-box">${state.rwLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>` : ""}
           <div class="exam-questions">
             ${p.questions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], state.checkedRW[q.id], { lightHints: state.rwLightHints })).join("")}
@@ -1207,13 +1209,34 @@ window.MockExam = (function () {
 
       if (status === "correct") {
         box.classList.add("eq-correct");
-        if (fb) fb.innerHTML = `<span class="inst-ok">✅ Đúng rồi!</span>`;
+        if (fb) fb.innerHTML = `<span class="inst-ok">${q.isWordBankInput ? "✅ Đúng chính tả rồi!" : "✅ Đúng rồi!"}</span>`;
       } else if (status === "wrong") {
         box.classList.add("eq-wrong");
-        if (fb) fb.innerHTML = `<span class="inst-err">❌ ${skill === "L" ? "Nghe lại nhé!" : "Xem lại nhé!"}</span>`;
+        const errMsg = skill === "L"
+          ? "Nghe lại nhé!"
+          : (q.isWordBankInput ? "Chưa đúng, con kiểm tra lại chính tả từng chữ cái trong Kho từ nhé!" : "Xem lại nhé!");
+        if (fb) fb.innerHTML = `<span class="inst-err">❌ ${errMsg}</span>`;
       } else {
         if (fb) fb.innerHTML = "";
       }
+    }
+
+    function syncWordBankUsed(root) {
+      root.querySelectorAll(".exam-part-card").forEach(card => {
+        const wbCards = card.querySelectorAll(".wb-card[data-word]");
+        if (!wbCards.length) return;
+        const typedWords = new Set();
+        card.querySelectorAll(".eq-input").forEach(inp => {
+          const w = String(inp.value || "").trim().toLowerCase();
+          if (w) typedWords.add(w);
+        });
+        wbCards.forEach(c => {
+          const isEx = c.classList.contains("wb-example");
+          const w = c.dataset.word;
+          const used = isEx || typedWords.has(w);
+          c.classList.toggle("wb-used", used);
+        });
+      });
     }
 
     function bindQuestionInputs(root, answerMap, checkedMap, parts, skill) {
@@ -1235,7 +1258,25 @@ window.MockExam = (function () {
       });
 
       root.querySelectorAll(".eq-input").forEach(inp => {
-        inp.oninput = () => { answerMap[inp.dataset.qid] = inp.value; persistDraft(); };
+        inp.oninput = () => {
+          const qid = inp.dataset.qid;
+          answerMap[qid] = inp.value;
+          delete checkedMap[qid];
+          updateInstantQuestionBadge(root, qMap[qid], inp.value, null, skill);
+          syncWordBankUsed(root);
+          persistDraft();
+        };
+        inp.onkeydown = e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const qid = inp.dataset.qid;
+            const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
+            checkedMap[qid] = st;
+            updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+            syncWordBankUsed(root);
+            persistDraft();
+          }
+        };
       });
 
       root.querySelectorAll(".eq-select").forEach(sel => {
@@ -1255,9 +1296,12 @@ window.MockExam = (function () {
           const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
           checkedMap[qid] = st;
           updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+          syncWordBankUsed(root);
           persistDraft();
         };
       });
+
+      syncWordBankUsed(root);
     }
 
     if (state.activeSkill === "RW") renderRW();
@@ -1287,7 +1331,7 @@ window.MockExam = (function () {
     ` : `
       <div class="q-clip-bar">
         <span class="eq-instant-fb">
-          ${checkStatus === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : checkStatus === "wrong" ? `<span class="inst-err">❌ Xem lại nhé!</span>` : ""}
+          ${checkStatus === "correct" ? `<span class="inst-ok">${q.isWordBankInput ? "✅ Đúng chính tả rồi!" : "✅ Đúng rồi!"}</span>` : checkStatus === "wrong" ? `<span class="inst-err">❌ ${q.isWordBankInput ? "Chưa đúng, con kiểm tra lại chính tả từng chữ cái trong Kho từ nhé!" : "Xem lại nhé!"}</span>` : ""}
         </span>
       </div>
     `;
@@ -1321,7 +1365,7 @@ window.MockExam = (function () {
     } else if (q.type === "input") {
       inputHtml = `
         <div class="input-answer-row">
-          <input type="text" class="text-input eq-input" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="Gõ đáp án..." autocomplete="off">
+          <input type="text" class="text-input eq-input ${q.isWordBankInput ? "eq-wb-input" : ""}" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="${escapeAttr(q.placeholder || "Gõ đáp án...")}" autocomplete="off" autocapitalize="off" spellcheck="false">
           <button type="button" class="btn btn-outline btn-xs q-check-btn" data-qid="${q.id}">✓ Kiểm tra</button>
         </div>`;
     } else {
@@ -1461,6 +1505,40 @@ window.MockExam = (function () {
     ctx.arcTo(x, y + h, x, y, r);
     ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
+  }
+
+  function renderWordBank(wordBank, questions, answersMap) {
+    if (!Array.isArray(wordBank) || !wordBank.length) return "";
+    const isRichGrid = typeof wordBank[0] === "object" && wordBank[0] !== null;
+    if (!isRichGrid) {
+      return `<div class="word-bank"><b>Kho từ:</b> ${wordBank.map(w => `<span class="wb-chip">${escapeHtml(w)}</span>`).join("")}</div>`;
+    }
+    const typedWords = new Set();
+    (questions || []).forEach(q => {
+      const v = String((answersMap || {})[q.id] || "").trim().toLowerCase();
+      if (v) typedWords.add(v);
+    });
+    return `
+      <div class="wb-grid-wrap">
+        <div class="wb-grid-title">📦 Kho từ minh họa (Con nhìn tranh & từ mẫu rồi tự gõ đúng chính tả vào ô bên dưới):</div>
+        <div class="wb-grid">
+          ${wordBank.map(item => {
+            const wLower = String(item.word || "").trim().toLowerCase();
+            const isEx = !!item.isExample;
+            const isUsed = isEx || typedWords.has(wLower);
+            return `
+              <div class="wb-card ${isEx ? "wb-example" : ""} ${isUsed ? "wb-used" : ""}" data-word="${escapeAttr(wLower)}">
+                ${isEx ? `<span class="wb-example-badge">(ví dụ)</span>` : `<span class="wb-used-tick">✓</span>`}
+                <div class="wb-card-img-wrap">
+                  <img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.word)}" class="wb-card-img" loading="lazy">
+                </div>
+                <div class="wb-card-word">${escapeHtml(item.word)}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
   }
 
   function escapeHtml(s) {

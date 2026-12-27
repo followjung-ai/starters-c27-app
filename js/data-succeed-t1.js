@@ -307,10 +307,10 @@ window.SUCCEED_TEST_1 = {
       {
         part: 4,
         title: "Part 4: Read this. Choose a word from the box (Parks)",
-        instruction: "Bước 1: Hoàn thành Phần 1A (từ vựng kho từ) + Phần 1B (hiểu cụm từ & câu ngữ cảnh). Đạt ≥80% sẽ mở khóa Bước 2 điền từ!",
+        instruction: "Bước 1: Hoàn thành Phần 1A (nghĩa từ trong kho) + Phần 1B (nghĩa từng câu đầy đủ). Đạt ≥80% sẽ mở khóa Bước 2 để nhìn Kho từ minh họa và tự gõ đúng chính tả từng từ!",
         sceneImage: "images/scenes/succeed_t1_RW_p4.png",
-        step1Title: "🔒 Bước 1 / 2: Phần 1A (Kho từ) + Phần 1B (Hiểu cụm từ & câu ngữ cảnh) — Đạt ≥80% để mở khóa Bước 2",
-        step2ButtonText: "🔓 Tiếp tục → Mở khóa Bước 2: Đọc đoạn văn & điền từ",
+        step1Title: "🔒 Bước 1 / 2: Phần 1A (Kho từ) + Phần 1B (Hiểu nghĩa từng câu đầy đủ) — Đạt ≥80% để mở khóa Bước 2",
+        step2ButtonText: "🔓 Tiếp tục → Mở khóa Bước 2: Nhìn Kho từ & Gõ từ điền chỗ trống",
         step1Prep: [
           // Phần 1A: Hiểu nhanh từ khó/mới trong kho từ
           { id: "RW4_A1", section: "1A", sectionTitle: "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ", promptEn: "trees", audioEn: "trees", optionsVi: ["những cái cây", "những ngôi nhà", "những đôi giày"], answerVi: "những cái cây" },
@@ -318,21 +318,30 @@ window.SUCCEED_TEST_1 = {
           { id: "RW4_A3", section: "1A", promptEn: "frogs", audioEn: "frogs", optionsVi: ["những con mèo", "những con vịt", "những con ếch"], answerVi: "những con ếch" },
           { id: "RW4_A4", section: "1A", promptEn: "kites", audioEn: "kites", optionsVi: ["những con diều", "những quả bóng", "những chiếc xe đạp"], answerVi: "những con diều" },
           { id: "RW4_A5", section: "1A", promptEn: "tennis", audioEn: "tennis", optionsVi: ["bóng đá", "quần vợt (tennis)", "bơi lội"], answerVi: "quần vợt (tennis)" },
-          // Phần 1B: Hiểu cụm từ & nghĩa câu chứa chỗ trống (KHÔNG lộ đáp án tiếng Anh!)
-          { id: "RW4_B1", section: "1B", sectionTitle: "Phần 1B – Hiểu cụm từ & nghĩa câu chứa chỗ trống (tuyệt đối không lộ đáp án)", promptEn: "Parks are **nice places for children to play**.", audioEn: "Parks are nice places for children to play.", optionsVi: ["Công viên là những nơi tuyệt vời cho trẻ em vui chơi.", "Công viên chỉ dành cho người lớn đi bộ.", "Trường học là nơi có rất nhiều bàn ghế."], answerVi: "Công viên là những nơi tuyệt vời cho trẻ em vui chơi." },
+          // Phần 1B: Hiểu nghĩa từng câu đầy đủ chứa chỗ trống (KHÔNG lộ đáp án tiếng Anh!)
+          { id: "RW4_B1", section: "1B", sectionTitle: "Phần 1B – Hiểu nghĩa từng câu đầy đủ (vẫn để trống phần cần điền)", promptEn: "Parks are **nice places for children to play**.", audioEn: "Parks are nice places for children to play.", optionsVi: ["Công viên là những nơi tuyệt vời cho trẻ em vui chơi.", "Công viên chỉ dành cho người lớn đi bộ.", "Trường học là nơi có rất nhiều bàn ghế."], answerVi: "Công viên là những nơi tuyệt vời cho trẻ em vui chơi." },
           { id: "RW4_B2", section: "1B", promptEn: "In a park, there are **big green ___** and **pretty ___**.", audioEn: "In a park, there are big green and pretty things.", optionsVi: ["Trong nhà có một cái bàn nhỏ và hai cái ghế.", "Trong công viên có những ... lớn màu xanh lá và những ... xinh đẹp.", "Trên bầu trời có rất nhiều đám mây trắng."], answerVi: "Trong công viên có những ... lớn màu xanh lá và những ... xinh đẹp." },
           { id: "RW4_B3", section: "1B", promptEn: "Sometimes there is **water with green ___ in it**.", audioEn: "Sometimes there is water with green animals in it.", optionsVi: ["Đôi khi có mặt nước với những ... màu xanh lá ở trong đó.", "Đôi khi trời mưa to nên không ai đi chơi.", "Trong công viên có một hồ bơi màu đỏ."], answerVi: "Đôi khi có mặt nước với những ... màu xanh lá ở trong đó." },
-          { id: "RW4_B4", section: "1B", promptEn: "**On windy days**, kids **fly ___**.", audioEn: "On windy days, kids fly them in the sky.", optionsVi: ["Vào những ngày nắng nóng, các bạn nhỏ đi bơi.", "Vào những ngày có gió, các bạn nhỏ thả ...", "Vào buổi tối, các bạn nhỏ đi ngủ sớm."], answerVi: "Vào những ngày có gió, các bạn nhỏ thả ..." },
-          { id: "RW4_B5", section: "1B", promptEn: "Kids **play sports like ___**.", audioEn: "Kids play sports.", optionsVi: ["Các bạn nhỏ ăn sáng trước khi đi học.", "Các bạn nhỏ vẽ tranh trong phòng khách.", "Các bạn nhỏ chơi các môn thể thao như ..."], answerVi: "Các bạn nhỏ chơi các môn thể thao như ..." }
+          { id: "RW4_B4", section: "1B", promptEn: "**On windy days**, kids **fly ___** and play sports like ___.", audioEn: "On windy days, kids fly them and play sports.", optionsVi: ["Vào những ngày nắng nóng, các bạn nhỏ đi bơi ở biển.", "Vào những ngày có gió, các bạn nhỏ thả ... và chơi các môn thể thao như ...", "Vào buổi tối, các bạn nhỏ đi ngủ sớm."], answerVi: "Vào những ngày có gió, các bạn nhỏ thả ... và chơi các môn thể thao như ..." },
+          { id: "RW4_B5", section: "1B", promptEn: "In the park, kids **play sports like ___**.", audioEn: "In the park, kids play sports.", optionsVi: ["Ở công viên, các bạn nhỏ ăn sáng trước khi đi học.", "Ở công viên, các bạn nhỏ vẽ tranh trong phòng khách.", "Ở công viên, các bạn nhỏ chơi các môn thể thao như ..."], answerVi: "Ở công viên, các bạn nhỏ chơi các môn thể thao như ..." }
         ],
-        wordBank: ["children (ví dụ)", "trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"],
+        wordBank: [
+          { word: "children", image: "images/vocab/wb_children.png", isExample: true },
+          { word: "trees", image: "images/vocab/wb_trees.png" },
+          { word: "flowers", image: "images/vocab/wb_flowers.png" },
+          { word: "frogs", image: "images/vocab/wb_frogs.png" },
+          { word: "kites", image: "images/vocab/wb_kites.png" },
+          { word: "tennis", image: "images/vocab/wb_tennis.png" },
+          { word: "dogs", image: "images/vocab/wb_dogs.png" },
+          { word: "shoes", image: "images/vocab/wb_shoes.png" }
+        ],
         passage: "Parks are nice places for <b>children</b> to play. In a park, there are big green <b>(1) _____</b> and pretty <b>(2) _____</b>. Sometimes there is water with green <b>(3) _____</b> in it. On windy days, kids fly <b>(4) _____</b> and play sports like <b>(5) _____</b>.",
         questions: [
-          { id: "ST1_RW4_1", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (1): big green _____", answer: "trees" },
-          { id: "ST1_RW4_2", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (2): and pretty _____", answer: "flowers" },
-          { id: "ST1_RW4_3", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (3): water with green _____", answer: "frogs" },
-          { id: "ST1_RW4_4", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (4): kids fly _____", answer: "kites" },
-          { id: "ST1_RW4_5", type: "select", options: ["trees", "flowers", "frogs", "kites", "tennis", "dogs", "shoes"], prompt: "Chỗ trống (5): play sports like _____", answer: "tennis" }
+          { id: "ST1_RW4_1", type: "input", isWordBankInput: true, prompt: "In a park, there are big green **(1) _____** and pretty (2) _____.", placeholder: "Nhìn Kho từ và gõ từ (1)...", answer: "trees" },
+          { id: "ST1_RW4_2", type: "input", isWordBankInput: true, prompt: "In a park, there are big green (1) _____ and pretty **(2) _____**.", placeholder: "Nhìn Kho từ và gõ từ (2)...", answer: "flowers" },
+          { id: "ST1_RW4_3", type: "input", isWordBankInput: true, prompt: "Sometimes there is water with green **(3) _____** in it.", placeholder: "Nhìn Kho từ và gõ từ (3)...", answer: "frogs" },
+          { id: "ST1_RW4_4", type: "input", isWordBankInput: true, prompt: "On windy days, kids fly **(4) _____** and play sports like (5) _____.", placeholder: "Nhìn Kho từ và gõ từ (4)...", answer: "kites" },
+          { id: "ST1_RW4_5", type: "input", isWordBankInput: true, prompt: "On windy days, kids fly (4) _____ and play sports like **(5) _____**.", placeholder: "Nhìn Kho từ và gõ từ (5)...", answer: "tennis" }
         ]
       },
       {
