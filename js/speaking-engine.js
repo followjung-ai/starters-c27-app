@@ -58,12 +58,23 @@ window.SpeakingEngine = (function () {
 
     let activeRecordingId = null;
     let selectedCardId = null;
+    let wrongTries = {};
+    let hintRevealed = {};
+    let autoAdvanceTimer = null;
+
+    function clearAutoAdvance() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+    }
 
     function save() {
       if (callbacks && callbacks.onPersist) callbacks.onPersist();
     }
 
     function draw() {
+      clearAutoAdvance();
       window.SpeechService.stopAllAudio();
       const step = steps[sp.stepIdx];
       const total = steps.length;
@@ -125,13 +136,12 @@ window.SpeakingEngine = (function () {
                 <span class="sp-placed-tick">✓</span>
               </div>`;
           });
-          // Active dashed drop zone when in "place" phase
+          // ẨN HOÀN TOÀN ô nét đứt mặc định! Chỉ làm sáng nhẹ vùng đích khi bấm [Gợi ý / Back-up question] hoặc thả sai ≥ 2 lần
           if (curPhase === "place" && step.dropZoneKey && (config.dropZones || {})[step.dropZoneKey]) {
             const dz = config.dropZones[step.dropZoneKey];
+            const showHintGlow = !!hintRevealed[step.id] || (wrongTries[step.id] || 0) >= 2;
             overlaysHtml += `
-              <div class="sp-drop-zone" id="sp-active-dropzone" data-dz="${step.dropZoneKey}" style="left:${dz.x}%;top:${dz.y}%;">
-                <span>Thả vào đây</span>
-              </div>`;
+              <div class="sp-drop-zone-hint ${showHintGlow ? "" : "hidden"}" id="sp-hint-dropzone" data-dz="${step.dropZoneKey}" style="left:${dz.x}%;top:${dz.y}%;"></div>`;
           }
         }
       }
@@ -147,7 +157,7 @@ window.SpeakingEngine = (function () {
               ${curPhase === "pick"
                 ? "👇 Bước 1: Chạm chọn đúng thẻ đồ vật giám khảo vừa hỏi:"
                 : curPhase === "place"
-                  ? "✋ Bước 2: Kéo thả thẻ đang sáng vào ô nét đứt trên tranh (hoặc chạm thẻ rồi chạm vào ô nét đứt):"
+                  ? "✋ Bước 2: Kéo thả thẻ đang sáng vào ĐÚNG VỊ TRÍ trên tranh (hoặc chạm thẻ rồi chạm thẳng lên tranh):"
                   : "✅ Con đã đặt thẻ chính xác rồi!"}
             </div>
             <div class="sp-tray-grid">
@@ -247,7 +257,15 @@ window.SpeakingEngine = (function () {
       const helpBtn = container.querySelector("#sp-toggle-help");
       const helpDrawer = container.querySelector("#sp-help-drawer");
       if (helpBtn && helpDrawer) {
-        helpBtn.onclick = () => helpDrawer.classList.toggle("hidden");
+        helpBtn.onclick = () => {
+          const opening = helpDrawer.classList.contains("hidden");
+          helpDrawer.classList.toggle("hidden");
+          if (opening && step.mode === "pick_and_place" && curPhase === "place") {
+            hintRevealed[step.id] = true;
+            const hz = container.querySelector("#sp-hint-dropzone");
+            if (hz) hz.classList.remove("hidden");
+          }
+        };
       }
       const backupBtn = container.querySelector("#sp-play-backup");
       if (backupBtn && backupText) {
@@ -283,9 +301,10 @@ window.SpeakingEngine = (function () {
         });
       }
 
-      // ---- MODE: pick_and_place (Step A: pick right card -> Step B: drag/drop OR tap-to-place) ----
+      // ---- MODE: pick_and_place (Step A: pick right card -> Step B: drop/tap ANYWHERE on picture, calculate x%/y%) ----
       if (step.mode === "pick_and_place") {
-        const dropZoneEl = container.querySelector("#sp-active-dropzone");
+        const stageEl = container.querySelector("#sp-scene-stage");
+        const dz = (config.dropZones || {})[step.dropZoneKey];
 
         const completePlacement = () => {
           playChime(true);
@@ -298,15 +317,64 @@ window.SpeakingEngine = (function () {
           const newFb = container.querySelector("#sp-action-fb");
           if (newFb) {
             newFb.className = "sp-action-fb fb-ok";
-            newFb.innerHTML = "🎉 Ting! Con đặt thẻ đúng vị trí rồi! Bấm <b>Tiếp tục →</b> nhé!";
+            newFb.innerHTML = "🎉 Ting! Chính xác rồi! Đang chuyển sang câu tiếp theo...";
+          }
+          if (sp.stepIdx < total - 1) {
+            autoAdvanceTimer = setTimeout(() => {
+              sp.stepIdx++;
+              selectedCardId = null;
+              save();
+              draw();
+            }, 1250);
           }
         };
 
-        // Tap drop zone if card already selected
-        if (dropZoneEl) {
-          dropZoneEl.onclick = () => {
+        const evaluateDropAtClientXY = (clientX, clientY) => {
+          if (!stageEl || !dz) return;
+          const rect = stageEl.getBoundingClientRect();
+          if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+            // Dropped outside the picture -> gently bounce back to tray
+            playChime(false);
+            showFb(false, "✋ Con kéo thẻ thả lên trong bức tranh nhé!");
+            return;
+          }
+          const px = ((clientX - rect.left) / rect.width) * 100;
+          const py = ((clientY - rect.top) / rect.height) * 100;
+          const tolX = dz.rx || 13;
+          const tolY = dz.ry || 16;
+
+          if (Math.abs(px - dz.x) <= tolX && Math.abs(py - dz.y) <= tolY) {
+            completePlacement();
+          } else {
+            playChime(false);
+            wrongTries[step.id] = (wrongTries[step.id] || 0) + 1;
+
+            // Quick visual ripple where user dropped/tapped so they see where it missed
+            const missDot = document.createElement("div");
+            missDot.className = "sp-miss-ripple";
+            missDot.style.left = `${px}%`;
+            missDot.style.top = `${py}%`;
+            stageEl.appendChild(missDot);
+            setTimeout(() => missDot.remove(), 650);
+
+            if (wrongTries[step.id] >= 2) {
+              hintRevealed[step.id] = true;
+              const hz = container.querySelector("#sp-hint-dropzone");
+              if (hz) hz.classList.remove("hidden");
+              if (helpDrawer) helpDrawer.classList.remove("hidden");
+              showFb(false, "❌ Chưa đúng chỗ rồi, con nghe lại nhé! Cô đã mở nhẹ gợi ý vùng sáng & câu hỏi phụ cho con.");
+            } else {
+              showFb(false, "❌ Chưa đúng chỗ rồi, con nghe lại nhé!");
+            }
+          }
+        };
+
+        // Allow tapping ANYWHERE directly on the Kitchen Scene in "place" phase
+        if (stageEl && curPhase === "place") {
+          stageEl.style.cursor = "crosshair";
+          stageEl.onclick = e => {
             if (selectedCardId === step.cardId || curPhase === "place") {
-              completePlacement();
+              evaluateDropAtClientXY(e.clientX, e.clientY);
             }
           };
         }
@@ -331,7 +399,7 @@ window.SpeakingEngine = (function () {
               }
             };
           } else if (curPhase === "place" && cid === step.cardId) {
-            // Support BOTH smooth Pointer Drag-and-Drop (mouse + touch) AND simple tap-to-select!
+            // Support BOTH smooth Pointer Drag-and-Drop (mouse + touch) AND tap-card -> tap-anywhere-on-scene!
             let dragging = false;
             let moved = false;
             let startX = 0, startY = 0;
@@ -362,12 +430,6 @@ window.SpeakingEngine = (function () {
               if (ghost) {
                 ghost.style.left = `${e.clientX}px`;
                 ghost.style.top = `${e.clientY}px`;
-                if (dropZoneEl) {
-                  const r = dropZoneEl.getBoundingClientRect();
-                  const pad = 28;
-                  const over = e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
-                  dropZoneEl.classList.toggle("sp-dz-hover", over);
-                }
               }
             });
 
@@ -379,27 +441,15 @@ window.SpeakingEngine = (function () {
                 ghost.remove();
                 ghost = null;
               }
-              if (dropZoneEl) dropZoneEl.classList.remove("sp-dz-hover");
 
               if (!moved) {
-                // Tap-to-select fallback
                 selectedCardId = cid;
                 cardEl.classList.add("sp-card-selected");
-                showFb(true, "👆 Con đã chọn thẻ! Giờ chạm vào <b>ô nét đứt trên tranh</b> để đặt vào nhé!");
+                showFb(true, "👆 Con đã chọn thẻ! Giờ chạm trực tiếp vào đúng vị trí trên bức tranh để đặt vào nhé!");
                 return;
               }
 
-              if (dropZoneEl) {
-                const r = dropZoneEl.getBoundingClientRect();
-                const pad = 34;
-                const hit = e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
-                if (hit) {
-                  completePlacement();
-                } else {
-                  playChime(false);
-                  showFb(false, "✋ Con thả chưa trúng ô nét đứt rồi — thử kéo lại vào đúng ô nét đứt (hoặc chạm vào ô nét đứt) nhé!");
-                }
-              }
+              evaluateDropAtClientXY(e.clientX, e.clientY);
             };
 
             cardEl.addEventListener("pointerup", endDrag);

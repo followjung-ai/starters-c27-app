@@ -502,8 +502,8 @@ window.SUCCEED_TEST_1 = {
           pickExaminerEn: "Now look at these. Which is the horse?",
           pickHintVi: "Chạm chọn đúng thẻ con ngựa (horse) ở khay bên dưới.",
           placeExaminerEn: "I'm putting the horse on the table. Now you put the horse under the chair.",
-          placeBackupEn: "Put the horse under the chair.",
-          placeHintVi: "Kéo thả thẻ con ngựa (hoặc chạm thẻ rồi chạm vào ô nét đứt) đặt dưới cái ghế (under the chair)."
+          placeBackupEn: "Where's the chair? Put the horse under the chair.",
+          placeHintVi: "Kéo thả thẻ con ngựa (hoặc chạm thẻ rồi chạm lên tranh) đặt ở dưới cái ghế (under the chair)."
         },
         {
           id: "SP_P1_COCONUT",
@@ -514,8 +514,8 @@ window.SUCCEED_TEST_1 = {
           pickExaminerEn: "Which is the coconut?",
           pickHintVi: "Chạm chọn đúng thẻ quả dừa (coconut) ở khay bên dưới.",
           placeExaminerEn: "Put the coconut in front of the bread.",
-          placeBackupEn: "Put the coconut in front of the bread.",
-          placeHintVi: "Kéo thả thẻ quả dừa vào ô nét đứt phía trước ổ bánh mì (in front of the bread)."
+          placeBackupEn: "Where's the bread? Put the coconut in front of the bread.",
+          placeHintVi: "Kéo thả thẻ quả dừa đặt ở phía trước ổ bánh mì (in front of the bread)."
         },
         {
           id: "SP_P1_BASEBALL",
@@ -526,8 +526,8 @@ window.SUCCEED_TEST_1 = {
           pickExaminerEn: "Which is the baseball?",
           pickHintVi: "Chạm chọn đúng thẻ quả bóng chày (baseball) ở khay bên dưới.",
           placeExaminerEn: "Put the baseball between the two children.",
-          placeBackupEn: "Put the baseball between the two children.",
-          placeHintVi: "Kéo thả thẻ quả bóng chày vào ô nét đứt giữa hai bạn nhỏ (between the two children)."
+          placeBackupEn: "Where are the two children? Put the baseball between the two children.",
+          placeHintVi: "Kéo thả thẻ quả bóng chày đặt ở giữa hai bạn nhỏ (between the two children)."
         },
         {
           id: "SP_P2_MONKEYS",

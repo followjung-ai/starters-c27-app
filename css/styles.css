@@ -1711,3 +1711,27 @@ body {
   0%, 100% { transform: translate(-50%, -50%) scale(1); }
   50% { transform: translate(-50%, -50%) scale(1.06); }
 }
+.sp-drop-zone-hint {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(64px, 15%, 112px);
+  height: clamp(64px, 20%, 112px);
+  border-radius: 50%;
+  border: 3px dashed rgba(245, 158, 11, 0.85);
+  background: rgba(254, 240, 138, 0.28);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+  pointer-events: none;
+  z-index: 6;
+  animation: spPulse 1.3s infinite ease-in-out;
+}
+.sp-miss-ripple {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid #dc2626;
+  background: rgba(239, 68, 68, 0.22);
+  pointer-events: none;
+  z-index: 8;
+}
