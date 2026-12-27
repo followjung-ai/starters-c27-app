@@ -41,6 +41,78 @@ window.SCENE_HOTSPOTS = {
     ]
   },
 
+  // ===== SUCCEED IN STARTERS – TEST 2 =====
+  succeed_t2_L_p1: {
+    image: "images/scenes/succeed_t2_L_p1.png",
+    title: "Succeed in Starters – Test 2 (Listening Part 1 – Beach)",
+    names: [
+      { id: "Anna", label: "Anna" },
+      { id: "Sue", label: "Sue" },
+      { id: "Grace", label: "Grace" },
+      { id: "Ben", label: "Ben" },
+      { id: "Mark", label: "Mark" },
+      { id: "Sam", label: "Sam" },
+      { id: "Alex", label: "Alex" }
+    ],
+    hotspots: [
+      { id: "ST2_L1_EX", x: 56, y: 78, isExample: true, exampleName: "Sam" },
+      { id: "ST2_L1_1", x: 80, y: 42 },
+      { id: "ST2_L1_2", x: 17, y: 42 },
+      { id: "ST2_L1_3", x: 40, y: 60 },
+      { id: "ST2_L1_4", x: 43, y: 33 },
+      { id: "ST2_L1_5", x: 91, y: 24 }
+    ]
+  },
+
+  succeed_t2_L_p4: {
+    image: "images/scenes/succeed_t2_L_p4.png",
+    title: "Succeed in Starters – Test 2 (Listening Part 4 – 6 Socks)",
+    hotspots: [
+      { id: "ST2_L4_EX", x: 34, y: 19, isExample: true, exampleColor: "orange" },
+      { id: "ST2_L4_1", x: 24, y: 73 },
+      { id: "ST2_L4_2", x: 39, y: 40 },
+      { id: "ST2_L4_3", x: 80, y: 23 },
+      { id: "ST2_L4_4", x: 91, y: 81 },
+      { id: "ST2_L4_5", x: 19, y: 49 }
+    ]
+  },
+
+  // ===== SUCCEED IN STARTERS – TEST 3 =====
+  succeed_t3_L_p1: {
+    image: "images/scenes/succeed_t3_L_p1.png",
+    title: "Succeed in Starters – Test 3 (Listening Part 1 – Garden Pool)",
+    names: [
+      { id: "Tom", label: "Tom" },
+      { id: "Eva", label: "Eva" },
+      { id: "Grace", label: "Grace" },
+      { id: "Ben", label: "Ben" },
+      { id: "May", label: "May" },
+      { id: "Nick", label: "Nick" },
+      { id: "Anna", label: "Anna" }
+    ],
+    hotspots: [
+      { id: "ST3_L1_EX", x: 77, y: 45, isExample: true, exampleName: "Tom" },
+      { id: "ST3_L1_1", x: 58, y: 72 },
+      { id: "ST3_L1_2", x: 92, y: 42 },
+      { id: "ST3_L1_3", x: 16, y: 81 },
+      { id: "ST3_L1_4", x: 8, y: 52 },
+      { id: "ST3_L1_5", x: 72, y: 83 }
+    ]
+  },
+
+  succeed_t3_L_p4: {
+    image: "images/scenes/succeed_t3_L_p4.png",
+    title: "Succeed in Starters – Test 3 (Listening Part 4 – 6 Clocks)",
+    hotspots: [
+      { id: "ST3_L4_EX", x: 62, y: 19, isExample: true, exampleColor: "green" },
+      { id: "ST3_L4_1", x: 15, y: 29 },
+      { id: "ST3_L4_2", x: 47, y: 73 },
+      { id: "ST3_L4_3", x: 58, y: 44 },
+      { id: "ST3_L4_4", x: 70, y: 88 },
+      { id: "ST3_L4_5", x: 26, y: 92 }
+    ]
+  },
+
   mock01_L_p1: {
     image: "images/scenes/mock01_L_p1.png",
     title: "Bữa tiệc sinh nhật (Mock Test 01 – Part 1)",

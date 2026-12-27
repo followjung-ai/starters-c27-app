@@ -255,9 +255,18 @@ window.MockExam = (function () {
 
   function getAvailableTests() {
     const detailedMap = {};
-    if (window.SUCCEED_TEST_1) {
-      detailedMap[window.SUCCEED_TEST_1.id] = window.SUCCEED_TEST_1;
-    }
+    [
+      window.SUCCEED_TEST_1,
+      window.SUCCEED_TEST_2,
+      window.SUCCEED_TEST_3,
+      window.SUCCEED_TEST_4,
+      window.SUCCEED_TEST_5,
+      window.SUCCEED_TEST_6,
+      window.SUCCEED_TEST_7,
+      window.SUCCEED_TEST_8
+    ].forEach(st => {
+      if (st && st.id) detailedMap[st.id] = st;
+    });
     (window.DEFAULT_MOCK_TESTS || []).forEach(t => {
       detailedMap[t.id] = {
         ...t,
