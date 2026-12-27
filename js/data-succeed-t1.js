@@ -432,8 +432,192 @@ window.SUCCEED_TEST_1 = {
     ]
   },
 
-  // ==================== SPEAKING (100% CHÍNH XÁC TỪ KEY TRANG 19) ====================
+  // ==================== SPEAKING (100% CHÍNH XÁC TỪ KEY TRANG 19 — TƯƠNG TÁC CHẠM & KÉO THẢ) ====================
   speaking: {
+    interactive: {
+      sceneImage: "images/scenes/succeed_t1_S_kitchen.png",
+      hotspots: {
+        woman:   { x: 59,   y: 34, r: 16, rh: 48, label: "woman" },
+        cake:    { x: 66,   y: 65, r: 14, rh: 16, label: "cake" },
+        clock:   { x: 36.5, y: 11, r: 11, rh: 16, label: "clock" },
+        bread:   { x: 84,   y: 36, r: 13, rh: 13, label: "bread" },
+        chair:   { x: 40,   y: 78, r: 14, rh: 32, label: "chair" },
+        monkeys: { x: 52,   y: 71, r: 22, rh: 30, label: "monkey" },
+        girl:    { x: 9.5,  y: 73, r: 13, rh: 24, label: "girl" },
+        boy:     { x: 20.5, y: 73, r: 14, rh: 24, label: "boy" }
+      },
+      pointHotspotKeys: ["woman", "cake", "clock", "bread", "chair", "monkeys", "girl", "boy"],
+      dropZones: {
+        under_chair:       { x: 41, y: 89 },
+        in_front_of_bread: { x: 85, y: 44 },
+        between_children:  { x: 15, y: 74 }
+      },
+      part1Cards: [
+        { id: "horse",    label: "horse",    image: "images/scenes/obj_horse.png" },
+        { id: "coconut",  label: "coconut",  image: "images/scenes/obj_coconut.png" },
+        { id: "baseball", label: "baseball", image: "images/scenes/obj_baseball.png" }
+      ],
+      steps: [
+        {
+          id: "SP_INTRO",
+          partLabel: "Mở đầu (Intro)",
+          mode: "speak",
+          examinerEn: "Hello. My name's Ms Smith. What's your name?",
+          backupEn: "Are you Minh? What's your name?",
+          hintVi: "Chào giám khảo và nói tên của con (VD: Hello! My name's ...).",
+          sampleAnswer: "Hello! My name's Minh Anh."
+        },
+        {
+          id: "SP_P1_INTRO",
+          partLabel: "Part 1: Kitchen Scene (Giới thiệu)",
+          mode: "scene_intro",
+          highlightKey: "woman",
+          examinerEn: "Look at this. This is a kitchen. A family is in the kitchen. Here's a woman.",
+          hintVi: "Quan sát bức tranh nhà bếp và người phụ nữ được khoanh sáng, sau đó bấm Tiếp tục."
+        },
+        {
+          id: "SP_P1_CAKE",
+          partLabel: "Part 1: Chạm đồ vật trên tranh (1/2)",
+          mode: "point_scene",
+          targetKey: "cake",
+          examinerEn: "Where's the cake?",
+          backupEn: "Is this the cake?",
+          hintVi: "Con chạm trực tiếp vào chiếc bánh (cake) đang đặt trên bàn nhé!"
+        },
+        {
+          id: "SP_P1_CLOCK",
+          partLabel: "Part 1: Chạm đồ vật trên tranh (2/2)",
+          mode: "point_scene",
+          targetKey: "clock",
+          examinerEn: "Where's the clock?",
+          backupEn: "Is this the clock?",
+          hintVi: "Con chạm trực tiếp vào chiếc đồng hồ (clock) treo trên tường nhé!"
+        },
+        {
+          id: "SP_P1_HORSE",
+          partLabel: "Part 1: Thẻ đồ vật 1/3 – Horse",
+          mode: "pick_and_place",
+          cardId: "horse",
+          dropZoneKey: "under_chair",
+          pickExaminerEn: "Now look at these. Which is the horse?",
+          pickHintVi: "Chạm chọn đúng thẻ con ngựa (horse) ở khay bên dưới.",
+          placeExaminerEn: "I'm putting the horse on the table. Now you put the horse under the chair.",
+          placeBackupEn: "Put the horse under the chair.",
+          placeHintVi: "Kéo thả thẻ con ngựa (hoặc chạm thẻ rồi chạm vào ô nét đứt) đặt dưới cái ghế (under the chair)."
+        },
+        {
+          id: "SP_P1_COCONUT",
+          partLabel: "Part 1: Thẻ đồ vật 2/3 – Coconut",
+          mode: "pick_and_place",
+          cardId: "coconut",
+          dropZoneKey: "in_front_of_bread",
+          pickExaminerEn: "Which is the coconut?",
+          pickHintVi: "Chạm chọn đúng thẻ quả dừa (coconut) ở khay bên dưới.",
+          placeExaminerEn: "Put the coconut in front of the bread.",
+          placeBackupEn: "Put the coconut in front of the bread.",
+          placeHintVi: "Kéo thả thẻ quả dừa vào ô nét đứt phía trước ổ bánh mì (in front of the bread)."
+        },
+        {
+          id: "SP_P1_BASEBALL",
+          partLabel: "Part 1: Thẻ đồ vật 3/3 – Baseball",
+          mode: "pick_and_place",
+          cardId: "baseball",
+          dropZoneKey: "between_children",
+          pickExaminerEn: "Which is the baseball?",
+          pickHintVi: "Chạm chọn đúng thẻ quả bóng chày (baseball) ở khay bên dưới.",
+          placeExaminerEn: "Put the baseball between the two children.",
+          placeBackupEn: "Put the baseball between the two children.",
+          placeHintVi: "Kéo thả thẻ quả bóng chày vào ô nét đứt giữa hai bạn nhỏ (between the two children)."
+        },
+        {
+          id: "SP_P2_MONKEYS",
+          partLabel: "Part 2: Chi tiết tranh (1/3 – Monkeys)",
+          mode: "scene_speak",
+          highlightKey: "monkeys",
+          examinerEn: "Now, look at these. What's this? What colour is it? How many monkeys are there?",
+          backupEn: "Is it a monkey? Is it brown? Are there two monkeys?",
+          hintVi: "Trả lời 3 ý: con khỉ (monkey), màu nâu (brown), có 2 con (two).",
+          sampleAnswer: "It's a monkey. It's brown. There are two monkeys."
+        },
+        {
+          id: "SP_P2_GIRL",
+          partLabel: "Part 2: Chi tiết tranh (2/3 – Girl)",
+          mode: "scene_speak",
+          highlightKey: "girl",
+          examinerEn: "What's the girl doing?",
+          backupEn: "Is she drawing?",
+          hintVi: "Bé gái đang vẽ tranh (drawing).",
+          sampleAnswer: "She's drawing. / The girl is drawing."
+        },
+        {
+          id: "SP_P2_BOY",
+          partLabel: "Part 2: Chi tiết tranh (3/3 – Boy)",
+          mode: "scene_speak",
+          highlightKey: "boy",
+          examinerEn: "Tell me about this boy.",
+          backupEn: "Where is he sitting? What colour are his shoes?",
+          hintVi: "Nói 1–2 câu về cậu bé: đang ngồi trên sàn (sitting on the floor) và đi giày màu xanh lá (wearing green shoes).",
+          sampleAnswer: "He's sitting on the floor. He's wearing green shoes."
+        },
+        {
+          id: "SP_P3_APPLE",
+          partLabel: "Part 3.1: Object Card – Apple",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_apple.png",
+          examinerEn: "What's this? Do you like eating apples? What's your favourite fruit?",
+          backupEn: "Is it an apple? Yes or no? Do you like bananas or mangoes?",
+          hintVi: "Quả táo (an apple). Trả lời thích/không thích và kể tên 1 loại quả con thích nhất.",
+          sampleAnswer: "It's an apple. Yes, I do. My favourite fruit is mango."
+        },
+        {
+          id: "SP_P3_COW",
+          partLabel: "Part 3.2: Object Card – Cow",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_cow.png",
+          examinerEn: "What's this? Do you have a pet? Which animal do you want to have?",
+          backupEn: "Is it a cow? Have you got a dog or a cat?",
+          hintVi: "Con bò (a cow). Trả lời con có thú cưng không và muốn nuôi con vật nào.",
+          sampleAnswer: "It's a cow. No, I don't. I want to have a dog."
+        },
+        {
+          id: "SP_P3_EGG",
+          partLabel: "Part 3.3: Object Card – Egg",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_egg.png",
+          examinerEn: "What's this? Do you like eating eggs? What do you eat for breakfast?",
+          backupEn: "Is it an egg? Do you eat bread or noodles for breakfast?",
+          hintVi: "Quả trứng (an egg). Trả lời có thích ăn trứng không và bữa sáng con hay ăn gì.",
+          sampleAnswer: "It's an egg. Yes, I do. I eat bread and eggs for breakfast."
+        },
+        {
+          id: "SP_P3_BASKETBALL",
+          partLabel: "Part 3.4: Object Card – Basketball",
+          mode: "card_speak",
+          cardImage: "images/scenes/obj_basketball.png",
+          examinerEn: "What's this? Do you play basketball? Which sport do you like playing?",
+          backupEn: "Is it a basketball? Do you like football or badminton?",
+          hintVi: "Quả bóng rổ (a basketball). Trả lời con có chơi bóng rổ không và môn thể thao con thích.",
+          sampleAnswer: "It's a basketball. No, I don't. I like playing football."
+        },
+        {
+          id: "SP_P4_PERSONAL",
+          partLabel: "Part 4: Câu hỏi cá nhân (Personal Questions)",
+          mode: "speak",
+          examinerEn: "Now, do you have a garden at your house? Where do you live? Who do you play with?",
+          backupEn: "Do you live in a house or a flat? Do you play with your friends?",
+          hintVi: "Nhà con có vườn không? Con sống ở đâu? Con hay chơi cùng ai (my friends / my brother / my sister)?",
+          sampleAnswer: "No, I don't. I live in a house. I play with my friends."
+        },
+        {
+          id: "SP_CLOSING",
+          partLabel: "Kết thúc Speaking",
+          mode: "closing",
+          examinerEn: "OK. Thank you. Goodbye.",
+          hintVi: "Chào tạm biệt giám khảo (Thank you! Goodbye!) rồi bấm Hoàn thành Speaking để nhận chứng chỉ 15 Khiên!",
+          sampleAnswer: "Thank you. Goodbye!"
+        }
+      ]
+    },
     parts: [
       {
         part: 1,

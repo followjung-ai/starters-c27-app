@@ -1,0 +1,490 @@
+/**
+ * Interactive Speaking Engine – Cambridge Pre A1 Starters
+ * Hỗ trợ đầy đủ luồng giám khảo thật:
+ * - Intro -> Part 1 (Chạm Point trên tranh + Chạm & Kéo thả Object Cards bằng Pointer/Touch hoặc Chạm-chọn)
+ * - Part 2 (Highlight vật trên tranh + hỏi chi tiết) -> Part 3 (4 thẻ Object Cards 3.1 -> 3.4) -> Part 4 (Câu hỏi cá nhân & Goodbye)
+ * - Singleton Audio Controller (en-GB), âm thanh Ting! (Web Audio), nút Gợi ý / Back-up question ẩn mặc định, Thu âm MediaRecorder.
+ */
+window.SpeakingEngine = (function () {
+  function playChime(ok) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      if (ok) {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1320, ctx.currentTime + 0.14);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.32);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.34);
+      } else {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(260, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(190, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.22);
+      }
+      setTimeout(() => { try { ctx.close(); } catch {} }, 450);
+    } catch {}
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+  function escapeAttr(s) { return escapeHtml(s); }
+
+  function renderInteractive(container, config, state, callbacks) {
+    const steps = config.steps || [];
+    if (!steps.length) return;
+
+    if (!state.spInteractive) {
+      state.spInteractive = {
+        stepIdx: 0,
+        doneMap: {},      // stepId -> true
+        subPhase: {},     // for pick_and_place: stepId -> "pick" | "place" | "done"
+        placedCards: {}   // dropZoneKey -> cardId
+      };
+    }
+    const sp = state.spInteractive;
+    if (sp.stepIdx < 0 || sp.stepIdx >= steps.length) sp.stepIdx = 0;
+
+    let activeRecordingId = null;
+    let selectedCardId = null;
+
+    function save() {
+      if (callbacks && callbacks.onPersist) callbacks.onPersist();
+    }
+
+    function draw() {
+      window.SpeechService.stopAllAudio();
+      const step = steps[sp.stepIdx];
+      const total = steps.length;
+      const doneCount = Object.keys(sp.doneMap).filter(k => sp.doneMap[k]).length;
+      const pct = Math.round(((sp.stepIdx + 1) / total) * 100);
+
+      const isPickPlace = step.mode === "pick_and_place";
+      const curPhase = isPickPlace ? (sp.subPhase[step.id] || "pick") : "";
+      const examinerText = isPickPlace
+        ? (curPhase === "pick" ? step.pickExaminerEn : step.placeExaminerEn)
+        : step.examinerEn;
+      const backupText = isPickPlace
+        ? (curPhase === "pick" ? "" : (step.placeBackupEn || ""))
+        : (step.backupEn || "");
+      const hintText = isPickPlace
+        ? (curPhase === "pick" ? step.pickHintVi : step.placeHintVi)
+        : (step.hintVi || "");
+
+      const showScene = ["scene_intro", "point_scene", "pick_and_place", "scene_speak"].includes(step.mode);
+      const showCardTray = step.mode === "pick_and_place";
+      const showSingleCard = step.mode === "card_speak" && step.cardImage;
+      const showRecorder = ["speak", "scene_speak", "card_speak"].includes(step.mode);
+      const isStepCompleted = !!sp.doneMap[step.id] || step.mode === "scene_intro" || step.mode === "closing";
+
+      // Build scene overlays
+      let overlaysHtml = "";
+      if (showScene) {
+        const hsMap = config.hotspots || {};
+        // Highlight ring (for scene_intro & scene_speak)
+        if (step.highlightKey && hsMap[step.highlightKey]) {
+          const h = hsMap[step.highlightKey];
+          overlaysHtml += `<div class="sp-highlight-ring" style="left:${h.x}%;top:${h.y}%;width:${h.r || 16}%;height:${h.rh || 24}%;"></div>`;
+        }
+        // Point targets (clickable hotspots for point_scene)
+        if (step.mode === "point_scene") {
+          const pointKeys = config.pointHotspotKeys || Object.keys(hsMap);
+          pointKeys.forEach(k => {
+            const h = hsMap[k];
+            if (!h) return;
+            const isTarget = k === step.targetKey;
+            const isFound = isTarget && sp.doneMap[step.id];
+            overlaysHtml += `
+              <button type="button" class="sp-point-zone ${isFound ? "sp-found" : ""}" data-hkey="${k}"
+                style="left:${h.x}%;top:${h.y}%;width:${h.r || 15}%;height:${h.rh || 22}%;"
+                aria-label="Chạm vị trí ${escapeAttr(h.label || k)}">
+                ${isFound ? `<span class="sp-found-check">✓</span>` : ""}
+              </button>`;
+          });
+        }
+        // Placed cards so far (during Part 1 pick_and_place)
+        if (step.mode === "pick_and_place") {
+          Object.entries(sp.placedCards || {}).forEach(([dzKey, cId]) => {
+            const dz = (config.dropZones || {})[dzKey];
+            const cardObj = (config.part1Cards || []).find(c => c.id === cId);
+            if (!dz || !cardObj) return;
+            overlaysHtml += `
+              <div class="sp-placed-card" style="left:${dz.x}%;top:${dz.y}%;">
+                <img src="${cardObj.image}" alt="${escapeAttr(cardObj.label)}">
+                <span class="sp-placed-tick">✓</span>
+              </div>`;
+          });
+          // Active dashed drop zone when in "place" phase
+          if (curPhase === "place" && step.dropZoneKey && (config.dropZones || {})[step.dropZoneKey]) {
+            const dz = config.dropZones[step.dropZoneKey];
+            overlaysHtml += `
+              <div class="sp-drop-zone" id="sp-active-dropzone" data-dz="${step.dropZoneKey}" style="left:${dz.x}%;top:${dz.y}%;">
+                <span>Thả vào đây</span>
+              </div>`;
+          }
+        }
+      }
+
+      // Build Part 1 Object Cards Tray
+      let trayHtml = "";
+      if (showCardTray) {
+        const cards = config.part1Cards || [];
+        const placedIds = new Set(Object.values(sp.placedCards || {}));
+        trayHtml = `
+          <div class="sp-tray-wrap">
+            <div class="sp-tray-title">
+              ${curPhase === "pick"
+                ? "👇 Bước 1: Chạm chọn đúng thẻ đồ vật giám khảo vừa hỏi:"
+                : curPhase === "place"
+                  ? "✋ Bước 2: Kéo thả thẻ đang sáng vào ô nét đứt trên tranh (hoặc chạm thẻ rồi chạm vào ô nét đứt):"
+                  : "✅ Con đã đặt thẻ chính xác rồi!"}
+            </div>
+            <div class="sp-tray-grid">
+              ${cards.map(c => {
+                const isPlaced = placedIds.has(c.id);
+                const isTargetPick = curPhase === "place" && c.id === step.cardId && !isPlaced;
+                const isSel = selectedCardId === c.id;
+                return `
+                  <div class="sp-obj-card ${isPlaced ? "sp-card-placed" : ""} ${isTargetPick ? "sp-card-ready" : ""} ${isSel ? "sp-card-selected" : ""}"
+                    data-cid="${c.id}" tabindex="0" role="button" aria-label="${escapeAttr(c.label)}">
+                    <img src="${c.image}" alt="${escapeAttr(c.label)}" draggable="false">
+                    ${isPlaced ? `<span class="sp-card-done-badge">✓ Đã đặt</span>` : ""}
+                  </div>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      const recUrl = (state.speakingRecordings || {})[step.id] || "";
+      const isSpoken = !!sp.doneMap[step.id];
+
+      container.innerHTML = `
+        <div class="card sp-interactive-card">
+          <div class="sp-step-header">
+            <div>
+              <span class="badge badge-accent">${escapeHtml(step.partLabel)}</span>
+              <span class="muted" style="margin-left:8px;font-weight:800;">Bước ${sp.stepIdx + 1} / ${total}</span>
+            </div>
+            <div class="sp-progress-bar-mini"><div style="width:${pct}%;"></div></div>
+          </div>
+
+          <div class="sp-examiner-box">
+            <div class="sp-examiner-avatar">👩‍🏫</div>
+            <div class="sp-examiner-bubble">
+              <div class="sp-examiner-text">“${escapeHtml(examinerText)}”</div>
+              <div class="btn-row" style="margin-top:8px;">
+                <button type="button" class="btn btn-primary btn-sm" id="sp-play-examiner">🔊 Nghe giám khảo (en-GB)</button>
+                <button type="button" class="btn btn-outline btn-xs" id="sp-play-slow">🐢 Nghe chậm 0.8x</button>
+                ${(hintText || backupText || step.sampleAnswer) ? `<button type="button" class="btn btn-outline btn-xs" id="sp-toggle-help">💡 Gợi ý / Back-up question</button>` : ""}
+              </div>
+              <div id="sp-help-drawer" class="sp-help-drawer hidden">
+                ${backupText ? `<div>🗣️ <b>Back-up question:</b> <i>“${escapeHtml(backupText)}”</i> <button type="button" class="btn btn-outline btn-xs" id="sp-play-backup" style="margin-left:6px;">🔊 Nghe</button></div>` : ""}
+                ${hintText ? `<div>💡 <b>Gợi ý:</b> ${escapeHtml(hintText)}</div>` : ""}
+                ${step.sampleAnswer ? `<div>✅ <b>Câu trả lời mẫu:</b> <i>${escapeHtml(step.sampleAnswer)}</i></div>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div id="sp-action-fb" class="sp-action-fb"></div>
+
+          ${showScene ? `
+            <div class="sp-scene-stage" id="sp-scene-stage">
+              <img src="${config.sceneImage}" alt="Kitchen Scene" class="sp-scene-img" draggable="false">
+              ${overlaysHtml}
+            </div>
+          ` : ""}
+
+          ${trayHtml}
+
+          ${showSingleCard ? `
+            <div class="sp-single-card-wrap">
+              <div class="sp-single-card">
+                <img src="${step.cardImage}" alt="Object Card">
+              </div>
+            </div>
+          ` : ""}
+
+          ${showRecorder ? `
+            <div class="sp-recorder-bar">
+              <button type="button" class="btn btn-danger btn-sm" id="sp-rec-btn">🎙️ Thu âm trả lời</button>
+              <label class="sp-done-check">
+                <input type="checkbox" id="sp-spoken-chk" ${isSpoken ? "checked" : ""}> Con đã nói to rồi
+              </label>
+              <div id="sp-rec-playback" class="sp-audio-playback">
+                ${recUrl ? `<audio controls src="${recUrl}"></audio>` : ""}
+              </div>
+            </div>
+          ` : ""}
+
+          <div class="sp-nav-footer">
+            <button type="button" class="btn btn-outline" id="sp-prev-btn" ${sp.stepIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+            ${sp.stepIdx < total - 1
+              ? `<button type="button" class="btn btn-success btn-lg" id="sp-next-btn">${isStepCompleted ? "Tiếp tục →" : "Tiếp tục →"}</button>`
+              : `<button type="button" class="btn btn-success btn-lg" id="sp-finish-btn">🏅 Hoàn thành Speaking & Nhận Chứng chỉ</button>`}
+          </div>
+        </div>
+      `;
+
+      // Auto-speak examiner prompt on step render (Singleton Audio Controller)
+      window.SpeechService.speak(examinerText, 0.92);
+
+      // Examiner audio buttons
+      container.querySelector("#sp-play-examiner").onclick = () => window.SpeechService.speak(examinerText, 0.92);
+      container.querySelector("#sp-play-slow").onclick = () => window.SpeechService.speak(examinerText, 0.78);
+
+      const helpBtn = container.querySelector("#sp-toggle-help");
+      const helpDrawer = container.querySelector("#sp-help-drawer");
+      if (helpBtn && helpDrawer) {
+        helpBtn.onclick = () => helpDrawer.classList.toggle("hidden");
+      }
+      const backupBtn = container.querySelector("#sp-play-backup");
+      if (backupBtn && backupText) {
+        backupBtn.onclick = () => window.SpeechService.speak(backupText, 0.9);
+      }
+
+      const fbEl = container.querySelector("#sp-action-fb");
+      const showFb = (ok, msg) => {
+        if (!fbEl) return;
+        fbEl.className = ok ? "sp-action-fb fb-ok" : "sp-action-fb fb-err";
+        fbEl.innerHTML = msg;
+      };
+
+      // ---- MODE: point_scene (Touch directly on Kitchen Scene) ----
+      if (step.mode === "point_scene") {
+        container.querySelectorAll(".sp-point-zone").forEach(btn => {
+          btn.onclick = () => {
+            const key = btn.dataset.hkey;
+            if (key === step.targetKey) {
+              playChime(true);
+              sp.doneMap[step.id] = true;
+              btn.classList.add("sp-found");
+              btn.innerHTML = `<span class="sp-found-check">✓</span>`;
+              showFb(true, "🎉 Ting! Chính xác rồi! Con bấm <b>Tiếp tục →</b> nhé!");
+              save();
+            } else {
+              playChime(false);
+              btn.classList.add("sp-wrong-flash");
+              setTimeout(() => btn.classList.remove("sp-wrong-flash"), 450);
+              showFb(false, "❌ Chưa đúng chỗ đó rồi, con nhìn kỹ lại tranh và chạm lại nhé!");
+            }
+          };
+        });
+      }
+
+      // ---- MODE: pick_and_place (Step A: pick right card -> Step B: drag/drop OR tap-to-place) ----
+      if (step.mode === "pick_and_place") {
+        const dropZoneEl = container.querySelector("#sp-active-dropzone");
+
+        const completePlacement = () => {
+          playChime(true);
+          sp.placedCards[step.dropZoneKey] = step.cardId;
+          sp.subPhase[step.id] = "done";
+          sp.doneMap[step.id] = true;
+          selectedCardId = null;
+          save();
+          draw();
+          const newFb = container.querySelector("#sp-action-fb");
+          if (newFb) {
+            newFb.className = "sp-action-fb fb-ok";
+            newFb.innerHTML = "🎉 Ting! Con đặt thẻ đúng vị trí rồi! Bấm <b>Tiếp tục →</b> nhé!";
+          }
+        };
+
+        // Tap drop zone if card already selected
+        if (dropZoneEl) {
+          dropZoneEl.onclick = () => {
+            if (selectedCardId === step.cardId || curPhase === "place") {
+              completePlacement();
+            }
+          };
+        }
+
+        container.querySelectorAll(".sp-obj-card").forEach(cardEl => {
+          const cid = cardEl.dataset.cid;
+          if (cardEl.classList.contains("sp-card-placed")) return;
+
+          if (curPhase === "pick") {
+            cardEl.onclick = () => {
+              if (cid === step.cardId) {
+                playChime(true);
+                sp.subPhase[step.id] = "place";
+                selectedCardId = cid;
+                save();
+                draw();
+              } else {
+                playChime(false);
+                cardEl.classList.add("sp-wrong-flash");
+                setTimeout(() => cardEl.classList.remove("sp-wrong-flash"), 450);
+                showFb(false, "❌ Chưa phải thẻ đó rồi! Con nghe lại tên đồ vật rồi chọn lại nhé.");
+              }
+            };
+          } else if (curPhase === "place" && cid === step.cardId) {
+            // Support BOTH smooth Pointer Drag-and-Drop (mouse + touch) AND simple tap-to-select!
+            let dragging = false;
+            let moved = false;
+            let startX = 0, startY = 0;
+            let ghost = null;
+
+            cardEl.addEventListener("pointerdown", e => {
+              e.preventDefault();
+              dragging = true;
+              moved = false;
+              startX = e.clientX;
+              startY = e.clientY;
+              cardEl.setPointerCapture(e.pointerId);
+            });
+
+            cardEl.addEventListener("pointermove", e => {
+              if (!dragging) return;
+              const dx = e.clientX - startX;
+              const dy = e.clientY - startY;
+              if (!moved && Math.hypot(dx, dy) > 8) {
+                moved = true;
+                ghost = document.createElement("div");
+                ghost.className = "sp-drag-ghost";
+                const imgSrc = cardEl.querySelector("img")?.src || "";
+                ghost.innerHTML = `<img src="${imgSrc}" alt="">`;
+                document.body.appendChild(ghost);
+                cardEl.classList.add("sp-dragging-src");
+              }
+              if (ghost) {
+                ghost.style.left = `${e.clientX}px`;
+                ghost.style.top = `${e.clientY}px`;
+                if (dropZoneEl) {
+                  const r = dropZoneEl.getBoundingClientRect();
+                  const pad = 28;
+                  const over = e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
+                  dropZoneEl.classList.toggle("sp-dz-hover", over);
+                }
+              }
+            });
+
+            const endDrag = e => {
+              if (!dragging) return;
+              dragging = false;
+              cardEl.classList.remove("sp-dragging-src");
+              if (ghost) {
+                ghost.remove();
+                ghost = null;
+              }
+              if (dropZoneEl) dropZoneEl.classList.remove("sp-dz-hover");
+
+              if (!moved) {
+                // Tap-to-select fallback
+                selectedCardId = cid;
+                cardEl.classList.add("sp-card-selected");
+                showFb(true, "👆 Con đã chọn thẻ! Giờ chạm vào <b>ô nét đứt trên tranh</b> để đặt vào nhé!");
+                return;
+              }
+
+              if (dropZoneEl) {
+                const r = dropZoneEl.getBoundingClientRect();
+                const pad = 34;
+                const hit = e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad;
+                if (hit) {
+                  completePlacement();
+                } else {
+                  playChime(false);
+                  showFb(false, "✋ Con thả chưa trúng ô nét đứt rồi — thử kéo lại vào đúng ô nét đứt (hoặc chạm vào ô nét đứt) nhé!");
+                }
+              }
+            };
+
+            cardEl.addEventListener("pointerup", endDrag);
+            cardEl.addEventListener("pointercancel", endDrag);
+          }
+        });
+      }
+
+      // ---- MODE: Recorder (MediaRecorder + checkbox) ----
+      const recBtn = container.querySelector("#sp-rec-btn");
+      const spokenChk = container.querySelector("#sp-spoken-chk");
+      if (spokenChk) {
+        spokenChk.onchange = () => {
+          sp.doneMap[step.id] = spokenChk.checked;
+          save();
+        };
+      }
+      if (recBtn) {
+        recBtn.onclick = async () => {
+          if (activeRecordingId === step.id) {
+            window.SpeechService.stopRecording();
+            recBtn.textContent = "🎙️ Thu âm lại";
+            recBtn.classList.remove("recording-pulse");
+            activeRecordingId = null;
+            return;
+          }
+          if (activeRecordingId) window.SpeechService.stopRecording();
+          const started = await window.SpeechService.startRecording(
+            url => {
+              state.speakingRecordings[step.id] = url;
+              sp.doneMap[step.id] = true;
+              if (spokenChk) spokenChk.checked = true;
+              const pb = container.querySelector("#sp-rec-playback");
+              if (pb) pb.innerHTML = `<div class="rec-ready">🎧 Bản thu của bé:</div><audio controls src="${url}"></audio>`;
+              save();
+            },
+            errMsg => alert(errMsg)
+          );
+          if (started) {
+            activeRecordingId = step.id;
+            recBtn.textContent = "⏹ Dừng thu âm";
+            recBtn.classList.add("recording-pulse");
+          }
+        };
+      }
+
+      // ---- Navigation ----
+      const prevBtn = container.querySelector("#sp-prev-btn");
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          if (sp.stepIdx > 0) {
+            sp.stepIdx--;
+            selectedCardId = null;
+            save();
+            draw();
+          }
+        };
+      }
+      const nextBtn = container.querySelector("#sp-next-btn");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          if (step.mode === "scene_intro" || step.mode === "closing") sp.doneMap[step.id] = true;
+          if (sp.stepIdx < total - 1) {
+            sp.stepIdx++;
+            selectedCardId = null;
+            save();
+            draw();
+          }
+        };
+      }
+      const finishBtn = container.querySelector("#sp-finish-btn");
+      if (finishBtn) {
+        finishBtn.onclick = () => {
+          sp.doneMap[step.id] = true;
+          const totalGradable = steps.filter(s => s.mode !== "scene_intro" && s.mode !== "closing").length;
+          const doneGradable = steps.filter(s => s.mode !== "scene_intro" && s.mode !== "closing" && sp.doneMap[s.id]).length;
+          if (callbacks && callbacks.onComplete) {
+            callbacks.onComplete({ done: Math.max(doneGradable, 1), total: Math.max(totalGradable, 1) });
+          }
+        };
+      }
+    }
+
+    draw();
+  }
+
+  return { renderInteractive };
+})();

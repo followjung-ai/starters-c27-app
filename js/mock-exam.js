@@ -400,6 +400,7 @@ window.MockExam = (function () {
       rwStage: savedDraft.rwStage || {},
       rwUnlocked: savedDraft.rwUnlocked || {},
       speakingDone: savedDraft.speakingDone || {},
+      spInteractive: savedDraft.spInteractive || null,
       speakingRecordings: {},
       scoreL: savedDraft.scoreL || null,
       scoreRW: savedDraft.scoreRW || null,
@@ -427,6 +428,7 @@ window.MockExam = (function () {
           rwStage: state.rwStage,
           rwUnlocked: state.rwUnlocked,
           speakingDone: state.speakingDone,
+          spInteractive: state.spInteractive,
           scoreL: state.scoreL,
           scoreRW: state.scoreRW,
           wrongItems: state.wrongItems
@@ -1042,6 +1044,24 @@ window.MockExam = (function () {
       state.activeSkill = "S";
       syncUrlSkill("S");
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
+
+      // Nếu đề có kịch bản Speaking tương tác (Chạm Point & Kéo thả Object Cards)
+      if (test.speaking && test.speaking.interactive && window.SpeakingEngine) {
+        renderShell(`<div id="sp-interactive-host"></div>`);
+        const host = container.querySelector("#sp-interactive-host");
+        window.SpeakingEngine.renderInteractive(host, test.speaking.interactive, state, {
+          onPersist: () => persistDraft(),
+          onComplete: async ({ done, total }) => {
+            clearTimer();
+            window.SpeechService.stopAllAudio();
+            const shieldsS = scoreToShields(done, total);
+            state.scoreS = { correct: done, total, shields: shieldsS };
+            await renderCertificate();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+        return;
+      }
 
       let totalPrompts = 0;
       const partsHtml = test.speaking.parts.map(p => {
