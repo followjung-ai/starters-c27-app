@@ -113,6 +113,78 @@ window.SCENE_HOTSPOTS = {
     ]
   },
 
+  // ===== SUCCEED IN STARTERS – TEST 4 =====
+  succeed_t4_L_p1: {
+    image: "images/scenes/succeed_t4_L_p1.png",
+    title: "Succeed in Starters – Test 4 (Listening Part 1 – Math Class)",
+    names: [
+      { id: "Alex", label: "Alex" },
+      { id: "Mark", label: "Mark" },
+      { id: "Grace", label: "Grace" },
+      { id: "Hugo", label: "Hugo" },
+      { id: "Ben", label: "Ben" },
+      { id: "Alice", label: "Alice" },
+      { id: "Anna", label: "Anna" }
+    ],
+    hotspots: [
+      { id: "ST4_L1_EX", x: 36, y: 73, isExample: true, exampleName: "Alice" },
+      { id: "ST4_L1_1", x: 91, y: 63 },
+      { id: "ST4_L1_2", x: 85, y: 80 },
+      { id: "ST4_L1_3", x: 95, y: 48 },
+      { id: "ST4_L1_4", x: 70, y: 40 },
+      { id: "ST4_L1_5", x: 54, y: 50 }
+    ]
+  },
+
+  succeed_t4_L_p4: {
+    image: "images/scenes/succeed_t4_L_p4.png",
+    title: "Succeed in Starters – Test 4 (Listening Part 4 – 6 Pears)",
+    hotspots: [
+      { id: "ST4_L4_EX", x: 48, y: 16, isExample: true, exampleColor: "blue" },
+      { id: "ST4_L4_1", x: 43, y: 60 },
+      { id: "ST4_L4_2", x: 15, y: 82 },
+      { id: "ST4_L4_3", x: 61, y: 89 },
+      { id: "ST4_L4_4", x: 82, y: 74 },
+      { id: "ST4_L4_5", x: 18, y: 42 }
+    ]
+  },
+
+  // ===== SUCCEED IN STARTERS – TEST 5 =====
+  succeed_t5_L_p1: {
+    image: "images/scenes/succeed_t5_L_p1.png",
+    title: "Succeed in Starters – Test 5 (Listening Part 1 – School Yard)",
+    names: [
+      { id: "Pat", label: "Pat" },
+      { id: "Matt", label: "Matt" },
+      { id: "Grace", label: "Grace" },
+      { id: "Hugo", label: "Hugo" },
+      { id: "Lucy", label: "Lucy" },
+      { id: "Anna", label: "Anna" },
+      { id: "Bill", label: "Bill" }
+    ],
+    hotspots: [
+      { id: "ST5_L1_EX", x: 87, y: 82, isExample: true, exampleName: "Bill" },
+      { id: "ST5_L1_1", x: 17, y: 74 },
+      { id: "ST5_L1_2", x: 48, y: 83 },
+      { id: "ST5_L1_3", x: 42, y: 56 },
+      { id: "ST5_L1_4", x: 56, y: 57 },
+      { id: "ST5_L1_5", x: 68, y: 80 }
+    ]
+  },
+
+  succeed_t5_L_p4: {
+    image: "images/scenes/succeed_t5_L_p4.png",
+    title: "Succeed in Starters – Test 5 (Listening Part 4 – 6 Flowers)",
+    hotspots: [
+      { id: "ST5_L4_EX", x: 79, y: 24, isExample: true, exampleColor: "pink" },
+      { id: "ST5_L4_1", x: 59, y: 80 },
+      { id: "ST5_L4_2", x: 74, y: 52 },
+      { id: "ST5_L4_3", x: 33, y: 95 },
+      { id: "ST5_L4_4", x: 88, y: 96 },
+      { id: "ST5_L4_5", x: 14, y: 33 }
+    ]
+  },
+
   mock01_L_p1: {
     image: "images/scenes/mock01_L_p1.png",
     title: "Bữa tiệc sinh nhật (Mock Test 01 – Part 1)",
