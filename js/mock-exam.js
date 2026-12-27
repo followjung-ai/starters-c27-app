@@ -285,7 +285,7 @@ window.MockExam = (function () {
     return out;
   }
 
-  function renderLobby(container, preselectTestId = null, autoOpenTestId = null, autoSkill = "L") {
+  function renderLobby(container, preselectTestId = null, autoOpenTestId = null, autoSkill = "L", autoMode = "practice") {
     clearTimer();
     window.SpeechService.stopAllAudio();
     const tests = getAvailableTests();
@@ -293,13 +293,13 @@ window.MockExam = (function () {
     if (autoOpenTestId) {
       const found = tests.find(t => t.id === autoOpenTestId);
       if (found) {
-        startExamSession(container, found, autoSkill);
+        startExamSession(container, found, autoSkill, autoMode === "exam" ? "exam" : "practice");
         return;
       }
     }
 
     // Xóa trạng thái đề đang mở khi quay về sảnh chọn đề
-    if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", skill: "" });
+    if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", mode: "practice", skill: "" });
 
     if (preselectTestId) activeSeriesFilter = "all";
 
@@ -370,22 +370,79 @@ window.MockExam = (function () {
     container.querySelectorAll(".start-test-btn").forEach(btn => {
       btn.onclick = () => {
         const test = tests.find(x => x.id === btn.dataset.id);
-        if (test) startExamSession(container, test);
+        if (test) showModePickerModal(container, test);
       };
     });
   }
 
-  function startExamSession(container, test, initialSkill = "L") {
-    const draftKey = `starters_mock_draft_${test.id}`;
+  function showModePickerModal(container, test) {
+    const existing = document.querySelector("#mode-picker-overlay");
+    if (existing) existing.remove();
+
+    const overlay = document.createElement("div");
+    overlay.id = "mode-picker-overlay";
+    overlay.className = "mode-picker-overlay";
+    overlay.innerHTML = `
+      <div class="mode-picker-card">
+        <div class="mp-head">
+          <div>
+            <span class="badge badge-accent">Chọn chế độ trước khi vào đề</span>
+            <h3 style="margin:6px 0 2px;">${escapeHtml(test.name)}</h3>
+            <p class="muted" style="margin:0;font-size:0.86rem;">Chế độ được khóa cố định trong suốt phiên làm bài để đảm bảo chấm điểm chuẩn xác.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" id="mp-close">✕</button>
+        </div>
+
+        <div class="mp-choices">
+          <button type="button" class="mode-pick-btn mp-practice" id="mp-go-practice">
+            <div class="mp-title">🎯 Vào Chế độ Luyện tập</div>
+            <ul>
+              <li>Không bấm giờ áp lực</li>
+              <li>Nghe chậm <b>0.75x / 1x</b> không giới hạn lượt nghe</li>
+              <li>Có <b>Bước 1 hiểu nghĩa</b>, Gợi ý, Hiện chữ & <b>chọn luyện lẻ từng Part</b></li>
+              <li>Không ghi đè điểm Thi thật & Bảng thi đua</li>
+            </ul>
+          </button>
+
+          <button type="button" class="mode-pick-btn mp-exam" id="mp-go-exam">
+            <div class="mp-title">🔥 Vào Chế độ Thi thật</div>
+            <ul>
+              <li>Có <b>đồng hồ đếm ngược</b> chuẩn Cambridge</li>
+              <li>Audio tốc độ chuẩn <b>1x</b> (tối đa <b>2 lượt nghe</b>)</li>
+              <li>Ẩn toàn bộ Bước 1, Gợi ý, Hiện chữ & chọn Part lẻ</li>
+              <li>Làm full đề để cấp <b>Chứng chỉ 15 Khiên</b> & cộng điểm <b>Thi đua tháng</b></li>
+            </ul>
+          </button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(overlay);
+
+    const close = () => overlay.remove();
+    overlay.onclick = e => { if (e.target === overlay) close(); };
+    overlay.querySelector("#mp-close").onclick = close;
+    overlay.querySelector("#mp-go-practice").onclick = () => {
+      close();
+      startExamSession(container, test, "L", "practice");
+    };
+    overlay.querySelector("#mp-go-exam").onclick = () => {
+      close();
+      startExamSession(container, test, "L", "exam");
+    };
+  }
+
+  function startExamSession(container, test, initialSkill = "L", lockedMode = "practice") {
+    const examMode = lockedMode === "exam" ? "exam" : "practice";
+    const draftKey = `starters_mock_draft_${test.id}_${examMode}`;
     let savedDraft = {};
     try { savedDraft = JSON.parse(localStorage.getItem(draftKey) || "{}"); } catch {}
 
     const state = {
       test,
-      examMode: savedDraft.examMode || "practice", // "practice" | "exam"
-      partFilter: savedDraft.partFilter || { L: 0, RW: 0, S: 0 }, // 0 = Tất cả, 1..5 = Part lẻ
-      clipRate: savedDraft.clipRate || 0.75,
-      rwLightHints: savedDraft.rwLightHints !== undefined ? savedDraft.rwLightHints : true,
+      examMode, // KHÓA CỨNG trong suốt phiên làm bài ("practice" | "exam")
+      partFilter: examMode === "exam" ? { L: 0, RW: 0, S: 0 } : (savedDraft.partFilter || { L: 0, RW: 0, S: 0 }),
+      clipRate: examMode === "exam" ? 1.0 : (savedDraft.clipRate || 0.75),
+      rwLightHints: examMode === "exam" ? false : (savedDraft.rwLightHints !== undefined ? savedDraft.rwLightHints : true),
       activeSkill: initialSkill || "L",
       answersL: savedDraft.answersL || {},
       answersRW: savedDraft.answersRW || {},
@@ -439,7 +496,7 @@ window.MockExam = (function () {
     }
 
     function syncUrlSkill(sk) {
-      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: test.id, skill: sk });
+      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: test.id, mode: state.examMode, skill: sk });
       persistDraft();
     }
 
@@ -504,7 +561,11 @@ window.MockExam = (function () {
             <button type="button" class="btn btn-outline btn-sm" id="exam-back-lobby">← Danh sách đề</button>
             <div>
               <strong>${escapeHtml(test.name)}</strong>
-              <div class="muted">${isExam ? "🔥 Chế độ Thi thật • Bấm giờ & tốc độ chuẩn 1x" : "🎯 Chế độ Luyện tập • Không bấm giờ, nghe 0.75x/1x & gợi ý"}</div>
+              <div style="margin-top:3px;">
+                <span class="mode-lock-badge ${isExam ? "mode-lock-exam" : "mode-lock-practice"}">
+                  ${isExam ? "🔥 Đang ở: Chế độ Thi thật (Khóa chế độ)" : "🎯 Đang ở: Chế độ Luyện tập"}
+                </span>
+              </div>
             </div>
           </div>
           <div class="exam-topbar-right">
@@ -513,23 +574,18 @@ window.MockExam = (function () {
           </div>
         </div>
 
-        ${state.activeSkill !== "CERT" ? `
-        <div class="exam-mode-switcher">
-          <button type="button" class="mode-switch-btn ${!isExam ? "active practice-active" : ""}" data-mode="practice">
-            🎯 Chế độ Luyện tập
-            <span>Ẩn đồng hồ • 0.75x/1x không giới hạn • Có Bước 1, Hiện chữ & Gợi ý</span>
-          </button>
-          <button type="button" class="mode-switch-btn ${isExam ? "active exam-active" : ""}" data-mode="exam">
-            🔥 Chế độ Thi thật
-            <span>Có đồng hồ • Tốc độ 1x (tối đa 2 lần) • Ẩn gợi ý & vào làm thẳng</span>
-          </button>
-        </div>` : ""}
-
         <div class="exam-stepper">
-          <button type="button" class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}" data-jump-skill="L">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</button>
-          <button type="button" class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}" data-jump-skill="RW">2. 📖 Reading & Writing ${state.scoreRW ? `(${state.scoreRW.shields}/5🛡️)` : ""}</button>
-          <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</button>
-          <div class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">4. 🏅 Chứng chỉ</div>
+          ${isExam ? `
+            <div class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</div>
+            <div class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}">2. 📖 Reading & Writing ${state.scoreRW ? `(${state.scoreRW.shields}/5🛡️)` : ""}</div>
+            <div class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</div>
+            <div class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">4. 🏅 Chứng chỉ</div>
+          ` : `
+            <button type="button" class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}" data-jump-skill="L">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</button>
+            <button type="button" class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}" data-jump-skill="RW">2. 📖 Reading & Writing ${state.scoreRW ? `(${state.scoreRW.shields}/5🛡️)` : ""}</button>
+            <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</button>
+            <div class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">4. 📊 Tổng kết luyện tập</div>
+          `}
         </div>
 
         <div id="exam-body">${contentHtml}</div>
@@ -544,22 +600,9 @@ window.MockExam = (function () {
         if (confirm("Con có muốn xóa đáp án hiện tại để làm lại không?")) {
           const curSkill = state.activeSkill === "CERT" ? "L" : state.activeSkill;
           try { localStorage.removeItem(draftKey); } catch {}
-          startExamSession(container, test, curSkill);
+          startExamSession(container, test, curSkill, state.examMode);
         }
       };
-
-      container.querySelectorAll(".mode-switch-btn").forEach(btn => {
-        btn.onclick = () => {
-          const nextMode = btn.dataset.mode;
-          if (nextMode === state.examMode) return;
-          state.examMode = nextMode;
-          state.clipRate = nextMode === "exam" ? 1.0 : 0.75;
-          persistDraft();
-          if (state.activeSkill === "RW") renderRW();
-          else if (state.activeSkill === "S") renderSpeaking();
-          else renderListening();
-        };
-      });
 
       container.querySelectorAll(".step-pill[data-jump-skill]").forEach(btn => {
         btn.onclick = () => {
@@ -581,9 +624,9 @@ window.MockExam = (function () {
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.L);
 
       const isExam = state.examMode === "exam";
-      const activeP = Number((state.partFilter || {}).L || 0);
+      const activeP = isExam ? 0 : Number((state.partFilter || {}).L || 0);
       const visibleParts = activeP > 0 ? test.listening.parts.filter(p => p.part === activeP) : test.listening.parts;
-      const partBar = renderPartSelectorBar("L", test.listening.parts.map(p => p.part));
+      const partBar = isExam ? "" : renderPartSelectorBar("L", test.listening.parts.map(p => p.part));
 
       const partsHtml = visibleParts.map(p => {
         const hasGatedStep1 = !isExam && Array.isArray(p.step1Clips) && p.step1Clips.length > 0;
@@ -909,9 +952,9 @@ window.MockExam = (function () {
 
       const isExam = state.examMode === "exam";
       const useLightHints = !isExam && state.rwLightHints;
-      const activeP = Number((state.partFilter || {}).RW || 0);
+      const activeP = isExam ? 0 : Number((state.partFilter || {}).RW || 0);
       const visibleParts = activeP > 0 ? test.readingWriting.parts.filter(p => p.part === activeP) : test.readingWriting.parts;
-      const partBar = renderPartSelectorBar("RW", test.readingWriting.parts.map(p => p.part));
+      const partBar = isExam ? "" : renderPartSelectorBar("RW", test.readingWriting.parts.map(p => p.part));
 
       const hintsBar = isExam ? "" : `
         <div class="card exam-mode-bar">
@@ -1145,8 +1188,9 @@ window.MockExam = (function () {
       syncUrlSkill("S");
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
 
-      const activeP = Number((state.partFilter || {}).S || 0);
-      const partBar = renderPartSelectorBar("S", [1, 2, 3, 4]);
+      const isExam = state.examMode === "exam";
+      const activeP = isExam ? 0 : Number((state.partFilter || {}).S || 0);
+      const partBar = isExam ? "" : renderPartSelectorBar("S", [1, 2, 3, 4]);
 
       // Nếu đề có kịch bản Speaking tương tác (Chạm Point & Kéo thả Object Cards)
       if (test.speaking && test.speaking.interactive && window.SpeakingEngine) {
@@ -1274,25 +1318,63 @@ window.MockExam = (function () {
       };
     }
 
-    // ---- 4. CERTIFICATE ----
+    // ---- 4. CERTIFICATE (CHỈ CẤP CHỨNG CHỈ & LƯU THI ĐUA KHI Ở CHẾ ĐỘ THI THẬT) ----
     async function renderCertificate() {
       state.activeSkill = "CERT";
       try { localStorage.removeItem(draftKey); } catch {}
-      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", skill: "" });
+      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", mode: "practice", skill: "" });
       clearTimer();
 
-      const sL = state.scoreL ? state.scoreL.shields : 1;
-      const sRW = state.scoreRW ? state.scoreRW.shields : 1;
-      const sS = state.scoreS ? state.scoreS.shields : 1;
+      const isExam = state.examMode === "exam";
+      const sL = state.scoreL ? state.scoreL.shields : 0;
+      const sRW = state.scoreRW ? state.scoreRW.shields : 0;
+      const sS = state.scoreS ? state.scoreS.shields : 0;
       const totalShields = sL + sRW + sS;
       const totalCorrect = (state.scoreL?.correct || 0) + (state.scoreRW?.correct || 0) + (state.scoreS?.correct || 0);
-      const totalQ = (state.scoreL?.total || 1) + (state.scoreRW?.total || 1) + (state.scoreS?.total || 1);
-      const avgPct = Math.round((totalCorrect / totalQ) * 100);
+      const totalQ = (state.scoreL?.total || 0) + (state.scoreRW?.total || 0) + (state.scoreS?.total || 0);
+      const avgPct = totalQ > 0 ? Math.round((totalCorrect / totalQ) * 100) : 0;
+
+      // CHẾ ĐỘ LUYỆN TẬP: Hiện bảng tổng kết tự luyện, KHÔNG ghi đè điểm Thi thật / Bảng thi đua!
+      if (!isExam) {
+        renderShell(`
+          <div class="card center-box" style="border-top:5px solid var(--primary);">
+            <div class="big-emoji">🎯</div>
+            <h2>Hoàn thành buổi Luyện tập!</h2>
+            <p class="muted">${escapeHtml(test.name)} • <b>Chế độ Luyện tập</b> (không ghi đè điểm Thi thật & Bảng thi đua tháng).</p>
+            <div class="cert-shields-grid" style="margin:14px 0;">
+              <div class="cert-skill-box">
+                <div class="cs-label">🎧 Listening</div>
+                <div class="cs-num">${state.scoreL ? `<b>${state.scoreL.correct}/${state.scoreL.total}</b> câu (${state.scoreL.shields}/5🛡️)` : "Chưa làm"}</div>
+              </div>
+              <div class="cert-skill-box">
+                <div class="cs-label">📖 Reading & Writing</div>
+                <div class="cs-num">${state.scoreRW ? `<b>${state.scoreRW.correct}/${state.scoreRW.total}</b> câu (${state.scoreRW.shields}/5🛡️)` : "Chưa làm"}</div>
+              </div>
+              <div class="cert-skill-box">
+                <div class="cs-label">🎤 Speaking</div>
+                <div class="cs-num">${state.scoreS ? `<b>${state.scoreS.correct}/${state.scoreS.total}</b> câu (${state.scoreS.shields}/5🛡️)` : "Chưa làm"}</div>
+              </div>
+            </div>
+            <div class="btn-row" style="justify-content:center;margin-top:12px;">
+              <button type="button" class="btn btn-primary btn-lg" id="btn-switch-real-exam">🔥 Vào Chế độ Thi thật để lấy Chứng chỉ</button>
+              <button type="button" class="btn btn-outline" id="btn-back-lobby">← Quay về Danh sách đề</button>
+            </div>
+          </div>
+        `);
+        container.querySelector("#btn-switch-real-exam").onclick = () => startExamSession(container, test, "L", "exam");
+        container.querySelector("#btn-back-lobby").onclick = () => renderLobby(container);
+        return;
+      }
+
+      const finL = state.scoreL ? state.scoreL.shields : 1;
+      const finRW = state.scoreRW ? state.scoreRW.shields : 1;
+      const finS = state.scoreS ? state.scoreS.shields : 1;
+      const finTotal = finL + finRW + finS;
 
       let comment = "Cố gắng thêm một chút ở các phần còn nhầm nhé, con đang tiến bộ rất tốt!";
-      if (totalShields >= 14) comment = "Xuất sắc đỉnh cao! Con đã sẵn sàng chinh phục chứng chỉ Cambridge Starters điểm tuyệt đối!";
-      else if (totalShields >= 11) comment = "Rất giỏi! Con nắm chắc kiến thức 4 kỹ năng, chỉ cần ôn nhẹ Hộp từ hay quên để đạt 15 khiên!";
-      else if (totalShields >= 8) comment = "Làm tốt lắm! Con hãy luyện thêm bước Nghe tách từng câu và Daily Challenge mỗi ngày nhé!";
+      if (finTotal >= 14) comment = "Xuất sắc đỉnh cao! Con đã sẵn sàng chinh phục chứng chỉ Cambridge Starters điểm tuyệt đối!";
+      else if (finTotal >= 11) comment = "Rất giỏi! Con nắm chắc kiến thức 4 kỹ năng, chỉ cần ôn nhẹ Hộp từ hay quên để đạt 15 khiên!";
+      else if (finTotal >= 8) comment = "Làm tốt lắm! Con hãy luyện thêm bước Nghe tách từng câu và Daily Challenge mỗi ngày nhé!";
 
       const user = window.StorageService.getUser() || { Ma_Lop: "C27", Ten_HS: "Học sinh" };
 
@@ -1301,17 +1383,17 @@ window.MockExam = (function () {
         Ten_HS: user.Ten_HS,
         Loai: "THI_AO",
         Ten_Bai_Hoac_De: test.name,
-        Diem_L: `${sL}/5`,
-        Diem_RW: `${sRW}/5`,
-        Diem_S: `${sS}/5`,
-        Tong_Khien_Sao: totalShields,
+        Diem_L: `${finL}/5`,
+        Diem_RW: `${finRW}/5`,
+        Diem_S: `${finS}/5`,
+        Tong_Khien_Sao: finTotal,
         Phan_Tram: avgPct,
         Cac_Cau_Sai: state.wrongItems.slice(0, 15).join("; ")
       });
 
       renderShell(`
         <div class="cert-card" id="cert-capture-area">
-          <div class="cert-ribbon">CAMBRIDGE PRE A1 STARTERS • PHÒNG THI ẢO</div>
+          <div class="cert-ribbon">CAMBRIDGE PRE A1 STARTERS • CHẾ ĐỘ THI THẬT</div>
           <h2 class="cert-title">🏅 CHỨNG NHẬN HOÀN THÀNH BÀI THI</h2>
           <div class="cert-student">${escapeHtml(user.Ten_HS)} <span class="cert-class">(${escapeHtml(user.Ma_Lop)})</span></div>
           <div class="cert-test-name">${escapeHtml(test.name)}</div>
@@ -1319,23 +1401,23 @@ window.MockExam = (function () {
           <div class="cert-shields-grid">
             <div class="cert-skill-box">
               <div class="cs-label">🎧 Listening</div>
-              <div class="cs-shields">${"🛡️".repeat(sL)}${"▫️".repeat(5 - sL)}</div>
-              <div class="cs-num"><b>${sL}/5</b> khiên (${state.scoreL.correct}/${state.scoreL.total})</div>
+              <div class="cs-shields">${"🛡️".repeat(finL)}${"▫️".repeat(5 - finL)}</div>
+              <div class="cs-num"><b>${finL}/5</b> khiên (${state.scoreL ? `${state.scoreL.correct}/${state.scoreL.total}` : "0/0"})</div>
             </div>
             <div class="cert-skill-box">
               <div class="cs-label">📖 Reading & Writing</div>
-              <div class="cs-shields">${"🛡️".repeat(sRW)}${"▫️".repeat(5 - sRW)}</div>
-              <div class="cs-num"><b>${sRW}/5</b> khiên (${state.scoreRW.correct}/${state.scoreRW.total})</div>
+              <div class="cs-shields">${"🛡️".repeat(finRW)}${"▫️".repeat(5 - finRW)}</div>
+              <div class="cs-num"><b>${finRW}/5</b> khiên (${state.scoreRW ? `${state.scoreRW.correct}/${state.scoreRW.total}` : "0/0"})</div>
             </div>
             <div class="cert-skill-box">
               <div class="cs-label">🎤 Speaking</div>
-              <div class="cs-shields">${"🛡️".repeat(sS)}${"▫️".repeat(5 - sS)}</div>
-              <div class="cs-num"><b>${sS}/5</b> khiên (${state.scoreS.correct}/${state.scoreS.total})</div>
+              <div class="cs-shields">${"🛡️".repeat(finS)}${"▫️".repeat(5 - finS)}</div>
+              <div class="cs-num"><b>${finS}/5</b> khiên (${state.scoreS ? `${state.scoreS.correct}/${state.scoreS.total}` : "0/0"})</div>
             </div>
           </div>
 
           <div class="cert-total">
-            TỔNG THÀNH TÍCH: <span>${totalShields} / 15 KHIÊN</span> (${avgPct}%)
+            TỔNG THÀNH TÍCH: <span>${finTotal} / 15 KHIÊN</span> (${avgPct}%)
           </div>
           <p class="cert-comment">“${comment}”</p>
           <div class="cert-date">Ngày hoàn thành: ${new Date().toLocaleDateString("vi-VN")} • ${saveRes.synced ? "☁️ Đã đồng bộ Google Sheets" : "💾 Đã lưu trên thiết bị"}</div>
@@ -1358,7 +1440,7 @@ window.MockExam = (function () {
       container.querySelector("#btn-download-cert").onclick = () => {
         downloadCertificatePng({
           student: user.Ten_HS, className: user.Ma_Lop, testName: test.name,
-          sL, sRW, sS, totalShields, avgPct, comment
+          sL: finL, sRW: finRW, sS: finS, totalShields: finTotal, avgPct, comment
         });
       };
     }

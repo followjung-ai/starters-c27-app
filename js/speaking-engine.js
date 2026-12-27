@@ -1,11 +1,82 @@
 /**
  * Interactive Speaking Engine – Cambridge Pre A1 Starters
- * Hỗ trợ đầy đủ luồng giám khảo thật:
- * - Intro -> Part 1 (Chạm Point trên tranh + Chạm & Kéo thả Object Cards bằng Pointer/Touch hoặc Chạm-chọn)
- * - Part 2 (Highlight vật trên tranh + hỏi chi tiết) -> Part 3 (4 thẻ Object Cards 3.1 -> 3.4) -> Part 4 (Câu hỏi cá nhân & Goodbye)
- * - Singleton Audio Controller (en-GB), âm thanh Ting! (Web Audio), nút Gợi ý / Back-up question ẩn mặc định, Thu âm MediaRecorder.
+ * - Intro -> Part 1 (Chạm Point & Kéo thả 8 Object Cards tự do lên tranh, ẩn vùng gợi ý mặc định)
+ * - Part 2, 3, 4: Mỗi bước 1 câu hỏi riêng biệt
+ * - Practice Mode: [💡 Xem nghĩa câu hỏi] trước khi nói -> [🎙 Thu âm] (MediaRecorder + Web Speech Recognition) -> Chấm điểm tự do trước -> CHỈ SAU KHI CHẤM mới mở [💡 Gợi ý câu trả lời mẫu] + [▶ Nghe mẫu (en-GB)] + [🔴 Thu âm lại].
+ * - Exam Mode: Ẩn toàn bộ nghĩa câu hỏi, gợi ý, nghe chậm và câu mẫu.
  */
 window.SpeakingEngine = (function () {
+  const TOPIC_KEYWORDS = {
+    yesno: ["yes", "no", "yeah", "yep", "nope", "do", "don't", "dont", "like", "love", "hate", "have", "haven't", "got", "play", "sure", "of course", "not"],
+    fruit: ["apple", "apples", "banana", "bananas", "mango", "mangoes", "orange", "oranges", "grape", "grapes", "pear", "pears", "watermelon", "pineapple", "strawberry", "strawberries", "kiwi", "peach", "lemon", "lime", "coconut", "cherry", "cherries", "melon", "papaya", "guava", "durian", "lychee", "fruit"],
+    animal: ["dog", "dogs", "puppy", "cat", "cats", "kitten", "bird", "birds", "fish", "rabbit", "rabbits", "bunny", "hamster", "turtle", "monkey", "monkeys", "elephant", "lion", "tiger", "bear", "horse", "cow", "sheep", "goat", "duck", "chicken", "frog", "giraffe", "hippo", "zebra", "snake", "spider", "lizard", "panda", "dolphin", "whale", "pet", "animal"],
+    food: ["bread", "egg", "eggs", "milk", "rice", "noodle", "noodles", "pho", "soup", "cake", "cereal", "sandwich", "burger", "pizza", "chicken", "meat", "fish", "sausage", "bacon", "cheese", "butter", "toast", "banana", "apple", "fruit", "juice", "water", "tea", "chocolate", "pancake", "porridge", "bun", "eat", "have"],
+    sport: ["football", "soccer", "basketball", "tennis", "badminton", "swimming", "swim", "baseball", "volleyball", "table tennis", "ping pong", "hockey", "running", "run", "cycling", "bike", "riding", "skating", "skateboarding", "golf", "karate", "chess", "sport", "play"],
+    place: ["house", "flat", "apartment", "home", "city", "town", "village", "street", "road", "hanoi", "saigon", "ho chi minh", "vietnam", "da nang", "hai phong", "can tho", "live", "in", "near", "big", "small"],
+    people: ["friend", "friends", "brother", "sister", "mum", "mom", "mother", "dad", "father", "parent", "parents", "family", "cousin", "grandma", "grandpa", "classmate", "classmates", "dog", "cat", "with", "my"]
+  };
+
+  function evaluateSpokenAnswer(step, rawTranscript) {
+    const clean = String(rawTranscript || "").trim();
+    const norm = clean.toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim();
+    const words = norm ? norm.split(" ") : [];
+
+    if (!clean || norm.length < 2) {
+      return {
+        transcript: clean,
+        status: "warn",
+        message: "💡 Hệ thống chưa nghe rõ câu trả lời tiếng Anh của con. Con thử nói to hơn hoặc gõ lại để chấm nhé!"
+      };
+    }
+
+    if (step.evalType === "fixed" && Array.isArray(step.keywords) && step.keywords.length) {
+      const hit = step.keywords.some(kw => {
+        const k = kw.toLowerCase();
+        return words.includes(k) || norm.includes(k);
+      });
+      if (hit) {
+        return {
+          transcript: clean,
+          status: "ok",
+          message: "✅ Đúng rồi! Con trả lời chính xác từ khóa chính!"
+        };
+      }
+      return {
+        transcript: clean,
+        status: "warn",
+        message: "💡 Chưa khớp đáp án chính, con thử nghe câu mẫu rồi nói lại nhé!"
+      };
+    }
+
+    // Open-ended / free-answer question
+    const topic = step.topic || "";
+    if (topic === "name") {
+      if (clean.length >= 2) {
+        return {
+          transcript: clean,
+          status: "ok",
+          message: "✅ Tốt lắm! Con đã giới thiệu tên rất tự tin!"
+        };
+      }
+    }
+
+    const topicList = TOPIC_KEYWORDS[topic] || [];
+    const topicHit = topicList.some(kw => words.includes(kw) || norm.includes(kw));
+    if (topicHit || words.length >= 3) {
+      return {
+        transcript: clean,
+        status: "ok",
+        message: "✅ Tốt lắm! Con đã trả lời đúng ý!"
+      };
+    }
+
+    return {
+      transcript: clean,
+      status: "warn",
+      message: "💡 Câu trả lời hơi ngắn hoặc chưa rõ ý, con thử nghe mẫu rồi nói lại nhé!"
+    };
+  }
+
   function playChime(ok) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -57,6 +128,7 @@ window.SpeakingEngine = (function () {
         stepIdx: 0,
         partStepIdx: {},
         doneMap: {},      // stepId -> true
+        graded: {},       // stepId -> { transcript, status, message }
         subPhase: {},     // for pick_and_place: stepId -> "pick" | "place" | "done"
         placedCards: {},  // dropZoneKey -> cardId
         cardOrder: null   // shuffled card IDs for this session
@@ -64,6 +136,8 @@ window.SpeakingEngine = (function () {
     }
     const sp = state.spInteractive;
     if (!sp.partStepIdx) sp.partStepIdx = {};
+    if (!sp.graded) sp.graded = {};
+
     const idxKey = String(partFilter);
     let curIdx = partFilter > 0 ? (sp.partStepIdx[idxKey] || 0) : (sp.stepIdx || 0);
     if (curIdx < 0 || curIdx >= steps.length) curIdx = 0;
@@ -85,6 +159,8 @@ window.SpeakingEngine = (function () {
     }
 
     let activeRecordingId = null;
+    let activeRecognition = null;
+    let liveTranscript = "";
     let selectedCardId = null;
     let wrongTries = {};
     let hintRevealed = {};
@@ -97,13 +173,22 @@ window.SpeakingEngine = (function () {
       }
     }
 
+    function stopRecognition() {
+      if (activeRecognition) {
+        try { activeRecognition.onend = null; activeRecognition.stop(); } catch {}
+        activeRecognition = null;
+      }
+    }
+
     function save() {
       if (callbacks && callbacks.onPersist) callbacks.onPersist();
     }
 
     function draw() {
       clearAutoAdvance();
+      stopRecognition();
       window.SpeechService.stopAllAudio();
+
       const step = steps[curIdx];
       const total = steps.length;
       const pct = Math.round(((curIdx + 1) / total) * 100);
@@ -124,18 +209,19 @@ window.SpeakingEngine = (function () {
       const showCardTray = step.mode === "pick_and_place";
       const showSingleCard = step.mode === "card_speak" && step.cardImage;
       const showRecorder = ["speak", "scene_speak", "card_speak"].includes(step.mode);
-      const isStepCompleted = !!sp.doneMap[step.id] || step.mode === "scene_intro" || step.mode === "closing";
+
+      const gradedInfo = sp.graded[step.id] || null;
+      const recUrl = (state.speakingRecordings || {})[step.id] || "";
+      const isSpoken = !!sp.doneMap[step.id];
 
       // Build scene overlays
       let overlaysHtml = "";
       if (showScene) {
         const hsMap = config.hotspots || {};
-        // Highlight ring (for scene_intro & scene_speak)
         if (step.highlightKey && hsMap[step.highlightKey]) {
           const h = hsMap[step.highlightKey];
           overlaysHtml += `<div class="sp-highlight-ring" style="left:${h.x}%;top:${h.y}%;width:${h.r || 16}%;height:${h.rh || 24}%;"></div>`;
         }
-        // Point targets (clickable hotspots for point_scene)
         if (step.mode === "point_scene") {
           const pointKeys = config.pointHotspotKeys || Object.keys(hsMap);
           pointKeys.forEach(k => {
@@ -151,7 +237,6 @@ window.SpeakingEngine = (function () {
               </button>`;
           });
         }
-        // Placed cards so far (during Part 1 pick_and_place)
         if (step.mode === "pick_and_place") {
           Object.entries(sp.placedCards || {}).forEach(([dzKey, cId]) => {
             const dz = (config.dropZones || {})[dzKey];
@@ -163,7 +248,6 @@ window.SpeakingEngine = (function () {
                 <span class="sp-placed-tick">✓</span>
               </div>`;
           });
-          // ẨN HOÀN TOÀN ô nét đứt mặc định! Chỉ làm sáng nhẹ vùng đích ở Chế độ Luyện tập khi bấm [Gợi ý] hoặc thả sai ≥ 2 lần
           if (curPhase === "place" && step.dropZoneKey && (config.dropZones || {})[step.dropZoneKey]) {
             const dz = config.dropZones[step.dropZoneKey];
             const showHintGlow = !isExam && (!!hintRevealed[step.id] || (wrongTries[step.id] || 0) >= 2);
@@ -206,8 +290,27 @@ window.SpeakingEngine = (function () {
         `;
       }
 
-      const recUrl = (state.speakingRecordings || {})[step.id] || "";
-      const isSpoken = !!sp.doneMap[step.id];
+      // Build Spoken Evaluation & Post-Grading Sample Reveal (ONLY revealed AFTER grading in Practice Mode!)
+      let speechResultHtml = "";
+      if (showRecorder && gradedInfo) {
+        speechResultHtml = `
+          <div class="sp-eval-box ${gradedInfo.status === "ok" ? "sp-eval-ok" : "sp-eval-warn"}">
+            <div class="sp-transcript-line">🗣️ <b>Con vừa nói:</b> “${escapeHtml(gradedInfo.transcript || "(Chưa nhận diện được chữ)")}”</div>
+            <div class="sp-grade-msg">${escapeHtml(gradedInfo.message)}</div>
+            ${(!isExam && step.sampleAnswer) ? `
+              <div class="sp-sample-reveal">
+                <div class="sp-sample-head">💡 <b>Gợi ý câu trả lời mẫu:</b> <i>“${escapeHtml(step.sampleAnswer)}”</i></div>
+                <div class="btn-row" style="margin-top:6px;">
+                  <button type="button" class="btn btn-primary btn-xs" id="sp-play-sample">▶ Nghe mẫu (en-GB)</button>
+                  <button type="button" class="btn btn-outline btn-xs" id="sp-retry-rec">🔴 Thu âm lại</button>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }
+
+      const SpeechRecAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
 
       container.innerHTML = `
         <div class="card sp-interactive-card">
@@ -226,13 +329,19 @@ window.SpeakingEngine = (function () {
               <div class="btn-row" style="margin-top:8px;">
                 <button type="button" class="btn btn-primary btn-sm" id="sp-play-examiner">🔊 Nghe giám khảo (en-GB)</button>
                 ${!isExam ? `<button type="button" class="btn btn-outline btn-xs" id="sp-play-slow">🐢 Nghe chậm 0.8x</button>` : ""}
-                ${(!isExam && (hintText || backupText || step.sampleAnswer)) ? `<button type="button" class="btn btn-outline btn-xs" id="sp-toggle-help">💡 Gợi ý / Back-up question</button>` : ""}
+                ${(!isExam && step.questionVi) ? `<button type="button" class="btn btn-outline btn-xs" id="sp-toggle-qvi">💡 Xem nghĩa câu hỏi</button>` : ""}
+                ${(!isExam && (backupText || (isPickPlace && hintText))) ? `<button type="button" class="btn btn-outline btn-xs" id="sp-toggle-help">🗣️ Back-up question</button>` : ""}
               </div>
+
+              ${(!isExam && step.questionVi) ? `
+              <div id="sp-qvi-box" class="sp-qvi-box hidden">
+                🇻🇳 <b>Nghĩa câu hỏi:</b> ${escapeHtml(step.questionVi)}
+              </div>` : ""}
+
               ${!isExam ? `
               <div id="sp-help-drawer" class="sp-help-drawer hidden">
                 ${backupText ? `<div>🗣️ <b>Back-up question:</b> <i>“${escapeHtml(backupText)}”</i> <button type="button" class="btn btn-outline btn-xs" id="sp-play-backup" style="margin-left:6px;">🔊 Nghe</button></div>` : ""}
-                ${hintText ? `<div>💡 <b>Gợi ý:</b> ${escapeHtml(hintText)}</div>` : ""}
-                ${step.sampleAnswer ? `<div>✅ <b>Câu trả lời mẫu:</b> <i>${escapeHtml(step.sampleAnswer)}</i></div>` : ""}
+                ${(isPickPlace && hintText) ? `<div>💡 <b>Gợi ý:</b> ${escapeHtml(hintText)}</div>` : ""}
               </div>` : ""}
             </div>
           </div>
@@ -257,13 +366,24 @@ window.SpeakingEngine = (function () {
           ` : ""}
 
           ${showRecorder ? `
-            <div class="sp-recorder-bar">
-              <button type="button" class="btn btn-danger btn-sm" id="sp-rec-btn">🎙️ Thu âm trả lời</button>
-              <label class="sp-done-check">
-                <input type="checkbox" id="sp-spoken-chk" ${isSpoken ? "checked" : ""}> Con đã nói to rồi
-              </label>
+            <div class="sp-recorder-wrap">
+              <div class="sp-recorder-bar">
+                <button type="button" class="btn btn-danger btn-sm" id="sp-rec-btn">${gradedInfo ? "🔴 Thu âm lại" : "🎙️ Thu âm trả lời"}</button>
+                <span id="sp-live-status" class="muted" style="font-size:0.86rem;">
+                  ${SpeechRecAPI ? "Bấm Thu âm, trả lời bằng tiếng Anh rồi bấm Dừng để chấm điểm tự động." : "Bấm Thu âm để nghe lại giọng, hoặc gõ câu trả lời tiếng Anh bên dưới để chấm."}
+                </span>
+                <label class="sp-done-check" style="margin-left:auto;">
+                  <input type="checkbox" id="sp-spoken-chk" ${isSpoken ? "checked" : ""}> Đã trả lời
+                </label>
+              </div>
+              <div id="sp-live-transcript" class="sp-live-transcript hidden"></div>
               <div id="sp-rec-playback" class="sp-audio-playback">
                 ${recUrl ? `<audio controls src="${recUrl}"></audio>` : ""}
+              </div>
+              ${speechResultHtml}
+              <div class="sp-fallback-type-row">
+                <input type="text" id="sp-type-answer" class="text-input" placeholder="Hoặc gõ câu trả lời tiếng Anh của con nếu máy không có mic..." autocomplete="off">
+                <button type="button" class="btn btn-outline btn-xs" id="sp-type-grade-btn">✅ Chấm câu trả lời</button>
               </div>
             </div>
           ` : ""}
@@ -272,20 +392,28 @@ window.SpeakingEngine = (function () {
             <button type="button" class="btn btn-outline" id="sp-prev-btn" ${curIdx === 0 ? "disabled" : ""}>← Câu trước</button>
             ${curIdx < total - 1
               ? `<button type="button" class="btn btn-success btn-lg" id="sp-next-btn">Tiếp tục →</button>`
-              : `<button type="button" class="btn btn-success btn-lg" id="sp-finish-btn">${partFilter > 0 ? `✅ Chấm điểm Part ${partFilter}` : "🏅 Hoàn thành Speaking & Nhận Chứng chỉ"}</button>`}
+              : `<button type="button" class="btn btn-success btn-lg" id="sp-finish-btn">${partFilter > 0 ? `✅ Chấm điểm Part ${partFilter}` : (isExam ? "🏅 Hoàn thành Speaking & Nhận Chứng chỉ" : "✅ Hoàn thành buổi Luyện tập")}</button>`}
           </div>
           <div id="sp-part-result"></div>
         </div>
       `;
 
-      // Auto-speak examiner prompt on step render (Singleton Audio Controller)
-      window.SpeechService.speak(examinerText, 0.92);
+      // Auto-speak examiner prompt (Singleton Audio Controller)
+      window.SpeechService.speak(examinerText, isExam ? 1.0 : 0.92);
 
       // Examiner audio buttons
       container.querySelector("#sp-play-examiner").onclick = () => window.SpeechService.speak(examinerText, isExam ? 1.0 : 0.92);
       const slowBtn = container.querySelector("#sp-play-slow");
       if (slowBtn) slowBtn.onclick = () => window.SpeechService.speak(examinerText, 0.78);
 
+      // Toggle Vietnamese question meaning (Practice mode only)
+      const qviBtn = container.querySelector("#sp-toggle-qvi");
+      const qviBox = container.querySelector("#sp-qvi-box");
+      if (qviBtn && qviBox) {
+        qviBtn.onclick = () => qviBox.classList.toggle("hidden");
+      }
+
+      // Toggle Back-up question (Practice mode only — NEVER reveals sampleAnswer!)
       const helpBtn = container.querySelector("#sp-toggle-help");
       const helpDrawer = container.querySelector("#sp-help-drawer");
       if (helpBtn && helpDrawer) {
@@ -304,6 +432,19 @@ window.SpeakingEngine = (function () {
         backupBtn.onclick = () => window.SpeechService.speak(backupText, 0.9);
       }
 
+      // Post-grading sample playback & retry buttons
+      const playSampleBtn = container.querySelector("#sp-play-sample");
+      if (playSampleBtn && step.sampleAnswer) {
+        playSampleBtn.onclick = () => window.SpeechService.speak(step.sampleAnswer, 0.9);
+      }
+      const retryRecBtn = container.querySelector("#sp-retry-rec");
+      if (retryRecBtn) {
+        retryRecBtn.onclick = () => {
+          const mainRec = container.querySelector("#sp-rec-btn");
+          if (mainRec) mainRec.click();
+        };
+      }
+
       const fbEl = container.querySelector("#sp-action-fb");
       const showFb = (ok, msg) => {
         if (!fbEl) return;
@@ -311,7 +452,7 @@ window.SpeakingEngine = (function () {
         fbEl.innerHTML = msg;
       };
 
-      // ---- MODE: point_scene (Touch directly on Kitchen Scene) ----
+      // ---- MODE: point_scene ----
       if (step.mode === "point_scene") {
         container.querySelectorAll(".sp-point-zone").forEach(btn => {
           btn.onclick = () => {
@@ -333,7 +474,7 @@ window.SpeakingEngine = (function () {
         });
       }
 
-      // ---- MODE: pick_and_place (Step A: pick right card -> Step B: drop/tap ANYWHERE on picture, calculate x%/y%) ----
+      // ---- MODE: pick_and_place ----
       if (step.mode === "pick_and_place") {
         const stageEl = container.querySelector("#sp-scene-stage");
         const dz = (config.dropZones || {})[step.dropZoneKey];
@@ -365,7 +506,6 @@ window.SpeakingEngine = (function () {
           if (!stageEl || !dz) return;
           const rect = stageEl.getBoundingClientRect();
           if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
-            // Dropped outside the picture -> gently bounce back to tray
             playChime(false);
             showFb(false, "✋ Con kéo thẻ thả lên trong bức tranh nhé!");
             return;
@@ -380,8 +520,6 @@ window.SpeakingEngine = (function () {
           } else {
             playChime(false);
             wrongTries[step.id] = (wrongTries[step.id] || 0) + 1;
-
-            // Quick visual ripple where user dropped/tapped so they see where it missed
             const missDot = document.createElement("div");
             missDot.className = "sp-miss-ripple";
             missDot.style.left = `${px}%`;
@@ -401,7 +539,6 @@ window.SpeakingEngine = (function () {
           }
         };
 
-        // Allow tapping ANYWHERE directly on the Kitchen Scene in "place" phase
         if (stageEl && curPhase === "place") {
           stageEl.style.cursor = "crosshair";
           stageEl.onclick = e => {
@@ -431,7 +568,6 @@ window.SpeakingEngine = (function () {
               }
             };
           } else if (curPhase === "place" && cid === step.cardId) {
-            // Support BOTH smooth Pointer Drag-and-Drop (mouse + touch) AND tap-card -> tap-anywhere-on-scene!
             let dragging = false;
             let moved = false;
             let startX = 0, startY = 0;
@@ -473,14 +609,12 @@ window.SpeakingEngine = (function () {
                 ghost.remove();
                 ghost = null;
               }
-
               if (!moved) {
                 selectedCardId = cid;
                 cardEl.classList.add("sp-card-selected");
                 showFb(true, "👆 Con đã chọn thẻ! Giờ chạm trực tiếp vào đúng vị trí trên bức tranh để đặt vào nhé!");
                 return;
               }
-
               evaluateDropAtClientXY(e.clientX, e.clientY);
             };
 
@@ -490,40 +624,110 @@ window.SpeakingEngine = (function () {
         });
       }
 
-      // ---- MODE: Recorder (MediaRecorder + checkbox) ----
+      // ---- MODE: Recorder + SpeechRecognition + Auto-Grade -> Reveal Sample ----
       const recBtn = container.querySelector("#sp-rec-btn");
       const spokenChk = container.querySelector("#sp-spoken-chk");
+      const liveBox = container.querySelector("#sp-live-transcript");
+      const typeInp = container.querySelector("#sp-type-answer");
+      const typeGradeBtn = container.querySelector("#sp-type-grade-btn");
+
+      function finalizeGrade(transcriptText) {
+        const res = evaluateSpokenAnswer(step, transcriptText);
+        sp.graded[step.id] = res;
+        sp.doneMap[step.id] = true;
+        playChime(res.status === "ok");
+        save();
+        draw();
+      }
+
       if (spokenChk) {
         spokenChk.onchange = () => {
           sp.doneMap[step.id] = spokenChk.checked;
           save();
         };
       }
+
+      if (typeGradeBtn && typeInp) {
+        const runTypeGrade = () => {
+          const txt = typeInp.value.trim();
+          if (!txt) {
+            alert("Con hãy gõ câu trả lời tiếng Anh của mình trước khi bấm Chấm nhé!");
+            return;
+          }
+          finalizeGrade(txt);
+        };
+        typeGradeBtn.onclick = runTypeGrade;
+        typeInp.addEventListener("keydown", e => {
+          if (e.key === "Enter") { e.preventDefault(); runTypeGrade(); }
+        });
+      }
+
       if (recBtn) {
         recBtn.onclick = async () => {
           if (activeRecordingId === step.id) {
+            // Stop both MediaRecorder & SpeechRecognition -> auto-grade!
             window.SpeechService.stopRecording();
-            recBtn.textContent = "🎙️ Thu âm lại";
-            recBtn.classList.remove("recording-pulse");
+            stopRecognition();
             activeRecordingId = null;
+            recBtn.textContent = "🔴 Thu âm lại";
+            recBtn.classList.remove("recording-pulse");
+            finalizeGrade(liveTranscript);
             return;
           }
+
+          window.SpeechService.stopAllAudio();
           if (activeRecordingId) window.SpeechService.stopRecording();
+          stopRecognition();
+          liveTranscript = "";
+
+          // Start SpeechRecognition if browser supports it
+          if (SpeechRecAPI) {
+            try {
+              const rec = new SpeechRecAPI();
+              rec.lang = "en-GB";
+              rec.interimResults = true;
+              rec.continuous = true;
+              rec.onresult = ev => {
+                let txt = "";
+                for (let i = 0; i < ev.results.length; i++) {
+                  txt += ev.results[i][0].transcript + " ";
+                }
+                liveTranscript = txt.trim();
+                if (liveBox) {
+                  liveBox.classList.remove("hidden");
+                  liveBox.innerHTML = `🎙️ <b>Đang nghe con nói:</b> “${escapeHtml(liveTranscript)}”`;
+                }
+              };
+              rec.onerror = err => {
+                console.warn("SpeechRecognition warning:", err.error);
+              };
+              rec.start();
+              activeRecognition = rec;
+            } catch (e) {
+              console.warn("SpeechRecognition init error:", e);
+            }
+          }
+
           const started = await window.SpeechService.startRecording(
             url => {
               state.speakingRecordings[step.id] = url;
               sp.doneMap[step.id] = true;
-              if (spokenChk) spokenChk.checked = true;
-              const pb = container.querySelector("#sp-rec-playback");
-              if (pb) pb.innerHTML = `<div class="rec-ready">🎧 Bản thu của bé:</div><audio controls src="${url}"></audio>`;
               save();
             },
-            errMsg => alert(errMsg)
+            errMsg => {
+              stopRecognition();
+              alert(errMsg);
+            }
           );
+
           if (started) {
             activeRecordingId = step.id;
-            recBtn.textContent = "⏹ Dừng thu âm";
+            recBtn.textContent = "⏹ Dừng & Chấm điểm";
             recBtn.classList.add("recording-pulse");
+            if (liveBox) {
+              liveBox.classList.remove("hidden");
+              liveBox.innerHTML = "🎙️ <b>Đang thu âm...</b> Con hãy nói câu trả lời bằng tiếng Anh, nói xong bấm <b>⏹ Dừng & Chấm điểm</b> nhé!";
+            }
           }
         };
       }

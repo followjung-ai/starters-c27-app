@@ -1835,3 +1835,163 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Pre-Entry Mode Picker Modal & Locked Mode Badge ===== */
+.mode-picker-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9000;
+}
+.mode-picker-card {
+  background: #ffffff;
+  border-radius: 18px;
+  max-width: 680px;
+  width: 100%;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+}
+.mp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mp-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.mode-pick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 14px;
+  border-radius: 14px;
+  border: 2.5px solid #cbd5e1;
+  background: #ffffff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+.mode-pick-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+.mode-pick-btn.mp-practice {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+.mode-pick-btn.mp-exam {
+  border-color: #ea580c;
+  background: #fff7ed;
+}
+.mp-title {
+  font-size: 1.05rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+.mode-pick-btn ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  color: #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mode-lock-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.mode-lock-practice {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+.mode-lock-exam {
+  background: #ffedd5;
+  color: #9a3412;
+  border: 1px solid #fdba74;
+}
+@media (max-width: 600px) {
+  .mp-choices {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Speaking Question Meaning, Live SpeechRecognition & Post-Grade Sample ===== */
+.sp-qvi-box {
+  margin-top: 8px;
+  background: #fefce8;
+  border: 1.5px solid #fde047;
+  color: #713f12;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.sp-recorder-wrap {
+  margin-bottom: 14px;
+}
+.sp-live-transcript {
+  background: #eff6ff;
+  border: 1.5px dashed #60a5fa;
+  color: #1e3a8a;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 0.94rem;
+}
+.sp-eval-box {
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 2px solid #cbd5e1;
+}
+.sp-eval-box.sp-eval-ok {
+  background: #f0fdf4;
+  border-color: #22c55e;
+}
+.sp-eval-box.sp-eval-warn {
+  background: #fff7ed;
+  border-color: #f97316;
+}
+.sp-transcript-line {
+  font-size: 0.96rem;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.sp-grade-msg {
+  font-weight: 900;
+  font-size: 0.96rem;
+}
+.sp-sample-reveal {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1.5px dashed rgba(15, 23, 42, 0.16);
+}
+.sp-sample-head {
+  font-size: 0.95rem;
+  color: #1e3a8a;
+}
+.sp-fallback-type-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+.sp-fallback-type-row .text-input {
+  flex: 1;
+  font-size: 0.88rem;
+  padding: 6px 10px;
+}

@@ -7,6 +7,7 @@
   let activePriorityFilter = "all"; // all | p1 | p2 | p3
   let activeMockTestId = "";
   let activeMockSkill = "L";
+  let activeMockMode = "practice";
   const NAV_STORAGE_KEY = "starters_nav_state_v1";
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -24,6 +25,7 @@
         return {
           tab,
           testId: hp.get("test") || "",
+          mode: hp.get("mode") || "practice",
           skill: hp.get("skill") || "L"
         };
       }
@@ -32,7 +34,7 @@
       const saved = JSON.parse(localStorage.getItem(NAV_STORAGE_KEY) || "null");
       if (saved && saved.tab) return saved;
     } catch {}
-    return { tab: "roadmap", testId: "", skill: "L" };
+    return { tab: "roadmap", testId: "", mode: "practice", skill: "L" };
   }
 
   function setNavState(next, opts = {}) {
@@ -41,10 +43,12 @@
     const merged = {
       tab: nextTab,
       testId: next && next.testId !== undefined ? next.testId : activeMockTestId,
+      mode: next && next.mode !== undefined ? (next.mode === "exam" ? "exam" : "practice") : activeMockMode,
       skill: next && next.skill !== undefined ? next.skill : activeMockSkill
     };
     currentTab = merged.tab;
     activeMockTestId = merged.testId;
+    activeMockMode = merged.mode || "practice";
     activeMockSkill = merged.skill || "L";
     try { localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify(merged)); } catch {}
 
@@ -52,6 +56,7 @@
     hp.set("tab", merged.tab);
     if (merged.tab === "mock" && merged.testId) {
       hp.set("test", merged.testId);
+      hp.set("mode", merged.mode || "practice");
       hp.set("skill", merged.skill || "L");
     }
     const newHash = "#" + hp.toString();
@@ -103,15 +108,17 @@
           return;
         }
         const testId = hp.get("test") || "";
+        const mode = hp.get("mode") === "exam" ? "exam" : "practice";
         const skill = hp.get("skill") || "L";
-        const changed = (tab !== currentTab) || (tab === "mock" && (testId !== activeMockTestId || skill !== activeMockSkill));
+        const changed = (tab !== currentTab) || (tab === "mock" && (testId !== activeMockTestId || mode !== activeMockMode || skill !== activeMockSkill));
         if (changed) {
           if (window.MockExam) window.MockExam.clearTimer();
           if (window.SpeechService) window.SpeechService.stopAllAudio();
           currentTab = tab;
           activeMockTestId = testId;
+          activeMockMode = mode;
           activeMockSkill = skill;
-          try { localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify({ tab, testId, skill })); } catch {}
+          try { localStorage.setItem(NAV_STORAGE_KEY, JSON.stringify({ tab, testId, mode, skill })); } catch {}
           if (window.StorageService.getUser()) renderAppShell();
         }
       } catch (err) {
@@ -173,6 +180,7 @@
       const nav = readSavedNavState();
       currentTab = nav.tab || "roadmap";
       activeMockTestId = nav.testId || "";
+      activeMockMode = nav.mode === "exam" ? "exam" : "practice";
       activeMockSkill = nav.skill || "L";
       renderAppShell();
     }
@@ -373,7 +381,7 @@
     if (!main) return;
     if (currentTab === "roadmap") renderRoadmap(main);
     else if (currentTab === "vocab") renderVocabHub(main);
-    else if (currentTab === "mock") window.MockExam.renderLobby(main, null, activeMockTestId || null, activeMockSkill || "L");
+    else if (currentTab === "mock") window.MockExam.renderLobby(main, null, activeMockTestId || null, activeMockSkill || "L", activeMockMode || "practice");
     else if (currentTab === "leaderboard") window.LeaderboardService.render(main);
     else if (currentTab === "teacher") window.TeacherPanel.render(main, () => renderAppShell());
   }
