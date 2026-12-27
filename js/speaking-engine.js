@@ -41,13 +41,21 @@ window.SpeakingEngine = (function () {
   }
   function escapeAttr(s) { return escapeHtml(s); }
 
-  function renderInteractive(container, config, state, callbacks) {
-    const steps = config.steps || [];
+  function renderInteractive(container, config, state, callbacks, opts = {}) {
+    const allSteps = config.steps || [];
+    const examMode = opts.examMode || "practice";
+    const isExam = examMode === "exam";
+    const partFilter = Number(opts.partFilter || 0);
+
+    const steps = partFilter > 0
+      ? allSteps.filter(s => String(s.id || "").startsWith(`SP_P${partFilter}_`))
+      : allSteps;
     if (!steps.length) return;
 
     if (!state.spInteractive) {
       state.spInteractive = {
         stepIdx: 0,
+        partStepIdx: {},
         doneMap: {},      // stepId -> true
         subPhase: {},     // for pick_and_place: stepId -> "pick" | "place" | "done"
         placedCards: {},  // dropZoneKey -> cardId
@@ -55,7 +63,15 @@ window.SpeakingEngine = (function () {
       };
     }
     const sp = state.spInteractive;
-    if (sp.stepIdx < 0 || sp.stepIdx >= steps.length) sp.stepIdx = 0;
+    if (!sp.partStepIdx) sp.partStepIdx = {};
+    const idxKey = String(partFilter);
+    let curIdx = partFilter > 0 ? (sp.partStepIdx[idxKey] || 0) : (sp.stepIdx || 0);
+    if (curIdx < 0 || curIdx >= steps.length) curIdx = 0;
+    const setCurIdx = v => {
+      curIdx = v;
+      if (partFilter > 0) sp.partStepIdx[idxKey] = v;
+      else sp.stepIdx = v;
+    };
 
     // Xáo trộn thứ tự 8 thẻ Object Cards mỗi phiên làm bài mới (Fisher-Yates)
     const allP1Cards = config.part1Cards || [];
@@ -88,10 +104,9 @@ window.SpeakingEngine = (function () {
     function draw() {
       clearAutoAdvance();
       window.SpeechService.stopAllAudio();
-      const step = steps[sp.stepIdx];
+      const step = steps[curIdx];
       const total = steps.length;
-      const doneCount = Object.keys(sp.doneMap).filter(k => sp.doneMap[k]).length;
-      const pct = Math.round(((sp.stepIdx + 1) / total) * 100);
+      const pct = Math.round(((curIdx + 1) / total) * 100);
 
       const isPickPlace = step.mode === "pick_and_place";
       const curPhase = isPickPlace ? (sp.subPhase[step.id] || "pick") : "";
@@ -148,10 +163,10 @@ window.SpeakingEngine = (function () {
                 <span class="sp-placed-tick">✓</span>
               </div>`;
           });
-          // ẨN HOÀN TOÀN ô nét đứt mặc định! Chỉ làm sáng nhẹ vùng đích khi bấm [Gợi ý / Back-up question] hoặc thả sai ≥ 2 lần
+          // ẨN HOÀN TOÀN ô nét đứt mặc định! Chỉ làm sáng nhẹ vùng đích ở Chế độ Luyện tập khi bấm [Gợi ý] hoặc thả sai ≥ 2 lần
           if (curPhase === "place" && step.dropZoneKey && (config.dropZones || {})[step.dropZoneKey]) {
             const dz = config.dropZones[step.dropZoneKey];
-            const showHintGlow = !!hintRevealed[step.id] || (wrongTries[step.id] || 0) >= 2;
+            const showHintGlow = !isExam && (!!hintRevealed[step.id] || (wrongTries[step.id] || 0) >= 2);
             overlaysHtml += `
               <div class="sp-drop-zone-hint ${showHintGlow ? "" : "hidden"}" id="sp-hint-dropzone" data-dz="${step.dropZoneKey}" style="left:${dz.x}%;top:${dz.y}%;"></div>`;
           }
@@ -199,7 +214,7 @@ window.SpeakingEngine = (function () {
           <div class="sp-step-header">
             <div>
               <span class="badge badge-accent">${escapeHtml(step.partLabel)}</span>
-              <span class="muted" style="margin-left:8px;font-weight:800;">Bước ${sp.stepIdx + 1} / ${total}</span>
+              <span class="muted" style="margin-left:8px;font-weight:800;">Bước ${curIdx + 1} / ${total}</span>
             </div>
             <div class="sp-progress-bar-mini"><div style="width:${pct}%;"></div></div>
           </div>
@@ -210,14 +225,15 @@ window.SpeakingEngine = (function () {
               <div class="sp-examiner-text">“${escapeHtml(examinerText)}”</div>
               <div class="btn-row" style="margin-top:8px;">
                 <button type="button" class="btn btn-primary btn-sm" id="sp-play-examiner">🔊 Nghe giám khảo (en-GB)</button>
-                <button type="button" class="btn btn-outline btn-xs" id="sp-play-slow">🐢 Nghe chậm 0.8x</button>
-                ${(hintText || backupText || step.sampleAnswer) ? `<button type="button" class="btn btn-outline btn-xs" id="sp-toggle-help">💡 Gợi ý / Back-up question</button>` : ""}
+                ${!isExam ? `<button type="button" class="btn btn-outline btn-xs" id="sp-play-slow">🐢 Nghe chậm 0.8x</button>` : ""}
+                ${(!isExam && (hintText || backupText || step.sampleAnswer)) ? `<button type="button" class="btn btn-outline btn-xs" id="sp-toggle-help">💡 Gợi ý / Back-up question</button>` : ""}
               </div>
+              ${!isExam ? `
               <div id="sp-help-drawer" class="sp-help-drawer hidden">
                 ${backupText ? `<div>🗣️ <b>Back-up question:</b> <i>“${escapeHtml(backupText)}”</i> <button type="button" class="btn btn-outline btn-xs" id="sp-play-backup" style="margin-left:6px;">🔊 Nghe</button></div>` : ""}
                 ${hintText ? `<div>💡 <b>Gợi ý:</b> ${escapeHtml(hintText)}</div>` : ""}
                 ${step.sampleAnswer ? `<div>✅ <b>Câu trả lời mẫu:</b> <i>${escapeHtml(step.sampleAnswer)}</i></div>` : ""}
-              </div>
+              </div>` : ""}
             </div>
           </div>
 
@@ -253,11 +269,12 @@ window.SpeakingEngine = (function () {
           ` : ""}
 
           <div class="sp-nav-footer">
-            <button type="button" class="btn btn-outline" id="sp-prev-btn" ${sp.stepIdx === 0 ? "disabled" : ""}>← Câu trước</button>
-            ${sp.stepIdx < total - 1
-              ? `<button type="button" class="btn btn-success btn-lg" id="sp-next-btn">${isStepCompleted ? "Tiếp tục →" : "Tiếp tục →"}</button>`
-              : `<button type="button" class="btn btn-success btn-lg" id="sp-finish-btn">🏅 Hoàn thành Speaking & Nhận Chứng chỉ</button>`}
+            <button type="button" class="btn btn-outline" id="sp-prev-btn" ${curIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+            ${curIdx < total - 1
+              ? `<button type="button" class="btn btn-success btn-lg" id="sp-next-btn">Tiếp tục →</button>`
+              : `<button type="button" class="btn btn-success btn-lg" id="sp-finish-btn">${partFilter > 0 ? `✅ Chấm điểm Part ${partFilter}` : "🏅 Hoàn thành Speaking & Nhận Chứng chỉ"}</button>`}
           </div>
+          <div id="sp-part-result"></div>
         </div>
       `;
 
@@ -265,8 +282,9 @@ window.SpeakingEngine = (function () {
       window.SpeechService.speak(examinerText, 0.92);
 
       // Examiner audio buttons
-      container.querySelector("#sp-play-examiner").onclick = () => window.SpeechService.speak(examinerText, 0.92);
-      container.querySelector("#sp-play-slow").onclick = () => window.SpeechService.speak(examinerText, 0.78);
+      container.querySelector("#sp-play-examiner").onclick = () => window.SpeechService.speak(examinerText, isExam ? 1.0 : 0.92);
+      const slowBtn = container.querySelector("#sp-play-slow");
+      if (slowBtn) slowBtn.onclick = () => window.SpeechService.speak(examinerText, 0.78);
 
       const helpBtn = container.querySelector("#sp-toggle-help");
       const helpDrawer = container.querySelector("#sp-help-drawer");
@@ -333,9 +351,9 @@ window.SpeakingEngine = (function () {
             newFb.className = "sp-action-fb fb-ok";
             newFb.innerHTML = "🎉 Ting! Chính xác rồi! Đang chuyển sang câu tiếp theo...";
           }
-          if (sp.stepIdx < total - 1) {
+          if (curIdx < total - 1) {
             autoAdvanceTimer = setTimeout(() => {
-              sp.stepIdx++;
+              setCurIdx(curIdx + 1);
               selectedCardId = null;
               save();
               draw();
@@ -371,7 +389,7 @@ window.SpeakingEngine = (function () {
             stageEl.appendChild(missDot);
             setTimeout(() => missDot.remove(), 650);
 
-            if (wrongTries[step.id] >= 2) {
+            if (!isExam && wrongTries[step.id] >= 2) {
               hintRevealed[step.id] = true;
               const hz = container.querySelector("#sp-hint-dropzone");
               if (hz) hz.classList.remove("hidden");
@@ -514,8 +532,8 @@ window.SpeakingEngine = (function () {
       const prevBtn = container.querySelector("#sp-prev-btn");
       if (prevBtn) {
         prevBtn.onclick = () => {
-          if (sp.stepIdx > 0) {
-            sp.stepIdx--;
+          if (curIdx > 0) {
+            setCurIdx(curIdx - 1);
             selectedCardId = null;
             save();
             draw();
@@ -526,8 +544,8 @@ window.SpeakingEngine = (function () {
       if (nextBtn) {
         nextBtn.onclick = () => {
           if (step.mode === "scene_intro" || step.mode === "closing") sp.doneMap[step.id] = true;
-          if (sp.stepIdx < total - 1) {
-            sp.stepIdx++;
+          if (curIdx < total - 1) {
+            setCurIdx(curIdx + 1);
             selectedCardId = null;
             save();
             draw();
@@ -540,6 +558,15 @@ window.SpeakingEngine = (function () {
           sp.doneMap[step.id] = true;
           const totalGradable = steps.filter(s => s.mode !== "scene_intro" && s.mode !== "closing").length;
           const doneGradable = steps.filter(s => s.mode !== "scene_intro" && s.mode !== "closing" && sp.doneMap[s.id]).length;
+          if (partFilter > 0) {
+            const resBox = container.querySelector("#sp-part-result");
+            if (resBox) {
+              const pctP = Math.round((doneGradable / Math.max(totalGradable, 1)) * 100);
+              resBox.innerHTML = `<div class="single-part-score-box fb-ok" style="margin-top:12px;">🎉 <b>Hoàn thành Speaking Part ${partFilter}:</b> Con đã thực hành <b>${doneGradable}/${totalGradable}</b> câu (${pctP}%). Con có thể chọn Part khác phía trên để luyện tiếp!</div>`;
+            }
+            save();
+            return;
+          }
           if (callbacks && callbacks.onComplete) {
             callbacks.onComplete({ done: Math.max(doneGradable, 1), total: Math.max(totalGradable, 1) });
           }

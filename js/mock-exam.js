@@ -382,7 +382,8 @@ window.MockExam = (function () {
 
     const state = {
       test,
-      listeningStep: savedDraft.listeningStep || 2,
+      examMode: savedDraft.examMode || "practice", // "practice" | "exam"
+      partFilter: savedDraft.partFilter || { L: 0, RW: 0, S: 0 }, // 0 = Tất cả, 1..5 = Part lẻ
       clipRate: savedDraft.clipRate || 0.75,
       rwLightHints: savedDraft.rwLightHints !== undefined ? savedDraft.rwLightHints : true,
       activeSkill: initialSkill || "L",
@@ -412,7 +413,8 @@ window.MockExam = (function () {
     function persistDraft() {
       try {
         localStorage.setItem(draftKey, JSON.stringify({
-          listeningStep: state.listeningStep,
+          examMode: state.examMode,
+          partFilter: state.partFilter,
           clipRate: state.clipRate,
           rwLightHints: state.rwLightHints,
           answersL: state.answersL,
@@ -444,7 +446,8 @@ window.MockExam = (function () {
     function startCountdown(seconds) {
       clearTimer();
       state.remainingSec = seconds;
-      if (state.activeSkill === "L" && state.listeningStep !== 3) return;
+      // Chỉ chạy đồng hồ đếm ngược ở Chế độ Thi thật
+      if (state.examMode !== "exam") return;
       timerInterval = setInterval(() => {
         state.remainingSec--;
         const el = container.querySelector("#exam-clock");
@@ -470,27 +473,62 @@ window.MockExam = (function () {
       return accepted.includes(u) ? "correct" : "wrong";
     }
 
+    function renderPartSelectorBar(skill, partNumbers) {
+      const curP = Number((state.partFilter || {})[skill] || 0);
+      return `
+        <div class="part-selector-bar">
+          <span class="part-sel-label">📑 Chọn phần luyện:</span>
+          <button type="button" class="part-filter-btn ${curP === 0 ? "active" : ""}" data-pnum="0">Tất cả</button>
+          ${partNumbers.map(n => `<button type="button" class="part-filter-btn ${curP === n ? "active" : ""}" data-pnum="${n}">Part ${n}</button>`).join("")}
+        </div>
+      `;
+    }
+
+    function bindPartSelectorBar(skill, rerenderFn) {
+      container.querySelectorAll(".part-filter-btn").forEach(btn => {
+        btn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          state.partFilter[skill] = Number(btn.dataset.pnum);
+          persistDraft();
+          rerenderFn();
+        };
+      });
+    }
+
     function renderShell(contentHtml) {
-      const showClock = state.activeSkill === "L" ? state.listeningStep === 3 : (state.activeSkill === "RW" || state.activeSkill === "S");
+      const isExam = state.examMode === "exam";
+      const showClock = isExam && state.activeSkill !== "CERT";
       container.innerHTML = `
         <div class="exam-topbar">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn btn-outline btn-sm" id="exam-back-lobby">← Danh sách đề</button>
             <div>
               <strong>${escapeHtml(test.name)}</strong>
-              <div class="muted">Hình minh họa trực quan • Chấm đúng/sai ngay từng câu</div>
+              <div class="muted">${isExam ? "🔥 Chế độ Thi thật • Bấm giờ & tốc độ chuẩn 1x" : "🎯 Chế độ Luyện tập • Không bấm giờ, nghe 0.75x/1x & gợi ý"}</div>
             </div>
           </div>
           <div class="exam-topbar-right">
             ${showClock ? `<div class="clock-pill">⏱️ <span id="exam-clock">${formatClock(state.remainingSec)}</span></div>` : ""}
-            <button type="button" class="btn btn-outline btn-sm" id="exam-exit">Làm lại / Thoát</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exam-reset-btn">↻ Làm lại</button>
           </div>
         </div>
 
+        ${state.activeSkill !== "CERT" ? `
+        <div class="exam-mode-switcher">
+          <button type="button" class="mode-switch-btn ${!isExam ? "active practice-active" : ""}" data-mode="practice">
+            🎯 Chế độ Luyện tập
+            <span>Ẩn đồng hồ • 0.75x/1x không giới hạn • Có Bước 1, Hiện chữ & Gợi ý</span>
+          </button>
+          <button type="button" class="mode-switch-btn ${isExam ? "active exam-active" : ""}" data-mode="exam">
+            🔥 Chế độ Thi thật
+            <span>Có đồng hồ • Tốc độ 1x (tối đa 2 lần) • Ẩn gợi ý & vào làm thẳng</span>
+          </button>
+        </div>` : ""}
+
         <div class="exam-stepper">
-          <div class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</div>
-          <div class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}">2. 📖 Reading & Writing ${state.scoreRW ? `(${state.scoreRW.shields}/5🛡️)` : ""}</div>
-          <div class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</div>
+          <button type="button" class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}" data-jump-skill="L">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</button>
+          <button type="button" class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}" data-jump-skill="RW">2. 📖 Reading & Writing ${state.scoreRW ? `(${state.scoreRW.shields}/5🛡️)` : ""}</button>
+          <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</button>
           <div class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">4. 🏅 Chứng chỉ</div>
         </div>
 
@@ -502,44 +540,53 @@ window.MockExam = (function () {
         renderLobby(container);
       };
 
-      container.querySelector("#exam-exit").onclick = () => {
-        if (confirm("Con muốn xóa bài làm dở và quay về danh sách đề?")) {
+      container.querySelector("#exam-reset-btn").onclick = () => {
+        if (confirm("Con có muốn xóa đáp án hiện tại để làm lại không?")) {
+          const curSkill = state.activeSkill === "CERT" ? "L" : state.activeSkill;
           try { localStorage.removeItem(draftKey); } catch {}
-          renderLobby(container);
+          startExamSession(container, test, curSkill);
         }
       };
+
+      container.querySelectorAll(".mode-switch-btn").forEach(btn => {
+        btn.onclick = () => {
+          const nextMode = btn.dataset.mode;
+          if (nextMode === state.examMode) return;
+          state.examMode = nextMode;
+          state.clipRate = nextMode === "exam" ? 1.0 : 0.75;
+          persistDraft();
+          if (state.activeSkill === "RW") renderRW();
+          else if (state.activeSkill === "S") renderSpeaking();
+          else renderListening();
+        };
+      });
+
+      container.querySelectorAll(".step-pill[data-jump-skill]").forEach(btn => {
+        btn.onclick = () => {
+          const sk = btn.dataset.jumpSkill;
+          if (sk === state.activeSkill) return;
+          window.SpeechService.stopAllAudio();
+          if (sk === "RW") renderRW();
+          else if (sk === "S") renderSpeaking();
+          else renderListening();
+        };
+      });
     }
 
-    // ---- 1. LISTENING (SVG NỐI DÂY PART 1 + SVG TÔ MÀU PART 4 + CẮT LẺ TỪNG CÂU + HIỆN CHỮ) ----
+    // ---- 1. LISTENING (CHẾ ĐỘ LUYỆN TẬP / THI THẬT + CHỌN PART LẺ) ----
     function renderListening() {
       state.activeSkill = "L";
       syncUrlSkill("L");
       window.SpeechService.stopAllAudio();
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.L);
 
-      const step = state.listeningStep;
-      const scaffoldBar = `
-        <div class="card scaffold-bar">
-          <div class="scaffold-title">🪜 Chế độ nghe 3 bước (Cắt lẻ từng câu – Xóa điểm 0):</div>
-          <div class="scaffold-steps">
-            <button type="button" class="sc-btn ${step === 1 ? "active" : ""}" data-step="1">
-              <b>Bước 1: 🐢 Nghe chậm 0.75x</b>
-              <span>Nghe file gốc 0.75x không giới hạn + nghe lẻ từng câu</span>
-            </button>
-            <button type="button" class="sc-btn ${step === 2 ? "active" : ""}" data-step="2">
-              <b>Bước 2: 🎯 Cắt lẻ từng câu + Hiện chữ</b>
-              <span>Nút [▶ Nghe câu N] riêng + [👁 Hiện chữ] in đậm từ khóa</span>
-            </button>
-            <button type="button" class="sc-btn ${step === 3 ? "active" : ""}" data-step="3">
-              <b>Bước 3: 🔥 Chuẩn đề thi 1x</b>
-              <span>Tốc độ thật 1x, tối đa 2 lượt nghe & bấm giờ</span>
-            </button>
-          </div>
-        </div>
-      `;
+      const isExam = state.examMode === "exam";
+      const activeP = Number((state.partFilter || {}).L || 0);
+      const visibleParts = activeP > 0 ? test.listening.parts.filter(p => p.part === activeP) : test.listening.parts;
+      const partBar = renderPartSelectorBar("L", test.listening.parts.map(p => p.part));
 
-      const partsHtml = test.listening.parts.map(p => {
-        const hasGatedStep1 = Array.isArray(p.step1Clips) && p.step1Clips.length > 0;
+      const partsHtml = visibleParts.map(p => {
+        const hasGatedStep1 = !isExam && Array.isArray(p.step1Clips) && p.step1Clips.length > 0;
         const curStage = hasGatedStep1 ? (state.partStage[p.part] || 1) : 2;
         const isUnlocked = !!state.partUnlocked[p.part];
 
@@ -622,27 +669,24 @@ window.MockExam = (function () {
             ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
             ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
             <div class="exam-questions">
-              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], state.checkedL[q.id], { step, clipRate: state.clipRate, audioUrl: p.audioUrl })).join("")}
+              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], state.checkedL[q.id], { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
             </div>
           </div>
         `;
       }).join("");
 
       renderShell(`
-        ${scaffoldBar}
+        ${partBar}
         ${partsHtml}
+        <div id="single-part-result"></div>
         <div class="exam-footer-actions">
-          <button type="button" class="btn btn-primary btn-lg" id="submit-L">Nộp phần Listening & Sang Reading & Writing →</button>
+          ${activeP > 0
+            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${activeP}</button>`
+            : `<button type="button" class="btn btn-primary btn-lg" id="submit-L">Nộp phần Listening & Sang Reading & Writing →</button>`}
         </div>
       `);
 
-      container.querySelectorAll(".sc-btn").forEach(btn => {
-        btn.onclick = () => {
-          state.listeningStep = Number(btn.dataset.step);
-          state.clipRate = state.listeningStep === 1 ? 0.75 : state.listeningStep === 3 ? 1.0 : state.clipRate;
-          renderListening();
-        };
-      });
+      bindPartSelectorBar("L", renderListening);
 
       // Bind sự kiện cho Bước 1 (Gated Listening) — dùng Singleton Audio + so sánh chuẩn 1 chỉ số duy nhất (oidx)
       container.querySelectorAll(".s1-play-loop").forEach(btn => {
@@ -741,19 +785,15 @@ window.MockExam = (function () {
         };
       });
 
-      // Mount full-part MP3 audio players + 2D Scene Hotspots cho các phần đang ở Bước 2
-      test.listening.parts.forEach(p => {
+      // Mount full-part MP3 audio players + 2D Scene Hotspots cho các phần đang hiển thị ở Bước 2
+      visibleParts.forEach(p => {
         const slot = container.querySelector(`#audio-slot-${p.part}`);
         if (slot) {
           window.SpeechService.mountAudioPlayer(slot, {
             audioUrl: p.audioUrl,
             fallbackSpeech: p.fallbackSpeech,
-            isExamMode: step === 3
+            isExamMode: isExam
           });
-          if (step === 1) {
-            const sb = slot.querySelector(".ap-speed-btn");
-            if (sb && sb.textContent.trim() === "1x") sb.click();
-          }
         }
 
         // Mount Part 1: Ảnh 2D Cartoon + Nút tròn đánh số
@@ -764,7 +804,7 @@ window.MockExam = (function () {
             const idPrefix = p.idPrefix || (test.id === "MOCK_01" ? "L1" : `${test.id}_L1`);
             const p1Saved = {};
             p.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
-            window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, step === 3, newMatches => {
+            window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, isExam, newMatches => {
               p.questions.forEach(q => {
                 state.answersL[q.id] = newMatches[q.id] || "";
                 state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
@@ -783,7 +823,7 @@ window.MockExam = (function () {
             const idPrefix = p.idPrefix || (test.id === "MOCK_01" ? "L4" : `${test.id}_L4`);
             const p4Saved = {};
             p.questions.forEach(q => { if (state.answersL[q.id]) p4Saved[q.id] = state.answersL[q.id]; });
-            window.SceneRenderer.mountPart4Scene(p4Slot, sceneKey, idPrefix, p4Saved, state.checkedL, step === 3, newColours => {
+            window.SceneRenderer.mountPart4Scene(p4Slot, sceneKey, idPrefix, p4Saved, state.checkedL, isExam, newColours => {
               p.questions.forEach(q => {
                 state.answersL[q.id] = newColours[q.id] || "";
                 state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
@@ -795,17 +835,36 @@ window.MockExam = (function () {
         }
       });
 
-      bindListeningPerQuestionControls(container, test.listening.parts);
-      bindQuestionInputs(container, state.answersL, state.checkedL, test.listening.parts, "L");
+      bindListeningPerQuestionControls(container, visibleParts);
+      bindQuestionInputs(container, state.answersL, state.checkedL, visibleParts, "L");
 
-      container.querySelector("#submit-L").onclick = () => {
-        window.SpeechService.stopAllAudio();
-        const res = gradeParts(test.listening.parts, state.answersL, "Listening");
-        state.scoreL = res;
-        state.wrongItems.push(...res.wrongs);
-        renderRW();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
+      const gradeSingleBtn = container.querySelector("#grade-single-part");
+      if (gradeSingleBtn) {
+        gradeSingleBtn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          const res = gradeParts(visibleParts, state.answersL, `Listening Part ${activeP}`);
+          const box = container.querySelector("#single-part-result");
+          if (box) {
+            box.innerHTML = `
+              <div class="card single-part-score-box ${res.correct === res.total ? "fb-ok" : ""}">
+                <h4>🎯 Kết quả Listening Part ${activeP}: Con đúng <b>${res.correct}/${res.total}</b> câu (${res.shields}/5 🛡️)</h4>
+                ${res.wrongs.length ? `<ul style="margin:6px 0 0 18px;">${res.wrongs.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : `<div>🌟 Tuyệt vời! Con làm đúng hết Part ${activeP} rồi!</div>`}
+              </div>`;
+          }
+        };
+      }
+
+      const submitLBtn = container.querySelector("#submit-L");
+      if (submitLBtn) {
+        submitLBtn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          const res = gradeParts(test.listening.parts, state.answersL, "Listening");
+          state.scoreL = res;
+          state.wrongItems.push(...res.wrongs);
+          renderRW();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
     }
 
     function bindListeningPerQuestionControls(root, parts) {
@@ -842,13 +901,19 @@ window.MockExam = (function () {
       });
     }
 
-    // ---- 2. READING & WRITING (ẢNH 2D + 2 BƯỚC KHÓA MỞ CHO PART 4 & 5 + KHÔNG LỘ ĐÁP ÁN) ----
+    // ---- 2. READING & WRITING (CHẾ ĐỘ LUYỆN TẬP / THI THẬT + CHỌN PART LẺ) ----
     function renderRW() {
       state.activeSkill = "RW";
       syncUrlSkill("RW");
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.RW);
 
-      const hintsBar = `
+      const isExam = state.examMode === "exam";
+      const useLightHints = !isExam && state.rwLightHints;
+      const activeP = Number((state.partFilter || {}).RW || 0);
+      const visibleParts = activeP > 0 ? test.readingWriting.parts.filter(p => p.part === activeP) : test.readingWriting.parts;
+      const partBar = renderPartSelectorBar("RW", test.readingWriting.parts.map(p => p.part));
+
+      const hintsBar = isExam ? "" : `
         <div class="card exam-mode-bar">
           <label class="toggle-label">
             <input type="checkbox" id="rw-light-hints-toggle" ${state.rwLightHints ? "checked" : ""}>
@@ -857,8 +922,8 @@ window.MockExam = (function () {
         </div>
       `;
 
-      const partsHtml = test.readingWriting.parts.map(p => {
-        const hasGatedPrep = Array.isArray(p.step1Prep) && p.step1Prep.length > 0;
+      const partsHtml = visibleParts.map(p => {
+        const hasGatedPrep = !isExam && Array.isArray(p.step1Prep) && p.step1Prep.length > 0;
         const curStage = hasGatedPrep ? (state.rwStage[p.part] || 1) : 2;
         const isUnlocked = !!state.rwUnlocked[p.part];
 
@@ -929,7 +994,7 @@ window.MockExam = (function () {
         let passageHtml = "";
         if (p.passage) {
           if (hasInlineBlanks) {
-            let renderedPassage = state.rwLightHints ? applyLightHintsHtml(p.passage) : p.passage;
+            let renderedPassage = useLightHints ? applyLightHintsHtml(p.passage) : p.passage;
             p.questions.forEach((q, idx) => {
               const num = idx + 1;
               const val = state.answersRW[q.id] || "";
@@ -957,7 +1022,7 @@ window.MockExam = (function () {
               ${fbHtml}
             `;
           } else {
-            passageHtml = `<div class="passage-box">${state.rwLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>`;
+            passageHtml = `<div class="passage-box">${useLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>`;
           }
         }
 
@@ -977,25 +1042,34 @@ window.MockExam = (function () {
           ${passageHtml}
           ${hasInlineBlanks ? "" : `
           <div class="exam-questions">
-            ${p.questions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], state.checkedRW[q.id], { lightHints: state.rwLightHints })).join("")}
+            ${p.questions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], state.checkedRW[q.id], { lightHints: useLightHints })).join("")}
           </div>`}
         </div>
       `;
       }).join("");
 
       renderShell(`
+        ${partBar}
         ${hintsBar}
         ${partsHtml}
+        <div id="single-part-result"></div>
         <div class="exam-footer-actions">
-          <button type="button" class="btn btn-primary btn-lg" id="submit-RW">Nộp Reading & Writing & Sang Speaking →</button>
+          ${activeP > 0
+            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${activeP}</button>`
+            : `<button type="button" class="btn btn-primary btn-lg" id="submit-RW">Nộp Reading & Writing & Sang Speaking →</button>`}
         </div>
       `);
 
-      container.querySelector("#rw-light-hints-toggle").onchange = e => {
-        state.rwLightHints = e.target.checked;
-        persistDraft();
-        renderRW();
-      };
+      bindPartSelectorBar("RW", renderRW);
+
+      const hintsToggle = container.querySelector("#rw-light-hints-toggle");
+      if (hintsToggle) {
+        hintsToggle.onchange = e => {
+          state.rwLightHints = e.target.checked;
+          persistDraft();
+          renderRW();
+        };
+      }
 
       // Bind Bước 1 R&W (single-choice index)
       container.querySelectorAll(".rw-prep-speak").forEach(btn => {
@@ -1036,26 +1110,48 @@ window.MockExam = (function () {
         btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 1; persistDraft(); renderRW(); };
       });
 
-      bindQuestionInputs(container, state.answersRW, state.checkedRW, test.readingWriting.parts, "RW");
+      bindQuestionInputs(container, state.answersRW, state.checkedRW, visibleParts, "RW");
 
-      container.querySelector("#submit-RW").onclick = () => {
-        const res = gradeParts(test.readingWriting.parts, state.answersRW, "R&W");
-        state.scoreRW = res;
-        state.wrongItems.push(...res.wrongs);
-        renderSpeaking();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      };
+      const gradeSingleRW = container.querySelector("#grade-single-part");
+      if (gradeSingleRW) {
+        gradeSingleRW.onclick = () => {
+          const res = gradeParts(visibleParts, state.answersRW, `R&W Part ${activeP}`);
+          const box = container.querySelector("#single-part-result");
+          if (box) {
+            box.innerHTML = `
+              <div class="card single-part-score-box ${res.correct === res.total ? "fb-ok" : ""}">
+                <h4>🎯 Kết quả Reading & Writing Part ${activeP}: Con đúng <b>${res.correct}/${res.total}</b> câu (${res.shields}/5 🛡️)</h4>
+                ${res.wrongs.length ? `<ul style="margin:6px 0 0 18px;">${res.wrongs.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : `<div>🌟 Tuyệt vời! Con làm đúng hết Part ${activeP} rồi!</div>`}
+              </div>`;
+          }
+        };
+      }
+
+      const submitRWBtn = container.querySelector("#submit-RW");
+      if (submitRWBtn) {
+        submitRWBtn.onclick = () => {
+          const res = gradeParts(test.readingWriting.parts, state.answersRW, "R&W");
+          state.scoreRW = res;
+          state.wrongItems.push(...res.wrongs);
+          renderSpeaking();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
     }
 
-    // ---- 3. SPEAKING ----
+    // ---- 3. SPEAKING (CHẾ ĐỘ LUYỆN TẬP / THI THẬT + CHỌN PART LẺ) ----
     function renderSpeaking() {
       state.activeSkill = "S";
       syncUrlSkill("S");
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
 
+      const activeP = Number((state.partFilter || {}).S || 0);
+      const partBar = renderPartSelectorBar("S", [1, 2, 3, 4]);
+
       // Nếu đề có kịch bản Speaking tương tác (Chạm Point & Kéo thả Object Cards)
       if (test.speaking && test.speaking.interactive && window.SpeakingEngine) {
-        renderShell(`<div id="sp-interactive-host"></div>`);
+        renderShell(`${partBar}<div id="sp-interactive-host"></div>`);
+        bindPartSelectorBar("S", renderSpeaking);
         const host = container.querySelector("#sp-interactive-host");
         window.SpeakingEngine.renderInteractive(host, test.speaking.interactive, state, {
           onPersist: () => persistDraft(),
@@ -1067,12 +1163,13 @@ window.MockExam = (function () {
             await renderCertificate();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
-        });
+        }, { examMode: state.examMode, partFilter: activeP });
         return;
       }
 
       let totalPrompts = 0;
-      const partsHtml = test.speaking.parts.map(p => {
+      const visibleSpParts = activeP > 0 ? test.speaking.parts.filter(p => p.part === activeP) : test.speaking.parts;
+      const partsHtml = visibleSpParts.map(p => {
         const spImg = (p.part === 1 || p.part === 2)
           ? (test.id === "MOCK_01" ? "images/scenes/mock01_S_scene.png" : "images/scenes/park_S_scene.png")
           : "";
@@ -1111,14 +1208,16 @@ window.MockExam = (function () {
       }).join("");
 
       renderShell(`
+        ${partBar}
         <div class="card info-banner">
           👩‍🏫 <b>Hướng dẫn Speaking:</b> Bấm <b>Giám khảo hỏi</b> để nghe câu hỏi giọng Anh-Anh, bấm <b>Thu âm</b> để bé trả lời và nghe lại giọng mình.
         </div>
         ${partsHtml}
         <div class="exam-footer-actions">
-          <button type="button" class="btn btn-success btn-lg" id="finish-exam">🏅 Hoàn thành & Nhận Chứng chỉ 15 Khiên</button>
+          <button type="button" class="btn btn-success btn-lg" id="finish-exam">${activeP > 0 ? `✅ Chấm điểm Part ${activeP}` : "🏅 Hoàn thành & Nhận Chứng chỉ 15 Khiên"}</button>
         </div>
       `);
+      bindPartSelectorBar("S", renderSpeaking);
 
       container.querySelectorAll(".sp-listen").forEach(btn => {
         btn.onclick = () => window.SpeechService.speak(btn.dataset.text, 0.92);
@@ -1451,20 +1550,21 @@ window.MockExam = (function () {
     const promptHtml = (skill === "RW" && opts.lightHints) ? applyLightHintsHtml(q.prompt) : formatBold(q.prompt);
     const statusClass = checkStatus === "correct" ? "eq-correct" : checkStatus === "wrong" ? "eq-wrong" : "";
 
-    // Thanh điều khiển cắt lẻ từng câu cho Listening: [▶ Nghe câu N] + [0.75x/1x] + [👁 Hiện chữ]
+    // Thanh điều khiển cắt lẻ từng câu cho Listening: [▶ Nghe câu N] + [0.75x/1x] + [👁 Hiện chữ] (ẩn ở Chế độ Thi thật)
     const clipBar = skill === "L" ? `
       <div class="q-clip-bar">
         <button type="button" class="btn btn-primary btn-xs q-clip-play" data-qid="${q.id}">▶ Nghe câu ${numIdx}</button>
-        <button type="button" class="btn btn-outline btn-xs q-clip-speed">${opts.clipRate === 0.75 ? "0.75x" : "1x"}</button>
-        ${opts.step !== 3 ? `<button type="button" class="btn btn-outline btn-xs q-script-toggle">👁 Hiện chữ</button>` : ""}
+        ${!opts.isExam ? `<button type="button" class="btn btn-outline btn-xs q-clip-speed">${opts.clipRate === 0.75 ? "0.75x" : "1x"}</button>` : ""}
+        ${!opts.isExam ? `<button type="button" class="btn btn-outline btn-xs q-script-toggle">👁 Hiện chữ</button>` : ""}
         <span class="eq-instant-fb">
           ${checkStatus === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : checkStatus === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
         </span>
       </div>
+      ${!opts.isExam ? `
       <div class="q-script-box hidden">
         📝 <b>Script câu ${numIdx}:</b> ${formatBold(q.script || q.prompt)}
         ${q.hintVi ? `<div class="muted" style="margin-top:4px;">💡 ${escapeHtml(q.hintVi)}</div>` : ""}
-      </div>
+      </div>` : ""}
     ` : `
       <div class="q-clip-bar">
         <span class="eq-instant-fb">
