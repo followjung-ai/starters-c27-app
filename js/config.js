@@ -7,7 +7,7 @@ window.APP_CONFIG = {
   GAS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbyPjlg3TlpkP7uRWe6UleukNgcEBrh6Hp_BkZb_YMaCTtekD-YC2TMuu3NDGrbVbRRO/exec",
 
   // Mật khẩu mặc định vào Chế độ Giáo viên (có thể đổi ngay trong giao diện Giáo viên)
-  DEFAULT_TEACHER_PASS: "starters2026",
+  DEFAULT_TEACHER_PASS: "1234",
 
   // Danh sách lớp mặc định khi chưa kết nối Google Sheets
   DEFAULT_CLASSES: [

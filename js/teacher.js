@@ -16,7 +16,7 @@ window.TeacherPanel = (function () {
           <h2>Chế độ Giáo viên</h2>
           <p class="muted">Nhập mật khẩu giáo viên để quản lý lớp học, chỉnh buổi hiện tại và xuất tổng kết Zalo.</p>
           <div class="input-answer-row" style="max-width:360px;margin:16px auto;">
-            <input type="password" id="t-pass-input" class="text-input" placeholder="Mật khẩu (mặc định: starters2026)">
+            <input type="password" id="t-pass-input" class="text-input" placeholder="Nhập mật khẩu giáo viên...">
             <button type="button" class="btn btn-primary" id="t-login-btn">Mở khóa</button>
           </div>
           <div id="t-login-err" class="fb-err hidden"></div>
@@ -32,7 +32,7 @@ window.TeacherPanel = (function () {
           unlocked = true;
           renderDashboard(container, onClassesChanged);
         } else {
-          err.textContent = "❌ Mật khẩu chưa đúng! (Mặc định ban đầu: starters2026)";
+          err.textContent = "❌ Mật khẩu chưa đúng! Vui lòng thử lại.";
           err.classList.remove("hidden");
         }
       };
