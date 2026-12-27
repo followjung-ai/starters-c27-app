@@ -185,6 +185,114 @@ window.SCENE_HOTSPOTS = {
     ]
   },
 
+  // ===== SUCCEED IN STARTERS – TEST 6 =====
+  succeed_t6_L_p1: {
+    image: "images/scenes/succeed_t6_L_p1.png",
+    title: "Succeed in Starters – Test 6 (Listening Part 1 – Bedroom Friends)",
+    names: [
+      { id: "Dan", label: "Dan" },
+      { id: "Grace", label: "Grace" },
+      { id: "Ben", label: "Ben" },
+      { id: "Hugo", label: "Hugo" },
+      { id: "Sam", label: "Sam" },
+      { id: "Eva", label: "Eva" },
+      { id: "Pat", label: "Pat" }
+    ],
+    hotspots: [
+      { id: "ST6_L1_EX", x: 67, y: 32, isExample: true, exampleName: "Dan" },
+      { id: "ST6_L1_1", x: 16, y: 83 },
+      { id: "ST6_L1_2", x: 86, y: 81 },
+      { id: "ST6_L1_3", x: 87, y: 47 },
+      { id: "ST6_L1_4", x: 22, y: 48 },
+      { id: "ST6_L1_5", x: 65, y: 65 }
+    ]
+  },
+
+  succeed_t6_L_p4: {
+    image: "images/scenes/succeed_t6_L_p4.png",
+    title: "Succeed in Starters – Test 6 (Listening Part 4 – 6 Monkeys)",
+    hotspots: [
+      { id: "ST6_L4_EX", x: 14, y: 36, isExample: true, exampleColor: "brown" },
+      { id: "ST6_L4_1", x: 12, y: 72 },
+      { id: "ST6_L4_2", x: 33, y: 50 },
+      { id: "ST6_L4_3", x: 58, y: 54 },
+      { id: "ST6_L4_4", x: 84, y: 53 },
+      { id: "ST6_L4_5", x: 50, y: 84 }
+    ]
+  },
+
+  // ===== SUCCEED IN STARTERS – TEST 7 =====
+  succeed_t7_L_p1: {
+    image: "images/scenes/succeed_t7_L_p1.png",
+    title: "Succeed in Starters – Test 7 (Listening Part 1 – Treehouse)",
+    names: [
+      { id: "Bill", label: "Bill" },
+      { id: "Alice", label: "Alice" },
+      { id: "Pat", label: "Pat" },
+      { id: "Matt", label: "Matt" },
+      { id: "May", label: "May" },
+      { id: "Sam", label: "Sam" },
+      { id: "Tom", label: "Tom" }
+    ],
+    hotspots: [
+      { id: "ST7_L1_EX", x: 40, y: 28, isExample: true, exampleName: "Bill" },
+      { id: "ST7_L1_1", x: 81, y: 31 },
+      { id: "ST7_L1_2", x: 57, y: 89 },
+      { id: "ST7_L1_3", x: 80, y: 76 },
+      { id: "ST7_L1_4", x: 33, y: 78 },
+      { id: "ST7_L1_5", x: 47, y: 77 }
+    ]
+  },
+
+  succeed_t7_L_p4: {
+    image: "images/scenes/succeed_t7_L_p4.png",
+    title: "Succeed in Starters – Test 7 (Listening Part 4 – 6 Toy Cars)",
+    hotspots: [
+      { id: "ST7_L4_EX", x: 69, y: 37, isExample: true, exampleColor: "blue" },
+      { id: "ST7_L4_1", x: 75, y: 65 },
+      { id: "ST7_L4_2", x: 85, y: 92 },
+      { id: "ST7_L4_3", x: 15, y: 22 },
+      { id: "ST7_L4_4", x: 40, y: 71 },
+      { id: "ST7_L4_5", x: 22, y: 62 }
+    ]
+  },
+
+  // ===== SUCCEED IN STARTERS – TEST 8 =====
+  succeed_t8_L_p1: {
+    image: "images/scenes/succeed_t8_L_p1.png",
+    title: "Succeed in Starters – Test 8 (Listening Part 1 – Playground)",
+    names: [
+      { id: "Ben", label: "Ben" },
+      { id: "Alice", label: "Alice" },
+      { id: "Grace", label: "Grace" },
+      { id: "Mark", label: "Mark" },
+      { id: "Bill", label: "Bill" },
+      { id: "Lucy", label: "Lucy" },
+      { id: "Sam", label: "Sam" }
+    ],
+    hotspots: [
+      { id: "ST8_L1_EX", x: 86, y: 26, isExample: true, exampleName: "Ben" },
+      { id: "ST8_L1_1", x: 26, y: 33 },
+      { id: "ST8_L1_2", x: 85, y: 52 },
+      { id: "ST8_L1_3", x: 41, y: 26 },
+      { id: "ST8_L1_4", x: 43, y: 75 },
+      { id: "ST8_L1_5", x: 17, y: 60 }
+    ]
+  },
+
+  succeed_t8_L_p4: {
+    image: "images/scenes/succeed_t8_L_p4.png",
+    title: "Succeed in Starters – Test 8 (Listening Part 4 – 6 Birds)",
+    hotspots: [
+      { id: "ST8_L4_EX", x: 30, y: 45, isExample: true, exampleColor: "brown" },
+      { id: "ST8_L4_1", x: 90, y: 73 },
+      { id: "ST8_L4_2", x: 25, y: 69 },
+      { id: "ST8_L4_3", x: 33, y: 92 },
+      { id: "ST8_L4_4", x: 59, y: 65 },
+      { id: "ST8_L4_5", x: 59, y: 84 }
+    ]
+  },
+
   mock01_L_p1: {
     image: "images/scenes/mock01_L_p1.png",
     title: "Bữa tiệc sinh nhật (Mock Test 01 – Part 1)",
