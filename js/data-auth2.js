@@ -21,8 +21,8 @@ window.AUTH2_TEST_1 = {
         "step1Clips": [
           {
             "id": "A2T1_L1_C1",
-            "start": 112.0,
-            "end": 136.1,
+            "start": 111.88,
+            "end": 137.04,
             "scriptEn": "Do you know that girl too? The one in the **pink trousers**? Yes. Her name's **Pat**. Does she like **running**? Yes, she does.",
             "optionsVi": [
               "Pat là bạn gái mặc quần hồng đang chạy",
@@ -33,8 +33,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L1_C2",
-            "start": 141.5,
-            "end": 166.4,
+            "start": 141.32,
+            "end": 167.36,
             "scriptEn": "And that boy's name is **Mark**. Which boy? That one, there! He's **reading**. **Mark** loves scary stories.",
             "optionsVi": [
               "Mark là cậu bé đang nghe nhạc dưới cây",
@@ -45,8 +45,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L1_C3",
-            "start": 172.0,
-            "end": 197.0,
+            "start": 171.74,
+            "end": 198.04,
             "scriptEn": "**Hugo's** here today too. Which boy is Hugo? He's there! He's **listening to music**. Oh! **Under the tree**? Yes.",
             "optionsVi": [
               "Hugo là cậu bé đang đọc truyện",
@@ -57,8 +57,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L1_C4",
-            "start": 202.6,
-            "end": 229.0,
+            "start": 202.46,
+            "end": 230.0,
             "scriptEn": "Do you know that girl too? She loves **badminton**. Her name's **Jill**. Does **Jill** play badminton at school? Yes.",
             "optionsVi": [
               "Jill là bạn gái đang chơi cầu lông",
@@ -69,8 +69,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L1_C5",
-            "start": 234.6,
-            "end": 261.0,
+            "start": 234.34,
+            "end": 261.86,
             "scriptEn": "And look at that girl – the one in the **shorts**. Is that your friend **Lucy**? Yes, that's **Lucy**. Oh dear! Look at her **kite**!",
             "optionsVi": [
               "Lucy là bạn gái mặc quần hồng đang chạy",
@@ -85,8 +85,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L1_1",
             "type": "svg_match",
             "audioSegment": {
-              "start": 112.0,
-              "end": 136.1
+              "start": 111.88,
+              "end": 137.04
             },
             "prompt": "Câu 1: Nối tên vào bạn **số 1** (girl in pink trousers, running)",
             "script": "**Pat** is the girl in the **pink trousers**, **running**.",
@@ -96,8 +96,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L1_2",
             "type": "svg_match",
             "audioSegment": {
-              "start": 141.5,
-              "end": 166.4
+              "start": 141.32,
+              "end": 167.36
             },
             "prompt": "Câu 2: Nối tên vào bạn **số 2** (boy reading on the bench)",
             "script": "**Mark** is **reading** scary stories on the bench.",
@@ -107,8 +107,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L1_3",
             "type": "svg_match",
             "audioSegment": {
-              "start": 172.0,
-              "end": 197.0
+              "start": 171.74,
+              "end": 198.04
             },
             "prompt": "Câu 3: Nối tên vào bạn **số 3** (boy listening to music under tree)",
             "script": "**Hugo** is **listening to music** **under the tree**.",
@@ -118,8 +118,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L1_4",
             "type": "svg_match",
             "audioSegment": {
-              "start": 202.6,
-              "end": 229.0
+              "start": 202.46,
+              "end": 230.0
             },
             "prompt": "Câu 4: Nối tên vào bạn **số 4** (girl playing badminton)",
             "script": "**Jill** loves **badminton**.",
@@ -129,8 +129,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L1_5",
             "type": "svg_match",
             "audioSegment": {
-              "start": 234.6,
-              "end": 261.0
+              "start": 234.34,
+              "end": 261.86
             },
             "prompt": "Câu 5: Nối tên vào bạn **số 5** (girl in shorts with kite)",
             "script": "**Lucy** is in **shorts** with her **kite**.",
@@ -147,8 +147,8 @@ window.AUTH2_TEST_1 = {
         "step1Clips": [
           {
             "id": "A2T1_L2_C1",
-            "start": 57.0,
-            "end": 77.0,
+            "start": 56.9,
+            "end": 77.82,
             "isNameSpelling": true,
             "spellWord": "Sue",
             "scriptEn": "It can phone my friend! Which friend? Your friend **Sue**? Yes, **Sue**. You spell her name **S-U-E**.",
@@ -161,8 +161,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L2_C2",
-            "start": 87.0,
-            "end": 108.0,
+            "start": 86.94,
+            "end": 108.9,
             "scriptEn": "How many words can it say? It can say **twenty** words and it likes learning new ones.",
             "optionsVi": [
               "Robot nói được 12 từ",
@@ -173,8 +173,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L2_C3",
-            "start": 117.0,
-            "end": 139.0,
+            "start": 118.2,
+            "end": 139.9,
             "isNameSpelling": true,
             "spellWord": "Tom",
             "scriptEn": "What's your cousin's name? It's **Tom**. Do you spell Tom **T-O-M**? Yes, that's right.",
@@ -187,8 +187,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L2_C4",
-            "start": 147.0,
-            "end": 169.0,
+            "start": 149.22,
+            "end": 170.44,
             "scriptEn": "How many games can it play? Oh, let's count... erm, **seven**. Yes, **seven**!",
             "optionsVi": [
               "Robot chơi được 7 trò chơi",
@@ -199,8 +199,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L2_C5",
-            "start": 176.0,
-            "end": 208.0,
+            "start": 175.65,
+            "end": 209.24,
             "isNameSpelling": true,
             "spellWord": "Happy",
             "scriptEn": "Can it say your cat's name? Yes, it says 'Hello, **Happy**!' Do you spell that **H-A-P-P-Y**? Yes.",
@@ -219,8 +219,8 @@ window.AUTH2_TEST_1 = {
             "isNameSpelling": true,
             "spellWord": "Sue",
             "audioSegment": {
-              "start": 57.0,
-              "end": 77.0
+              "start": 56.9,
+              "end": 77.82
             },
             "prompt": "1. Which **friend** can the robot phone?",
             "script": "Her friend **Sue** (**S-U-E**).",
@@ -233,8 +233,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L2_2",
             "type": "input",
             "audioSegment": {
-              "start": 87.0,
-              "end": 108.0
+              "start": 86.94,
+              "end": 108.9
             },
             "prompt": "2. **How many words** can the robot say?",
             "script": "It can say **twenty (20)** words.",
@@ -249,8 +249,8 @@ window.AUTH2_TEST_1 = {
             "isNameSpelling": true,
             "spellWord": "Tom",
             "audioSegment": {
-              "start": 117.0,
-              "end": 139.0
+              "start": 118.2,
+              "end": 139.9
             },
             "prompt": "3. What is the name of the boy's **cousin**?",
             "script": "His cousin's name is **Tom** (**T-O-M**).",
@@ -263,8 +263,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L2_4",
             "type": "input",
             "audioSegment": {
-              "start": 147.0,
-              "end": 169.0
+              "start": 149.22,
+              "end": 170.44
             },
             "prompt": "4. **How many games** can the robot play?",
             "script": "It can play **seven (7)** games.",
@@ -279,8 +279,8 @@ window.AUTH2_TEST_1 = {
             "isNameSpelling": true,
             "spellWord": "Happy",
             "audioSegment": {
-              "start": 176.0,
-              "end": 208.0
+              "start": 175.65,
+              "end": 209.24
             },
             "prompt": "5. What is the **cat's name**?",
             "script": "The cat's name is **Happy** (**H-A-P-P-Y**).",
@@ -300,8 +300,8 @@ window.AUTH2_TEST_1 = {
         "step1Clips": [
           {
             "id": "A2T1_L3_C1",
-            "start": 49.0,
-            "end": 74.0,
+            "start": 49.92,
+            "end": 74.7,
             "scriptEn": "He's playing his guitar, Mum! Listen! That's not him. That's the **radio**. Oh! Well he's **listening to that**, then.",
             "optionsVi": [
               "Bố đang chơi đàn ghi-ta",
@@ -312,8 +312,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L3_C2",
-            "start": 78.0,
-            "end": 105.0,
+            "start": 78.4,
+            "end": 104.24,
             "scriptEn": "She's wearing a **white dress**. Anna's sister's hair is **brown**. I like her **boots**.",
             "optionsVi": [
               "Chị của Anna tóc nâu, mặc váy trắng và đi ủng",
@@ -324,8 +324,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L3_C3",
-            "start": 105.0,
-            "end": 131.0,
+            "start": 104.34,
+            "end": 131.82,
             "scriptEn": "Is your ruler in your bag, Sam? No. And I can't find my crayons... But you've got your **tablet**? Yes, that's **in my bag**.",
             "optionsVi": [
               "Trong cặp Sam có bút màu",
@@ -336,8 +336,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L3_C4",
-            "start": 136.0,
-            "end": 160.0,
+            "start": 136.26,
+            "end": 161.26,
             "scriptEn": "Where are Grandpa's glasses? They're **on the armchair**. The one next to the table.",
             "optionsVi": [
               "Kính của ông ở trong xe ô tô",
@@ -348,8 +348,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L3_C5",
-            "start": 166.0,
-            "end": 194.0,
+            "start": 165.56,
+            "end": 195.02,
             "scriptEn": "What's **May** drawing? A **polar bear**. She's learning about them in school.",
             "optionsVi": [
               "May đang vẽ con khỉ",
@@ -363,8 +363,8 @@ window.AUTH2_TEST_1 = {
           {
             "id": "A2T1_L3_1",
             "audioSegment": {
-              "start": 49.0,
-              "end": 74.0
+              "start": 49.92,
+              "end": 74.7
             },
             "prompt": "1. What is **Dad** doing?",
             "optionImages": [
@@ -392,8 +392,8 @@ window.AUTH2_TEST_1 = {
           {
             "id": "A2T1_L3_2",
             "audioSegment": {
-              "start": 78.0,
-              "end": 105.0
+              "start": 78.4,
+              "end": 104.24
             },
             "prompt": "2. Which is **Anna's sister**?",
             "optionImages": [
@@ -421,8 +421,8 @@ window.AUTH2_TEST_1 = {
           {
             "id": "A2T1_L3_3",
             "audioSegment": {
-              "start": 105.0,
-              "end": 131.0
+              "start": 104.34,
+              "end": 131.82
             },
             "prompt": "3. What is in **Sam's school bag**?",
             "optionImages": [
@@ -450,8 +450,8 @@ window.AUTH2_TEST_1 = {
           {
             "id": "A2T1_L3_4",
             "audioSegment": {
-              "start": 136.0,
-              "end": 160.0
+              "start": 136.26,
+              "end": 161.26
             },
             "prompt": "4. Where are **Grandpa's glasses**?",
             "optionImages": [
@@ -479,8 +479,8 @@ window.AUTH2_TEST_1 = {
           {
             "id": "A2T1_L3_5",
             "audioSegment": {
-              "start": 166.0,
-              "end": 194.0
+              "start": 165.56,
+              "end": 195.02
             },
             "prompt": "5. What is **May** drawing?",
             "optionImages": [
@@ -518,8 +518,8 @@ window.AUTH2_TEST_1 = {
         "step1Clips": [
           {
             "id": "A2T1_L4_C1",
-            "start": 46.2,
-            "end": 62.7,
+            "start": 46.14,
+            "end": 63.4,
             "scriptEn": "Can you colour the **cake next to the apple** now? Colour it **blue**.",
             "optionsVi": [
               "Tô màu XANH DƯƠNG (blue) cái bánh cạnh quả táo",
@@ -530,8 +530,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L4_C2",
-            "start": 77.4,
-            "end": 93.4,
+            "start": 77.32,
+            "end": 94.1,
             "scriptEn": "Can you see the **cake on the poster**? Good. Colour that cake **purple**, please.",
             "optionsVi": [
               "Tô màu XANH LÁ cái bánh trên tường",
@@ -542,8 +542,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L4_C3",
-            "start": 108.2,
-            "end": 125.2,
+            "start": 108.04,
+            "end": 126.38,
             "scriptEn": "Can I colour the **bird's cake**? Yes! Let's colour that one **red**.",
             "optionsVi": [
               "Tô màu ĐỎ (red) cái bánh của con chim",
@@ -554,8 +554,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L4_C4",
-            "start": 140.9,
-            "end": 162.4,
+            "start": 140.76,
+            "end": 163.18,
             "scriptEn": "And now the **cake between the eggs**. Let's make that one **green**.",
             "optionsVi": [
               "Tô màu CAM cái bánh giữa hai hộp trứng",
@@ -566,8 +566,8 @@ window.AUTH2_TEST_1 = {
           },
           {
             "id": "A2T1_L4_C5",
-            "start": 177.4,
-            "end": 199.8,
+            "start": 177.52,
+            "end": 200.54,
             "scriptEn": "Can I colour the **cake on the mother's T-shirt** now? Can I colour that cake **orange**? Yes!",
             "optionsVi": [
               "Tô màu XANH DƯƠNG cái bánh trên áo mẹ",
@@ -582,8 +582,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L4_1",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 46.2,
-              "end": 62.7
+              "start": 46.14,
+              "end": 63.4
             },
             "prompt": "Câu 1: Tô màu chiếc bánh **số 1** (next to the apple)",
             "script": "Colour the cake **next to the apple** **blue**.",
@@ -593,8 +593,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L4_2",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 77.4,
-              "end": 93.4
+              "start": 77.32,
+              "end": 94.1
             },
             "prompt": "Câu 2: Tô màu chiếc bánh **số 2** (on the poster)",
             "script": "Colour the cake **on the poster** **purple**.",
@@ -604,8 +604,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L4_3",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 108.2,
-              "end": 125.2
+              "start": 108.04,
+              "end": 126.38
             },
             "prompt": "Câu 3: Tô màu chiếc bánh **số 3** (the bird's cake)",
             "script": "Colour the **bird's cake** **red**.",
@@ -615,8 +615,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L4_4",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 140.9,
-              "end": 162.4
+              "start": 140.76,
+              "end": 163.18
             },
             "prompt": "Câu 4: Tô màu chiếc bánh **số 4** (between the eggs)",
             "script": "Colour the cake **between the eggs** **green**.",
@@ -626,8 +626,8 @@ window.AUTH2_TEST_1 = {
             "id": "A2T1_L4_5",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 177.4,
-              "end": 199.8
+              "start": 177.52,
+              "end": 200.54
             },
             "prompt": "Câu 5: Tô màu chiếc bánh **số 5** (on Mum's T-shirt)",
             "script": "Colour the cake **on Mum's T-shirt** **orange**.",
@@ -1679,8 +1679,8 @@ window.AUTH2_TEST_2 = {
         "step1Clips": [
           {
             "id": "A2T2_L1_C1",
-            "start": 83.0,
-            "end": 98.0,
+            "start": 84.28,
+            "end": 98.7,
             "scriptEn": "Look at **Grace**. She's **drawing a picture**. Does Grace like **drawing flowers**? Yes, she loves it.",
             "optionsVi": [
               "Grace là bạn gái đang vẽ hoa",
@@ -1691,8 +1691,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L1_C2",
-            "start": 103.0,
-            "end": 119.0,
+            "start": 102.96,
+            "end": 119.7,
             "scriptEn": "Look at **Ben**. He's **getting a toy from the box**. That **robot** is Ben's favourite toy.",
             "optionsVi": [
               "Ben là cậu bé đang viết bảng",
@@ -1703,8 +1703,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L1_C3",
-            "start": 124.0,
-            "end": 140.0,
+            "start": 123.76,
+            "end": 141.06,
             "scriptEn": "**Nick's** in this photo too. Is Nick **wearing a baseball cap**? Yes, he is. It's a new one.",
             "optionsVi": [
               "Nick là cậu bé đang đọc sách",
@@ -1715,8 +1715,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L1_C4",
-            "start": 142.0,
-            "end": 158.0,
+            "start": 141.65,
+            "end": 161.54,
             "scriptEn": "Who's that **girl with the teacher**? That's **Alice**. Alice has got beautiful **long hair**.",
             "optionsVi": [
               "Alice là bạn gái tóc dài đang nói chuyện với thầy giáo",
@@ -1727,8 +1727,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L1_C5",
-            "start": 163.0,
-            "end": 182.0,
+            "start": 162.65,
+            "end": 182.7,
             "scriptEn": "And is that **Mark in front of the board**? That's right. Mark's **writing the alphabet**.",
             "optionsVi": [
               "Mark là cậu bé đang đọc sách",
@@ -1743,8 +1743,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L1_1",
             "type": "svg_match",
             "audioSegment": {
-              "start": 83.0,
-              "end": 98.0
+              "start": 84.28,
+              "end": 98.7
             },
             "prompt": "Câu 1: Nối tên vào bạn **số 1** (girl drawing flowers)",
             "script": "**Grace** is **drawing a picture** of flowers.",
@@ -1754,8 +1754,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L1_2",
             "type": "svg_match",
             "audioSegment": {
-              "start": 103.0,
-              "end": 119.0
+              "start": 102.96,
+              "end": 119.7
             },
             "prompt": "Câu 2: Nối tên vào bạn **số 2** (boy getting robot from toy box)",
             "script": "**Ben** is getting a **robot** from the toy box.",
@@ -1765,8 +1765,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L1_3",
             "type": "svg_match",
             "audioSegment": {
-              "start": 124.0,
-              "end": 140.0
+              "start": 123.76,
+              "end": 141.06
             },
             "prompt": "Câu 3: Nối tên vào bạn **số 3** (boy wearing a baseball cap)",
             "script": "**Nick** is wearing a **baseball cap**.",
@@ -1776,8 +1776,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L1_4",
             "type": "svg_match",
             "audioSegment": {
-              "start": 142.0,
-              "end": 158.0
+              "start": 141.65,
+              "end": 161.54
             },
             "prompt": "Câu 4: Nối tên vào bạn **số 4** (girl talking to the teacher)",
             "script": "**Alice** is with the **teacher**.",
@@ -1787,8 +1787,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L1_5",
             "type": "svg_match",
             "audioSegment": {
-              "start": 163.0,
-              "end": 182.0
+              "start": 162.65,
+              "end": 182.7
             },
             "prompt": "Câu 5: Nối tên vào bạn **số 5** (boy writing on the board)",
             "script": "**Mark** is **writing the alphabet** on the board.",
@@ -1805,8 +1805,8 @@ window.AUTH2_TEST_2 = {
         "step1Clips": [
           {
             "id": "A2T2_L2_C1",
-            "start": 63.7,
-            "end": 82.7,
+            "start": 63.54,
+            "end": 83.56,
             "isNameSpelling": true,
             "spellWord": "Lucy",
             "scriptEn": "What's your sister's name? It's **Lucy**. Is that **L-U-C-Y**? That's right.",
@@ -1819,8 +1819,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L2_C2",
-            "start": 92.9,
-            "end": 113.2,
+            "start": 92.76,
+            "end": 114.4,
             "scriptEn": "And how old is your sister? She's **nine** now. **Nine**? Yes, I go to school with my sister.",
             "optionsVi": [
               "Chị gái 7 tuổi",
@@ -1831,8 +1831,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L2_C3",
-            "start": 123.2,
-            "end": 152.2,
+            "start": 123.72,
+            "end": 153.54,
             "isNameSpelling": true,
             "spellWord": "Home",
             "scriptEn": "What's the name of your school? It's **Home** School. You spell it **H-O-M-E**.",
@@ -1845,8 +1845,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L2_C4",
-            "start": 162.2,
-            "end": 192.0,
+            "start": 162.86,
+            "end": 193.0,
             "isNameSpelling": true,
             "spellWord": "Fish",
             "scriptEn": "We live in **Fish** Street. Is that **F-I-S-H**? Yes, I love Fish Street.",
@@ -1859,8 +1859,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L2_C5",
-            "start": 195.2,
-            "end": 225.4,
+            "start": 194.85,
+            "end": 226.1,
             "scriptEn": "I have lots of cousins. Oh, how many have you got? **Eleven**.",
             "optionsVi": [
               "Có 9 anh chị em họ",
@@ -1877,8 +1877,8 @@ window.AUTH2_TEST_2 = {
             "isNameSpelling": true,
             "spellWord": "Lucy",
             "audioSegment": {
-              "start": 63.7,
-              "end": 82.7
+              "start": 63.54,
+              "end": 83.56
             },
             "prompt": "1. What is the name of the girl's **sister**?",
             "script": "Her sister's name is **Lucy** (**L-U-C-Y**).",
@@ -1891,8 +1891,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L2_2",
             "type": "input",
             "audioSegment": {
-              "start": 92.9,
-              "end": 113.2
+              "start": 92.76,
+              "end": 114.4
             },
             "prompt": "2. **How old** is the girl's sister?",
             "script": "She is **nine (9)**.",
@@ -1907,8 +1907,8 @@ window.AUTH2_TEST_2 = {
             "isNameSpelling": true,
             "spellWord": "Home",
             "audioSegment": {
-              "start": 123.2,
-              "end": 152.2
+              "start": 123.72,
+              "end": 153.54
             },
             "prompt": "3. What is the name of the girl's **school**? (_____ School)",
             "script": "It's **Home** School (**H-O-M-E**).",
@@ -1923,8 +1923,8 @@ window.AUTH2_TEST_2 = {
             "isNameSpelling": true,
             "spellWord": "Fish",
             "audioSegment": {
-              "start": 162.2,
-              "end": 192.0
+              "start": 162.86,
+              "end": 193.0
             },
             "prompt": "4. What is the name of the girl's **street**? (_____ Street)",
             "script": "It's **Fish** Street (**F-I-S-H**).",
@@ -1937,8 +1937,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L2_5",
             "type": "input",
             "audioSegment": {
-              "start": 195.2,
-              "end": 225.4
+              "start": 194.85,
+              "end": 226.1
             },
             "prompt": "5. **How many cousins** has the girl got?",
             "script": "She has got **eleven (11)** cousins.",
@@ -1958,8 +1958,8 @@ window.AUTH2_TEST_2 = {
         "step1Clips": [
           {
             "id": "A2T2_L3_C1",
-            "start": 42.0,
-            "end": 68.0,
+            "start": 42.2,
+            "end": 68.7,
             "scriptEn": "Is it in the living room? It's not there. It's **on the table in the kitchen**.",
             "optionsVi": [
               "Máy tính bảng ở trong phòng ngủ",
@@ -1970,8 +1970,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L3_C2",
-            "start": 72.0,
-            "end": 95.0,
+            "start": 72.46,
+            "end": 95.8,
             "scriptEn": "Are they playing basketball? No, they're **playing football** today.",
             "optionsVi": [
               "Bill đang chơi bóng đá",
@@ -1982,8 +1982,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L3_C3",
-            "start": 100.0,
-            "end": 124.0,
+            "start": 100.14,
+            "end": 124.7,
             "scriptEn": "Well, what about some **chicken and rice**, then? Yes please!",
             "optionsVi": [
               "Pat muốn ăn xúc xích",
@@ -1994,8 +1994,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L3_C4",
-            "start": 129.0,
-            "end": 151.0,
+            "start": 129.04,
+            "end": 151.7,
             "scriptEn": "What's that in the picture in your book? Is it a horse? No, Mum. It's a **funny monster**.",
             "optionsVi": [
               "Tranh vẽ những bông hoa",
@@ -2006,8 +2006,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L3_C5",
-            "start": 156.0,
-            "end": 183.0,
+            "start": 155.92,
+            "end": 183.7,
             "scriptEn": "Do you want to play with your friend Dan today? No, Dad, I can't. **He's on a train**.",
             "optionsVi": [
               "Dan đang ở sân chơi",
@@ -2021,8 +2021,8 @@ window.AUTH2_TEST_2 = {
           {
             "id": "A2T2_L3_1",
             "audioSegment": {
-              "start": 42.0,
-              "end": 68.0
+              "start": 42.2,
+              "end": 68.7
             },
             "prompt": "1. Where is **May's tablet**?",
             "optionImages": [
@@ -2050,8 +2050,8 @@ window.AUTH2_TEST_2 = {
           {
             "id": "A2T2_L3_2",
             "audioSegment": {
-              "start": 72.0,
-              "end": 95.0
+              "start": 72.46,
+              "end": 95.8
             },
             "prompt": "2. Which sport is **Bill** playing?",
             "optionImages": [
@@ -2079,8 +2079,8 @@ window.AUTH2_TEST_2 = {
           {
             "id": "A2T2_L3_3",
             "audioSegment": {
-              "start": 100.0,
-              "end": 124.0
+              "start": 100.14,
+              "end": 124.7
             },
             "prompt": "3. What food does **Pat** want for dinner?",
             "optionImages": [
@@ -2108,8 +2108,8 @@ window.AUTH2_TEST_2 = {
           {
             "id": "A2T2_L3_4",
             "audioSegment": {
-              "start": 129.0,
-              "end": 151.0
+              "start": 129.04,
+              "end": 151.7
             },
             "prompt": "4. What is in the picture in the **boy's book**?",
             "optionImages": [
@@ -2137,8 +2137,8 @@ window.AUTH2_TEST_2 = {
           {
             "id": "A2T2_L3_5",
             "audioSegment": {
-              "start": 156.0,
-              "end": 183.0
+              "start": 155.92,
+              "end": 183.7
             },
             "prompt": "5. Where is **Dan** now?",
             "optionImages": [
@@ -2176,8 +2176,8 @@ window.AUTH2_TEST_2 = {
         "step1Clips": [
           {
             "id": "A2T2_L4_C1",
-            "start": 42.6,
-            "end": 58.1,
+            "start": 42.5,
+            "end": 58.94,
             "scriptEn": "Yes, he's got a **ship in his hands**. Yes, well, colour that ship **brown**.",
             "optionsVi": [
               "Tô màu NÂU (brown) chiếc thuyền trên tay cậu bé",
@@ -2188,8 +2188,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L4_C2",
-            "start": 60.0,
-            "end": 97.3,
+            "start": 59.65,
+            "end": 98.0,
             "scriptEn": "There's a girl in shorts. Yes, she's **pointing at a ship**. Can you colour that ship **yellow**, please?",
             "optionsVi": [
               "Tô màu ĐỎ chiếc thuyền bạn gái chỉ",
@@ -2200,8 +2200,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L4_C3",
-            "start": 105.2,
-            "end": 130.0,
+            "start": 105.04,
+            "end": 130.7,
             "scriptEn": "Can you see the **ship between the ball and the kite**? Yes. Can you colour it **orange**?",
             "optionsVi": [
               "Tô màu XANH LÁ chiếc thuyền giữa bóng và diều",
@@ -2212,8 +2212,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L4_C4",
-            "start": 136.7,
-            "end": 160.0,
+            "start": 136.54,
+            "end": 160.7,
             "scriptEn": "There's a **ship under the chair**. What colour for the ship under the chair? **Green**! That's my favourite colour!",
             "optionsVi": [
               "Tô màu XANH LÁ (green) chiếc thuyền dưới gầm ghế",
@@ -2224,8 +2224,8 @@ window.AUTH2_TEST_2 = {
           },
           {
             "id": "A2T2_L4_C5",
-            "start": 167.1,
-            "end": 190.0,
+            "start": 166.94,
+            "end": 190.7,
             "scriptEn": "Now, can you see the **ship in front of the boy's father**? Can you colour that ship **blue**, please?",
             "optionsVi": [
               "Tô màu ĐỎ chiếc thuyền to trước mặt bố",
@@ -2240,8 +2240,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L4_1",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 42.6,
-              "end": 58.1
+              "start": 42.5,
+              "end": 58.94
             },
             "prompt": "Câu 1: Tô màu chiếc thuyền **số 1** (in the boy's hands)",
             "script": "Colour the ship **in the boy's hands** **brown**.",
@@ -2251,8 +2251,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L4_2",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 60.0,
-              "end": 97.3
+              "start": 59.65,
+              "end": 98.0
             },
             "prompt": "Câu 2: Tô màu chiếc thuyền **số 2** (girl is pointing at)",
             "script": "Colour the ship **the girl is pointing at** **yellow**.",
@@ -2262,8 +2262,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L4_3",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 105.2,
-              "end": 130.0
+              "start": 105.04,
+              "end": 130.7
             },
             "prompt": "Câu 3: Tô màu chiếc thuyền **số 3** (between ball and kite)",
             "script": "Colour the ship **between the ball and the kite** **orange**.",
@@ -2273,8 +2273,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L4_4",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 136.7,
-              "end": 160.0
+              "start": 136.54,
+              "end": 160.7
             },
             "prompt": "Câu 4: Tô màu chiếc thuyền **số 4** (under the chair)",
             "script": "Colour the ship **under the chair** **green**.",
@@ -2284,8 +2284,8 @@ window.AUTH2_TEST_2 = {
             "id": "A2T2_L4_5",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 167.1,
-              "end": 190.0
+              "start": 166.94,
+              "end": 190.7
             },
             "prompt": "Câu 5: Tô màu chiếc thuyền **số 5** (in front of the father)",
             "script": "Colour the large ship **in front of the father** **blue**.",
@@ -3346,8 +3346,8 @@ window.AUTH2_TEST_3 = {
         "step1Clips": [
           {
             "id": "A2T3_L1_C1",
-            "start": 86.0,
-            "end": 110.0,
+            "start": 84.78,
+            "end": 109.75,
             "scriptEn": "Can you see my Mom? Is her name **Pat**? That's right. It's **Pat**. She's **getting some flowers**.",
             "optionsVi": [
               "Pat là mẹ đang mua hoa",
@@ -3358,8 +3358,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L1_C2",
-            "start": 110.0,
-            "end": 133.0,
+            "start": 110.98,
+            "end": 132.75,
             "scriptEn": "Can you see that man? He's **holding a box of apples**. His name's **Sam**. Sam's standing **in front of some watermelons**.",
             "optionsVi": [
               "Sam là ông lão đội mũ",
@@ -3370,8 +3370,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L1_C3",
-            "start": 133.0,
-            "end": 155.0,
+            "start": 133.26,
+            "end": 154.75,
             "scriptEn": "Who's that girl? She's wearing **purple trousers**. Is she **eating a banana**? Yes. Her name's **Anna**.",
             "optionsVi": [
               "Anna là bạn gái mặc váy xanh",
@@ -3382,8 +3382,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L1_C4",
-            "start": 155.0,
-            "end": 176.0,
+            "start": 155.22,
+            "end": 176.7,
             "scriptEn": "Can you see the girl in a **skirt**? Her name's **Lucy**. I like the **fish on her T-shirt**.",
             "optionsVi": [
               "Lucy là bạn gái mặc chân váy và áo có hình con cá",
@@ -3394,8 +3394,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L1_C5",
-            "start": 177.0,
-            "end": 198.0,
+            "start": 176.86,
+            "end": 200.2,
             "scriptEn": "Do you know that **old man**? The one **with the hat**? Yes. That's my grandpa. His name's **Tom**.",
             "optionsVi": [
               "Tom là người bán táo",
@@ -3410,8 +3410,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L1_1",
             "type": "svg_match",
             "audioSegment": {
-              "start": 86.0,
-              "end": 110.0
+              "start": 84.78,
+              "end": 109.75
             },
             "prompt": "Câu 1: Nối tên vào người **số 1** (woman getting flowers)",
             "script": "**Pat** is **getting some flowers**.",
@@ -3421,8 +3421,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L1_2",
             "type": "svg_match",
             "audioSegment": {
-              "start": 110.0,
-              "end": 133.0
+              "start": 110.98,
+              "end": 132.75
             },
             "prompt": "Câu 2: Nối tên vào người **số 2** (man holding apples in front of watermelons)",
             "script": "**Sam** is holding a **box of apples** in front of watermelons.",
@@ -3432,8 +3432,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L1_3",
             "type": "svg_match",
             "audioSegment": {
-              "start": 133.0,
-              "end": 155.0
+              "start": 133.26,
+              "end": 154.75
             },
             "prompt": "Câu 3: Nối tên vào bạn **số 3** (girl in purple trousers eating banana)",
             "script": "**Anna** is wearing **purple trousers**, **eating a banana**.",
@@ -3443,8 +3443,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L1_4",
             "type": "svg_match",
             "audioSegment": {
-              "start": 155.0,
-              "end": 176.0
+              "start": 155.22,
+              "end": 176.7
             },
             "prompt": "Câu 4: Nối tên vào bạn **số 4** (girl in skirt and fish T-shirt)",
             "script": "**Lucy** is in a **skirt** and a **T-shirt with a fish**.",
@@ -3454,8 +3454,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L1_5",
             "type": "svg_match",
             "audioSegment": {
-              "start": 177.0,
-              "end": 198.0
+              "start": 176.86,
+              "end": 200.2
             },
             "prompt": "Câu 5: Nối tên vào người **số 5** (old man wearing a hat)",
             "script": "**Tom** is the **old man** wearing a **hat**.",
@@ -3472,8 +3472,8 @@ window.AUTH2_TEST_3 = {
         "step1Clips": [
           {
             "id": "A2T3_L2_C1",
-            "start": 43.0,
-            "end": 65.1,
+            "start": 41.46,
+            "end": 64.34,
             "scriptEn": "How many children are in your class? It's a small class. **Nineteen**.",
             "optionsVi": [
               "Lớp có 19 học sinh",
@@ -3484,8 +3484,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L2_C2",
-            "start": 65.1,
-            "end": 88.1,
+            "start": 64.44,
+            "end": 89.16,
             "scriptEn": "There are lots of monster pictures here. Yes, there are **fourteen**.",
             "optionsVi": [
               "Có 19 bức tranh",
@@ -3496,8 +3496,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L2_C3",
-            "start": 95.1,
-            "end": 118.2,
+            "start": 94.75,
+            "end": 119.1,
             "isNameSpelling": true,
             "spellWord": "Grace",
             "scriptEn": "What's your monster's name? Her name is **Grace**. Is that **G-R-A-C-E**? Yes.",
@@ -3510,8 +3510,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L2_C4",
-            "start": 125.1,
-            "end": 142.2,
+            "start": 124.75,
+            "end": 142.9,
             "scriptEn": "Your monster's got a lot of eyes! Yes, she's got **twelve**.",
             "optionsVi": [
               "Quái vật có 12 mắt",
@@ -3522,8 +3522,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L2_C5",
-            "start": 150.3,
-            "end": 177.5,
+            "start": 150.12,
+            "end": 178.2,
             "isNameSpelling": true,
             "spellWord": "Bill",
             "scriptEn": "Whose is this picture? The one with the jellyfish monster? It's my friend **Bill's**. You spell his name **B-I-L-L**.",
@@ -3540,8 +3540,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L2_1",
             "type": "input",
             "audioSegment": {
-              "start": 43.0,
-              "end": 65.1
+              "start": 41.46,
+              "end": 64.34
             },
             "prompt": "1. **How many children** are in Matt's class?",
             "script": "There are **nineteen (19)** children.",
@@ -3554,8 +3554,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L2_2",
             "type": "input",
             "audioSegment": {
-              "start": 65.1,
-              "end": 88.1
+              "start": 64.44,
+              "end": 89.16
             },
             "prompt": "2. **How many pictures** are on the wall?",
             "script": "There are **fourteen (14)** pictures.",
@@ -3570,8 +3570,8 @@ window.AUTH2_TEST_3 = {
             "isNameSpelling": true,
             "spellWord": "Grace",
             "audioSegment": {
-              "start": 95.1,
-              "end": 118.2
+              "start": 94.75,
+              "end": 119.1
             },
             "prompt": "3. What is the **name of Matt's monster**?",
             "script": "Her name is **Grace** (**G-R-A-C-E**).",
@@ -3584,8 +3584,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L2_4",
             "type": "input",
             "audioSegment": {
-              "start": 125.1,
-              "end": 142.2
+              "start": 124.75,
+              "end": 142.9
             },
             "prompt": "4. **How many eyes** has Matt's monster got?",
             "script": "She has got **twelve (12)** eyes.",
@@ -3600,8 +3600,8 @@ window.AUTH2_TEST_3 = {
             "isNameSpelling": true,
             "spellWord": "Bill",
             "audioSegment": {
-              "start": 150.3,
-              "end": 177.5
+              "start": 150.12,
+              "end": 178.2
             },
             "prompt": "5. Who has got a **jellyfish monster** in his picture?",
             "script": "His friend **Bill** (**B-I-L-L**).",
@@ -3621,8 +3621,8 @@ window.AUTH2_TEST_3 = {
         "step1Clips": [
           {
             "id": "A2T3_L3_C1",
-            "start": 43.0,
-            "end": 65.0,
+            "start": 43.08,
+            "end": 65.7,
             "scriptEn": "Do you like this jacket, Alex? No, Mom, I don't like the colour, but this **baseball cap** is really cool!",
             "optionsVi": [
               "Alex muốn mua quần đùi",
@@ -3634,7 +3634,7 @@ window.AUTH2_TEST_3 = {
           {
             "id": "A2T3_L3_C2",
             "start": 70.0,
-            "end": 91.0,
+            "end": 91.7,
             "scriptEn": "Oh, it's here **in the living room**. **Under the mirror**.",
             "optionsVi": [
               "Máy tính bảng ở phòng khách, dưới gương",
@@ -3645,8 +3645,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L3_C3",
-            "start": 95.0,
-            "end": 120.0,
+            "start": 95.42,
+            "end": 120.7,
             "scriptEn": "Sausages are my favourite. **Meatballs** are mine! I love them, Eva.",
             "optionsVi": [
               "Món yêu thích của Ben là xúc xích",
@@ -3658,7 +3658,7 @@ window.AUTH2_TEST_3 = {
           {
             "id": "A2T3_L3_C4",
             "start": 125.0,
-            "end": 146.0,
+            "end": 147.02,
             "scriptEn": "Great! Is it a cat? No, I have a **goat**.",
             "optionsVi": [
               "Thú cưng mới của May là con chó",
@@ -3669,8 +3669,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L3_C5",
-            "start": 151.0,
-            "end": 175.0,
+            "start": 151.34,
+            "end": 175.7,
             "scriptEn": "Dan, have you got a **ruler and an eraser** in your bag? Yes. And some crayons, please. Sorry, they're not in my bag.",
             "optionsVi": [
               "Trong cặp Dan có bút màu, thước và tẩy",
@@ -3684,8 +3684,8 @@ window.AUTH2_TEST_3 = {
           {
             "id": "A2T3_L3_1",
             "audioSegment": {
-              "start": 43.0,
-              "end": 65.0
+              "start": 43.08,
+              "end": 65.7
             },
             "prompt": "1. What does **Alex** want from the clothes shop?",
             "optionImages": [
@@ -3714,7 +3714,7 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L3_2",
             "audioSegment": {
               "start": 70.0,
-              "end": 91.0
+              "end": 91.7
             },
             "prompt": "2. Where is **Kim's tablet**?",
             "optionImages": [
@@ -3742,8 +3742,8 @@ window.AUTH2_TEST_3 = {
           {
             "id": "A2T3_L3_3",
             "audioSegment": {
-              "start": 95.0,
-              "end": 120.0
+              "start": 95.42,
+              "end": 120.7
             },
             "prompt": "3. What is **Ben's favourite food**?",
             "optionImages": [
@@ -3772,7 +3772,7 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L3_4",
             "audioSegment": {
               "start": 125.0,
-              "end": 146.0
+              "end": 147.02
             },
             "prompt": "4. Which animal is **May's new pet**?",
             "optionImages": [
@@ -3800,8 +3800,8 @@ window.AUTH2_TEST_3 = {
           {
             "id": "A2T3_L3_5",
             "audioSegment": {
-              "start": 151.0,
-              "end": 175.0
+              "start": 151.34,
+              "end": 175.7
             },
             "prompt": "5. What is in **Dan's school bag**?",
             "optionImages": [
@@ -3839,8 +3839,8 @@ window.AUTH2_TEST_3 = {
         "step1Clips": [
           {
             "id": "A2T3_L4_C1",
-            "start": 41.0,
-            "end": 56.3,
+            "start": 40.94,
+            "end": 57.14,
             "scriptEn": "The one **on the poster**. It's **catching a ball**. Yes, do that teddy **blue**.",
             "optionsVi": [
               "Tô màu XANH DƯƠNG (blue) chú gấu trên áp phích đang bắt bóng",
@@ -3851,8 +3851,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L4_C2",
-            "start": 60.0,
-            "end": 87.7,
+            "start": 59.65,
+            "end": 88.72,
             "scriptEn": "Look at that teddy. It's a **clock**. Wow! Can I colour that teddy **red**? OK!",
             "optionsVi": [
               "Tô màu XANH LÁ chú gấu đồng hồ",
@@ -3863,8 +3863,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L4_C3",
-            "start": 90.0,
-            "end": 116.8,
+            "start": 89.65,
+            "end": 117.68,
             "scriptEn": "There's a **very big teddy** in this bedroom. **Between the bed and the desk**? Yes, I want to colour that teddy **yellow**.",
             "optionsVi": [
               "Tô màu VÀNG (yellow) chú gấu to giữa giường và bàn",
@@ -3875,8 +3875,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L4_C4",
-            "start": 120.0,
-            "end": 146.2,
+            "start": 119.65,
+            "end": 146.94,
             "scriptEn": "Can you see that **teddy on the chair**? Yes, it's **wearing glasses**. Colour that teddy **green**.",
             "optionsVi": [
               "Tô màu CAM chú gấu trên ghế",
@@ -3887,8 +3887,8 @@ window.AUTH2_TEST_3 = {
           },
           {
             "id": "A2T3_L4_C5",
-            "start": 161.4,
-            "end": 180.3,
+            "start": 161.24,
+            "end": 181.2,
             "scriptEn": "Let's colour a teddy **brown** now. Which one? The **teddy on the girl's dress**.",
             "optionsVi": [
               "Tô màu NÂU (brown) chú gấu trên váy bạn gái",
@@ -3903,8 +3903,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L4_1",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 41.0,
-              "end": 56.3
+              "start": 40.94,
+              "end": 57.14
             },
             "prompt": "Câu 1: Tô màu chú gấu **số 1** (on the poster catching a ball)",
             "script": "Colour the teddy **on the poster** **blue**.",
@@ -3914,8 +3914,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L4_2",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 60.0,
-              "end": 87.7
+              "start": 59.65,
+              "end": 88.72
             },
             "prompt": "Câu 2: Tô màu chú gấu **số 2** (clock on the wall)",
             "script": "Colour the teddy **clock** **red**.",
@@ -3925,8 +3925,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L4_3",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 90.0,
-              "end": 116.8
+              "start": 89.65,
+              "end": 117.68
             },
             "prompt": "Câu 3: Tô màu chú gấu **số 3** (big teddy between bed and desk)",
             "script": "Colour the **big teddy** **yellow**.",
@@ -3936,8 +3936,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L4_4",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 120.0,
-              "end": 146.2
+              "start": 119.65,
+              "end": 146.94
             },
             "prompt": "Câu 4: Tô màu chú gấu **số 4** (on the chair wearing glasses)",
             "script": "Colour the teddy **on the chair** **green**.",
@@ -3947,8 +3947,8 @@ window.AUTH2_TEST_3 = {
             "id": "A2T3_L4_5",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 161.4,
-              "end": 180.3
+              "start": 161.24,
+              "end": 181.2
             },
             "prompt": "Câu 5: Tô màu chú gấu **số 5** (on the girl's dress)",
             "script": "Colour the teddy **on the girl's dress** **brown**.",
