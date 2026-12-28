@@ -220,18 +220,18 @@ window.SUCCEED_TEST_6 = {
     interactive: {
       sceneImage: "images/scenes/succeed_t6_S_scene.png",
       hotspots: {
-        boy_kite: { x: 62, y: 58, r: 16, rh: 30, label: "boy flying a kite" },
-        dog:      { x: 52, y: 86, r: 16, rh: 18, label: "dog" },
-        cat:      { x: 32, y: 90, r: 15, rh: 16, label: "cat" },
-        birds:    { x: 22, y: 31, r: 22, rh: 32, label: "birds" },
-        girl:     { x: 12, y: 78, r: 18, rh: 34, label: "girl" },
-        boy_balloons: { x: 86, y: 74, r: 16, rh: 28, label: "boy with balloons" }
+        boy_kite: { x: 34, y: 52, r: 14, rh: 24, label: "boy flying a kite" },
+        dog:      { x: 44, y: 83, r: 14, rh: 16, label: "dog" },
+        cat:      { x: 94, y: 79, r: 10, rh: 16, label: "cat" },
+        birds:    { x: 73, y: 24, r: 18, rh: 16, label: "birds" },
+        girl:     { x: 18, y: 72, r: 14, rh: 24, label: "girl" },
+        boy_balloons: { x: 71, y: 67, r: 14, rh: 24, label: "boy with balloons" }
       },
       pointHotspotKeys: ["boy_kite", "dog", "cat", "birds", "girl", "boy_balloons"],
       dropZones: {
-        on_tree:               { x: 12, y: 34 },
-        in_front_of_boy_kite:  { x: 62, y: 78 },
-        between_robot_boy:     { x: 56, y: 69 }
+        on_tree:               { x: 13, y: 33 },
+        in_front_of_boy_kite:  { x: 36, y: 67 },
+        between_robot_boy:     { x: 39, y: 57 }
       },
       part1Cards: [
         { id: "hat",        label: "hat",        image: "images/scenes/obj_t6_hat.png" },
@@ -497,18 +497,18 @@ window.SUCCEED_TEST_7 = {
     interactive: {
       sceneImage: "images/scenes/succeed_t7_S_scene.png",
       hotspots: {
-        sun:        { x: 83, y: 12, r: 14, rh: 18, label: "sun" },
-        shell:      { x: 92, y: 89, r: 12, rh: 14, label: "shell" },
-        lorry:      { x: 77, y: 86, r: 22, rh: 18, label: "lorry" },
-        birds:      { x: 11, y: 8,  r: 20, rh: 16, label: "birds" },
-        man_sea:    { x: 79, y: 34, r: 18, rh: 14, label: "man in the sea" },
-        woman_chair:{ x: 58, y: 66, r: 26, rh: 42, label: "woman on the chair" }
+        sun:        { x: 75, y: 16, r: 12, rh: 16, label: "sun" },
+        shell:      { x: 67, y: 92, r: 10, rh: 12, label: "shell" },
+        lorry:      { x: 79, y: 86, r: 16, rh: 16, label: "lorry" },
+        birds:      { x: 40, y: 26, r: 16, rh: 16, label: "birds" },
+        man_sea:    { x: 85, y: 57, r: 14, rh: 14, label: "man in the sea" },
+        woman_chair:{ x: 63, y: 56, r: 18, rh: 28, label: "woman on the chair" }
       },
       pointHotspotKeys: ["sun", "shell", "lorry", "birds", "man_sea", "woman_chair"],
       dropZones: {
-        under_hat:           { x: 20, y: 84 },
-        in_front_of_woman:   { x: 34, y: 74 },
-        between_dresses:     { x: 22, y: 87 }
+        under_hat:           { x: 92, y: 92 },
+        in_front_of_woman:   { x: 26, y: 62 },
+        between_dresses:     { x: 38, y: 86 }
       },
       part1Cards: [
         { id: "football", label: "football", image: "images/scenes/obj_t7_football.png" },

@@ -497,18 +497,18 @@ window.SUCCEED_TEST_5 = {
     interactive: {
       sceneImage: "images/scenes/succeed_t5_S_scene.png",
       hotspots: {
-        window:   { x: 28, y: 20, r: 42, rh: 36, label: "window" },
-        sofa:     { x: 75, y: 42, r: 46, rh: 36, label: "sofa" },
-        mat:      { x: 52, y: 86, r: 28, rh: 18, label: "mat" },
-        car:      { x: 68, y: 44, r: 16, rh: 14, label: "car" },
-        boy:      { x: 85, y: 74, r: 22, rh: 32, label: "boy" },
-        girl_red: { x: 52, y: 65, r: 28, rh: 26, label: "girl in red trousers" }
+        window:   { x: 24, y: 24, r: 22, rh: 28, label: "window" },
+        sofa:     { x: 70, y: 32, r: 28, rh: 24, label: "sofa" },
+        mat:      { x: 58, y: 76, r: 34, rh: 22, label: "mat" },
+        car:      { x: 44, y: 65, r: 16, rh: 14, label: "car" },
+        boy:      { x: 23, y: 35, r: 14, rh: 28, label: "boy" },
+        girl_red: { x: 67, y: 65, r: 22, rh: 20, label: "girl in red trousers" }
       },
       pointHotspotKeys: ["window", "sofa", "mat", "car", "boy", "girl_red"],
       dropZones: {
-        under_chair:       { x: 8,  y: 56 },
-        in_front_of_train: { x: 35, y: 92 },
-        behind_girl_brown: { x: 10, y: 69 }
+        under_chair:       { x: 88, y: 60 },
+        in_front_of_train: { x: 20, y: 88 },
+        behind_girl_brown: { x: 76, y: 56 }
       },
       part1Cards: [
         { id: "doll",     label: "doll",     image: "images/scenes/obj_t5_doll.png" },

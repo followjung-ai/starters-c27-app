@@ -163,12 +163,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Bill", label: "Bill" }
     ],
     hotspots: [
-      { id: "ST5_L1_EX", x: 87, y: 82, isExample: true, exampleName: "Bill" },
-      { id: "ST5_L1_1", x: 17, y: 74 },
-      { id: "ST5_L1_2", x: 48, y: 83 },
-      { id: "ST5_L1_3", x: 42, y: 56 },
-      { id: "ST5_L1_4", x: 56, y: 57 },
-      { id: "ST5_L1_5", x: 68, y: 80 }
+      { id: "ST5_L1_EX", x: 87, y: 50, isExample: true, exampleName: "Bill" },
+      { id: "ST5_L1_1", x: 14, y: 52 },
+      { id: "ST5_L1_2", x: 29, y: 55 },
+      { id: "ST5_L1_3", x: 43, y: 50 },
+      { id: "ST5_L1_4", x: 58, y: 52 },
+      { id: "ST5_L1_5", x: 72, y: 54 }
     ]
   },
 
@@ -176,12 +176,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/succeed_t5_L_p4.png",
     title: "Succeed in Starters – Test 5 (Listening Part 4 – 6 Flowers)",
     hotspots: [
-      { id: "ST5_L4_EX", x: 79, y: 24, isExample: true, exampleColor: "pink" },
-      { id: "ST5_L4_1", x: 59, y: 80 },
-      { id: "ST5_L4_2", x: 74, y: 52 },
-      { id: "ST5_L4_3", x: 33, y: 95 },
-      { id: "ST5_L4_4", x: 88, y: 96 },
-      { id: "ST5_L4_5", x: 14, y: 33 }
+      { id: "ST5_L4_EX", x: 90, y: 44, isExample: true, exampleColor: "pink" },
+      { id: "ST5_L4_1", x: 36, y: 48 },
+      { id: "ST5_L4_2", x: 50, y: 56 },
+      { id: "ST5_L4_3", x: 13, y: 60 },
+      { id: "ST5_L4_4", x: 66, y: 70 },
+      { id: "ST5_L4_5", x: 56, y: 20 }
     ]
   },
 
@@ -199,12 +199,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Pat", label: "Pat" }
     ],
     hotspots: [
-      { id: "ST6_L1_EX", x: 67, y: 32, isExample: true, exampleName: "Dan" },
-      { id: "ST6_L1_1", x: 16, y: 83 },
-      { id: "ST6_L1_2", x: 86, y: 81 },
-      { id: "ST6_L1_3", x: 87, y: 47 },
-      { id: "ST6_L1_4", x: 22, y: 48 },
-      { id: "ST6_L1_5", x: 65, y: 65 }
+      { id: "ST6_L1_EX", x: 90, y: 44, isExample: true, exampleName: "Dan" },
+      { id: "ST6_L1_1", x: 12, y: 54 },
+      { id: "ST6_L1_2", x: 34, y: 60 },
+      { id: "ST6_L1_3", x: 44, y: 48 },
+      { id: "ST6_L1_4", x: 57, y: 50 },
+      { id: "ST6_L1_5", x: 72, y: 57 }
     ]
   },
 
@@ -212,12 +212,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/succeed_t6_L_p4.png",
     title: "Succeed in Starters – Test 6 (Listening Part 4 – 6 Monkeys)",
     hotspots: [
-      { id: "ST6_L4_EX", x: 14, y: 36, isExample: true, exampleColor: "brown" },
-      { id: "ST6_L4_1", x: 12, y: 72 },
-      { id: "ST6_L4_2", x: 33, y: 50 },
-      { id: "ST6_L4_3", x: 58, y: 54 },
-      { id: "ST6_L4_4", x: 84, y: 53 },
-      { id: "ST6_L4_5", x: 50, y: 84 }
+      { id: "ST6_L4_EX", x: 40, y: 38, isExample: true, exampleColor: "brown" },
+      { id: "ST6_L4_1", x: 13, y: 56 },
+      { id: "ST6_L4_2", x: 27, y: 51 },
+      { id: "ST6_L4_3", x: 36, y: 70 },
+      { id: "ST6_L4_4", x: 57, y: 73 },
+      { id: "ST6_L4_5", x: 79, y: 73 }
     ]
   },
 
@@ -235,12 +235,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Tom", label: "Tom" }
     ],
     hotspots: [
-      { id: "ST7_L1_EX", x: 40, y: 28, isExample: true, exampleName: "Bill" },
-      { id: "ST7_L1_1", x: 81, y: 31 },
-      { id: "ST7_L1_2", x: 57, y: 89 },
-      { id: "ST7_L1_3", x: 80, y: 76 },
-      { id: "ST7_L1_4", x: 33, y: 78 },
-      { id: "ST7_L1_5", x: 47, y: 77 }
+      { id: "ST7_L1_EX", x: 87, y: 63, isExample: true, exampleName: "Bill" },
+      { id: "ST7_L1_1", x: 14, y: 68 },
+      { id: "ST7_L1_2", x: 31, y: 80 },
+      { id: "ST7_L1_3", x: 43, y: 66 },
+      { id: "ST7_L1_4", x: 59, y: 68 },
+      { id: "ST7_L1_5", x: 75, y: 81 }
     ]
   },
 
@@ -248,12 +248,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/succeed_t7_L_p4.png",
     title: "Succeed in Starters – Test 7 (Listening Part 4 – 6 Toy Cars)",
     hotspots: [
-      { id: "ST7_L4_EX", x: 69, y: 37, isExample: true, exampleColor: "blue" },
-      { id: "ST7_L4_1", x: 75, y: 65 },
-      { id: "ST7_L4_2", x: 85, y: 92 },
-      { id: "ST7_L4_3", x: 15, y: 22 },
-      { id: "ST7_L4_4", x: 40, y: 71 },
-      { id: "ST7_L4_5", x: 22, y: 62 }
+      { id: "ST7_L4_EX", x: 71, y: 20, isExample: true, exampleColor: "blue" },
+      { id: "ST7_L4_1", x: 14, y: 82 },
+      { id: "ST7_L4_2", x: 34, y: 86 },
+      { id: "ST7_L4_3", x: 48, y: 56 },
+      { id: "ST7_L4_4", x: 68, y: 86 },
+      { id: "ST7_L4_5", x: 84, y: 70 }
     ]
   },
 
