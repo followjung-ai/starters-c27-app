@@ -469,6 +469,331 @@ window.SCENE_HOTSPOTS = {
       { id: "P4_4", x: 22, y: 26 },
       { id: "P4_5", x: 50, y: 38 }
     ]
+  },
+
+  // ===== AUTHENTIC STARTERS 2 (TESTS 1-3) =====
+  auth2_t1_L_p1: {
+      "image": "images/scenes/auth2_t1_L_p1.png",
+      "title": "Authentic Starters 2 – Test 1 (Listening Part 1 – Friends in the Park)",
+      "names": [
+          {
+              "id": "Pat",
+              "label": "Pat"
+          },
+          {
+              "id": "Mark",
+              "label": "Mark"
+          },
+          {
+              "id": "Jill",
+              "label": "Jill"
+          },
+          {
+              "id": "Lucy",
+              "label": "Lucy"
+          },
+          {
+              "id": "Hugo",
+              "label": "Hugo"
+          },
+          {
+              "id": "Alice",
+              "label": "Alice"
+          },
+          {
+              "id": "Kim",
+              "label": "Kim"
+          }
+      ],
+      "hotspots": [
+          {
+              "id": "A2T1_L1_EX",
+              "x": 22,
+              "y": 79,
+              "isExample": true,
+              "exampleName": "Alice"
+          },
+          {
+              "id": "A2T1_L1_1",
+              "x": 35,
+              "y": 25
+          },
+          {
+              "id": "A2T1_L1_2",
+              "x": 60,
+              "y": 30
+          },
+          {
+              "id": "A2T1_L1_3",
+              "x": 13,
+              "y": 38
+          },
+          {
+              "id": "A2T1_L1_4",
+              "x": 87,
+              "y": 62
+          },
+          {
+              "id": "A2T1_L1_5",
+              "x": 82,
+              "y": 34
+          }
+      ]
+  },
+
+  auth2_t1_L_p4: {
+      "image": "images/scenes/auth2_t1_L_p4.png",
+      "title": "Authentic Starters 2 – Test 1 (Listening Part 4 – 6 Cakes)",
+      "hotspots": [
+          {
+              "id": "A2T1_L4_EX",
+              "x": 31,
+              "y": 58,
+              "isExample": true,
+              "exampleColor": "yellow"
+          },
+          {
+              "id": "A2T1_L4_1",
+              "x": 89,
+              "y": 79
+          },
+          {
+              "id": "A2T1_L4_2",
+              "x": 75,
+              "y": 16
+          },
+          {
+              "id": "A2T1_L4_3",
+              "x": 25,
+              "y": 29
+          },
+          {
+              "id": "A2T1_L4_4",
+              "x": 14,
+              "y": 81
+          },
+          {
+              "id": "A2T1_L4_5",
+              "x": 51,
+              "y": 50
+          }
+      ]
+  },
+
+  auth2_t2_L_p1: {
+      "image": "images/scenes/auth2_t2_L_p1.png",
+      "title": "Authentic Starters 2 – Test 2 (Listening Part 1 – Friends at School)",
+      "names": [
+          {
+              "id": "Ben",
+              "label": "Ben"
+          },
+          {
+              "id": "Grace",
+              "label": "Grace"
+          },
+          {
+              "id": "Mark",
+              "label": "Mark"
+          },
+          {
+              "id": "Kim",
+              "label": "Kim"
+          },
+          {
+              "id": "Alice",
+              "label": "Alice"
+          },
+          {
+              "id": "Hugo",
+              "label": "Hugo"
+          },
+          {
+              "id": "Nick",
+              "label": "Nick"
+          }
+      ],
+      "hotspots": [
+          {
+              "id": "A2T2_L1_EX",
+              "x": 41,
+              "y": 62,
+              "isExample": true,
+              "exampleName": "Hugo"
+          },
+          {
+              "id": "A2T2_L1_1",
+              "x": 89,
+              "y": 64
+          },
+          {
+              "id": "A2T2_L1_2",
+              "x": 81,
+              "y": 35
+          },
+          {
+              "id": "A2T2_L1_3",
+              "x": 16,
+              "y": 56
+          },
+          {
+              "id": "A2T2_L1_4",
+              "x": 64,
+              "y": 35
+          },
+          {
+              "id": "A2T2_L1_5",
+              "x": 29,
+              "y": 34
+          }
+      ]
+  },
+
+  auth2_t2_L_p4: {
+      "image": "images/scenes/auth2_t2_L_p4.png",
+      "title": "Authentic Starters 2 – Test 2 (Listening Part 4 – 6 Toy Ships)",
+      "hotspots": [
+          {
+              "id": "A2T2_L4_EX",
+              "x": 17,
+              "y": 68,
+              "isExample": true,
+              "exampleColor": "red"
+          },
+          {
+              "id": "A2T2_L4_1",
+              "x": 84,
+              "y": 64
+          },
+          {
+              "id": "A2T2_L4_2",
+              "x": 14,
+              "y": 47
+          },
+          {
+              "id": "A2T2_L4_3",
+              "x": 88,
+              "y": 16
+          },
+          {
+              "id": "A2T2_L4_4",
+              "x": 66,
+              "y": 74
+          },
+          {
+              "id": "A2T2_L4_5",
+              "x": 47,
+              "y": 86
+          }
+      ]
+  },
+
+  auth2_t3_L_p1: {
+      "image": "images/scenes/auth2_t3_L_p1.png",
+      "title": "Authentic Starters 2 – Test 3 (Listening Part 1 – At the Market)",
+      "names": [
+          {
+              "id": "Pat",
+              "label": "Pat"
+          },
+          {
+              "id": "Sam",
+              "label": "Sam"
+          },
+          {
+              "id": "Anna",
+              "label": "Anna"
+          },
+          {
+              "id": "Dan",
+              "label": "Dan"
+          },
+          {
+              "id": "Lucy",
+              "label": "Lucy"
+          },
+          {
+              "id": "Nick",
+              "label": "Nick"
+          },
+          {
+              "id": "Tom",
+              "label": "Tom"
+          }
+      ],
+      "hotspots": [
+          {
+              "id": "A2T3_L1_EX",
+              "x": 11,
+              "y": 67,
+              "isExample": true,
+              "exampleName": "Nick"
+          },
+          {
+              "id": "A2T3_L1_1",
+              "x": 80,
+              "y": 43
+          },
+          {
+              "id": "A2T3_L1_2",
+              "x": 35,
+              "y": 56
+          },
+          {
+              "id": "A2T3_L1_3",
+              "x": 94,
+              "y": 67
+          },
+          {
+              "id": "A2T3_L1_4",
+              "x": 83,
+              "y": 68
+          },
+          {
+              "id": "A2T3_L1_5",
+              "x": 62,
+              "y": 70
+          }
+      ]
+  },
+
+  auth2_t3_L_p4: {
+      "image": "images/scenes/auth2_t3_L_p4.png",
+      "title": "Authentic Starters 2 – Test 3 (Listening Part 4 – 6 Teddies)",
+      "hotspots": [
+          {
+              "id": "A2T3_L4_EX",
+              "x": 85,
+              "y": 88,
+              "isExample": true,
+              "exampleColor": "pink"
+          },
+          {
+              "id": "A2T3_L4_1",
+              "x": 28,
+              "y": 35
+          },
+          {
+              "id": "A2T3_L4_2",
+              "x": 64,
+              "y": 33
+          },
+          {
+              "id": "A2T3_L4_3",
+              "x": 28,
+              "y": 57
+          },
+          {
+              "id": "A2T3_L4_4",
+              "x": 57,
+              "y": 57
+          },
+          {
+              "id": "A2T3_L4_5",
+              "x": 81,
+              "y": 50
+          }
+      ]
   }
 };
 

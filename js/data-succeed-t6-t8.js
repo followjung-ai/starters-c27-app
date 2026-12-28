@@ -3,7 +3,7 @@
  */
 window.SUCCEED_TEST_6 = {
   id: "SUCCEED_T6",
-  series: "Succeed in Starters (8 Tests)",
+  series: "Succeed in Starters (8 Practice Tests)",
   seriesKey: "succeed",
   name: "Succeed in Starters – Test 6 (Full MP3 + 2D chuẩn gốc)",
   subtitle: "Bedroom Friends • Dogs • Park Kite Speaking (100% đúng sách & MP3 gốc)",
@@ -280,7 +280,7 @@ window.SUCCEED_TEST_6 = {
 
 window.SUCCEED_TEST_7 = {
   id: "SUCCEED_T7",
-  series: "Succeed in Starters (8 Tests)",
+  series: "Succeed in Starters (8 Practice Tests)",
   seriesKey: "succeed",
   name: "Succeed in Starters – Test 7 (Full MP3 + 2D chuẩn gốc)",
   subtitle: "Treehouse Friends • An Elephant • Beach Speaking (100% đúng sách & MP3 gốc)",
@@ -557,7 +557,7 @@ window.SUCCEED_TEST_7 = {
 
 window.SUCCEED_TEST_8 = {
   id: "SUCCEED_T8",
-  series: "Succeed in Starters (8 Tests)",
+  series: "Succeed in Starters (8 Practice Tests)",
   seriesKey: "succeed",
   name: "Succeed in Starters – Test 8 (Full MP3 + 2D chuẩn gốc)",
   subtitle: "Playground Friends • A Zoo • Kitchen Baking Speaking (100% đúng sách & MP3 gốc)",

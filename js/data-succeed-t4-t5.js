@@ -3,7 +3,7 @@
  */
 window.SUCCEED_TEST_4 = {
   id: "SUCCEED_T4",
-  series: "Succeed in Starters (8 Tests)",
+  series: "Succeed in Starters (8 Practice Tests)",
   seriesKey: "succeed",
   name: "Succeed in Starters – Test 4 (Full MP3 + 2D chuẩn gốc)",
   subtitle: "Math Class • Cats • Park & Motorbike Speaking (100% đúng sách & MP3 gốc)",
@@ -280,7 +280,7 @@ window.SUCCEED_TEST_4 = {
 
 window.SUCCEED_TEST_5 = {
   id: "SUCCEED_T5",
-  series: "Succeed in Starters (8 Tests)",
+  series: "Succeed in Starters (8 Practice Tests)",
   seriesKey: "succeed",
   name: "Succeed in Starters – Test 5 (Full MP3 + 2D chuẩn gốc)",
   subtitle: "School Yard • The Fish • Living Room Speaking (100% đúng sách & MP3 gốc)",

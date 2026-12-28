@@ -6,7 +6,7 @@
  */
 window.SUCCEED_TEST_2 = {
   id: "SUCCEED_T2",
-  series: "Succeed in Starters (8 Tests)",
+  series: "Succeed in Starters (8 Practice Tests)",
   seriesKey: "succeed",
   name: "Succeed in Starters – Test 2 (Full MP3 + 2D chuẩn gốc)",
   subtitle: "Beach Party • The Chicken • Classroom Speaking (100% đúng sách & MP3 gốc)",
@@ -308,7 +308,7 @@ window.SUCCEED_TEST_2 = {
 
 window.SUCCEED_TEST_3 = {
   id: "SUCCEED_T3",
-  series: "Succeed in Starters (8 Tests)",
+  series: "Succeed in Starters (8 Practice Tests)",
   seriesKey: "succeed",
   name: "Succeed in Starters – Test 3 (Full MP3 + 2D chuẩn gốc)",
   subtitle: "Garden Pool Party • My Grandmother • Bedroom Speaking (100% đúng sách & MP3 gốc)",
