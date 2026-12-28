@@ -263,7 +263,19 @@ window.MockExam = (function () {
       window.SUCCEED_TEST_5,
       window.SUCCEED_TEST_6,
       window.SUCCEED_TEST_7,
-      window.SUCCEED_TEST_8
+      window.SUCCEED_TEST_8,
+      window.AUTH1_TEST_1,
+      window.AUTH1_TEST_2,
+      window.AUTH1_TEST_3,
+      window.AUTH2_TEST_1,
+      window.AUTH2_TEST_2,
+      window.AUTH2_TEST_3,
+      window.AUTH3_TEST_1,
+      window.AUTH3_TEST_2,
+      window.AUTH3_TEST_3,
+      window.AUTH4_TEST_1,
+      window.AUTH4_TEST_2,
+      window.AUTH4_TEST_3
     ].forEach(st => {
       if (st && st.id) detailedMap[st.id] = st;
     });
