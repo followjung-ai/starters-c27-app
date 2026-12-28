@@ -24,42 +24,42 @@ window.SUCCEED_TEST_2 = {
         fallbackSpeech: "1. Anna is in the sea, not swimming. 2. Grace is playing with an orange ball. 3. Sue is wearing a pink dress with her dog. 4. Mark is swimming very well. 5. Alex is wearing a brown hat and fishing.",
         step1Clips: [
           {
-            id: "ST2_L1_C1", start: 77.05, end: 96.0,
+            id: "ST2_L1_C1", start: 76.9, end: 96.8,
             scriptEn: "Who's this girl? She's **in the sea**, but she **isn't swimming**. Her name's **Anna**.",
             optionsVi: ["Anna là bạn gái ở dưới biển nhưng không đang bơi", "Anna là bạn gái đang chơi bóng cam trên bãi cát", "Anna là bạn gái đang chơi với chú chó"],
             answerVi: "Anna là bạn gái ở dưới biển nhưng không đang bơi"
           },
           {
-            id: "ST2_L1_C2", start: 98.05, end: 112.8,
+            id: "ST2_L1_C2", start: 97.9, end: 113.6,
             scriptEn: "And this is **Grace**. She's **playing with a ball**. Yes, she's got an **orange ball**.",
             optionsVi: ["Grace đang câu cá trên cầu gỗ", "Grace đang chơi với quả bóng màu cam", "Grace đang bơi rất giỏi"],
             answerVi: "Grace đang chơi với quả bóng màu cam"
           },
           {
-            id: "ST2_L1_C3", start: 112.85, end: 133.9,
+            id: "ST2_L1_C3", start: 112.7, end: 134.7,
             scriptEn: "Who's the girl **with the dog**? She's wearing a **pink dress**. That's **Sue**.",
             optionsVi: ["Sue là bạn gái mặc váy hồng đang chơi với chú chó", "Sue là bạn gái cầm bóng bay xanh dương", "Sue là bạn gái đang bơi dưới biển"],
             answerVi: "Sue là bạn gái mặc váy hồng đang chơi với chú chó"
           },
           {
-            id: "ST2_L1_C4", start: 133.05, end: 151.8,
+            id: "ST2_L1_C4", start: 132.9, end: 152.6,
             scriptEn: "That boy is **swimming very well**. The boy with **brown hair**? Yes, that's my cousin **Mark**.",
             optionsVi: ["Mark là cậu bé đội mũ nâu đang câu cá", "Mark là cậu bé cầm bóng bay xanh", "Mark là cậu bé tóc nâu đang bơi rất giỏi"],
             answerVi: "Mark là cậu bé tóc nâu đang bơi rất giỏi"
           },
           {
-            id: "ST2_L1_C5", start: 151.85, end: 174.0,
+            id: "ST2_L1_C5", start: 151.7, end: 174.8,
             scriptEn: "And who's that boy? He's wearing a **brown hat**. His name's **Alex**. Alex likes **fishing**.",
             optionsVi: ["Alex là cậu bé đang bơi dưới biển", "Alex là cậu bé đội mũ nâu đang câu cá", "Alex là cậu bé đang chơi bóng cam"],
             answerVi: "Alex là cậu bé đội mũ nâu đang câu cá"
           }
         ],
         questions: [
-          { id: "ST2_L1_1", type: "svg_match", audioSegment: { start: 77.05, end: 96.0 }, prompt: "Câu 1: Nối tên vào bạn **số 1** (in the sea, not swimming)", script: "She's **in the sea**, not swimming. Her name's **Anna**.", answer: "Anna" },
-          { id: "ST2_L1_2", type: "svg_match", audioSegment: { start: 98.05, end: 112.8 }, prompt: "Câu 2: Nối tên vào bạn **số 2** (playing with an orange ball)", script: "**Grace** has got an **orange ball**.", answer: "Grace" },
-          { id: "ST2_L1_3", type: "svg_match", audioSegment: { start: 112.85, end: 133.9 }, prompt: "Câu 3: Nối tên vào bạn **số 3** (pink dress, with a dog)", script: "That's **Sue** with her **dog**.", answer: "Sue" },
-          { id: "ST2_L1_4", type: "svg_match", audioSegment: { start: 133.05, end: 151.8 }, prompt: "Câu 4: Nối tên vào bạn **số 4** (brown hair, swimming)", script: "That's **Mark**. He's **swimming**.", answer: "Mark" },
-          { id: "ST2_L1_5", type: "svg_match", audioSegment: { start: 151.85, end: 174.0 }, prompt: "Câu 5: Nối tên vào bạn **số 5** (brown hat, fishing)", script: "His name's **Alex**. He likes **fishing**.", answer: "Alex" }
+          { id: "ST2_L1_1", type: "svg_match", audioSegment: { start: 76.9, end: 96.8 }, prompt: "Câu 1: Nối tên vào bạn **số 1** (in the sea, not swimming)", script: "She's **in the sea**, not swimming. Her name's **Anna**.", answer: "Anna" },
+          { id: "ST2_L1_2", type: "svg_match", audioSegment: { start: 97.9, end: 113.6 }, prompt: "Câu 2: Nối tên vào bạn **số 2** (playing with an orange ball)", script: "**Grace** has got an **orange ball**.", answer: "Grace" },
+          { id: "ST2_L1_3", type: "svg_match", audioSegment: { start: 112.7, end: 134.7 }, prompt: "Câu 3: Nối tên vào bạn **số 3** (pink dress, with a dog)", script: "That's **Sue** with her **dog**.", answer: "Sue" },
+          { id: "ST2_L1_4", type: "svg_match", audioSegment: { start: 132.9, end: 152.6 }, prompt: "Câu 4: Nối tên vào bạn **số 4** (brown hair, swimming)", script: "That's **Mark**. He's **swimming**.", answer: "Mark" },
+          { id: "ST2_L1_5", type: "svg_match", audioSegment: { start: 151.7, end: 174.8 }, prompt: "Câu 5: Nối tên vào bạn **số 5** (brown hat, fishing)", script: "His name's **Alex**. He likes **fishing**.", answer: "Alex" }
         ]
       },
       {
@@ -69,18 +69,18 @@ window.SUCCEED_TEST_2 = {
         audioUrl: "audio/succeed_t2_L_p2.mp3",
         fallbackSpeech: "1. Flower Street, F-L-O-W-E-R. 2. Two brothers. 3. Anna, A-N-N-A. 4. Eight years old. 5. Hugo, H-U-G-O.",
         step1Clips: [
-          { id: "ST2_L2_C1", start: 51.85, end: 67.8, isNameSpelling: true, spellWord: "Flower", scriptEn: "Where do you live, Ben? In a house in **Flower** Street. **F-L-O-W-E-R**.", optionsVi: ["Ben sống ở đường Flower (F-L-O-W-E-R)", "Ben sống ở đường Park", "Ben sống ở đường Green"], answerVi: "Ben sống ở đường Flower (F-L-O-W-E-R)" },
-          { id: "ST2_L2_C2", start: 76.85, end: 91.8, scriptEn: "Have you got many brothers and sisters? I've got **two** brothers.", optionsVi: ["Ben có 5 anh em trai", "Ben có 2 anh/em trai (two)", "Ben không có anh em trai nào"], answerVi: "Ben có 2 anh/em trai (two)" },
-          { id: "ST2_L2_C3", start: 99.85, end: 119.8, isNameSpelling: true, spellWord: "Anna", scriptEn: "What's her name? It's **Anna**. I can spell it. It's **A-N-N-A**.", optionsVi: ["Tên bạn của Ben là Grace", "Tên bạn của Ben là Sue", "Tên bạn của Ben là Anna (A-N-N-A)"], answerVi: "Tên bạn của Ben là Anna (A-N-N-A)" },
-          { id: "ST2_L2_C4", start: 127.85, end: 143.8, scriptEn: "How old is Anna? She's **eight**.", optionsVi: ["Anna 8 tuổi (eight)", "Anna 6 tuổi", "Anna 10 tuổi"], answerVi: "Anna 8 tuổi (eight)" },
-          { id: "ST2_L2_C5", start: 151.85, end: 169.8, isNameSpelling: true, spellWord: "Hugo", scriptEn: "Is this your dog? Yes, his name's **Hugo**. **H-U-G-O**.", optionsVi: ["Tên chú chó là Sam", "Tên chú chó là Hugo (H-U-G-O)", "Tên chú chó là Ben"], answerVi: "Tên chú chó là Hugo (H-U-G-O)" }
+          { id: "ST2_L2_C1", start: 51.7, end: 68.6, isNameSpelling: true, spellWord: "Flower", scriptEn: "Where do you live, Ben? In a house in **Flower** Street. **F-L-O-W-E-R**.", optionsVi: ["Ben sống ở đường Flower (F-L-O-W-E-R)", "Ben sống ở đường Park", "Ben sống ở đường Green"], answerVi: "Ben sống ở đường Flower (F-L-O-W-E-R)" },
+          { id: "ST2_L2_C2", start: 76.7, end: 92.6, scriptEn: "Have you got many brothers and sisters? I've got **two** brothers.", optionsVi: ["Ben có 5 anh em trai", "Ben có 2 anh/em trai (two)", "Ben không có anh em trai nào"], answerVi: "Ben có 2 anh/em trai (two)" },
+          { id: "ST2_L2_C3", start: 99.7, end: 120.6, isNameSpelling: true, spellWord: "Anna", scriptEn: "What's her name? It's **Anna**. I can spell it. It's **A-N-N-A**.", optionsVi: ["Tên bạn của Ben là Grace", "Tên bạn của Ben là Sue", "Tên bạn của Ben là Anna (A-N-N-A)"], answerVi: "Tên bạn của Ben là Anna (A-N-N-A)" },
+          { id: "ST2_L2_C4", start: 127.7, end: 144.6, scriptEn: "How old is Anna? She's **eight**.", optionsVi: ["Anna 8 tuổi (eight)", "Anna 6 tuổi", "Anna 10 tuổi"], answerVi: "Anna 8 tuổi (eight)" },
+          { id: "ST2_L2_C5", start: 151.7, end: 170.6, isNameSpelling: true, spellWord: "Hugo", scriptEn: "Is this your dog? Yes, his name's **Hugo**. **H-U-G-O**.", optionsVi: ["Tên chú chó là Sam", "Tên chú chó là Hugo (H-U-G-O)", "Tên chú chó là Ben"], answerVi: "Tên chú chó là Hugo (H-U-G-O)" }
         ],
         questions: [
-          { id: "ST2_L2_1", type: "input", isNameSpelling: true, spellWord: "Flower", audioSegment: { start: 51.85, end: 67.8 }, prompt: "1. What is the name of Ben's street? → _____ Street", script: "In a house in **Flower** Street (**F-L-O-W-E-R**).", answer: "Flower", altAnswers: ["flower"] },
-          { id: "ST2_L2_2", type: "input", audioSegment: { start: 76.85, end: 91.8 }, prompt: "2. How many **brothers** has Ben got?", script: "I've got **two** brothers.", answer: "2", altAnswers: ["two"] },
-          { id: "ST2_L2_3", type: "input", isNameSpelling: true, spellWord: "Anna", audioSegment: { start: 99.85, end: 119.8 }, prompt: "3. What is Ben's **friend's** name?", script: "It's **Anna** (**A-N-N-A**).", answer: "Anna", altAnswers: ["anna"] },
-          { id: "ST2_L2_4", type: "input", audioSegment: { start: 127.85, end: 143.8 }, prompt: "4. How old is **Anna**?", script: "She's **eight**.", answer: "8", altAnswers: ["eight"] },
-          { id: "ST2_L2_5", type: "input", isNameSpelling: true, spellWord: "Hugo", audioSegment: { start: 151.85, end: 169.8 }, prompt: "5. What is Ben's **dog's** name?", script: "His name's **Hugo** (**H-U-G-O**).", answer: "Hugo", altAnswers: ["hugo"] }
+          { id: "ST2_L2_1", type: "input", isNameSpelling: true, spellWord: "Flower", audioSegment: { start: 51.7, end: 68.6 }, prompt: "1. What is the name of Ben's street? → _____ Street", script: "In a house in **Flower** Street (**F-L-O-W-E-R**).", answer: "Flower", altAnswers: ["flower"] },
+          { id: "ST2_L2_2", type: "input", audioSegment: { start: 76.7, end: 92.6 }, prompt: "2. How many **brothers** has Ben got?", script: "I've got **two** brothers.", answer: "2", altAnswers: ["two"] },
+          { id: "ST2_L2_3", type: "input", isNameSpelling: true, spellWord: "Anna", audioSegment: { start: 99.7, end: 120.6 }, prompt: "3. What is Ben's **friend's** name?", script: "It's **Anna** (**A-N-N-A**).", answer: "Anna", altAnswers: ["anna"] },
+          { id: "ST2_L2_4", type: "input", audioSegment: { start: 127.7, end: 144.6 }, prompt: "4. How old is **Anna**?", script: "She's **eight**.", answer: "8", altAnswers: ["eight"] },
+          { id: "ST2_L2_5", type: "input", isNameSpelling: true, spellWord: "Hugo", audioSegment: { start: 151.7, end: 170.6 }, prompt: "5. What is Ben's **dog's** name?", script: "His name's **Hugo** (**H-U-G-O**).", answer: "Hugo", altAnswers: ["hugo"] }
         ]
       },
       {
@@ -90,18 +90,18 @@ window.SUCCEED_TEST_2 = {
         audioUrl: "audio/succeed_t2_L_p3.mp3",
         fallbackSpeech: "1. Nick's brother is sleeping in the bedroom. 2. Lucy is wearing her pink skirt. 3. Sue is having fish and an orange. 4. Tom's sister has long hair and a pink hat. 5. The teacher is reading a story.",
         step1Clips: [
-          { id: "ST2_L3_C1", start: 47.85, end: 70.8, scriptEn: "He's not in the dining room and not in the living room. Here he is! He's **in the bedroom**. He's **sleeping**.", optionsVi: ["Anh trai Nick đang ngủ trong phòng ngủ", "Anh trai Nick đang ở phòng ăn", "Anh trai Nick đang ở phòng khách"], answerVi: "Anh trai Nick đang ngủ trong phòng ngủ" },
-          { id: "ST2_L3_C2", start: 76.85, end: 95.8, scriptEn: "Do you want your purple skirt? No. Green skirt? I can't find it. Here, wear your **pink skirt**. OK.", optionsVi: ["Lucy mặc chiếc váy màu tím", "Lucy mặc chiếc váy màu xanh lá", "Lucy mặc chiếc váy màu hồng (pink skirt)"], answerVi: "Lucy mặc chiếc váy màu hồng (pink skirt)" },
-          { id: "ST2_L3_C3", start: 101.85, end: 118.8, scriptEn: "Is it chicken? No, it's **fish**. Have you got an apple or an orange? An **orange**.", optionsVi: ["Bữa trưa của Sue là gà quay", "Bữa trưa của Sue là cá và một quả cam", "Bữa trưa của Sue là cá và một quả táo"], answerVi: "Bữa trưa của Sue là cá và một quả cam" },
-          { id: "ST2_L3_C4", start: 124.85, end: 138.8, scriptEn: "Is your sister the girl with short hair? No, she has **long hair**. Is she wearing a **pink hat**? Yes.", optionsVi: ["Chị của Tom tóc dài và đội mũ hồng", "Chị của Tom tóc dài không đội mũ", "Chị của Tom tóc ngắn đội mũ hồng"], answerVi: "Chị của Tom tóc dài và đội mũ hồng" },
-          { id: "ST2_L3_C5", start: 146.85, end: 167.8, scriptEn: "Is she writing on the board? No. Is she eating lunch? No, she's **reading the children a story**.", optionsVi: ["Cô giáo đang viết lên bảng", "Cô giáo đang đọc truyện cho học sinh", "Cô giáo đang ăn trưa"], answerVi: "Cô giáo đang đọc truyện cho học sinh" }
+          { id: "ST2_L3_C1", start: 47.7, end: 71.6, scriptEn: "He's not in the dining room and not in the living room. Here he is! He's **in the bedroom**. He's **sleeping**.", optionsVi: ["Anh trai Nick đang ngủ trong phòng ngủ", "Anh trai Nick đang ở phòng ăn", "Anh trai Nick đang ở phòng khách"], answerVi: "Anh trai Nick đang ngủ trong phòng ngủ" },
+          { id: "ST2_L3_C2", start: 76.7, end: 96.6, scriptEn: "Do you want your purple skirt? No. Green skirt? I can't find it. Here, wear your **pink skirt**. OK.", optionsVi: ["Lucy mặc chiếc váy màu tím", "Lucy mặc chiếc váy màu xanh lá", "Lucy mặc chiếc váy màu hồng (pink skirt)"], answerVi: "Lucy mặc chiếc váy màu hồng (pink skirt)" },
+          { id: "ST2_L3_C3", start: 101.7, end: 119.6, scriptEn: "Is it chicken? No, it's **fish**. Have you got an apple or an orange? An **orange**.", optionsVi: ["Bữa trưa của Sue là gà quay", "Bữa trưa của Sue là cá và một quả cam", "Bữa trưa của Sue là cá và một quả táo"], answerVi: "Bữa trưa của Sue là cá và một quả cam" },
+          { id: "ST2_L3_C4", start: 124.7, end: 139.6, scriptEn: "Is your sister the girl with short hair? No, she has **long hair**. Is she wearing a **pink hat**? Yes.", optionsVi: ["Chị của Tom tóc dài và đội mũ hồng", "Chị của Tom tóc dài không đội mũ", "Chị của Tom tóc ngắn đội mũ hồng"], answerVi: "Chị của Tom tóc dài và đội mũ hồng" },
+          { id: "ST2_L3_C5", start: 146.7, end: 168.6, scriptEn: "Is she writing on the board? No. Is she eating lunch? No, she's **reading the children a story**.", optionsVi: ["Cô giáo đang viết lên bảng", "Cô giáo đang đọc truyện cho học sinh", "Cô giáo đang ăn trưa"], answerVi: "Cô giáo đang đọc truyện cho học sinh" }
         ],
         questions: [
-          { id: "ST2_L3_1", audioSegment: { start: 40.85, end: 70.8 }, prompt: "1. Where is **Nick's brother**?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q1_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q1_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q1_C.png" }], options: ["A", "B", "C"], answer: "C", script: "He's **in the bedroom**. He's **sleeping**." },
-          { id: "ST2_L3_2", audioSegment: { start: 69.85, end: 95.8 }, prompt: "2. What is **Lucy** wearing?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q2_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q2_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q2_C.png" }], options: ["A", "B", "C"], answer: "A", script: "You can wear your **pink skirt**." },
-          { id: "ST2_L3_3", audioSegment: { start: 94.85, end: 118.8 }, prompt: "3. Which is **Sue's lunch**?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q3_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q3_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q3_C.png" }], options: ["A", "B", "C"], answer: "B", script: "It's **fish** and an **orange**." },
-          { id: "ST2_L3_4", audioSegment: { start: 117.85, end: 138.8 }, prompt: "4. Which is **Tom's sister**?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q4_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q4_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q4_C.png" }], options: ["A", "B", "C"], answer: "A", script: "She has **long hair** and a **pink hat**." },
-          { id: "ST2_L3_5", audioSegment: { start: 139.85, end: 167.8 }, prompt: "5. What's the **teacher** doing?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q5_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q5_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q5_C.png" }], options: ["A", "B", "C"], answer: "B", script: "She's **reading the children a story**." }
+          { id: "ST2_L3_1", audioSegment: { start: 40.7, end: 71.6 }, prompt: "1. Where is **Nick's brother**?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q1_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q1_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q1_C.png" }], options: ["A", "B", "C"], answer: "C", script: "He's **in the bedroom**. He's **sleeping**." },
+          { id: "ST2_L3_2", audioSegment: { start: 69.7, end: 96.6 }, prompt: "2. What is **Lucy** wearing?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q2_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q2_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q2_C.png" }], options: ["A", "B", "C"], answer: "A", script: "You can wear your **pink skirt**." },
+          { id: "ST2_L3_3", audioSegment: { start: 94.7, end: 119.6 }, prompt: "3. Which is **Sue's lunch**?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q3_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q3_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q3_C.png" }], options: ["A", "B", "C"], answer: "B", script: "It's **fish** and an **orange**." },
+          { id: "ST2_L3_4", audioSegment: { start: 117.7, end: 139.6 }, prompt: "4. Which is **Tom's sister**?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q4_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q4_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q4_C.png" }], options: ["A", "B", "C"], answer: "A", script: "She has **long hair** and a **pink hat**." },
+          { id: "ST2_L3_5", audioSegment: { start: 139.7, end: 168.6 }, prompt: "5. What's the **teacher** doing?", optionImages: [{ letter: "A", src: "images/scenes/succeed_t2_L_p3_q5_A.png" }, { letter: "B", src: "images/scenes/succeed_t2_L_p3_q5_B.png" }, { letter: "C", src: "images/scenes/succeed_t2_L_p3_q5_C.png" }], options: ["A", "B", "C"], answer: "B", script: "She's **reading the children a story**." }
         ]
       },
       {
@@ -113,18 +113,18 @@ window.SUCCEED_TEST_2 = {
         idPrefix: "ST2_L4",
         fallbackSpeech: "1. Colour the sock on the camera green. 2. Colour the sock next to the toy hippo blue. 3. Colour the sock between the TV and the clock purple. 4. Colour the sock behind the chair red. 5. Colour the sock in the box yellow.",
         step1Clips: [
-          { id: "ST2_L4_C1", start: 38.85, end: 55.8, scriptEn: "Can you find the **camera**? There's a sock on it. Colour the sock **on the camera** **green**.", optionsVi: ["Tô màu XANH LÁ (green) chiếc tất trên máy ảnh", "Tô màu XANH DƯƠNG chiếc tất trên máy ảnh", "Tô màu ĐỎ chiếc tất trên ghế"], answerVi: "Tô màu XANH LÁ (green) chiếc tất trên máy ảnh" },
-          { id: "ST2_L4_C2", start: 69.85, end: 86.8, scriptEn: "Can you see the sock **next to the toy hippo**? Colour that sock **blue**.", optionsVi: ["Tô màu VÀNG chiếc tất cạnh hà mã đồ chơi", "Tô màu XANH DƯƠNG (blue) chiếc tất cạnh hà mã đồ chơi", "Tô màu TÍM chiếc tất cạnh tivi"], answerVi: "Tô màu XANH DƯƠNG (blue) chiếc tất cạnh hà mã đồ chơi" },
-          { id: "ST2_L4_C3", start: 100.85, end: 117.8, scriptEn: "Now find the sock **between the TV and the clock**. Colour that sock **purple**.", optionsVi: ["Tô màu TÍM (purple) chiếc tất giữa tivi và đồng hồ", "Tô màu ĐỎ chiếc tất giữa tivi và đồng hồ", "Tô màu XANH LÁ chiếc tất trong hộp"], answerVi: "Tô màu TÍM (purple) chiếc tất giữa tivi và đồng hồ" },
-          { id: "ST2_L4_C4", start: 131.85, end: 144.8, scriptEn: "Do you see the sock **behind the chair**? Colour it **red**.", optionsVi: ["Tô màu CAM chiếc tất sau ghế", "Tô màu VÀNG chiếc tất sau ghế", "Tô màu ĐỎ (red) chiếc tất sau cái ghế"], answerVi: "Tô màu ĐỎ (red) chiếc tất sau cái ghế" },
-          { id: "ST2_L4_C5", start: 158.85, end: 171.8, scriptEn: "Colour the sock **in the box** **yellow**.", optionsVi: ["Tô màu VÀNG (yellow) chiếc tất trong hộp", "Tô màu XANH LÁ chiếc tất trong hộp", "Tô màu TÍM chiếc tất trong hộp"], answerVi: "Tô màu VÀNG (yellow) chiếc tất trong hộp" }
+          { id: "ST2_L4_C1", start: 38.7, end: 56.6, scriptEn: "Can you find the **camera**? There's a sock on it. Colour the sock **on the camera** **green**.", optionsVi: ["Tô màu XANH LÁ (green) chiếc tất trên máy ảnh", "Tô màu XANH DƯƠNG chiếc tất trên máy ảnh", "Tô màu ĐỎ chiếc tất trên ghế"], answerVi: "Tô màu XANH LÁ (green) chiếc tất trên máy ảnh" },
+          { id: "ST2_L4_C2", start: 69.7, end: 87.6, scriptEn: "Can you see the sock **next to the toy hippo**? Colour that sock **blue**.", optionsVi: ["Tô màu VÀNG chiếc tất cạnh hà mã đồ chơi", "Tô màu XANH DƯƠNG (blue) chiếc tất cạnh hà mã đồ chơi", "Tô màu TÍM chiếc tất cạnh tivi"], answerVi: "Tô màu XANH DƯƠNG (blue) chiếc tất cạnh hà mã đồ chơi" },
+          { id: "ST2_L4_C3", start: 100.7, end: 118.6, scriptEn: "Now find the sock **between the TV and the clock**. Colour that sock **purple**.", optionsVi: ["Tô màu TÍM (purple) chiếc tất giữa tivi và đồng hồ", "Tô màu ĐỎ chiếc tất giữa tivi và đồng hồ", "Tô màu XANH LÁ chiếc tất trong hộp"], answerVi: "Tô màu TÍM (purple) chiếc tất giữa tivi và đồng hồ" },
+          { id: "ST2_L4_C4", start: 131.7, end: 145.6, scriptEn: "Do you see the sock **behind the chair**? Colour it **red**.", optionsVi: ["Tô màu CAM chiếc tất sau ghế", "Tô màu VÀNG chiếc tất sau ghế", "Tô màu ĐỎ (red) chiếc tất sau cái ghế"], answerVi: "Tô màu ĐỎ (red) chiếc tất sau cái ghế" },
+          { id: "ST2_L4_C5", start: 158.7, end: 172.6, scriptEn: "Colour the sock **in the box** **yellow**.", optionsVi: ["Tô màu VÀNG (yellow) chiếc tất trong hộp", "Tô màu XANH LÁ chiếc tất trong hộp", "Tô màu TÍM chiếc tất trong hộp"], answerVi: "Tô màu VÀNG (yellow) chiếc tất trong hộp" }
         ],
         questions: [
-          { id: "ST2_L4_1", type: "svg_colour", audioSegment: { start: 38.85, end: 55.8 }, prompt: "Câu 1: Tô màu chiếc tất **số 1** (on the camera)", script: "Colour the sock **on the camera** **green**.", answer: "green" },
-          { id: "ST2_L4_2", type: "svg_colour", audioSegment: { start: 69.85, end: 86.8 }, prompt: "Câu 2: Tô màu chiếc tất **số 2** (next to the toy hippo)", script: "Colour the sock **next to the toy hippo** **blue**.", answer: "blue" },
-          { id: "ST2_L4_3", type: "svg_colour", audioSegment: { start: 100.85, end: 117.8 }, prompt: "Câu 3: Tô màu chiếc tất **số 3** (between the TV and the clock)", script: "Colour the sock **between the TV and the clock** **purple**.", answer: "purple" },
-          { id: "ST2_L4_4", type: "svg_colour", audioSegment: { start: 131.85, end: 144.8 }, prompt: "Câu 4: Tô màu chiếc tất **số 4** (behind the chair)", script: "Colour the sock **behind the chair** **red**.", answer: "red" },
-          { id: "ST2_L4_5", type: "svg_colour", audioSegment: { start: 158.85, end: 171.8 }, prompt: "Câu 5: Tô màu chiếc tất **số 5** (in the box)", script: "Colour the sock **in the box** **yellow**.", answer: "yellow" }
+          { id: "ST2_L4_1", type: "svg_colour", audioSegment: { start: 38.7, end: 56.6 }, prompt: "Câu 1: Tô màu chiếc tất **số 1** (on the camera)", script: "Colour the sock **on the camera** **green**.", answer: "green" },
+          { id: "ST2_L4_2", type: "svg_colour", audioSegment: { start: 69.7, end: 87.6 }, prompt: "Câu 2: Tô màu chiếc tất **số 2** (next to the toy hippo)", script: "Colour the sock **next to the toy hippo** **blue**.", answer: "blue" },
+          { id: "ST2_L4_3", type: "svg_colour", audioSegment: { start: 100.7, end: 118.6 }, prompt: "Câu 3: Tô màu chiếc tất **số 3** (between the TV and the clock)", script: "Colour the sock **between the TV and the clock** **purple**.", answer: "purple" },
+          { id: "ST2_L4_4", type: "svg_colour", audioSegment: { start: 131.7, end: 145.6 }, prompt: "Câu 4: Tô màu chiếc tất **số 4** (behind the chair)", script: "Colour the sock **behind the chair** **red**.", answer: "red" },
+          { id: "ST2_L4_5", type: "svg_colour", audioSegment: { start: 158.7, end: 172.6 }, prompt: "Câu 5: Tô màu chiếc tất **số 5** (in the box)", script: "Colour the sock **in the box** **yellow**.", answer: "yellow" }
         ]
       }
     ]
@@ -248,18 +248,18 @@ window.SUCCEED_TEST_2 = {
     interactive: {
       sceneImage: "images/scenes/succeed_t2_S_scene.png",
       hotspots: {
-        bookcase: { x: 11, y: 33, r: 20, rh: 60, label: "bookcase" },
-        door:     { x: 90, y: 35, r: 18, rh: 60, label: "door" },
-        board:    { x: 60, y: 19, r: 32, rh: 32, label: "board" },
-        flowers:  { x: 26, y: 45, r: 9, rh: 28, label: "flowers" },
-        teacher:  { x: 36, y: 28, r: 14, rh: 34, label: "teacher" },
-        boy:      { x: 49, y: 82, r: 14, rh: 26, label: "boy" }
+        bookcase: { x: 11, y: 29, r: 20, rh: 56, label: "bookcase" },
+        door:     { x: 90, y: 34, r: 18, rh: 64, label: "door" },
+        board:    { x: 60, y: 16, r: 32, rh: 32, label: "board" },
+        flowers:  { x: 26, y: 45, r: 8, rh: 28, label: "flowers" },
+        teacher:  { x: 36, y: 24, r: 16, rh: 34, label: "teacher" },
+        boy:      { x: 49, y: 84, r: 18, rh: 28, label: "boy" }
       },
       pointHotspotKeys: ["bookcase", "door", "board", "flowers", "teacher", "boy"],
       dropZones: {
-        next_to_doll:      { x: 16, y: 77 },
-        in_front_of_girl:  { x: 72, y: 81 },
-        between_frog_duck: { x: 66, y: 52 }
+        next_to_doll:      { x: 16, y: 84 },
+        in_front_of_girl:  { x: 74, y: 85 },
+        between_frog_duck: { x: 68, y: 54 }
       },
       part1Cards: [
         { id: "pen",      label: "pen",      image: "images/scenes/obj_t2_pen.png" },
@@ -283,7 +283,7 @@ window.SUCCEED_TEST_2 = {
         { id: "SP_P2_FLOWERS_2", partLabel: "Part 2: Chi tiết tranh (Flowers – Câu 2/3)", mode: "scene_speak", highlightKey: "flowers", examinerEn: "What colour are they?", questionVi: "Chúng có màu gì?", backupEn: "Are they red?", evalType: "fixed", keywords: ["red", "orange"], sampleAnswer: "They're red." },
         { id: "SP_P2_FLOWERS_3", partLabel: "Part 2: Chi tiết tranh (Flowers – Câu 3/3)", mode: "scene_speak", highlightKey: "flowers", examinerEn: "How many flowers are there?", questionVi: "Có bao nhiêu bông hoa?", backupEn: "Are there five? Six?", evalType: "fixed", keywords: ["five", "5"], sampleAnswer: "Five. / There are five flowers." },
         { id: "SP_P2_TEACHER", partLabel: "Part 2: Chi tiết tranh (Teacher)", mode: "scene_speak", highlightKey: "teacher", examinerEn: "What's the teacher doing?", questionVi: "Cô giáo đang làm gì?", backupEn: "Is she holding a ruler?", evalType: "fixed", keywords: ["ruler", "hold", "holding", "standing", "stand", "teach", "teaching"], sampleAnswer: "She's holding a ruler." },
-        { id: "SP_P2_BOY", partLabel: "Part 2: Chi tiết tranh (Boy)", mode: "scene_speak", highlightKey: "boy", examinerEn: "Tell me about this boy.", questionVi: "Hãy kể cho cô nghe về bạn trai ngồi giữa lớp.", backupEn: "Where's the boy sitting? What's he wearing?", evalType: "describe", keywords: ["chair", "sit", "sitting", "blue", "t-shirt", "tshirt", "shirt", "green", "brown", "hair", "desk", "boy", "he is", "he's", "wearing", "classroom", "table", "front", "middle", "center", "class"], sampleAnswer: "He's sitting on a chair. He's wearing a blue T-shirt." },
+        { id: "SP_P2_BOY", partLabel: "Part 2: Chi tiết tranh (Boy)", mode: "scene_speak", highlightKey: "boy", examinerEn: "Tell me about this boy.", questionVi: "Hãy kể cho cô nghe về bạn trai ngồi giữa lớp.", backupEn: "Where's the boy sitting? What's he wearing?", evalType: "describe", keywords: ["chair", "sit", "sitting", "blue", "t-shirt", "tshirt", "shirt", "green", "brown", "orange", "hair", "desk", "boy", "he", "his", "he is", "he's", "wearing", "classroom", "table", "front", "middle", "center", "back", "class", "child", "kid", "student", "looking", "board", "teacher"], sampleAnswer: "He's sitting on a chair. He's wearing a blue T-shirt." },
         { id: "SP_P3_COMP_1", partLabel: "Part 3.1: Object Card – Computer (Câu 1/3)", mode: "card_speak", cardImage: "images/scenes/obj_t2_computer.png", examinerEn: "What's this?", questionVi: "Đây là cái gì?", backupEn: "Is it a computer?", evalType: "fixed", keywords: ["computer", "pc", "laptop"], sampleAnswer: "It's a computer." },
         { id: "SP_P3_COMP_2", partLabel: "Part 3.1: Object Card – Computer (Câu 2/3)", mode: "card_speak", cardImage: "images/scenes/obj_t2_computer.png", examinerEn: "Do you have a computer?", questionVi: "Con có máy tính không?", backupEn: "Yes or no?", evalType: "open", topic: "yesno", sampleAnswer: "Yes, I do." },
         { id: "SP_P3_COMP_3", partLabel: "Part 3.1: Object Card – Computer (Câu 3/3)", mode: "card_speak", cardImage: "images/scenes/obj_t2_computer.png", examinerEn: "Is this computer new or old?", questionVi: "Chiếc máy tính này mới hay cũ?", backupEn: "Is this computer old?", evalType: "open", topic: "yesno", keywords: ["new", "old"], sampleAnswer: "It's new. / It's old." },
