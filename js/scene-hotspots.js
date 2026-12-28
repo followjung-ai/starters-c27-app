@@ -68,12 +68,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/succeed_t2_L_p4.png",
     title: "Succeed in Starters – Test 2 (Listening Part 4 – 6 Socks)",
     hotspots: [
-      { id: "ST2_L4_EX", x: 34, y: 19, isExample: true, exampleColor: "orange" },
-      { id: "ST2_L4_1", x: 24, y: 73 },
-      { id: "ST2_L4_2", x: 39, y: 40 },
-      { id: "ST2_L4_3", x: 80, y: 23 },
-      { id: "ST2_L4_4", x: 91, y: 81 },
-      { id: "ST2_L4_5", x: 19, y: 49 }
+      { id: "ST2_L4_EX", x: 21, y: 29, isExample: true, exampleColor: "orange" },
+      { id: "ST2_L4_1", x: 31, y: 45 },
+      { id: "ST2_L4_2", x: 27, y: 81 },
+      { id: "ST2_L4_3", x: 66, y: 33 },
+      { id: "ST2_L4_4", x: 90, y: 51 },
+      { id: "ST2_L4_5", x: 66, y: 71 }
     ]
   },
 

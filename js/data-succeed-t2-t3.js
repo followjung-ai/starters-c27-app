@@ -55,11 +55,11 @@ window.SUCCEED_TEST_2 = {
           }
         ],
         questions: [
-          { id: "ST2_L1_1", type: "svg_match", audioSegment: { start: 76.9, end: 97.6 }, prompt: "Câu 1: Nối tên vào bạn **số 1** (in the sea, not swimming)", script: "She's **in the sea**, not swimming. Her name's **Anna**.", answer: "Anna" },
-          { id: "ST2_L1_2", type: "svg_match", audioSegment: { start: 97.9, end: 114.4 }, prompt: "Câu 2: Nối tên vào bạn **số 2** (playing with an orange ball)", script: "**Grace** has got an **orange ball**.", answer: "Grace" },
-          { id: "ST2_L1_3", type: "svg_match", audioSegment: { start: 112.7, end: 135.5 }, prompt: "Câu 3: Nối tên vào bạn **số 3** (pink dress, with a dog)", script: "That's **Sue** with her **dog**.", answer: "Sue" },
-          { id: "ST2_L1_4", type: "svg_match", audioSegment: { start: 132.9, end: 153.4 }, prompt: "Câu 4: Nối tên vào bạn **số 4** (brown hair, swimming)", script: "That's **Mark**. He's **swimming**.", answer: "Mark" },
-          { id: "ST2_L1_5", type: "svg_match", audioSegment: { start: 151.7, end: 175.6 }, prompt: "Câu 5: Nối tên vào bạn **số 5** (brown hat, fishing)", script: "His name's **Alex**. He likes **fishing**.", answer: "Alex" }
+          { id: "ST2_L1_1", type: "svg_match", audioSegment: { start: 76.9, end: 97.6 }, prompt: "Câu 1: Nối tên cho điểm số 1 trên tranh", script: "She's **in the sea**, not swimming. Her name's **Anna**.", answer: "Anna" },
+          { id: "ST2_L1_2", type: "svg_match", audioSegment: { start: 97.9, end: 114.4 }, prompt: "Câu 2: Nối tên cho điểm số 2 trên tranh", script: "**Grace** has got an **orange ball**.", answer: "Grace" },
+          { id: "ST2_L1_3", type: "svg_match", audioSegment: { start: 112.7, end: 135.5 }, prompt: "Câu 3: Nối tên cho điểm số 3 trên tranh", script: "That's **Sue** with her **dog**.", answer: "Sue" },
+          { id: "ST2_L1_4", type: "svg_match", audioSegment: { start: 132.9, end: 153.4 }, prompt: "Câu 4: Nối tên cho điểm số 4 trên tranh", script: "That's **Mark**. He's **swimming**.", answer: "Mark" },
+          { id: "ST2_L1_5", type: "svg_match", audioSegment: { start: 151.7, end: 175.6 }, prompt: "Câu 5: Nối tên cho điểm số 5 trên tranh", script: "His name's **Alex**. He likes **fishing**.", answer: "Alex" }
         ]
       },
       {
@@ -120,11 +120,11 @@ window.SUCCEED_TEST_2 = {
           { id: "ST2_L4_C5", start: 158.7, end: 173.4, scriptEn: "Colour the sock **in the box** **yellow**.", optionsVi: ["Tô màu VÀNG (yellow) chiếc tất trong hộp", "Tô màu XANH LÁ chiếc tất trong hộp", "Tô màu TÍM chiếc tất trong hộp"], answerVi: "Tô màu VÀNG (yellow) chiếc tất trong hộp" }
         ],
         questions: [
-          { id: "ST2_L4_1", type: "svg_colour", audioSegment: { start: 38.7, end: 57.4 }, prompt: "Câu 1: Tô màu chiếc tất **số 1** (on the camera)", script: "Colour the sock **on the camera** **green**.", answer: "green" },
-          { id: "ST2_L4_2", type: "svg_colour", audioSegment: { start: 69.7, end: 88.4 }, prompt: "Câu 2: Tô màu chiếc tất **số 2** (next to the toy hippo)", script: "Colour the sock **next to the toy hippo** **blue**.", answer: "blue" },
-          { id: "ST2_L4_3", type: "svg_colour", audioSegment: { start: 100.7, end: 119.4 }, prompt: "Câu 3: Tô màu chiếc tất **số 3** (between the TV and the clock)", script: "Colour the sock **between the TV and the clock** **purple**.", answer: "purple" },
-          { id: "ST2_L4_4", type: "svg_colour", audioSegment: { start: 131.7, end: 146.4 }, prompt: "Câu 4: Tô màu chiếc tất **số 4** (behind the chair)", script: "Colour the sock **behind the chair** **red**.", answer: "red" },
-          { id: "ST2_L4_5", type: "svg_colour", audioSegment: { start: 158.7, end: 173.4 }, prompt: "Câu 5: Tô màu chiếc tất **số 5** (in the box)", script: "Colour the sock **in the box** **yellow**.", answer: "yellow" }
+          { id: "ST2_L4_1", type: "svg_colour", audioSegment: { start: 38.7, end: 57.4 }, prompt: "Câu 1: Tô màu chiếc tất **số 1** trên tranh", script: "Colour the sock **on the camera** **green**.", answer: "green" },
+          { id: "ST2_L4_2", type: "svg_colour", audioSegment: { start: 69.7, end: 88.4 }, prompt: "Câu 2: Tô màu chiếc tất **số 2** trên tranh", script: "Colour the sock **next to the toy hippo** **blue**.", answer: "blue" },
+          { id: "ST2_L4_3", type: "svg_colour", audioSegment: { start: 100.7, end: 119.4 }, prompt: "Câu 3: Tô màu chiếc tất **số 3** trên tranh", script: "Colour the sock **between the TV and the clock** **purple**.", answer: "purple" },
+          { id: "ST2_L4_4", type: "svg_colour", audioSegment: { start: 131.7, end: 146.4 }, prompt: "Câu 4: Tô màu chiếc tất **số 4** trên tranh", script: "Colour the sock **behind the chair** **red**.", answer: "red" },
+          { id: "ST2_L4_5", type: "svg_colour", audioSegment: { start: 158.7, end: 173.4 }, prompt: "Câu 5: Tô màu chiếc tất **số 5** trên tranh", script: "Colour the sock **in the box** **yellow**.", answer: "yellow" }
         ]
       }
     ]
