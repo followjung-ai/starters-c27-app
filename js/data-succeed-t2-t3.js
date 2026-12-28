@@ -332,11 +332,11 @@ window.SUCCEED_TEST_3 = {
           { id: "ST3_L1_C5", start: 162.0, end: 184.0, scriptEn: "What's that girl's name? She's got a **flower in her hair** and a **flower on her skirt**. That's **Eva**.", optionsVi: ["Eva là bạn gái đang chơi đàn ghi-ta", "Eva là bạn gái cài hoa trên tóc và có hoa trên váy", "Eva là bạn gái đang bơi"], answerVi: "Eva là bạn gái cài hoa trên tóc và có hoa trên váy" }
         ],
         questions: [
-          { id: "ST3_L1_1", type: "svg_match", audioSegment: { start: 77.0, end: 100.0 }, prompt: "Câu 1: Nối tên vào người **số 1** (boy in the water, toy boat)", script: "His name's **Nick**. He's **in the water** holding a **boat**.", answer: "Nick" },
-          { id: "ST3_L1_2", type: "svg_match", audioSegment: { start: 100.0, end: 125.0 }, prompt: "Câu 2: Nối tên vào người **số 2** (woman next to grandpa, holding a glass)", script: "That's **Anna**, holding a **glass**.", answer: "Anna" },
-          { id: "ST3_L1_3", type: "svg_match", audioSegment: { start: 125.0, end: 144.0 }, prompt: "Câu 3: Nối tên vào người **số 3** (girl playing the guitar)", script: "That's **May**, playing the **guitar**.", answer: "May" },
-          { id: "ST3_L1_4", type: "svg_match", audioSegment: { start: 144.0, end: 162.0 }, prompt: "Câu 4: Nối tên vào người **số 4** (grandma in front of the door)", script: "Her name's **Grace**, in front of the **door**.", answer: "Grace" },
-          { id: "ST3_L1_5", type: "svg_match", audioSegment: { start: 162.0, end: 184.0 }, prompt: "Câu 5: Nối tên vào người **số 5** (girl with flower in hair & skirt)", script: "That's **Eva** with a **flower** in her hair.", answer: "Eva" }
+          { id: "ST3_L1_1", type: "svg_match", audioSegment: { start: 77.0, end: 100.0 }, prompt: "Câu 1: Nối tên cho điểm số 1 trên tranh", script: "His name's **Nick**. He's **in the water** holding a **boat**.", answer: "Nick" },
+          { id: "ST3_L1_2", type: "svg_match", audioSegment: { start: 100.0, end: 125.0 }, prompt: "Câu 2: Nối tên cho điểm số 2 trên tranh", script: "That's **Anna**, holding a **glass**.", answer: "Anna" },
+          { id: "ST3_L1_3", type: "svg_match", audioSegment: { start: 125.0, end: 144.0 }, prompt: "Câu 3: Nối tên cho điểm số 3 trên tranh", script: "That's **May**, playing the **guitar**.", answer: "May" },
+          { id: "ST3_L1_4", type: "svg_match", audioSegment: { start: 144.0, end: 162.0 }, prompt: "Câu 4: Nối tên cho điểm số 4 trên tranh", script: "Her name's **Grace**, in front of the **door**.", answer: "Grace" },
+          { id: "ST3_L1_5", type: "svg_match", audioSegment: { start: 162.0, end: 184.0 }, prompt: "Câu 5: Nối tên cho điểm số 5 trên tranh", script: "That's **Eva** with a **flower** in her hair.", answer: "Eva" }
         ]
       },
       {
@@ -397,11 +397,11 @@ window.SUCCEED_TEST_3 = {
           { id: "ST3_L4_C5", start: 158.0, end: 171.0, scriptEn: "Can I colour the clock **next to the drawing**? Colour it **blue**.", optionsVi: ["Tô màu XANH DƯƠNG (blue) đồng hồ cạnh bức vẽ", "Tô màu VÀNG đồng hồ cạnh bức vẽ", "Tô màu NÂU đồng hồ cạnh bức vẽ"], answerVi: "Tô màu XANH DƯƠNG (blue) đồng hồ cạnh bức vẽ" }
         ],
         questions: [
-          { id: "ST3_L4_1", type: "svg_colour", audioSegment: { start: 40.0, end: 55.0 }, prompt: "Câu 1: Tô màu đồng hồ **số 1** (on the tree)", script: "Colour the clock **on the tree** **brown**.", answer: "brown" },
-          { id: "ST3_L4_2", type: "svg_colour", audioSegment: { start: 69.0, end: 83.0 }, prompt: "Câu 2: Tô màu đồng hồ **số 2** (next to the dog)", script: "Colour the clock **next to the dog** **yellow**.", answer: "yellow" },
-          { id: "ST3_L4_3", type: "svg_colour", audioSegment: { start: 98.0, end: 116.0 }, prompt: "Câu 3: Tô màu đồng hồ **số 3** (behind the crocodile)", script: "Colour the clock **behind the crocodile** **pink**.", answer: "pink" },
-          { id: "ST3_L4_4", type: "svg_colour", audioSegment: { start: 130.0, end: 145.0 }, prompt: "Câu 4: Tô màu đồng hồ **số 4** (between the watermelons and the carrots)", script: "Colour the clock **between the watermelons and the carrots** **grey**.", answer: "grey" },
-          { id: "ST3_L4_5", type: "svg_colour", audioSegment: { start: 158.0, end: 171.0 }, prompt: "Câu 5: Tô màu đồng hồ **số 5** (next to the drawing)", script: "Colour the clock **next to the drawing** **blue**.", answer: "blue" }
+          { id: "ST3_L4_1", type: "svg_colour", audioSegment: { start: 40.0, end: 55.0 }, prompt: "Câu 1: Tô màu đồng hồ **số 1** trên tranh", script: "Colour the clock **on the tree** **brown**.", answer: "brown" },
+          { id: "ST3_L4_2", type: "svg_colour", audioSegment: { start: 69.0, end: 83.0 }, prompt: "Câu 2: Tô màu đồng hồ **số 2** trên tranh", script: "Colour the clock **next to the dog** **yellow**.", answer: "yellow" },
+          { id: "ST3_L4_3", type: "svg_colour", audioSegment: { start: 98.0, end: 116.0 }, prompt: "Câu 3: Tô màu đồng hồ **số 3** trên tranh", script: "Colour the clock **behind the crocodile** **pink**.", answer: "pink" },
+          { id: "ST3_L4_4", type: "svg_colour", audioSegment: { start: 130.0, end: 145.0 }, prompt: "Câu 4: Tô màu đồng hồ **số 4** trên tranh", script: "Colour the clock **between the watermelons and the carrots** **grey**.", answer: "grey" },
+          { id: "ST3_L4_5", type: "svg_colour", audioSegment: { start: 158.0, end: 171.0 }, prompt: "Câu 5: Tô màu đồng hồ **số 5** trên tranh", script: "Colour the clock **next to the drawing** **blue**.", answer: "blue" }
         ]
       }
     ]
@@ -525,18 +525,18 @@ window.SUCCEED_TEST_3 = {
     interactive: {
       sceneImage: "images/scenes/succeed_t3_S_scene.png",
       hotspots: {
-        television: { x: 87, y: 41, r: 14, rh: 18, label: "television" },
-        camera:     { x: 15, y: 65, r: 11, rh: 13, label: "camera" },
-        window:     { x: 40, y: 16, r: 28, rh: 28, label: "window" },
-        boats:      { x: 67, y: 36, r: 22, rh: 16, label: "boats" },
-        girl_bed:   { x: 35, y: 53, r: 18, rh: 26, label: "girl on the bed" },
-        girl_floor: { x: 91, y: 73, r: 15, rh: 26, label: "girl on the floor" }
+        television: { x: 92, y: 55, r: 14, rh: 22, label: "television" },
+        camera:     { x: 94, y: 34, r: 10, rh: 12, label: "camera" },
+        window:     { x: 74, y: 24, r: 22, rh: 28, label: "window" },
+        boats:      { x: 73, y: 41, r: 16, rh: 16, label: "boats" },
+        girl_bed:   { x: 19, y: 55, r: 20, rh: 28, label: "girl on the bed" },
+        girl_floor: { x: 84, y: 72, r: 16, rh: 28, label: "girl on the floor" }
       },
       pointHotspotKeys: ["television", "camera", "window", "boats", "girl_bed", "girl_floor"],
       dropZones: {
-        on_bed:              { x: 51, y: 67 },
-        in_front_of_bookcase:{ x: 8,  y: 36 },
-        between_radio_phone: { x: 28, y: 42 }
+        on_bed:              { x: 31, y: 66 },
+        in_front_of_bookcase:{ x: 48, y: 64 },
+        between_radio_phone: { x: 66, y: 51 }
       },
       part1Cards: [
         { id: "giraffe",    label: "giraffe",    image: "images/scenes/obj_t3_giraffe.png" },

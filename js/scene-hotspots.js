@@ -91,12 +91,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Anna", label: "Anna" }
     ],
     hotspots: [
-      { id: "ST3_L1_EX", x: 77, y: 45, isExample: true, exampleName: "Tom" },
-      { id: "ST3_L1_1", x: 58, y: 72 },
-      { id: "ST3_L1_2", x: 92, y: 42 },
-      { id: "ST3_L1_3", x: 16, y: 81 },
-      { id: "ST3_L1_4", x: 8, y: 52 },
-      { id: "ST3_L1_5", x: 72, y: 83 }
+      { id: "ST3_L1_EX", x: 80, y: 62, isExample: true, exampleName: "Tom" },
+      { id: "ST3_L1_1", x: 21, y: 70 },
+      { id: "ST3_L1_2", x: 39, y: 32 },
+      { id: "ST3_L1_3", x: 55, y: 39 },
+      { id: "ST3_L1_4", x: 82, y: 26 },
+      { id: "ST3_L1_5", x: 68, y: 61 }
     ]
   },
 
@@ -104,12 +104,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/succeed_t3_L_p4.png",
     title: "Succeed in Starters – Test 3 (Listening Part 4 – 6 Clocks)",
     hotspots: [
-      { id: "ST3_L4_EX", x: 62, y: 19, isExample: true, exampleColor: "green" },
-      { id: "ST3_L4_1", x: 15, y: 29 },
-      { id: "ST3_L4_2", x: 47, y: 73 },
-      { id: "ST3_L4_3", x: 58, y: 44 },
-      { id: "ST3_L4_4", x: 70, y: 88 },
-      { id: "ST3_L4_5", x: 26, y: 92 }
+      { id: "ST3_L4_EX", x: 15, y: 45, isExample: true, exampleColor: "green" },
+      { id: "ST3_L4_1", x: 37, y: 25 },
+      { id: "ST3_L4_2", x: 36, y: 86 },
+      { id: "ST3_L4_3", x: 42, y: 46 },
+      { id: "ST3_L4_4", x: 65, y: 40 },
+      { id: "ST3_L4_5", x: 92, y: 47 }
     ]
   },
 
@@ -127,12 +127,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Anna", label: "Anna" }
     ],
     hotspots: [
-      { id: "ST4_L1_EX", x: 36, y: 73, isExample: true, exampleName: "Alice" },
-      { id: "ST4_L1_1", x: 91, y: 63 },
-      { id: "ST4_L1_2", x: 85, y: 80 },
-      { id: "ST4_L1_3", x: 95, y: 48 },
-      { id: "ST4_L1_4", x: 70, y: 40 },
-      { id: "ST4_L1_5", x: 54, y: 50 }
+      { id: "ST4_L1_EX", x: 77, y: 51, isExample: true, exampleName: "Alice" },
+      { id: "ST4_L1_1", x: 65, y: 51 },
+      { id: "ST4_L1_2", x: 57, y: 62 },
+      { id: "ST4_L1_3", x: 12, y: 62 },
+      { id: "ST4_L1_4", x: 48, y: 41 },
+      { id: "ST4_L1_5", x: 37, y: 75 }
     ]
   },
 
@@ -140,12 +140,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/succeed_t4_L_p4.png",
     title: "Succeed in Starters – Test 4 (Listening Part 4 – 6 Pears)",
     hotspots: [
-      { id: "ST4_L4_EX", x: 48, y: 16, isExample: true, exampleColor: "blue" },
-      { id: "ST4_L4_1", x: 43, y: 60 },
-      { id: "ST4_L4_2", x: 15, y: 82 },
-      { id: "ST4_L4_3", x: 61, y: 89 },
-      { id: "ST4_L4_4", x: 82, y: 74 },
-      { id: "ST4_L4_5", x: 18, y: 42 }
+      { id: "ST4_L4_EX", x: 63, y: 73, isExample: true, exampleColor: "blue" },
+      { id: "ST4_L4_1", x: 20, y: 74 },
+      { id: "ST4_L4_2", x: 42, y: 63 },
+      { id: "ST4_L4_3", x: 45, y: 92 },
+      { id: "ST4_L4_4", x: 54, y: 48 },
+      { id: "ST4_L4_5", x: 27, y: 53 }
     ]
   },
 

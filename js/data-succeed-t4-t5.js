@@ -27,11 +27,11 @@ window.SUCCEED_TEST_4 = {
           { id: "ST4_L1_C5", start: 155.0, end: 178.0, scriptEn: "And who's that boy with **black hair**? There's a **rubber on his desk**. His name's **Ben**.", optionsVi: ["Ben là cậu bé đứng trước cửa lớp", "Ben là cậu bé mặc áo đỏ gần quả địa cầu", "Ben là cậu bé tóc đen có cục tẩy trên bàn"], answerVi: "Ben là cậu bé tóc đen có cục tẩy trên bàn" }
         ],
         questions: [
-          { id: "ST4_L1_1", type: "svg_match", audioSegment: { start: 78.0, end: 99.0 }, prompt: "Câu 1: Nối tên vào bạn **số 1** (girl in blue dress, between two boys)", script: "Her name's **Anna**, wearing a **blue dress**.", answer: "Anna" },
-          { id: "ST4_L1_2", type: "svg_match", audioSegment: { start: 99.0, end: 123.0 }, prompt: "Câu 2: Nối tên vào bạn **số 2** (boy in front of the girl in blue dress)", script: "This is **Alex**, in front of the girl in the blue dress.", answer: "Alex" },
-          { id: "ST4_L1_3", type: "svg_match", audioSegment: { start: 123.0, end: 142.0 }, prompt: "Câu 3: Nối tên vào bạn **số 3** (boy wearing a purple T-shirt)", script: "His name's **Hugo**, wearing a **purple T-shirt**.", answer: "Hugo" },
-          { id: "ST4_L1_4", type: "svg_match", audioSegment: { start: 142.0, end: 155.0 }, prompt: "Câu 4: Nối tên vào bạn **số 4** (boy standing in front of the door)", script: "That's **Mark**, standing in front of the **door**.", answer: "Mark" },
-          { id: "ST4_L1_5", type: "svg_match", audioSegment: { start: 155.0, end: 178.0 }, prompt: "Câu 5: Nối tên vào bạn **số 5** (boy with black hair, rubber on desk)", script: "His name's **Ben**, with a **rubber** on his desk.", answer: "Ben" }
+          { id: "ST4_L1_1", type: "svg_match", audioSegment: { start: 78.0, end: 99.0 }, prompt: "Câu 1: Nối tên cho điểm số 1 trên tranh", script: "Her name's **Anna**, wearing a **blue dress**.", answer: "Anna" },
+          { id: "ST4_L1_2", type: "svg_match", audioSegment: { start: 99.0, end: 123.0 }, prompt: "Câu 2: Nối tên cho điểm số 2 trên tranh", script: "This is **Alex**, in front of the girl in the blue dress.", answer: "Alex" },
+          { id: "ST4_L1_3", type: "svg_match", audioSegment: { start: 123.0, end: 142.0 }, prompt: "Câu 3: Nối tên cho điểm số 3 trên tranh", script: "His name's **Hugo**, wearing a **purple T-shirt**.", answer: "Hugo" },
+          { id: "ST4_L1_4", type: "svg_match", audioSegment: { start: 142.0, end: 155.0 }, prompt: "Câu 4: Nối tên cho điểm số 4 trên tranh", script: "That's **Mark**, standing in front of the **door**.", answer: "Mark" },
+          { id: "ST4_L1_5", type: "svg_match", audioSegment: { start: 155.0, end: 178.0 }, prompt: "Câu 5: Nối tên cho điểm số 5 trên tranh", script: "His name's **Ben**, with a **rubber** on his desk.", answer: "Ben" }
         ]
       },
       {
@@ -92,11 +92,11 @@ window.SUCCEED_TEST_4 = {
           { id: "ST4_L4_C5", start: 159.0, end: 172.0, scriptEn: "Now colour the pear **under the television** **orange**.", optionsVi: ["Tô màu CAM (orange) quả lê dưới chiếc tivi", "Tô màu TÍM quả lê dưới chiếc tivi", "Tô màu XANH LÁ quả lê dưới chiếc tivi"], answerVi: "Tô màu CAM (orange) quả lê dưới chiếc tivi" }
         ],
         questions: [
-          { id: "ST4_L4_1", type: "svg_colour", audioSegment: { start: 42.0, end: 60.0 }, prompt: "Câu 1: Tô màu quả lê **số 1** (between the train and the armchair)", script: "Colour the pear **between the train and the armchair** **green**.", answer: "green" },
-          { id: "ST4_L4_2", type: "svg_colour", audioSegment: { start: 75.0, end: 88.0 }, prompt: "Câu 2: Tô màu quả lê **số 2** (on the basketball)", script: "Colour the pear **on the basketball** **red**.", answer: "red" },
-          { id: "ST4_L4_3", type: "svg_colour", audioSegment: { start: 103.0, end: 118.0 }, prompt: "Câu 3: Tô màu quả lê **số 3** (on the cat's tail)", script: "Colour the pear **on the cat's tail** **black**.", answer: "black" },
-          { id: "ST4_L4_4", type: "svg_colour", audioSegment: { start: 133.0, end: 145.0 }, prompt: "Câu 4: Tô màu quả lê **số 4** (in the hat)", script: "Colour the pear **in the hat** **purple**.", answer: "purple" },
-          { id: "ST4_L4_5", type: "svg_colour", audioSegment: { start: 159.0, end: 172.0 }, prompt: "Câu 5: Tô màu quả lê **số 5** (under the television)", script: "Colour the pear **under the television** **orange**.", answer: "orange" }
+          { id: "ST4_L4_1", type: "svg_colour", audioSegment: { start: 42.0, end: 60.0 }, prompt: "Câu 1: Tô màu quả lê **số 1** trên tranh", script: "Colour the pear **between the train and the armchair** **green**.", answer: "green" },
+          { id: "ST4_L4_2", type: "svg_colour", audioSegment: { start: 75.0, end: 88.0 }, prompt: "Câu 2: Tô màu quả lê **số 2** trên tranh", script: "Colour the pear **on the basketball** **red**.", answer: "red" },
+          { id: "ST4_L4_3", type: "svg_colour", audioSegment: { start: 103.0, end: 118.0 }, prompt: "Câu 3: Tô màu quả lê **số 3** trên tranh", script: "Colour the pear **on the cat's tail** **black**.", answer: "black" },
+          { id: "ST4_L4_4", type: "svg_colour", audioSegment: { start: 133.0, end: 145.0 }, prompt: "Câu 4: Tô màu quả lê **số 4** trên tranh", script: "Colour the pear **in the hat** **purple**.", answer: "purple" },
+          { id: "ST4_L4_5", type: "svg_colour", audioSegment: { start: 159.0, end: 172.0 }, prompt: "Câu 5: Tô màu quả lê **số 5** trên tranh", script: "Colour the pear **under the television** **orange**.", answer: "orange" }
         ]
       }
     ]
@@ -220,18 +220,18 @@ window.SUCCEED_TEST_4 = {
     interactive: {
       sceneImage: "images/scenes/succeed_t4_S_scene.png",
       hotspots: {
-        two_boys: { x: 39, y: 44, r: 14, rh: 18, label: "two boys" },
-        frog:     { x: 73, y: 65, r: 10, rh: 12, label: "frog" },
-        bird:     { x: 85, y: 37, r: 11, rh: 14, label: "bird" },
-        dog:      { x: 64, y: 71, r: 15, rh: 15, label: "dog" },
-        boy_water:{ x: 17, y: 90, r: 18, rh: 16, label: "boy in the water" },
-        man_bike: { x: 45, y: 75, r: 22, rh: 28, label: "man on the motorbike" }
+        two_boys: { x: 31, y: 74, r: 18, rh: 24, label: "two boys" },
+        frog:     { x: 87, y: 90, r: 10, rh: 12, label: "frog" },
+        bird:     { x: 47, y: 29, r: 10, rh: 12, label: "bird" },
+        dog:      { x: 61, y: 61, r: 14, rh: 18, label: "dog" },
+        boy_water:{ x: 76, y: 82, r: 16, rh: 18, label: "boy in the water" },
+        man_bike: { x: 73, y: 47, r: 18, rh: 26, label: "man on the motorbike" }
       },
       pointHotspotKeys: ["two_boys", "frog", "bird", "dog", "boy_water", "man_bike"],
       dropZones: {
-        under_chair:            { x: 85, y: 76 },
-        in_front_of_cat:        { x: 85, y: 86 },
-        between_lorry_motorbike:{ x: 35, y: 74 }
+        under_chair:            { x: 16, y: 48 },
+        in_front_of_cat:        { x: 27, y: 89 },
+        between_lorry_motorbike:{ x: 36, y: 70 }
       },
       part1Cards: [
         { id: "lizard",     label: "lizard",     image: "images/scenes/obj_t4_lizard.png" },
