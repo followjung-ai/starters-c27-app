@@ -55,12 +55,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Alex", label: "Alex" }
     ],
     hotspots: [
-      { id: "ST2_L1_EX", x: 54, y: 77, isExample: true, exampleName: "Sam" },
-      { id: "ST2_L1_1", x: 80, y: 43 },
-      { id: "ST2_L1_2", x: 17, y: 42 },
-      { id: "ST2_L1_3", x: 41, y: 59 },
-      { id: "ST2_L1_4", x: 42, y: 33 },
-      { id: "ST2_L1_5", x: 91, y: 25 }
+      { id: "ST2_L1_EX", x: 16, y: 69, isExample: true, exampleName: "Sam" },
+      { id: "ST2_L1_1", x: 32, y: 51 },
+      { id: "ST2_L1_2", x: 42, y: 70 },
+      { id: "ST2_L1_3", x: 59, y: 74 },
+      { id: "ST2_L1_4", x: 66, y: 46 },
+      { id: "ST2_L1_5", x: 90, y: 58 }
     ]
   },
 
