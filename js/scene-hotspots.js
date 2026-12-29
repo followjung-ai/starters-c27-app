@@ -883,6 +883,111 @@ window.SCENE_HOTSPOTS = {
           {"id":"M01_L4_4","x":14,"y":43},
           {"id":"M01_L4_5","x":40,"y":65}
       ]
+  },
+
+  mock02_L_p1: {
+      "image": "images/scenes/mock02_L_p1.png",
+      "title": "Mock Test 02 – Collins Test 2 (Listening Part 1 – Park)",
+      "names": [
+          {"id": "Kim", "label": "Kim"},
+          {"id": "Anna", "label": "Anna"},
+          {"id": "Lucy", "label": "Lucy"},
+          {"id": "Tom", "label": "Tom"},
+          {"id": "Sue", "label": "Sue"},
+          {"id": "Bill", "label": "Bill"},
+          {"id": "Dan", "label": "Dan"}
+      ],
+      "hotspots": [
+          {"id":"M02_L1_EX","x":35,"y":36,"isExample":true,"exampleName":"Kim"},
+          {"id":"M02_L1_1","x":18,"y":49},
+          {"id":"M02_L1_2","x":87,"y":36},
+          {"id":"M02_L1_3","x":54,"y":42},
+          {"id":"M02_L1_4","x":72,"y":49},
+          {"id":"M02_L1_5","x":37,"y":61}
+      ]
+  },
+
+  mock02_L_p4: {
+      "image": "images/scenes/mock02_L_p4.png",
+      "title": "Mock Test 02 – Collins Test 2 (Listening Part 4 – 6 Beach Balls)",
+      "hotspots": [
+          {"id":"M02_L4_EX","x":56,"y":47,"isExample":true,"exampleColor":"red"},
+          {"id":"M02_L4_1","x":30,"y":48},
+          {"id":"M02_L4_2","x":28,"y":82},
+          {"id":"M02_L4_3","x":82,"y":60},
+          {"id":"M02_L4_4","x":79,"y":76},
+          {"id":"M02_L4_5","x":13,"y":39}
+      ]
+  },
+
+  mock03_L_p1: {
+      "image": "images/scenes/mock03_L_p1.png",
+      "title": "Mock Test 03 – Collins Test 3 (Listening Part 1 – Park)",
+      "names": [
+          {"id": "Ben", "label": "Ben"},
+          {"id": "Sam", "label": "Sam"},
+          {"id": "Ann", "label": "Ann"},
+          {"id": "May", "label": "May"},
+          {"id": "Alex", "label": "Alex"},
+          {"id": "Mark", "label": "Mark"},
+          {"id": "Jill", "label": "Jill"}
+      ],
+      "hotspots": [
+          {"id":"M03_L1_EX","x":14,"y":62,"isExample":true,"exampleName":"Ben"},
+          {"id":"M03_L1_1","x":28,"y":55},
+          {"id":"M03_L1_2","x":44,"y":59},
+          {"id":"M03_L1_3","x":72,"y":72},
+          {"id":"M03_L1_4","x":58,"y":49},
+          {"id":"M03_L1_5","x":84,"y":44}
+      ]
+  },
+
+  mock03_L_p4: {
+      "image": "images/scenes/mock03_L_p4.png",
+      "title": "Mock Test 03 – Collins Test 3 (Listening Part 4 – 6 Socks)",
+      "hotspots": [
+          {"id":"M03_L4_EX","x":29,"y":77,"isExample":true,"exampleColor":"blue"},
+          {"id":"M03_L4_1","x":52,"y":81},
+          {"id":"M03_L4_2","x":38,"y":63},
+          {"id":"M03_L4_3","x":53,"y":50},
+          {"id":"M03_L4_4","x":79,"y":55},
+          {"id":"M03_L4_5","x":71,"y":66}
+      ]
+  },
+
+  mock04_L_p1: {
+      "image": "images/scenes/mock04_L_p1.png",
+      "title": "Mock Test 04 – PLUS Test 1 (Listening Part 1 – Beach)",
+      "names": [
+          {"id": "Alex", "label": "Alex"},
+          {"id": "Lucy", "label": "Lucy"},
+          {"id": "Sam", "label": "Sam"},
+          {"id": "Eva", "label": "Eva"},
+          {"id": "Hugo", "label": "Hugo"},
+          {"id": "Sue", "label": "Sue"},
+          {"id": "Tom", "label": "Tom"}
+      ],
+      "hotspots": [
+          {"id":"M04_L1_EX","x":16,"y":77,"isExample":true,"exampleName":"Alex"},
+          {"id":"M04_L1_1","x":35,"y":36},
+          {"id":"M04_L1_2","x":40,"y":62},
+          {"id":"M04_L1_3","x":63,"y":52},
+          {"id":"M04_L1_4","x":53,"y":76},
+          {"id":"M04_L1_5","x":84,"y":62}
+      ]
+  },
+
+  mock04_L_p4: {
+      "image": "images/scenes/mock04_L_p4.png",
+      "title": "Mock Test 04 – PLUS Test 1 (Listening Part 4 – 6 Frogs)",
+      "hotspots": [
+          {"id":"M04_L4_EX","x":13,"y":70,"isExample":true,"exampleColor":"yellow"},
+          {"id":"M04_L4_1","x":25,"y":63},
+          {"id":"M04_L4_2","x":51,"y":63},
+          {"id":"M04_L4_3","x":47,"y":83},
+          {"id":"M04_L4_4","x":77,"y":80},
+          {"id":"M04_L4_5","x":88,"y":78}
+      ]
   }
 };
 
