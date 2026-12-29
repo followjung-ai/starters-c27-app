@@ -988,6 +988,111 @@ window.SCENE_HOTSPOTS = {
           {"id":"M04_L4_4","x":77,"y":80},
           {"id":"M04_L4_5","x":88,"y":78}
       ]
+  },
+
+  mock05_L_p1: {
+      "image": "images/scenes/mock05_L_p1.png",
+      "title": "Mock Test 05 – PLUS Test 2 (Listening Part 1 – Park & Street)",
+      "names": [
+          {"id": "Alice", "label": "Alice"},
+          {"id": "Nick", "label": "Nick"},
+          {"id": "Grace", "label": "Grace"},
+          {"id": "Ben", "label": "Ben"},
+          {"id": "Anna", "label": "Anna"},
+          {"id": "Mark", "label": "Mark"},
+          {"id": "Kim", "label": "Kim"}
+      ],
+      "hotspots": [
+          {"id":"M05_L1_EX","x":17,"y":51,"isExample":true,"exampleName":"Alice"},
+          {"id":"M05_L1_1","x":44,"y":52},
+          {"id":"M05_L1_2","x":76,"y":52},
+          {"id":"M05_L1_3","x":27,"y":74},
+          {"id":"M05_L1_4","x":60,"y":62},
+          {"id":"M05_L1_5","x":88,"y":52}
+      ]
+  },
+
+  mock05_L_p4: {
+      "image": "images/scenes/mock05_L_p4.png",
+      "title": "Mock Test 05 – PLUS Test 2 (Listening Part 4 – 6 Hats)",
+      "hotspots": [
+          {"id":"M05_L4_EX","x":16,"y":46,"isExample":true,"exampleColor":"purple"},
+          {"id":"M05_L4_1","x":37,"y":17},
+          {"id":"M05_L4_2","x":44,"y":71},
+          {"id":"M05_L4_3","x":70,"y":26},
+          {"id":"M05_L4_4","x":68,"y":63},
+          {"id":"M05_L4_5","x":87,"y":52}
+      ]
+  },
+
+  mock06_L_p1: {
+      "image": "images/scenes/mock06_L_p1.png",
+      "title": "Mock Test 06 – PLUS Test 3 (Listening Part 1 – Living Room)",
+      "names": [
+          {"id": "Bill", "label": "Bill"},
+          {"id": "Pat", "label": "Pat"},
+          {"id": "Tom", "label": "Tom"},
+          {"id": "May", "label": "May"},
+          {"id": "Matt", "label": "Matt"},
+          {"id": "Jill", "label": "Jill"},
+          {"id": "Dan", "label": "Dan"}
+      ],
+      "hotspots": [
+          {"id":"M06_L1_EX","x":88,"y":49,"isExample":true,"exampleName":"Bill"},
+          {"id":"M06_L1_1","x":42,"y":47},
+          {"id":"M06_L1_2","x":30,"y":74},
+          {"id":"M06_L1_3","x":12,"y":56},
+          {"id":"M06_L1_4","x":79,"y":58},
+          {"id":"M06_L1_5","x":57,"y":46}
+      ]
+  },
+
+  mock06_L_p4: {
+      "image": "images/scenes/mock06_L_p4.png",
+      "title": "Mock Test 06 – PLUS Test 3 (Listening Part 4 – 6 Fish)",
+      "hotspots": [
+          {"id":"M06_L4_EX","x":28,"y":86,"isExample":true,"exampleColor":"red"},
+          {"id":"M06_L4_1","x":71,"y":83},
+          {"id":"M06_L4_2","x":14,"y":52},
+          {"id":"M06_L4_3","x":26,"y":63},
+          {"id":"M06_L4_4","x":45,"y":76},
+          {"id":"M06_L4_5","x":60,"y":53}
+      ]
+  },
+
+  final_L_p1: {
+      "image": "images/scenes/mock05_L_p1.png",
+      "title": "Final Test – Practice Tests PLUS (Listening Part 1 – Park & Street)",
+      "names": [
+          {"id": "Alice", "label": "Alice"},
+          {"id": "Nick", "label": "Nick"},
+          {"id": "Grace", "label": "Grace"},
+          {"id": "Ben", "label": "Ben"},
+          {"id": "Anna", "label": "Anna"},
+          {"id": "Mark", "label": "Mark"},
+          {"id": "Kim", "label": "Kim"}
+      ],
+      "hotspots": [
+          {"id":"FIN_L1_EX","x":17,"y":51,"isExample":true,"exampleName":"Alice"},
+          {"id":"FIN_L1_1","x":44,"y":52},
+          {"id":"FIN_L1_2","x":76,"y":52},
+          {"id":"FIN_L1_3","x":27,"y":74},
+          {"id":"FIN_L1_4","x":60,"y":62},
+          {"id":"FIN_L1_5","x":88,"y":52}
+      ]
+  },
+
+  final_L_p4: {
+      "image": "images/scenes/mock05_L_p4.png",
+      "title": "Final Test – Practice Tests PLUS (Listening Part 4 – 6 Hats)",
+      "hotspots": [
+          {"id":"FIN_L4_EX","x":16,"y":46,"isExample":true,"exampleColor":"purple"},
+          {"id":"FIN_L4_1","x":37,"y":17},
+          {"id":"FIN_L4_2","x":44,"y":71},
+          {"id":"FIN_L4_3","x":70,"y":26},
+          {"id":"FIN_L4_4","x":68,"y":63},
+          {"id":"FIN_L4_5","x":87,"y":52}
+      ]
   }
 };
 

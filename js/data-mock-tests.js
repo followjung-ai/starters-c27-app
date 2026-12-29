@@ -1,5 +1,5 @@
 /**
- * MOCK TESTS 01–04 – GOLD STANDARD 100% ẢNH 2D + MP3 GỐC
+ * MOCK TESTS 01–06 & FINAL TEST – GOLD STANDARD 100% ẢNH 2D + MP3 GỐC
  */
 window.DEFAULT_MOCK_TESTS = [
   {
@@ -5877,6 +5877,4401 @@ window.DEFAULT_MOCK_TESTS = [
             {
               "id": "M04_S1",
               "prompt": "Where's the car/children? Put guitar/goat.",
+              "sampleAnswer": "Here it is."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "MOCK_05",
+    "series": "Mock Tests & Final Test (Collins + PLUS)",
+    "seriesKey": "mock",
+    "name": "Mock Test 05 – Practice Tests PLUS (Test 2)",
+    "subtitle": "Park & Street • Anna's Family • Monkeys' Hats • Cats • Playground Speaking",
+    "badge": "⭐ Chuẩn MP3 gốc",
+    "listening": {
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Listen and draw lines",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để nối tên 5 bạn nhỏ!",
+          "audioUrl": "audio/mock05_L_full.mp3",
+          "sceneKey": "mock05_L_p1",
+          "idPrefix": "M05_L1",
+          "fallbackSpeech": "1. Nick. 2. Grace. 3. Ben. 4. Anna. 5. Mark.",
+          "step1Clips": [
+            {
+              "id": "M05_L1_C1",
+              "start": 52.68,
+              "end": 72.56,
+              "scriptEn": "Who is that on the **bike**? That's my friend **Nick**. He's wearing shorts.",
+              "optionsVi": [
+                "Nick là bạn đi xe đạp",
+                "Nick đang nhìn chim",
+                "Nick đang cầm túi"
+              ],
+              "answerVi": "Nick là bạn đi xe đạp"
+            },
+            {
+              "id": "M05_L1_C2",
+              "start": 71.76,
+              "end": 89.88,
+              "scriptEn": "You see the girl? That's my friend **Grace**.",
+              "optionsVi": [
+                "Grace là người phụ nữ cầm túi (số 2)",
+                "Grace đang đi xe đạp",
+                "Grace đang ngồi ghế"
+              ],
+              "answerVi": "Grace là người phụ nữ cầm túi (số 2)"
+            },
+            {
+              "id": "M05_L1_C3",
+              "start": 89.08,
+              "end": 105.88,
+              "scriptEn": "One person is **looking at the birds**. That's my brother **Ben**.",
+              "optionsVi": [
+                "Ben là cậu bé đang chỉ và nhìn đàn chim",
+                "Ben đang đi xe đạp",
+                "Ben đang vẫy tay"
+              ],
+              "answerVi": "Ben là cậu bé đang chỉ và nhìn đàn chim"
+            },
+            {
+              "id": "M05_L1_C4",
+              "start": 112.34,
+              "end": 129.64,
+              "scriptEn": "My sister **Anna** is wearing a **blue baseball cap**.",
+              "optionsVi": [
+                "Anna đội mũ lưỡi trai xanh dương đang vẫy tay",
+                "Anna đang đi xe đạp",
+                "Anna đang ngồi ghế"
+              ],
+              "answerVi": "Anna đội mũ lưỡi trai xanh dương đang vẫy tay"
+            },
+            {
+              "id": "M05_L1_C5",
+              "start": 135.76,
+              "end": 154.07,
+              "scriptEn": "Who is the man in front of the house? That's my dad, **Mark**.",
+              "optionsVi": [
+                "Mark là người đàn ông đứng trước cửa hàng",
+                "Mark đang đi xe đạp",
+                "Mark đang ngồi ghế"
+              ],
+              "answerVi": "Mark là người đàn ông đứng trước cửa hàng"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L1_1",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 52.68,
+                "end": 72.56
+              },
+              "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
+              "script": "**Nick** is on the bike.",
+              "answer": "Nick"
+            },
+            {
+              "id": "M05_L1_2",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 71.76,
+                "end": 89.88
+              },
+              "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
+              "script": "**Grace** is in the picture.",
+              "answer": "Grace"
+            },
+            {
+              "id": "M05_L1_3",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 89.08,
+                "end": 105.88
+              },
+              "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
+              "script": "**Ben** is watching the birds.",
+              "answer": "Ben"
+            },
+            {
+              "id": "M05_L1_4",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 112.34,
+                "end": 129.64
+              },
+              "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
+              "script": "**Anna** is wearing a blue cap.",
+              "answer": "Anna"
+            },
+            {
+              "id": "M05_L1_5",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 135.76,
+                "end": 154.07
+              },
+              "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
+              "script": "**Mark** is in front of the shop.",
+              "answer": "Mark"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "title": "Part 2: Listen and write a name or a number",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để điền Tên hoặc Số!",
+          "audioUrl": "audio/mock05_L_full.mp3",
+          "fallbackSpeech": "1. Sue. 2. 2. 3. Alex. 4. Kim. 5. 11.",
+          "step1Clips": [
+            {
+              "id": "M05_L2_C1",
+              "start": 326.02,
+              "end": 347.22,
+              "scriptEn": "What's her name? It's **Sue**. **S-U-E**.",
+              "optionsVi": [
+                "Mẹ tên là Sue (S-U-E)",
+                "Mẹ tên là Anna",
+                "Mẹ tên là Kim"
+              ],
+              "answerVi": "Mẹ tên là Sue (S-U-E)",
+              "isNameSpelling": true,
+              "spellWord": "Sue"
+            },
+            {
+              "id": "M05_L2_C2",
+              "start": 358.37,
+              "end": 385.31,
+              "scriptEn": "How old is he? He's **two**.",
+              "optionsVi": [
+                "Em trai 2 tuổi",
+                "Em trai 8 tuổi",
+                "Em trai 11 tuổi"
+              ],
+              "answerVi": "Em trai 2 tuổi"
+            },
+            {
+              "id": "M05_L2_C3",
+              "start": 384.51,
+              "end": 402.54,
+              "scriptEn": "What's his name? **Alex**. **A-L-E-X**.",
+              "optionsVi": [
+                "Em trai tên là Alex (A-L-E-X)",
+                "Tên là Ben",
+                "Tên là Mark"
+              ],
+              "answerVi": "Em trai tên là Alex (A-L-E-X)",
+              "isNameSpelling": true,
+              "spellWord": "Alex"
+            },
+            {
+              "id": "M05_L2_C4",
+              "start": 412.94,
+              "end": 432.02,
+              "scriptEn": "What's her name? Her name's **Kim**. **K-I-M**.",
+              "optionsVi": [
+                "Chị gái tên là Kim (K-I-M)",
+                "Tên là Sue",
+                "Tên là May"
+              ],
+              "answerVi": "Chị gái tên là Kim (K-I-M)",
+              "isNameSpelling": true,
+              "spellWord": "Kim"
+            },
+            {
+              "id": "M05_L2_C5",
+              "start": 442.5,
+              "end": 455.3,
+              "scriptEn": "How old is your sister? She's **eleven**.",
+              "optionsVi": [
+                "Chị gái 11 tuổi",
+                "Chị gái 8 tuổi",
+                "Chị gái 2 tuổi"
+              ],
+              "answerVi": "Chị gái 11 tuổi"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L2_1",
+              "type": "input",
+              "audioSegment": {
+                "start": 326.02,
+                "end": 347.22
+              },
+              "prompt": "1. What is Anna's **mum's name**? _____",
+              "script": "It's **Sue** (**S-U-E**).",
+              "answer": "Sue",
+              "altAnswers": [
+                "sue"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Sue"
+            },
+            {
+              "id": "M05_L2_2",
+              "type": "input",
+              "audioSegment": {
+                "start": 358.37,
+                "end": 385.31
+              },
+              "prompt": "2. How **old** is Anna's brother? _____",
+              "script": "He's **two (2)**.",
+              "answer": "2",
+              "altAnswers": [
+                "two"
+              ]
+            },
+            {
+              "id": "M05_L2_3",
+              "type": "input",
+              "audioSegment": {
+                "start": 384.51,
+                "end": 402.54
+              },
+              "prompt": "3. What's **his name**? _____",
+              "script": "**Alex** (**A-L-E-X**).",
+              "answer": "Alex",
+              "altAnswers": [
+                "alex"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Alex"
+            },
+            {
+              "id": "M05_L2_4",
+              "type": "input",
+              "audioSegment": {
+                "start": 412.94,
+                "end": 432.02
+              },
+              "prompt": "4. What's the name of **Anna's sister**? _____",
+              "script": "Her name's **Kim** (**K-I-M**).",
+              "answer": "Kim",
+              "altAnswers": [
+                "kim"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Kim"
+            },
+            {
+              "id": "M05_L2_5",
+              "type": "input",
+              "audioSegment": {
+                "start": 442.5,
+                "end": 455.3
+              },
+              "prompt": "5. How **old** is Anna's sister? _____",
+              "script": "She's **eleven (11)**.",
+              "answer": "11",
+              "altAnswers": [
+                "eleven"
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "title": "Part 3: Listen and tick (✓) the box",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để chọn hình A, B hoặc C!",
+          "audioUrl": "audio/mock05_L_full.mp3",
+          "fallbackSpeech": "1. Monkey. 2. Walking the dog. 3. Play computer games. 4. Pear. 5. Living room.",
+          "step1Clips": [
+            {
+              "id": "M05_L3_C1",
+              "start": 653.68,
+              "end": 681.86,
+              "scriptEn": "Robots are OK. Do you like kites? No. **That monkey is my favourite toy**.",
+              "optionsVi": [
+                "Đồ chơi yêu thích của Bill là con khỉ",
+                "Là người máy",
+                "Là con diều"
+              ],
+              "answerVi": "Đồ chơi yêu thích của Bill là con khỉ"
+            },
+            {
+              "id": "M05_L3_C2",
+              "start": 681.06,
+              "end": 708.44,
+              "scriptEn": "Is he reading in the park? No. **He's walking the dog**.",
+              "optionsVi": [
+                "Ông đang dắt chó đi dạo ở công viên",
+                "Ông đang câu cá",
+                "Ông đang ngủ"
+              ],
+              "answerVi": "Ông đang dắt chó đi dạo ở công viên"
+            },
+            {
+              "id": "M05_L3_C3",
+              "start": 707.64,
+              "end": 733.89,
+              "scriptEn": "Can you play the guitar? No. Ride a bike? No, **but I can play computer games**.",
+              "optionsVi": [
+                "May biết chơi trò chơi trên máy tính",
+                "May biết đi xe đạp",
+                "May biết bơi"
+              ],
+              "answerVi": "May biết chơi trò chơi trên máy tính"
+            },
+            {
+              "id": "M05_L3_C4",
+              "start": 733.09,
+              "end": 754.0,
+              "scriptEn": "An apple? Or a banana? No, thanks. **Can I have a pear?**",
+              "optionsVi": [
+                "Grace muốn một quả lê",
+                "Grace muốn táo",
+                "Grace muốn chuối"
+              ],
+              "answerVi": "Grace muốn một quả lê"
+            },
+            {
+              "id": "M05_L3_C5",
+              "start": 759.54,
+              "end": 775.34,
+              "scriptEn": "Not in bedroom or kitchen. **Our television is in the living room**.",
+              "optionsVi": [
+                "Tivi ở trong phòng khách",
+                "Tivi trong phòng ngủ",
+                "Tivi trong bếp"
+              ],
+              "answerVi": "Tivi ở trong phòng khách"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L3_1",
+              "audioSegment": {
+                "start": 653.68,
+                "end": 681.86
+              },
+              "prompt": "1. What's **Bill's favourite toy**?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q1_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q1_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q1_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "That **monkey** is my favourite toy."
+            },
+            {
+              "id": "M05_L3_2",
+              "audioSegment": {
+                "start": 681.06,
+                "end": 708.44
+              },
+              "prompt": "2. What's **Pat's grandfather** doing?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q2_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q2_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q2_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "B",
+              "script": "He's **walking the dog**."
+            },
+            {
+              "id": "M05_L3_3",
+              "audioSegment": {
+                "start": 707.64,
+                "end": 733.89
+              },
+              "prompt": "3. What can **May** do?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q3_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q3_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q3_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "I can **play computer games**."
+            },
+            {
+              "id": "M05_L3_4",
+              "audioSegment": {
+                "start": 733.09,
+                "end": 754.0
+              },
+              "prompt": "4. What does **Grace** want?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q4_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q4_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q4_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "Can I have a **pear**?"
+            },
+            {
+              "id": "M05_L3_5",
+              "audioSegment": {
+                "start": 759.54,
+                "end": 775.34
+              },
+              "prompt": "5. Where's the **television**?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q5_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q5_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q5_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "In the **living room**."
+            }
+          ]
+        },
+        {
+          "part": 4,
+          "title": "Part 4: Listen and colour",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để tô màu!",
+          "audioUrl": "audio/mock05_L_full.mp3",
+          "sceneKey": "mock05_L_p4",
+          "idPrefix": "M05_L4",
+          "fallbackSpeech": "1. Green. 2. Blue. 3. Red. 4. Pink. 5. Orange.",
+          "step1Clips": [
+            {
+              "id": "M05_L4_C1",
+              "start": 966.66,
+              "end": 989.86,
+              "scriptEn": "Can you colour that monkey's hat **green**? OK.",
+              "optionsVi": [
+                "Tô màu xanh lá (green) cho mũ số 1",
+                "Tô màu tím cho mũ số 1",
+                "Tô màu xanh dương cho mũ số 1"
+              ],
+              "answerVi": "Tô màu xanh lá (green) cho mũ số 1"
+            },
+            {
+              "id": "M05_L4_C2",
+              "start": 1006.07,
+              "end": 1022.87,
+              "scriptEn": "Can I colour her hat **blue**? Yes.",
+              "optionsVi": [
+                "Tô màu xanh dương (blue) cho mũ số 2",
+                "Tô màu đỏ cho mũ số 2",
+                "Tô màu hồng cho mũ số 2"
+              ],
+              "answerVi": "Tô màu xanh dương (blue) cho mũ số 2"
+            },
+            {
+              "id": "M05_L4_C3",
+              "start": 1039.18,
+              "end": 1062.11,
+              "scriptEn": "Colour that monkey's hat **red**. Right.",
+              "optionsVi": [
+                "Tô màu đỏ (red) cho mũ số 3",
+                "Tô màu cam cho mũ số 3",
+                "Tô màu xanh lá cho mũ số 3"
+              ],
+              "answerVi": "Tô màu đỏ (red) cho mũ số 3"
+            },
+            {
+              "id": "M05_L4_C4",
+              "start": 1081.82,
+              "end": 1108.78,
+              "scriptEn": "Can I colour that monkey's hat **pink**? Yes, please.",
+              "optionsVi": [
+                "Tô màu hồng (pink) cho mũ số 4",
+                "Tô màu tím cho mũ số 4",
+                "Tô màu xanh dương cho mũ số 4"
+              ],
+              "answerVi": "Tô màu hồng (pink) cho mũ số 4"
+            },
+            {
+              "id": "M05_L4_C5",
+              "start": 1107.98,
+              "end": 1130.78,
+              "scriptEn": "Colour its hat **orange**. It's a great picture now.",
+              "optionsVi": [
+                "Tô màu cam (orange) cho mũ số 5",
+                "Tô màu đỏ cho mũ số 5",
+                "Tô màu xanh lá cho mũ số 5"
+              ],
+              "answerVi": "Tô màu cam (orange) cho mũ số 5"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L4_1",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 966.66,
+                "end": 989.86
+              },
+              "prompt": "Câu 1: Tô màu chiếc mũ **số 1** trên tranh",
+              "script": "Colour hat 1 **green**.",
+              "answer": "green"
+            },
+            {
+              "id": "M05_L4_2",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1006.07,
+                "end": 1022.87
+              },
+              "prompt": "Câu 2: Tô màu chiếc mũ **số 2** trên tranh",
+              "script": "Colour hat 2 **blue**.",
+              "answer": "blue"
+            },
+            {
+              "id": "M05_L4_3",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1039.18,
+                "end": 1062.11
+              },
+              "prompt": "Câu 3: Tô màu chiếc mũ **số 3** trên tranh",
+              "script": "Colour hat 3 **red**.",
+              "answer": "red"
+            },
+            {
+              "id": "M05_L4_4",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1081.82,
+                "end": 1108.78
+              },
+              "prompt": "Câu 4: Tô màu chiếc mũ **số 4** trên tranh",
+              "script": "Colour hat 4 **pink**.",
+              "answer": "pink"
+            },
+            {
+              "id": "M05_L4_5",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1107.98,
+                "end": 1130.78
+              },
+              "prompt": "Câu 5: Tô màu chiếc mũ **số 5** trên tranh",
+              "script": "Colour hat 5 **orange**.",
+              "answer": "orange"
+            }
+          ]
+        }
+      ]
+    },
+    "readingWriting": {
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Look and read. Put a tick (✓) or a cross (✗)",
+          "instruction": "Nhìn tranh và đọc câu. Chọn Đúng (✓) hoặc Sai (✗).",
+          "questions": [
+            {
+              "id": "M05_RW1_1",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_1.png",
+              "prompt": "1. These are sausages.",
+              "answer": "tick"
+            },
+            {
+              "id": "M05_RW1_2",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_2.png",
+              "prompt": "2. This is a shirt.",
+              "answer": "cross"
+            },
+            {
+              "id": "M05_RW1_3",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_3.png",
+              "prompt": "3. These are radios.",
+              "answer": "cross"
+            },
+            {
+              "id": "M05_RW1_4",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_4.png",
+              "prompt": "4. These are windows.",
+              "answer": "tick"
+            },
+            {
+              "id": "M05_RW1_5",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_5.png",
+              "prompt": "5. This is a kitchen.",
+              "answer": "cross"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "title": "Part 2: Look and read. Write YES or NO",
+          "instruction": "Bước 1: Đọc hiểu nghĩa tiếng Việt từng câu (ẩn tranh). Đạt ≥80% sẽ mở khóa Bước 2 để nhìn tranh chọn YES / NO!",
+          "sceneImage": "images/scenes/mock05_RW_p2.png",
+          "step1Title": "Bước 1 / 2: Hiểu nghĩa câu nhận định (chưa mở tranh)",
+          "step2ButtonText": "Tiếp tục -> Mở khóa Bước 2: Nhìn tranh chọn YES/NO",
+          "step1Prep": [
+            {
+              "id": "M05_RW2_P1",
+              "promptEn": "The boat is green and red.",
+              "audioEn": "The boat is green and red.",
+              "optionsVi": [
+                "Chiếc thuyền màu xanh lá và đỏ.",
+                "Chiếc thuyền màu xanh dương.",
+                "Chiếc thuyền màu vàng."
+              ],
+              "answerVi": "Chiếc thuyền màu xanh lá và đỏ."
+            },
+            {
+              "id": "M05_RW2_P2",
+              "promptEn": "A boy is swimming in the water.",
+              "audioEn": "A boy is swimming in the water.",
+              "optionsVi": [
+                "Một cậu bé đang bơi dưới nước.",
+                "Một cậu bé đang ngủ.",
+                "Một cậu bé đang chạy."
+              ],
+              "answerVi": "Một cậu bé đang bơi dưới nước."
+            },
+            {
+              "id": "M05_RW2_P3",
+              "promptEn": "The monkey is fishing.",
+              "audioEn": "The monkey is fishing.",
+              "optionsVi": [
+                "Con khỉ đang câu cá.",
+                "Con khỉ đang vẫy tay.",
+                "Con khỉ đang ăn chuối."
+              ],
+              "answerVi": "Con khỉ đang câu cá."
+            },
+            {
+              "id": "M05_RW2_P4",
+              "promptEn": "A man is sleeping under a tree.",
+              "audioEn": "A man is sleeping under a tree.",
+              "optionsVi": [
+                "Một người đàn ông đang ngủ dưới gốc cây.",
+                "Người đàn ông đang đọc sách.",
+                "Người đàn ông đang bơi."
+              ],
+              "answerVi": "Một người đàn ông đang ngủ dưới gốc cây."
+            },
+            {
+              "id": "M05_RW2_P5",
+              "promptEn": "The woman is reading a book.",
+              "audioEn": "The woman is reading a book.",
+              "optionsVi": [
+                "Người phụ nữ đang đọc sách.",
+                "Người phụ nữ đang ăn kem.",
+                "Người phụ nữ đang chạy."
+              ],
+              "answerVi": "Người phụ nữ đang đọc sách."
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_RW2_1",
+              "type": "yesno",
+              "prompt": "1. The boat is green and red.",
+              "answer": "no"
+            },
+            {
+              "id": "M05_RW2_2",
+              "type": "yesno",
+              "prompt": "2. A boy is swimming in the water.",
+              "answer": "yes"
+            },
+            {
+              "id": "M05_RW2_3",
+              "type": "yesno",
+              "prompt": "3. The monkey is fishing.",
+              "answer": "no"
+            },
+            {
+              "id": "M05_RW2_4",
+              "type": "yesno",
+              "prompt": "4. A man is sleeping under a tree.",
+              "answer": "yes"
+            },
+            {
+              "id": "M05_RW2_5",
+              "type": "yesno",
+              "prompt": "5. The woman is reading a book.",
+              "answer": "yes"
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "title": "Part 3: Look at the pictures. Look at the letters. Write the words",
+          "instruction": "Nhìn hình và các chữ cái gợi ý, viết lại từ tiếng Anh đúng chính tả.",
+          "questions": [
+            {
+              "id": "M05_RW3_1",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_1.png",
+              "prompt": "1. (w, o, c)",
+              "answer": "cow"
+            },
+            {
+              "id": "M05_RW3_2",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_2.png",
+              "prompt": "2. (k, s, a, n, e)",
+              "answer": "snake"
+            },
+            {
+              "id": "M05_RW3_3",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_3.png",
+              "prompt": "3. (p, e, h, e, s)",
+              "answer": "sheep"
+            },
+            {
+              "id": "M05_RW3_4",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_4.png",
+              "prompt": "4. (z, d, a, r, i, l)",
+              "answer": "lizard"
+            },
+            {
+              "id": "M05_RW3_5",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_5.png",
+              "prompt": "5. (n, c, h, e, k, c, i)",
+              "answer": "chicken"
+            }
+          ]
+        },
+        {
+          "part": 4,
+          "title": "Part 4: Read this. Choose a word from the box",
+          "instruction": "Bước 1: Hiểu từ trong kho và nghĩa các câu trong bài. Đạt ≥80% sẽ mở khóa Bước 2 để gõ từ vào đoạn văn!",
+          "step1Title": "Bước 1 / 2: Hiểu từ trong kho (1A) & câu ngữ cảnh (1B)",
+          "step2ButtonText": "Tiếp tục -> Mở khóa Bước 2: Đọc đoạn văn và gõ từ",
+          "step1Prep": [
+            {
+              "id": "M05_RW4_A1",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "garden",
+              "audioEn": "garden",
+              "optionsVi": [
+                "khu vườn",
+                "ngôi nhà",
+                "tấm thảm"
+              ],
+              "answerVi": "khu vườn"
+            },
+            {
+              "id": "M05_RW4_A2",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "children",
+              "audioEn": "children",
+              "optionsVi": [
+                "các bạn nhỏ",
+                "quả táo",
+                "sữa"
+              ],
+              "answerVi": "các bạn nhỏ"
+            },
+            {
+              "id": "M05_RW4_A3",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "mat",
+              "audioEn": "mat",
+              "optionsVi": [
+                "tấm thảm",
+                "cái bàn",
+                "đôi chân"
+              ],
+              "answerVi": "tấm thảm"
+            },
+            {
+              "id": "M05_RW4_A4",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "milk",
+              "audioEn": "milk",
+              "optionsVi": [
+                "sữa",
+                "cá",
+                "táo"
+              ],
+              "answerVi": "sữa"
+            },
+            {
+              "id": "M05_RW4_A5",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "fish",
+              "audioEn": "fish",
+              "optionsVi": [
+                "cá",
+                "táo",
+                "sữa"
+              ],
+              "answerVi": "cá"
+            },
+            {
+              "id": "M05_RW4_B1",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Cats live in houses but they like playing in the (1) ___.",
+              "audioEn": "Cats live in houses but they like playing in the.",
+              "optionsVi": [
+                "Mèo sống trong nhà nhưng thích chơi ngoài vườn.",
+                "Mèo thích ngủ trên cây.",
+                "Mèo thích bơi dưới biển."
+              ],
+              "answerVi": "Mèo sống trong nhà nhưng thích chơi ngoài vườn."
+            },
+            {
+              "id": "M05_RW4_B2",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "They like playing with (2) ___.",
+              "audioEn": "They like playing with.",
+              "optionsVi": [
+                "Chúng thích chơi với các bạn nhỏ.",
+                "Chúng thích chơi với chó.",
+                "Chúng thích chơi với cá."
+              ],
+              "answerVi": "Chúng thích chơi với các bạn nhỏ."
+            },
+            {
+              "id": "M05_RW4_B3",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Lots of cats sleep on a (3) ___ in the hall.",
+              "audioEn": "Lots of cats sleep on a in the hall.",
+              "optionsVi": [
+                "Nhiều chú mèo ngủ trên tấm thảm ở hành lang.",
+                "Nhiều chú mèo ngủ trên xe đạp.",
+                "Nhiều chú mèo ngủ trên tủ."
+              ],
+              "answerVi": "Nhiều chú mèo ngủ trên tấm thảm ở hành lang."
+            },
+            {
+              "id": "M05_RW4_B4",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "They drink (4) ___ and water.",
+              "audioEn": "They drink and water.",
+              "optionsVi": [
+                "Chúng uống sữa và nước.",
+                "Chúng uống nước cam.",
+                "Chúng uống trà."
+              ],
+              "answerVi": "Chúng uống sữa và nước."
+            },
+            {
+              "id": "M05_RW4_B5",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "And they love (5) ___.",
+              "audioEn": "And they love.",
+              "optionsVi": [
+                "Và chúng rất thích ăn cá.",
+                "Và chúng rất thích táo.",
+                "Và chúng rất thích cơm."
+              ],
+              "answerVi": "Và chúng rất thích ăn cá."
+            }
+          ],
+          "wordBank": [
+            {
+              "word": "houses",
+              "image": "images/vocab/wb_mock05_houses.png",
+              "isExample": true
+            },
+            {
+              "word": "milk",
+              "image": "images/vocab/wb_mock05_milk.png"
+            },
+            {
+              "word": "apples",
+              "image": "images/vocab/wb_mock05_apples.png"
+            },
+            {
+              "word": "legs",
+              "image": "images/vocab/wb_mock05_legs.png"
+            },
+            {
+              "word": "fish",
+              "image": "images/vocab/wb_mock05_fish.png"
+            },
+            {
+              "word": "garden",
+              "image": "images/vocab/wb_mock05_garden.png"
+            },
+            {
+              "word": "children",
+              "image": "images/vocab/wb_mock05_children.png"
+            },
+            {
+              "word": "mat",
+              "image": "images/vocab/wb_mock05_mat.png"
+            }
+          ],
+          "passage": "Cats live in **(Ví dụ: houses)** but they like playing in the **(1) ___** with **(2) ___**. They can be many colours – black, white, brown, grey. They are not very big, they have four legs and a tail and they can run. Lots of cats sleep on a **(3) ___** in the hall. They drink **(4) ___** and water and they love **(5) ___**. Cats don't like dogs!",
+          "questions": [
+            {
+              "id": "M05_RW4_1",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (1)",
+              "answer": "garden"
+            },
+            {
+              "id": "M05_RW4_2",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (2)",
+              "answer": "children"
+            },
+            {
+              "id": "M05_RW4_3",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (3)",
+              "answer": "mat"
+            },
+            {
+              "id": "M05_RW4_4",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (4)",
+              "answer": "milk"
+            },
+            {
+              "id": "M05_RW4_5",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (5)",
+              "answer": "fish"
+            }
+          ]
+        },
+        {
+          "part": 5,
+          "title": "Part 5: Look at the pictures and read the questions. Write one-word answers",
+          "instruction": "Bước 1: Hiểu nghĩa các câu hỏi. Đạt ≥80% sẽ mở khóa Bước 2 để xem 3 tranh câu chuyện và trả lời 1 từ!",
+          "storyImages": [
+            "images/scenes/mock05_RW_p5_1.png",
+            "images/scenes/mock05_RW_p5_2.png",
+            "images/scenes/mock05_RW_p5_3.png"
+          ],
+          "step1Title": "Bước 1 / 2: Hiểu nghĩa câu hỏi trước khi xem tranh",
+          "step1Prep": [
+            {
+              "id": "M05_RW5_P1",
+              "promptEn": "What are the children doing?",
+              "audioEn": "What are the children doing?",
+              "optionsVi": [
+                "Các bạn nhỏ đang làm gì?",
+                "Các bạn nhỏ đang ở đâu?",
+                "Có mấy bạn nhỏ?"
+              ],
+              "answerVi": "Các bạn nhỏ đang làm gì?"
+            },
+            {
+              "id": "M05_RW5_P2",
+              "promptEn": "Where are the children now?",
+              "audioEn": "Where are the children now?",
+              "optionsVi": [
+                "Bây giờ các bạn nhỏ đang ở đâu?",
+                "Họ đang ăn gì?",
+                "Họ đang ngủ phải không?"
+              ],
+              "answerVi": "Bây giờ các bạn nhỏ đang ở đâu?"
+            },
+            {
+              "id": "M05_RW5_P3",
+              "promptEn": "Who has got the ball?",
+              "audioEn": "Who has got the ball?",
+              "optionsVi": [
+                "Ai đang có quả bóng?",
+                "Quả bóng màu gì?",
+                "Quả bóng ở đâu?"
+              ],
+              "answerVi": "Ai đang có quả bóng?"
+            },
+            {
+              "id": "M05_RW5_P4",
+              "promptEn": "Where are the father and the dog sleeping?",
+              "audioEn": "Where are the father and the dog sleeping?",
+              "optionsVi": [
+                "Bố và con chó đang ngủ ở đâu?",
+                "Họ đang làm gì?",
+                "Ai đang thức?"
+              ],
+              "answerVi": "Bố và con chó đang ngủ ở đâu?"
+            },
+            {
+              "id": "M05_RW5_P5",
+              "promptEn": "What is the boy doing now?",
+              "audioEn": "What is the boy doing now?",
+              "optionsVi": [
+                "Bây giờ cậu bé đang làm gì?",
+                "Cậu bé đang cầm gì?",
+                "Cậu bé đang mặc gì?"
+              ],
+              "answerVi": "Bây giờ cậu bé đang làm gì?"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_RW5_1",
+              "type": "input",
+              "prompt": "1. What are the children doing? (Picture 1) → _____",
+              "answer": "playing",
+              "altAnswers": [
+                "reading"
+              ]
+            },
+            {
+              "id": "M05_RW5_2",
+              "type": "input",
+              "prompt": "2. Where are the children now? (Picture 2) → in the _____",
+              "answer": "water",
+              "altAnswers": [
+                "sea"
+              ]
+            },
+            {
+              "id": "M05_RW5_3",
+              "type": "input",
+              "prompt": "3. Who has got the ball? (Picture 2) → the _____",
+              "answer": "dog",
+              "altAnswers": []
+            },
+            {
+              "id": "M05_RW5_4",
+              "type": "input",
+              "prompt": "4. Where are the father and the dog sleeping? (Picture 2) → under a _____",
+              "answer": "tree",
+              "altAnswers": [
+                "umbrella"
+              ]
+            },
+            {
+              "id": "M05_RW5_5",
+              "type": "input",
+              "prompt": "5. What is the boy doing now? (Picture 3) → _____ a sausage",
+              "answer": "eating",
+              "altAnswers": []
+            }
+          ]
+        }
+      ]
+    },
+    "speaking": {
+      "interactive": {
+        "sceneImage": "images/scenes/mock05_S_scene.png",
+        "hotspots": {
+          "teacher": {
+            "x": 14,
+            "y": 48,
+            "r": 11,
+            "label": "the teacher"
+          },
+          "bike": {
+            "x": 21,
+            "y": 72,
+            "r": 11,
+            "label": "the bike"
+          },
+          "fish": {
+            "x": 80,
+            "y": 77,
+            "r": 11,
+            "label": "the fish"
+          },
+          "birds": {
+            "x": 66,
+            "y": 15,
+            "r": 10,
+            "label": "the birds"
+          },
+          "boys_reading": {
+            "x": 46,
+            "y": 75,
+            "r": 11,
+            "label": "the boys reading"
+          },
+          "school_bags": {
+            "x": 61,
+            "y": 80,
+            "r": 9,
+            "label": "the school bags"
+          },
+          "tree": {
+            "x": 13,
+            "y": 30,
+            "r": 13,
+            "label": "the tree"
+          }
+        },
+        "pointHotspotKeys": [
+          "bike",
+          "fish"
+        ],
+        "dropZones": {
+          "under_tree": {
+            "x": 10,
+            "y": 56,
+            "r": 12,
+            "label": "dưới cái cây"
+          },
+          "between_bike_teacher": {
+            "x": 18,
+            "y": 60,
+            "r": 12,
+            "label": "giữa xe đạp và cô giáo"
+          },
+          "next_to_bags": {
+            "x": 67,
+            "y": 82,
+            "r": 12,
+            "label": "cạnh cặp sách"
+          }
+        },
+        "part1Cards": [
+          {
+            "id": "shell",
+            "label": "shell",
+            "image": "images/scenes/obj_mock05_shell.png"
+          },
+          {
+            "id": "hat",
+            "label": "hat",
+            "image": "images/scenes/obj_mock05_hat.png"
+          },
+          {
+            "id": "duck",
+            "label": "duck",
+            "image": "images/scenes/obj_mock05_duck.png"
+          },
+          {
+            "id": "bike",
+            "label": "bike",
+            "image": "images/scenes/obj_mock05_bike.png"
+          },
+          {
+            "id": "football",
+            "label": "football",
+            "image": "images/scenes/obj_mock05_football.png"
+          },
+          {
+            "id": "television",
+            "label": "television",
+            "image": "images/scenes/obj_mock05_television.png"
+          },
+          {
+            "id": "fish",
+            "label": "fish",
+            "image": "images/scenes/obj_mock05_fish.png"
+          },
+          {
+            "id": "glasses",
+            "label": "glasses",
+            "image": "images/scenes/obj_mock05_glasses.png"
+          }
+        ],
+        "steps": [
+          {
+            "id": "SP_INTRO",
+            "partLabel": "Mở đầu",
+            "mode": "speak",
+            "examinerEn": "Hello. My name's Jane. What's your name?",
+            "questionVi": "Tên của con là gì?",
+            "backupEn": "Is your name Anna?",
+            "evalType": "open",
+            "topic": "name",
+            "sampleAnswer": "My name's Anna."
+          },
+          {
+            "id": "SP_P1_INTRO",
+            "partLabel": "Part 1: Làm quen tranh",
+            "mode": "scene_intro",
+            "highlightKey": "teacher",
+            "examinerEn": "Look at this. This is a playground. The children are playing basketball. This is the teacher.",
+            "hintVi": "Đây là cô giáo ở sân trường."
+          },
+          {
+            "id": "SP_P1_BIKE",
+            "partLabel": "Part 1: Chạm 1/2",
+            "mode": "point_scene",
+            "targetKey": "bike",
+            "examinerEn": "Where is the bike?",
+            "questionVi": "Chiếc xe đạp ở đâu?",
+            "backupEn": "Is this the bike?",
+            "hintVi": "Chạm vào chiếc xe đạp màu đỏ!"
+          },
+          {
+            "id": "SP_P1_FISH",
+            "partLabel": "Part 1: Chạm 2/2",
+            "mode": "point_scene",
+            "targetKey": "fish",
+            "examinerEn": "Where are the fish?",
+            "questionVi": "Những con cá ở đâu?",
+            "backupEn": "Are these the fish?",
+            "hintVi": "Chạm vào những con cá dưới hồ!"
+          },
+          {
+            "id": "SP_P1_SHELL",
+            "partLabel": "Part 1: Thẻ 1/3 – Shell",
+            "mode": "pick_and_place",
+            "cardId": "shell",
+            "dropZoneKey": "under_tree",
+            "pickExaminerEn": "Which is the shell?",
+            "pickHintVi": "Chọn thẻ vỏ sò (shell).",
+            "placeExaminerEn": "Now you put the shell under the tree.",
+            "placeBackupEn": "Under the tree.",
+            "placeHintVi": "Đặt vỏ sò dưới cái cây."
+          },
+          {
+            "id": "SP_P1_HAT",
+            "partLabel": "Part 1: Thẻ 2/3 – Hat",
+            "mode": "pick_and_place",
+            "cardId": "hat",
+            "dropZoneKey": "between_bike_teacher",
+            "pickExaminerEn": "Which is the hat?",
+            "pickHintVi": "Chọn thẻ cái mũ (hat).",
+            "placeExaminerEn": "Put the hat between the bike and the teacher.",
+            "placeBackupEn": "Between the bike and the teacher.",
+            "placeHintVi": "Đặt cái mũ giữa xe đạp và cô giáo."
+          },
+          {
+            "id": "SP_P1_DUCK",
+            "partLabel": "Part 1: Thẻ 3/3 – Duck",
+            "mode": "pick_and_place",
+            "cardId": "duck",
+            "dropZoneKey": "next_to_bags",
+            "pickExaminerEn": "Which is the duck?",
+            "pickHintVi": "Chọn thẻ con vịt (duck).",
+            "placeExaminerEn": "Put the duck next to the school bags.",
+            "placeBackupEn": "Next to the school bags.",
+            "placeHintVi": "Đặt con vịt cạnh cặp sách."
+          },
+          {
+            "id": "SP_P2_BIRDS_1",
+            "partLabel": "Part 2: Birds (1/3)",
+            "mode": "scene_speak",
+            "highlightKey": "birds",
+            "examinerEn": "What's this?",
+            "questionVi": "Đây là con gì?",
+            "backupEn": "Is it a bird?",
+            "evalType": "fixed",
+            "keywords": [
+              "bird",
+              "birds"
+            ],
+            "sampleAnswer": "It's a bird."
+          },
+          {
+            "id": "SP_P2_BIRDS_2",
+            "partLabel": "Part 2: Birds (2/3)",
+            "mode": "scene_speak",
+            "highlightKey": "birds",
+            "examinerEn": "What colour is it?",
+            "questionVi": "Nó màu gì?",
+            "backupEn": "Is it orange?",
+            "evalType": "fixed",
+            "keywords": [
+              "orange"
+            ],
+            "sampleAnswer": "Orange."
+          },
+          {
+            "id": "SP_P2_BIRDS_3",
+            "partLabel": "Part 2: Birds (3/3)",
+            "mode": "scene_speak",
+            "highlightKey": "birds",
+            "examinerEn": "How many birds are there?",
+            "questionVi": "Có mấy con chim?",
+            "backupEn": "Are there four?",
+            "evalType": "fixed",
+            "keywords": [
+              "four",
+              "4"
+            ],
+            "sampleAnswer": "Four."
+          },
+          {
+            "id": "SP_P2_BOYS",
+            "partLabel": "Part 2: Boys",
+            "mode": "scene_speak",
+            "highlightKey": "boys_reading",
+            "examinerEn": "What are the boys doing?",
+            "questionVi": "Các cậu bé đang làm gì?",
+            "backupEn": "Are they reading?",
+            "evalType": "fixed",
+            "keywords": [
+              "reading",
+              "book",
+              "sitting"
+            ],
+            "sampleAnswer": "They're reading."
+          },
+          {
+            "id": "SP_P2_TEACHER",
+            "partLabel": "Part 2: Teacher",
+            "mode": "scene_speak",
+            "highlightKey": "teacher",
+            "examinerEn": "Tell me about the teacher.",
+            "questionVi": "Hãy kể về cô giáo.",
+            "backupEn": "Is the teacher standing?",
+            "evalType": "fixed",
+            "keywords": [
+              "standing",
+              "smiling",
+              "teacher",
+              "woman"
+            ],
+            "sampleAnswer": "She's standing."
+          },
+          {
+            "id": "SP_P3_BIKE",
+            "partLabel": "Part 3: Bike",
+            "mode": "card_speak",
+            "cardImage": "images/scenes/obj_mock05_bike.png",
+            "examinerEn": "What's this? Have you got a bike?",
+            "questionVi": "Đây là cái gì? Con có xe đạp không?",
+            "backupEn": "Is it a bike?",
+            "evalType": "fixed",
+            "keywords": [
+              "bike",
+              "bicycle",
+              "yes",
+              "no"
+            ],
+            "sampleAnswer": "It's a bike. Yes, I have."
+          },
+          {
+            "id": "SP_P4_1",
+            "partLabel": "Part 4: Personal",
+            "mode": "speak",
+            "examinerEn": "Now, how old are you?",
+            "questionVi": "Con mấy tuổi?",
+            "backupEn": "Are you eight?",
+            "evalType": "open",
+            "topic": "age",
+            "sampleAnswer": "I'm eight years old."
+          },
+          {
+            "id": "SP_END",
+            "partLabel": "Hoàn thành",
+            "mode": "finish",
+            "examinerEn": "OK. Thank you. Goodbye!",
+            "hintVi": "Tuyệt vời! Con đã hoàn thành Mock Test 05!"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Playground Scene",
+          "questions": [
+            {
+              "id": "M05_S1",
+              "prompt": "Where is the bike/fish? Put shell/hat/duck.",
+              "sampleAnswer": "Here it is."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "MOCK_06",
+    "series": "Mock Tests & Final Test (Collins + PLUS)",
+    "seriesKey": "mock",
+    "name": "Mock Test 06 – Practice Tests PLUS (Test 3)",
+    "subtitle": "Bedroom • Bill's Cats • Beach Fish • Parks • Seaside Speaking",
+    "badge": "⭐ Chuẩn MP3 gốc",
+    "listening": {
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Listen and draw lines",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để nối tên 5 bạn nhỏ!",
+          "audioUrl": "audio/mock06_L_full.mp3",
+          "sceneKey": "mock06_L_p1",
+          "idPrefix": "M06_L1",
+          "fallbackSpeech": "1. Pat. 2. Tom. 3. May. 4. Matt. 5. Jill.",
+          "step1Clips": [
+            {
+              "id": "M06_L1_C1",
+              "start": 48.34,
+              "end": 66.91,
+              "scriptEn": "Who is that on the bed? That's **Pat**. She's **playing on the tablet**.",
+              "optionsVi": [
+                "Pat là bạn gái đang đọc/ngồi trên sofa",
+                "Pat đang mở tủ",
+                "Pat đang ăn táo"
+              ],
+              "answerVi": "Pat là bạn gái đang đọc/ngồi trên sofa"
+            },
+            {
+              "id": "M06_L1_C2",
+              "start": 66.99,
+              "end": 85.33,
+              "scriptEn": "The boy looking for the **robot**? Yes, that's **Tom**.",
+              "optionsVi": [
+                "Tom là cậu bé ngồi dưới sàn chơi máy bay/đồ chơi",
+                "Tom đang ăn táo",
+                "Tom đang chụp ảnh"
+              ],
+              "answerVi": "Tom là cậu bé ngồi dưới sàn chơi máy bay/đồ chơi"
+            },
+            {
+              "id": "M06_L1_C3",
+              "start": 85.57,
+              "end": 105.78,
+              "scriptEn": "The girl standing by the **wardrobe**? That's **May**. She is **looking in my wardrobe**.",
+              "optionsVi": [
+                "May là bạn gái đứng mở tủ quần áo",
+                "May ngồi trên sofa",
+                "May đang chụp ảnh"
+              ],
+              "answerVi": "May là bạn gái đứng mở tủ quần áo"
+            },
+            {
+              "id": "M06_L1_C4",
+              "start": 107.25,
+              "end": 128.99,
+              "scriptEn": "The boy on the rug is **Matt**. He's playing a **board game**.",
+              "optionsVi": [
+                "Matt là cậu bé đang ngồi ăn táo",
+                "Matt đang mở tủ",
+                "Matt đang đọc sách"
+              ],
+              "answerVi": "Matt là cậu bé đang ngồi ăn táo"
+            },
+            {
+              "id": "M06_L1_C5",
+              "start": 130.59,
+              "end": 148.37,
+              "scriptEn": "Oh and the girl with the dog. That's **Jill**.",
+              "optionsVi": [
+                "Jill là người phụ nữ ngồi trên sofa uống trà",
+                "Jill đang mở tủ",
+                "Jill đang chụp ảnh"
+              ],
+              "answerVi": "Jill là người phụ nữ ngồi trên sofa uống trà"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M06_L1_1",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 48.34,
+                "end": 66.91
+              },
+              "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
+              "script": "**Pat** is in the picture.",
+              "answer": "Pat"
+            },
+            {
+              "id": "M06_L1_2",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 66.99,
+                "end": 85.33
+              },
+              "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
+              "script": "**Tom** is on the floor.",
+              "answer": "Tom"
+            },
+            {
+              "id": "M06_L1_3",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 85.57,
+                "end": 105.78
+              },
+              "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
+              "script": "**May** is by the wardrobe.",
+              "answer": "May"
+            },
+            {
+              "id": "M06_L1_4",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 107.25,
+                "end": 128.99
+              },
+              "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
+              "script": "**Matt** is in the picture.",
+              "answer": "Matt"
+            },
+            {
+              "id": "M06_L1_5",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 130.59,
+                "end": 148.37
+              },
+              "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
+              "script": "**Jill** is on the sofa.",
+              "answer": "Jill"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "title": "Part 2: Listen and write a name or a number",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để điền Tên hoặc Số!",
+          "audioUrl": "audio/mock06_L_full.mp3",
+          "fallbackSpeech": "1. Kim. 2. 9. 3. 5. 4. Sam. 5. 15.",
+          "step1Clips": [
+            {
+              "id": "M06_L2_C1",
+              "start": 312.64,
+              "end": 339.15,
+              "scriptEn": "What's her name? Her name's **Kim**. **K-I-M**.",
+              "optionsVi": [
+                "Tên bạn là Kim (K-I-M)",
+                "Tên là Bill",
+                "Tên là Sam"
+              ],
+              "answerVi": "Tên bạn là Kim (K-I-M)",
+              "isNameSpelling": true,
+              "spellWord": "Kim"
+            },
+            {
+              "id": "M06_L2_C2",
+              "start": 338.35,
+              "end": 365.09,
+              "scriptEn": "We're in class **nine**.",
+              "optionsVi": [
+                "Các bạn học lớp 9",
+                "Học lớp 5",
+                "Học lớp 7"
+              ],
+              "answerVi": "Các bạn học lớp 9"
+            },
+            {
+              "id": "M06_L2_C3",
+              "start": 364.29,
+              "end": 388.53,
+              "scriptEn": "No, but I've got **five** cats.",
+              "optionsVi": [
+                "Nhà Bill có 5 con mèo",
+                "Có 15 con mèo",
+                "Có 1 con chó"
+              ],
+              "answerVi": "Nhà Bill có 5 con mèo"
+            },
+            {
+              "id": "M06_L2_C4",
+              "start": 387.73,
+              "end": 419.26,
+              "scriptEn": "Oh, **Sam** is my favourite. **S-A-M**.",
+              "optionsVi": [
+                "Con mèo yêu thích tên là Sam (S-A-M)",
+                "Tên là Kim",
+                "Tên là Tom"
+              ],
+              "answerVi": "Con mèo yêu thích tên là Sam (S-A-M)",
+              "isNameSpelling": true,
+              "spellWord": "Sam"
+            },
+            {
+              "id": "M06_L2_C5",
+              "start": 418.46,
+              "end": 446.99,
+              "scriptEn": "Chickens? How many? She's got **fifteen**.",
+              "optionsVi": [
+                "Kim có 15 con gà",
+                "Có 5 con gà",
+                "Có 9 con gà"
+              ],
+              "answerVi": "Kim có 15 con gà"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M06_L2_1",
+              "type": "input",
+              "audioSegment": {
+                "start": 312.64,
+                "end": 339.15
+              },
+              "prompt": "1. What is **Bill's friend's name**? _____",
+              "script": "Her name's **Kim** (**K-I-M**).",
+              "answer": "Kim",
+              "altAnswers": [
+                "kim"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Kim"
+            },
+            {
+              "id": "M06_L2_2",
+              "type": "input",
+              "audioSegment": {
+                "start": 338.35,
+                "end": 365.09
+              },
+              "prompt": "2. Which **class** are the children in? _____",
+              "script": "Class **nine (9)**.",
+              "answer": "9",
+              "altAnswers": [
+                "nine"
+              ]
+            },
+            {
+              "id": "M06_L2_3",
+              "type": "input",
+              "audioSegment": {
+                "start": 364.29,
+                "end": 388.53
+              },
+              "prompt": "3. How many **cats** are in Bill's house? _____",
+              "script": "I've got **five (5)** cats.",
+              "answer": "5",
+              "altAnswers": [
+                "five"
+              ]
+            },
+            {
+              "id": "M06_L2_4",
+              "type": "input",
+              "audioSegment": {
+                "start": 387.73,
+                "end": 419.26
+              },
+              "prompt": "4. What's the name of **Bill's favourite cat**? _____",
+              "script": "**Sam** (**S-A-M**).",
+              "answer": "Sam",
+              "altAnswers": [
+                "sam"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Sam"
+            },
+            {
+              "id": "M06_L2_5",
+              "type": "input",
+              "audioSegment": {
+                "start": 418.46,
+                "end": 446.99
+              },
+              "prompt": "5. How many **chickens** has Bill's friend got? _____",
+              "script": "She's got **fifteen (15)**.",
+              "answer": "15",
+              "altAnswers": [
+                "fifteen"
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "title": "Part 3: Listen and tick (✓) the box",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để chọn hình A, B hoặc C!",
+          "audioUrl": "audio/mock06_L_full.mp3",
+          "fallbackSpeech": "1. Milk. 2. Boy with cat. 3. Grapes & watermelon. 4. Next to radio. 5. Book with monkeys.",
+          "step1Clips": [
+            {
+              "id": "M06_L3_C1",
+              "start": 642.75,
+              "end": 664.32,
+              "scriptEn": "No orange juice or lemonade. **Can I have some milk, please?**",
+              "optionsVi": [
+                "Ben muốn uống sữa",
+                "Ben muốn nước cam",
+                "Ben muốn nước chanh"
+              ],
+              "answerVi": "Ben muốn uống sữa"
+            },
+            {
+              "id": "M06_L3_C2",
+              "start": 663.52,
+              "end": 681.28,
+              "scriptEn": "Is Nick the boy with the dog? No. **The boy with the cat**.",
+              "optionsVi": [
+                "Nick là cậu bé ôm con mèo",
+                "Nick là cậu bé với chó",
+                "Nick đội mũ"
+              ],
+              "answerVi": "Nick là cậu bé ôm con mèo"
+            },
+            {
+              "id": "M06_L3_C3",
+              "start": 680.48,
+              "end": 706.62,
+              "scriptEn": "Can I have **grapes and watermelon**, please?",
+              "optionsVi": [
+                "Bữa sáng có nho và dưa hấu",
+                "Có trứng",
+                "Có bánh mì"
+              ],
+              "answerVi": "Bữa sáng có nho và dưa hấu"
+            },
+            {
+              "id": "M06_L3_C4",
+              "start": 712.94,
+              "end": 732.62,
+              "scriptEn": "Not on desk or in bag. **There it is. Next to the radio!**",
+              "optionsVi": [
+                "Bút của Anna ở cạnh cái đài",
+                "Bút trong cặp",
+                "Bút dưới ghế"
+              ],
+              "answerVi": "Bút của Anna ở cạnh cái đài"
+            },
+            {
+              "id": "M06_L3_C5",
+              "start": 737.28,
+              "end": 761.22,
+              "scriptEn": "Not snakes or lizards. **What about this one with monkeys? Yes, it's great!**",
+              "optionsVi": [
+                "Sam thích quyển sách về những con khỉ",
+                "Sách về rắn",
+                "Sách về thằn lằn"
+              ],
+              "answerVi": "Sam thích quyển sách về những con khỉ"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M06_L3_1",
+              "audioSegment": {
+                "start": 642.75,
+                "end": 664.32
+              },
+              "prompt": "1. What does **Ben** want?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock06_L_p3_q1_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock06_L_p3_q1_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock06_L_p3_q1_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "B",
+              "script": "Can I have some **milk**, please?"
+            },
+            {
+              "id": "M06_L3_2",
+              "audioSegment": {
+                "start": 663.52,
+                "end": 681.28
+              },
+              "prompt": "2. Which is **Nick**?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock06_L_p3_q2_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock06_L_p3_q2_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock06_L_p3_q2_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "A",
+              "script": "The boy with the **cat**."
+            },
+            {
+              "id": "M06_L3_3",
+              "audioSegment": {
+                "start": 680.48,
+                "end": 706.62
+              },
+              "prompt": "3. What's for **breakfast**?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock06_L_p3_q3_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock06_L_p3_q3_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock06_L_p3_q3_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "**Grapes and watermelon**."
+            },
+            {
+              "id": "M06_L3_4",
+              "audioSegment": {
+                "start": 712.94,
+                "end": 732.62
+              },
+              "prompt": "4. Where is **Anna's pen**?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock06_L_p3_q4_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock06_L_p3_q4_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock06_L_p3_q4_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "Next to the **radio**."
+            },
+            {
+              "id": "M06_L3_5",
+              "audioSegment": {
+                "start": 737.28,
+                "end": 761.22
+              },
+              "prompt": "5. Which **book** would Sam like?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock06_L_p3_q5_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock06_L_p3_q5_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock06_L_p3_q5_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "The book with **monkeys**."
+            }
+          ]
+        },
+        {
+          "part": 4,
+          "title": "Part 4: Listen and colour",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để tô màu!",
+          "audioUrl": "audio/mock06_L_full.mp3",
+          "sceneKey": "mock06_L_p4",
+          "idPrefix": "M06_L4",
+          "fallbackSpeech": "1. Green. 2. Yellow. 3. Blue. 4. Brown. 5. Orange.",
+          "step1Clips": [
+            {
+              "id": "M06_L4_C1",
+              "start": 952.8,
+              "end": 968.64,
+              "scriptEn": "Look at the fish on the boat. Colour it **green**.",
+              "optionsVi": [
+                "Tô màu xanh lá (green) cho con cá số 1",
+                "Tô màu đỏ cho con cá số 1",
+                "Tô màu vàng cho con cá số 1"
+              ],
+              "answerVi": "Tô màu xanh lá (green) cho con cá số 1"
+            },
+            {
+              "id": "M06_L4_C2",
+              "start": 983.65,
+              "end": 999.01,
+              "scriptEn": "The fish on the hat. Colour it **yellow**.",
+              "optionsVi": [
+                "Tô màu vàng (yellow) cho con cá số 2",
+                "Tô màu xanh dương cho con cá số 2",
+                "Tô màu nâu cho con cá số 2"
+              ],
+              "answerVi": "Tô màu vàng (yellow) cho con cá số 2"
+            },
+            {
+              "id": "M06_L4_C3",
+              "start": 1014.22,
+              "end": 1036.06,
+              "scriptEn": "Colour the fish on his T-shirt **blue**.",
+              "optionsVi": [
+                "Tô màu xanh dương (blue) cho con cá số 3",
+                "Tô màu cam cho con cá số 3",
+                "Tô màu xanh lá cho con cá số 3"
+              ],
+              "answerVi": "Tô màu xanh dương (blue) cho con cá số 3"
+            },
+            {
+              "id": "M06_L4_C4",
+              "start": 1051.34,
+              "end": 1070.14,
+              "scriptEn": "Colour that fish **brown**. Yes, please.",
+              "optionsVi": [
+                "Tô màu nâu (brown) cho con cá số 4",
+                "Tô màu vàng cho con cá số 4",
+                "Tô màu đỏ cho con cá số 4"
+              ],
+              "answerVi": "Tô màu nâu (brown) cho con cá số 4"
+            },
+            {
+              "id": "M06_L4_C5",
+              "start": 1085.25,
+              "end": 1108.93,
+              "scriptEn": "Look at the boys with the ball. Colour it **orange**.",
+              "optionsVi": [
+                "Tô màu cam (orange) cho con cá số 5",
+                "Tô màu xanh lá cho con cá số 5",
+                "Tô màu nâu cho con cá số 5"
+              ],
+              "answerVi": "Tô màu cam (orange) cho con cá số 5"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M06_L4_1",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 952.8,
+                "end": 968.64
+              },
+              "prompt": "Câu 1: Tô màu con cá **số 1** trên tranh",
+              "script": "Colour fish 1 **green**.",
+              "answer": "green"
+            },
+            {
+              "id": "M06_L4_2",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 983.65,
+                "end": 999.01
+              },
+              "prompt": "Câu 2: Tô màu con cá **số 2** trên tranh",
+              "script": "Colour fish 2 **yellow**.",
+              "answer": "yellow"
+            },
+            {
+              "id": "M06_L4_3",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1014.22,
+                "end": 1036.06
+              },
+              "prompt": "Câu 3: Tô màu con cá **số 3** trên tranh",
+              "script": "Colour fish 3 **blue**.",
+              "answer": "blue"
+            },
+            {
+              "id": "M06_L4_4",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1051.34,
+                "end": 1070.14
+              },
+              "prompt": "Câu 4: Tô màu con cá **số 4** trên tranh",
+              "script": "Colour fish 4 **brown**.",
+              "answer": "brown"
+            },
+            {
+              "id": "M06_L4_5",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1085.25,
+                "end": 1108.93
+              },
+              "prompt": "Câu 5: Tô màu con cá **số 5** trên tranh",
+              "script": "Colour fish 5 **orange**.",
+              "answer": "orange"
+            }
+          ]
+        }
+      ]
+    },
+    "readingWriting": {
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Look and read. Put a tick (✓) or a cross (✗)",
+          "instruction": "Nhìn tranh và đọc câu. Chọn Đúng (✓) hoặc Sai (✗).",
+          "questions": [
+            {
+              "id": "M06_RW1_1",
+              "type": "tickcross",
+              "image": "images/scenes/mock06_RW_p1_1.png",
+              "prompt": "1. This is an eraser.",
+              "answer": "tick"
+            },
+            {
+              "id": "M06_RW1_2",
+              "type": "tickcross",
+              "image": "images/scenes/mock06_RW_p1_2.png",
+              "prompt": "2. These are goats.",
+              "answer": "cross"
+            },
+            {
+              "id": "M06_RW1_3",
+              "type": "tickcross",
+              "image": "images/scenes/mock06_RW_p1_3.png",
+              "prompt": "3. This is a potato.",
+              "answer": "cross"
+            },
+            {
+              "id": "M06_RW1_4",
+              "type": "tickcross",
+              "image": "images/scenes/mock06_RW_p1_4.png",
+              "prompt": "4. This is a motorbike.",
+              "answer": "tick"
+            },
+            {
+              "id": "M06_RW1_5",
+              "type": "tickcross",
+              "image": "images/scenes/mock06_RW_p1_5.png",
+              "prompt": "5. These are snakes.",
+              "answer": "cross"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "title": "Part 2: Look and read. Write YES or NO",
+          "instruction": "Bước 1: Đọc hiểu nghĩa tiếng Việt từng câu (ẩn tranh). Đạt ≥80% sẽ mở khóa Bước 2 để nhìn tranh chọn YES / NO!",
+          "sceneImage": "images/scenes/mock06_RW_p2.png",
+          "step1Title": "Bước 1 / 2: Hiểu nghĩa câu nhận định (chưa mở tranh)",
+          "step2ButtonText": "Tiếp tục -> Mở khóa Bước 2: Nhìn tranh chọn YES/NO",
+          "step1Prep": [
+            {
+              "id": "M06_RW2_P1",
+              "promptEn": "The boy has got four oranges.",
+              "audioEn": "The boy has got four oranges.",
+              "optionsVi": [
+                "Cậu bé có bốn quả cam.",
+                "Cậu bé có bốn quả táo.",
+                "Cậu bé đang ăn chuối."
+              ],
+              "answerVi": "Cậu bé có bốn quả cam."
+            },
+            {
+              "id": "M06_RW2_P2",
+              "promptEn": "The apples on the tree are green.",
+              "audioEn": "The apples on the tree are green.",
+              "optionsVi": [
+                "Những quả táo trên cây màu xanh lá.",
+                "Những quả táo màu đỏ.",
+                "Không có quả táo nào."
+              ],
+              "answerVi": "Những quả táo trên cây màu xanh lá."
+            },
+            {
+              "id": "M06_RW2_P3",
+              "promptEn": "There are watermelons in a blue bag.",
+              "audioEn": "There are watermelons in a blue bag.",
+              "optionsVi": [
+                "Có những quả dưa hấu trong chiếc túi xanh dương.",
+                "Có cam trong túi.",
+                "Có chuối trong túi."
+              ],
+              "answerVi": "Có những quả dưa hấu trong chiếc túi xanh dương."
+            },
+            {
+              "id": "M06_RW2_P4",
+              "promptEn": "A lizard is sleeping under the pear tree.",
+              "audioEn": "A lizard is sleeping under the pear tree.",
+              "optionsVi": [
+                "Một con thằn lằn đang ngủ dưới cây lê.",
+                "Con mèo đang ngủ.",
+                "Con chó đang chạy."
+              ],
+              "answerVi": "Một con thằn lằn đang ngủ dưới cây lê."
+            },
+            {
+              "id": "M06_RW2_P5",
+              "promptEn": "A girl is picking up a tomato.",
+              "audioEn": "A girl is picking up a tomato.",
+              "optionsVi": [
+                "Một bạn gái đang nhặt một quả cà chua.",
+                "Bạn gái đang hái táo.",
+                "Bạn gái đang đọc sách."
+              ],
+              "answerVi": "Một bạn gái đang nhặt một quả cà chua."
+            }
+          ],
+          "questions": [
+            {
+              "id": "M06_RW2_1",
+              "type": "yesno",
+              "prompt": "1. The boy has got four oranges.",
+              "answer": "no"
+            },
+            {
+              "id": "M06_RW2_2",
+              "type": "yesno",
+              "prompt": "2. The apples on the tree are green.",
+              "answer": "no"
+            },
+            {
+              "id": "M06_RW2_3",
+              "type": "yesno",
+              "prompt": "3. There are watermelons in a blue bag.",
+              "answer": "yes"
+            },
+            {
+              "id": "M06_RW2_4",
+              "type": "yesno",
+              "prompt": "4. A lizard is sleeping under the pear tree.",
+              "answer": "yes"
+            },
+            {
+              "id": "M06_RW2_5",
+              "type": "yesno",
+              "prompt": "5. A girl is picking up a tomato.",
+              "answer": "yes"
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "title": "Part 3: Look at the pictures. Look at the letters. Write the words",
+          "instruction": "Nhìn hình và các chữ cái gợi ý, viết lại từ tiếng Anh đúng chính tả.",
+          "questions": [
+            {
+              "id": "M06_RW3_1",
+              "type": "input",
+              "image": "images/scenes/mock06_RW_p3_1.png",
+              "prompt": "1. (e, k, a, c)",
+              "answer": "cake"
+            },
+            {
+              "id": "M06_RW3_2",
+              "type": "input",
+              "image": "images/scenes/mock06_RW_p3_2.png",
+              "prompt": "2. (e, t, a, m)",
+              "answer": "meat"
+            },
+            {
+              "id": "M06_RW3_3",
+              "type": "input",
+              "image": "images/scenes/mock06_RW_p3_3.png",
+              "prompt": "3. (n, o, n, i, o)",
+              "answer": "onion"
+            },
+            {
+              "id": "M06_RW3_4",
+              "type": "input",
+              "image": "images/scenes/mock06_RW_p3_4.png",
+              "prompt": "4. (a, n, b, a, a, n)",
+              "answer": "banana"
+            },
+            {
+              "id": "M06_RW3_5",
+              "type": "input",
+              "image": "images/scenes/mock06_RW_p3_5.png",
+              "prompt": "5. (p, l, a, i, e, p, p, n, e)",
+              "answer": "pineapple"
+            }
+          ]
+        },
+        {
+          "part": 4,
+          "title": "Part 4: Read this. Choose a word from the box",
+          "instruction": "Bước 1: Hiểu từ trong kho và nghĩa các câu trong bài. Đạt ≥80% sẽ mở khóa Bước 2 để gõ từ vào đoạn văn!",
+          "step1Title": "Bước 1 / 2: Hiểu từ trong kho (1A) & câu ngữ cảnh (1B)",
+          "step2ButtonText": "Tiếp tục -> Mở khóa Bước 2: Đọc đoạn văn và gõ từ",
+          "step1Prep": [
+            {
+              "id": "M06_RW4_A1",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "flowers",
+              "audioEn": "flowers",
+              "optionsVi": [
+                "những bông hoa",
+                "những cái cây",
+                "con gà"
+              ],
+              "answerVi": "những bông hoa"
+            },
+            {
+              "id": "M06_RW4_A2",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "playground",
+              "audioEn": "playground",
+              "optionsVi": [
+                "sân chơi",
+                "buổi sáng",
+                "xe đạp"
+              ],
+              "answerVi": "sân chơi"
+            },
+            {
+              "id": "M06_RW4_A3",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "bikes",
+              "audioEn": "bikes",
+              "optionsVi": [
+                "những chiếc xe đạp",
+                "những con vịt",
+                "những cánh diều"
+              ],
+              "answerVi": "những chiếc xe đạp"
+            },
+            {
+              "id": "M06_RW4_A4",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "kites",
+              "audioEn": "kites",
+              "optionsVi": [
+                "những cánh diều",
+                "những bông hoa",
+                "buổi sáng"
+              ],
+              "answerVi": "những cánh diều"
+            },
+            {
+              "id": "M06_RW4_A5",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "morning",
+              "audioEn": "morning",
+              "optionsVi": [
+                "buổi sáng",
+                "sân chơi",
+                "con gà"
+              ],
+              "answerVi": "buổi sáng"
+            },
+            {
+              "id": "M06_RW4_B1",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Parks are big with a lot of trees and (1) ___.",
+              "audioEn": "Parks are big with a lot of trees and.",
+              "optionsVi": [
+                "Công viên rất rộng với nhiều cây xanh và hoa.",
+                "Công viên có nhiều ô tô.",
+                "Công viên nhỏ lắm."
+              ],
+              "answerVi": "Công viên rất rộng với nhiều cây xanh và hoa."
+            },
+            {
+              "id": "M06_RW4_B2",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Lots of parks have a (2) ___ where children can run.",
+              "audioEn": "Lots of parks have a where children can run.",
+              "optionsVi": [
+                "Nhiều công viên có sân chơi nơi trẻ em chạy nhảy.",
+                "Công viên có phòng ngủ.",
+                "Công viên có nhà bếp."
+              ],
+              "answerVi": "Nhiều công viên có sân chơi nơi trẻ em chạy nhảy."
+            },
+            {
+              "id": "M06_RW4_B3",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "They can ride (3) ___ in parks.",
+              "audioEn": "They can ride in parks.",
+              "optionsVi": [
+                "Các bạn có thể đi xe đạp trong công viên.",
+                "Các bạn có thể lái tàu hỏa.",
+                "Các bạn có thể bơi trên cây."
+              ],
+              "answerVi": "Các bạn có thể đi xe đạp trong công viên."
+            },
+            {
+              "id": "M06_RW4_B4",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Children can fly (4) ___ when it is windy.",
+              "audioEn": "Children can fly when it is windy.",
+              "optionsVi": [
+                "Trẻ em có thể thả diều khi trời có gió.",
+                "Trẻ em có thể ăn gà.",
+                "Trẻ em có thể ngủ."
+              ],
+              "answerVi": "Trẻ em có thể thả diều khi trời có gió."
+            },
+            {
+              "id": "M06_RW4_B5",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Parks open in the (5) ___ and close in the evening.",
+              "audioEn": "Parks open in the and close in the evening.",
+              "optionsVi": [
+                "Công viên mở cửa vào buổi sáng và đóng cửa vào buổi tối.",
+                "Công viên mở vào ban đêm.",
+                "Công viên đóng cửa cả ngày."
+              ],
+              "answerVi": "Công viên mở cửa vào buổi sáng và đóng cửa vào buổi tối."
+            }
+          ],
+          "wordBank": [
+            {
+              "word": "trees",
+              "image": "images/vocab/wb_mock06_trees.png",
+              "isExample": true
+            },
+            {
+              "word": "playground",
+              "image": "images/vocab/wb_mock06_playground.png"
+            },
+            {
+              "word": "kites",
+              "image": "images/vocab/wb_mock06_kites.png"
+            },
+            {
+              "word": "flowers",
+              "image": "images/vocab/wb_mock06_flowers.png"
+            },
+            {
+              "word": "morning",
+              "image": "images/vocab/wb_mock06_morning.png"
+            },
+            {
+              "word": "chicken",
+              "image": "images/vocab/wb_mock06_chicken.png"
+            },
+            {
+              "word": "bikes",
+              "image": "images/vocab/wb_mock06_bikes.png"
+            },
+            {
+              "word": "ducks",
+              "image": "images/vocab/wb_mock06_ducks.png"
+            }
+          ],
+          "passage": "Parks are big with a lot of **(Ví dụ: trees)** and **(1) ___**. Lots of parks have a **(2) ___** where children can run and play. They can ride **(3) ___** and fly **(4) ___** in parks. Many parks have water and ducks and children can give food to them. Parks open in the **(5) ___** and close in the evening.",
+          "questions": [
+            {
+              "id": "M06_RW4_1",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (1)",
+              "answer": "flowers"
+            },
+            {
+              "id": "M06_RW4_2",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (2)",
+              "answer": "playground"
+            },
+            {
+              "id": "M06_RW4_3",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (3)",
+              "answer": "bikes"
+            },
+            {
+              "id": "M06_RW4_4",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (4)",
+              "answer": "kites"
+            },
+            {
+              "id": "M06_RW4_5",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (5)",
+              "answer": "morning"
+            }
+          ]
+        },
+        {
+          "part": 5,
+          "title": "Part 5: Look at the pictures and read the questions. Write one-word answers",
+          "instruction": "Bước 1: Hiểu nghĩa các câu hỏi. Đạt ≥80% sẽ mở khóa Bước 2 để xem 3 tranh câu chuyện và trả lời 1 từ!",
+          "storyImages": [
+            "images/scenes/mock06_RW_p5_1.png",
+            "images/scenes/mock06_RW_p5_2.png",
+            "images/scenes/mock06_RW_p5_3.png"
+          ],
+          "step1Title": "Bước 1 / 2: Hiểu nghĩa câu hỏi trước khi xem tranh",
+          "step1Prep": [
+            {
+              "id": "M06_RW5_P1",
+              "promptEn": "What is the boy with the red T-shirt doing?",
+              "audioEn": "What is the boy with the red T-shirt doing?",
+              "optionsVi": [
+                "Cậu bé mặc áo phông đỏ đang làm gì?",
+                "Cậu bé đang ngủ phải không?",
+                "Cậu bé đang ở đâu?"
+              ],
+              "answerVi": "Cậu bé mặc áo phông đỏ đang làm gì?"
+            },
+            {
+              "id": "M06_RW5_P2",
+              "promptEn": "Who is holding the ball?",
+              "audioEn": "Who is holding the ball?",
+              "optionsVi": [
+                "Ai đang cầm quả bóng?",
+                "Quả bóng ở đâu?",
+                "Quả bóng màu gì?"
+              ],
+              "answerVi": "Ai đang cầm quả bóng?"
+            },
+            {
+              "id": "M06_RW5_P3",
+              "promptEn": "What are the children looking at?",
+              "audioEn": "What are the children looking at?",
+              "optionsVi": [
+                "Các bạn nhỏ đang nhìn vào cái gì?",
+                "Các bạn đang ăn gì?",
+                "Cô giáo đang làm gì?"
+              ],
+              "answerVi": "Các bạn nhỏ đang nhìn vào cái gì?"
+            },
+            {
+              "id": "M06_RW5_P4",
+              "promptEn": "Where are the children now?",
+              "audioEn": "Where are the children now?",
+              "optionsVi": [
+                "Bây giờ các bạn nhỏ đang ở đâu?",
+                "Có mấy bạn nhỏ?",
+                "Trời đang mưa phải không?"
+              ],
+              "answerVi": "Bây giờ các bạn nhỏ đang ở đâu?"
+            },
+            {
+              "id": "M06_RW5_P5",
+              "promptEn": "What is the teacher doing?",
+              "audioEn": "What is the teacher doing?",
+              "optionsVi": [
+                "Cô giáo đang làm gì?",
+                "Cô giáo mặc gì?",
+                "Cô giáo đang ngồi phải không?"
+              ],
+              "answerVi": "Cô giáo đang làm gì?"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M06_RW5_1",
+              "type": "input",
+              "prompt": "1. What is the boy with the red T-shirt doing? (Picture 1) → _____ a ball",
+              "answer": "kicking",
+              "altAnswers": []
+            },
+            {
+              "id": "M06_RW5_2",
+              "type": "input",
+              "prompt": "2. Who is holding the ball? (Picture 2) → the _____",
+              "answer": "teacher",
+              "altAnswers": []
+            },
+            {
+              "id": "M06_RW5_3",
+              "type": "input",
+              "prompt": "3. What are the children looking at? (Picture 2) → a _____",
+              "answer": "plane",
+              "altAnswers": [
+                "spider"
+              ]
+            },
+            {
+              "id": "M06_RW5_4",
+              "type": "input",
+              "prompt": "4. Where are the children now? (Picture 3) → in the _____",
+              "answer": "classroom",
+              "altAnswers": []
+            },
+            {
+              "id": "M06_RW5_5",
+              "type": "input",
+              "prompt": "5. What is the teacher doing? (Picture 3) → _____ to the board",
+              "answer": "pointing",
+              "altAnswers": []
+            }
+          ]
+        }
+      ]
+    },
+    "speaking": {
+      "interactive": {
+        "sceneImage": "images/scenes/mock06_S_scene.png",
+        "hotspots": {
+          "umbrella": {
+            "x": 82,
+            "y": 42,
+            "r": 12,
+            "label": "the umbrella"
+          },
+          "crocodile": {
+            "x": 21,
+            "y": 72,
+            "r": 12,
+            "label": "the crocodile"
+          },
+          "bags": {
+            "x": 93,
+            "y": 66,
+            "r": 9,
+            "label": "the bags"
+          },
+          "monkey": {
+            "x": 90,
+            "y": 32,
+            "r": 9,
+            "label": "the monkey"
+          },
+          "woman": {
+            "x": 74,
+            "y": 61,
+            "r": 11,
+            "label": "the woman"
+          },
+          "ball": {
+            "x": 69,
+            "y": 79,
+            "r": 8,
+            "label": "the red ball"
+          },
+          "birds": {
+            "x": 26,
+            "y": 24,
+            "r": 10,
+            "label": "the birds"
+          },
+          "sun": {
+            "x": 31,
+            "y": 16,
+            "r": 9,
+            "label": "the sun"
+          },
+          "boats": {
+            "x": 24,
+            "y": 44,
+            "r": 12,
+            "label": "the boats"
+          },
+          "boys": {
+            "x": 41,
+            "y": 74,
+            "r": 12,
+            "label": "the boys"
+          }
+        },
+        "pointHotspotKeys": [
+          "crocodile",
+          "bags"
+        ],
+        "dropZones": {
+          "behind_woman": {
+            "x": 79,
+            "y": 60,
+            "r": 12,
+            "label": "phía sau người phụ nữ"
+          },
+          "in_front_of_ball": {
+            "x": 63,
+            "y": 82,
+            "r": 12,
+            "label": "trước quả bóng đỏ"
+          },
+          "between_birds_sun": {
+            "x": 28,
+            "y": 20,
+            "r": 12,
+            "label": "giữa đàn chim và mặt trời"
+          }
+        },
+        "part1Cards": [
+          {
+            "id": "box",
+            "label": "box",
+            "image": "images/scenes/obj_mock06_box.png"
+          },
+          {
+            "id": "helicopter",
+            "label": "helicopter",
+            "image": "images/scenes/obj_mock06_helicopter.png"
+          },
+          {
+            "id": "camera",
+            "label": "camera",
+            "image": "images/scenes/obj_mock06_camera.png"
+          },
+          {
+            "id": "grapes",
+            "label": "grapes",
+            "image": "images/scenes/obj_mock06_grapes.png"
+          },
+          {
+            "id": "snake",
+            "label": "snake",
+            "image": "images/scenes/obj_mock06_snake.png"
+          },
+          {
+            "id": "chips",
+            "label": "chips",
+            "image": "images/scenes/obj_mock06_chips.png"
+          },
+          {
+            "id": "piano",
+            "label": "piano",
+            "image": "images/scenes/obj_mock06_piano.png"
+          },
+          {
+            "id": "computer",
+            "label": "computer",
+            "image": "images/scenes/obj_mock06_computer.png"
+          }
+        ],
+        "steps": [
+          {
+            "id": "SP_INTRO",
+            "partLabel": "Mở đầu",
+            "mode": "speak",
+            "examinerEn": "Hello. My name's Jane. What's your name?",
+            "questionVi": "Tên của con là gì?",
+            "backupEn": "Is your name Bill?",
+            "evalType": "open",
+            "topic": "name",
+            "sampleAnswer": "My name's Bill."
+          },
+          {
+            "id": "SP_P1_INTRO",
+            "partLabel": "Part 1: Làm quen tranh",
+            "mode": "scene_intro",
+            "highlightKey": "umbrella",
+            "examinerEn": "Look at this. This is the sea. There are some people in the water. This is an umbrella.",
+            "hintVi": "Đây là chiếc ô che nắng trên bãi biển."
+          },
+          {
+            "id": "SP_P1_CROC",
+            "partLabel": "Part 1: Chạm 1/2",
+            "mode": "point_scene",
+            "targetKey": "crocodile",
+            "examinerEn": "Where is the crocodile?",
+            "questionVi": "Con cá sấu ở đâu?",
+            "backupEn": "Is this the crocodile?",
+            "hintVi": "Chạm vào con cá sấu trên bãi biển!"
+          },
+          {
+            "id": "SP_P1_BAGS",
+            "partLabel": "Part 1: Chạm 2/2",
+            "mode": "point_scene",
+            "targetKey": "bags",
+            "examinerEn": "Where are the bags?",
+            "questionVi": "Những chiếc túi ở đâu?",
+            "backupEn": "Are these the bags?",
+            "hintVi": "Chạm vào những chiếc túi bên phải!"
+          },
+          {
+            "id": "SP_P1_BOX",
+            "partLabel": "Part 1: Thẻ 1/3 – Box",
+            "mode": "pick_and_place",
+            "cardId": "box",
+            "dropZoneKey": "behind_woman",
+            "pickExaminerEn": "Which is the box?",
+            "pickHintVi": "Chọn thẻ cái hộp (box).",
+            "placeExaminerEn": "Now you put the box behind the woman.",
+            "placeBackupEn": "Behind the woman.",
+            "placeHintVi": "Đặt cái hộp phía sau người phụ nữ."
+          },
+          {
+            "id": "SP_P1_HELI",
+            "partLabel": "Part 1: Thẻ 2/3 – Helicopter",
+            "mode": "pick_and_place",
+            "cardId": "helicopter",
+            "dropZoneKey": "in_front_of_ball",
+            "pickExaminerEn": "Which is the helicopter?",
+            "pickHintVi": "Chọn thẻ máy bay trực thăng (helicopter).",
+            "placeExaminerEn": "Now put the helicopter in front of the red ball.",
+            "placeBackupEn": "In front of the ball.",
+            "placeHintVi": "Đặt máy bay trực thăng phía trước quả bóng đỏ."
+          },
+          {
+            "id": "SP_P1_CAM",
+            "partLabel": "Part 1: Thẻ 3/3 – Camera",
+            "mode": "pick_and_place",
+            "cardId": "camera",
+            "dropZoneKey": "between_birds_sun",
+            "pickExaminerEn": "Which is the camera?",
+            "pickHintVi": "Chọn thẻ máy ảnh (camera).",
+            "placeExaminerEn": "Put the camera between the birds and the sun.",
+            "placeBackupEn": "Between the birds and the sun.",
+            "placeHintVi": "Đặt máy ảnh giữa đàn chim và mặt trời."
+          },
+          {
+            "id": "SP_P2_BOATS_1",
+            "partLabel": "Part 2: Boats (1/3)",
+            "mode": "scene_speak",
+            "highlightKey": "boats",
+            "examinerEn": "What's this?",
+            "questionVi": "Đây là cái gì?",
+            "backupEn": "Is it a boat?",
+            "evalType": "fixed",
+            "keywords": [
+              "boat",
+              "boats"
+            ],
+            "sampleAnswer": "It's a boat."
+          },
+          {
+            "id": "SP_P2_BOATS_2",
+            "partLabel": "Part 2: Boats (2/3)",
+            "mode": "scene_speak",
+            "highlightKey": "boats",
+            "examinerEn": "What colour is it?",
+            "questionVi": "Nó màu gì?",
+            "backupEn": "Is it red?",
+            "evalType": "fixed",
+            "keywords": [
+              "red"
+            ],
+            "sampleAnswer": "Red."
+          },
+          {
+            "id": "SP_P2_BOATS_3",
+            "partLabel": "Part 2: Boats (3/3)",
+            "mode": "scene_speak",
+            "highlightKey": "boats",
+            "examinerEn": "How many boats are there?",
+            "questionVi": "Có mấy chiếc thuyền?",
+            "backupEn": "Are there three?",
+            "evalType": "fixed",
+            "keywords": [
+              "three",
+              "3"
+            ],
+            "sampleAnswer": "Three."
+          },
+          {
+            "id": "SP_P2_BOYS",
+            "partLabel": "Part 2: Boys",
+            "mode": "scene_speak",
+            "highlightKey": "boys",
+            "examinerEn": "What are the boys doing?",
+            "questionVi": "Các cậu bé đang làm gì?",
+            "backupEn": "Are the boys eating?",
+            "evalType": "fixed",
+            "keywords": [
+              "eating",
+              "ice cream"
+            ],
+            "sampleAnswer": "Eating ice cream."
+          },
+          {
+            "id": "SP_P2_MONKEY",
+            "partLabel": "Part 2: Monkey",
+            "mode": "scene_speak",
+            "highlightKey": "monkey",
+            "examinerEn": "Tell me about the monkey.",
+            "questionVi": "Hãy kể về con khỉ.",
+            "backupEn": "Is the monkey in the tree?",
+            "evalType": "fixed",
+            "keywords": [
+              "sitting",
+              "tree",
+              "brown",
+              "monkey"
+            ],
+            "sampleAnswer": "It's sitting in the tree."
+          },
+          {
+            "id": "SP_P3_GRAPES",
+            "partLabel": "Part 3: Grapes",
+            "mode": "card_speak",
+            "cardImage": "images/scenes/obj_mock06_grapes.png",
+            "examinerEn": "What are these? Do you like grapes?",
+            "questionVi": "Đây là quả gì? Con có thích nho không?",
+            "backupEn": "Are they grapes?",
+            "evalType": "fixed",
+            "keywords": [
+              "grapes",
+              "grape",
+              "yes",
+              "no"
+            ],
+            "sampleAnswer": "They're grapes. Yes, I do."
+          },
+          {
+            "id": "SP_P4_1",
+            "partLabel": "Part 4: Personal",
+            "mode": "speak",
+            "examinerEn": "What's your favourite food?",
+            "questionVi": "Món ăn yêu thích của con là gì?",
+            "backupEn": "Do you like chicken?",
+            "evalType": "open",
+            "topic": "food",
+            "sampleAnswer": "My favourite food is chicken."
+          },
+          {
+            "id": "SP_END",
+            "partLabel": "Hoàn thành",
+            "mode": "finish",
+            "examinerEn": "OK. Thank you. Goodbye!",
+            "hintVi": "Tuyệt vời! Con đã hoàn thành Mock Test 06!"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Seaside Scene",
+          "questions": [
+            {
+              "id": "M06_S1",
+              "prompt": "Where is the crocodile/bags? Put box/helicopter/camera.",
+              "sampleAnswer": "Here it is."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "FINAL_TEST",
+    "series": "Mock Tests & Final Test (Collins + PLUS)",
+    "seriesKey": "mock",
+    "name": "Final Test – Practice Tests PLUS (Full Gold Standard)",
+    "subtitle": "Đề Thi Tổng Kết 4 Kỹ Năng • Tranh 2D & MP3 chuẩn gốc",
+    "badge": "⭐ Chuẩn MP3 gốc",
+    "listening": {
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Listen and draw lines",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để nối tên 5 bạn nhỏ!",
+          "audioUrl": "audio/final_L_full.mp3",
+          "sceneKey": "final_L_p1",
+          "idPrefix": "FIN_L1",
+          "fallbackSpeech": "1. Nick. 2. Grace. 3. Ben. 4. Anna. 5. Mark.",
+          "step1Clips": [
+            {
+              "id": "M05_L1_C1",
+              "start": 52.68,
+              "end": 72.56,
+              "scriptEn": "Who is that on the **bike**? That's my friend **Nick**. He's wearing shorts.",
+              "optionsVi": [
+                "Nick là bạn đi xe đạp",
+                "Nick đang nhìn chim",
+                "Nick đang cầm túi"
+              ],
+              "answerVi": "Nick là bạn đi xe đạp"
+            },
+            {
+              "id": "M05_L1_C2",
+              "start": 71.76,
+              "end": 89.88,
+              "scriptEn": "You see the girl? That's my friend **Grace**.",
+              "optionsVi": [
+                "Grace là người phụ nữ cầm túi (số 2)",
+                "Grace đang đi xe đạp",
+                "Grace đang ngồi ghế"
+              ],
+              "answerVi": "Grace là người phụ nữ cầm túi (số 2)"
+            },
+            {
+              "id": "M05_L1_C3",
+              "start": 89.08,
+              "end": 105.88,
+              "scriptEn": "One person is **looking at the birds**. That's my brother **Ben**.",
+              "optionsVi": [
+                "Ben là cậu bé đang chỉ và nhìn đàn chim",
+                "Ben đang đi xe đạp",
+                "Ben đang vẫy tay"
+              ],
+              "answerVi": "Ben là cậu bé đang chỉ và nhìn đàn chim"
+            },
+            {
+              "id": "M05_L1_C4",
+              "start": 112.34,
+              "end": 129.64,
+              "scriptEn": "My sister **Anna** is wearing a **blue baseball cap**.",
+              "optionsVi": [
+                "Anna đội mũ lưỡi trai xanh dương đang vẫy tay",
+                "Anna đang đi xe đạp",
+                "Anna đang ngồi ghế"
+              ],
+              "answerVi": "Anna đội mũ lưỡi trai xanh dương đang vẫy tay"
+            },
+            {
+              "id": "M05_L1_C5",
+              "start": 135.76,
+              "end": 154.07,
+              "scriptEn": "Who is the man in front of the house? That's my dad, **Mark**.",
+              "optionsVi": [
+                "Mark là người đàn ông đứng trước cửa hàng",
+                "Mark đang đi xe đạp",
+                "Mark đang ngồi ghế"
+              ],
+              "answerVi": "Mark là người đàn ông đứng trước cửa hàng"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L1_1",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 52.68,
+                "end": 72.56
+              },
+              "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
+              "script": "**Nick** is on the bike.",
+              "answer": "Nick"
+            },
+            {
+              "id": "M05_L1_2",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 71.76,
+                "end": 89.88
+              },
+              "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
+              "script": "**Grace** is in the picture.",
+              "answer": "Grace"
+            },
+            {
+              "id": "M05_L1_3",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 89.08,
+                "end": 105.88
+              },
+              "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
+              "script": "**Ben** is watching the birds.",
+              "answer": "Ben"
+            },
+            {
+              "id": "M05_L1_4",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 112.34,
+                "end": 129.64
+              },
+              "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
+              "script": "**Anna** is wearing a blue cap.",
+              "answer": "Anna"
+            },
+            {
+              "id": "M05_L1_5",
+              "type": "svg_match",
+              "audioSegment": {
+                "start": 135.76,
+                "end": 154.07
+              },
+              "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
+              "script": "**Mark** is in front of the shop.",
+              "answer": "Mark"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "title": "Part 2: Listen and write a name or a number",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để điền Tên hoặc Số!",
+          "audioUrl": "audio/final_L_full.mp3",
+          "fallbackSpeech": "1. Sue. 2. 2. 3. Alex. 4. Kim. 5. 11.",
+          "step1Clips": [
+            {
+              "id": "M05_L2_C1",
+              "start": 326.02,
+              "end": 347.22,
+              "scriptEn": "What's her name? It's **Sue**. **S-U-E**.",
+              "optionsVi": [
+                "Mẹ tên là Sue (S-U-E)",
+                "Mẹ tên là Anna",
+                "Mẹ tên là Kim"
+              ],
+              "answerVi": "Mẹ tên là Sue (S-U-E)",
+              "isNameSpelling": true,
+              "spellWord": "Sue"
+            },
+            {
+              "id": "M05_L2_C2",
+              "start": 358.37,
+              "end": 385.31,
+              "scriptEn": "How old is he? He's **two**.",
+              "optionsVi": [
+                "Em trai 2 tuổi",
+                "Em trai 8 tuổi",
+                "Em trai 11 tuổi"
+              ],
+              "answerVi": "Em trai 2 tuổi"
+            },
+            {
+              "id": "M05_L2_C3",
+              "start": 384.51,
+              "end": 402.54,
+              "scriptEn": "What's his name? **Alex**. **A-L-E-X**.",
+              "optionsVi": [
+                "Em trai tên là Alex (A-L-E-X)",
+                "Tên là Ben",
+                "Tên là Mark"
+              ],
+              "answerVi": "Em trai tên là Alex (A-L-E-X)",
+              "isNameSpelling": true,
+              "spellWord": "Alex"
+            },
+            {
+              "id": "M05_L2_C4",
+              "start": 412.94,
+              "end": 432.02,
+              "scriptEn": "What's her name? Her name's **Kim**. **K-I-M**.",
+              "optionsVi": [
+                "Chị gái tên là Kim (K-I-M)",
+                "Tên là Sue",
+                "Tên là May"
+              ],
+              "answerVi": "Chị gái tên là Kim (K-I-M)",
+              "isNameSpelling": true,
+              "spellWord": "Kim"
+            },
+            {
+              "id": "M05_L2_C5",
+              "start": 442.5,
+              "end": 455.3,
+              "scriptEn": "How old is your sister? She's **eleven**.",
+              "optionsVi": [
+                "Chị gái 11 tuổi",
+                "Chị gái 8 tuổi",
+                "Chị gái 2 tuổi"
+              ],
+              "answerVi": "Chị gái 11 tuổi"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L2_1",
+              "type": "input",
+              "audioSegment": {
+                "start": 326.02,
+                "end": 347.22
+              },
+              "prompt": "1. What is Anna's **mum's name**? _____",
+              "script": "It's **Sue** (**S-U-E**).",
+              "answer": "Sue",
+              "altAnswers": [
+                "sue"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Sue"
+            },
+            {
+              "id": "M05_L2_2",
+              "type": "input",
+              "audioSegment": {
+                "start": 358.37,
+                "end": 385.31
+              },
+              "prompt": "2. How **old** is Anna's brother? _____",
+              "script": "He's **two (2)**.",
+              "answer": "2",
+              "altAnswers": [
+                "two"
+              ]
+            },
+            {
+              "id": "M05_L2_3",
+              "type": "input",
+              "audioSegment": {
+                "start": 384.51,
+                "end": 402.54
+              },
+              "prompt": "3. What's **his name**? _____",
+              "script": "**Alex** (**A-L-E-X**).",
+              "answer": "Alex",
+              "altAnswers": [
+                "alex"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Alex"
+            },
+            {
+              "id": "M05_L2_4",
+              "type": "input",
+              "audioSegment": {
+                "start": 412.94,
+                "end": 432.02
+              },
+              "prompt": "4. What's the name of **Anna's sister**? _____",
+              "script": "Her name's **Kim** (**K-I-M**).",
+              "answer": "Kim",
+              "altAnswers": [
+                "kim"
+              ],
+              "isNameSpelling": true,
+              "spellWord": "Kim"
+            },
+            {
+              "id": "M05_L2_5",
+              "type": "input",
+              "audioSegment": {
+                "start": 442.5,
+                "end": 455.3
+              },
+              "prompt": "5. How **old** is Anna's sister? _____",
+              "script": "She's **eleven (11)**.",
+              "answer": "11",
+              "altAnswers": [
+                "eleven"
+              ]
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "title": "Part 3: Listen and tick (✓) the box",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để chọn hình A, B hoặc C!",
+          "audioUrl": "audio/final_L_full.mp3",
+          "fallbackSpeech": "1. Monkey. 2. Walking the dog. 3. Play computer games. 4. Pear. 5. Living room.",
+          "step1Clips": [
+            {
+              "id": "M05_L3_C1",
+              "start": 653.68,
+              "end": 681.86,
+              "scriptEn": "Robots are OK. Do you like kites? No. **That monkey is my favourite toy**.",
+              "optionsVi": [
+                "Đồ chơi yêu thích của Bill là con khỉ",
+                "Là người máy",
+                "Là con diều"
+              ],
+              "answerVi": "Đồ chơi yêu thích của Bill là con khỉ"
+            },
+            {
+              "id": "M05_L3_C2",
+              "start": 681.06,
+              "end": 708.44,
+              "scriptEn": "Is he reading in the park? No. **He's walking the dog**.",
+              "optionsVi": [
+                "Ông đang dắt chó đi dạo ở công viên",
+                "Ông đang câu cá",
+                "Ông đang ngủ"
+              ],
+              "answerVi": "Ông đang dắt chó đi dạo ở công viên"
+            },
+            {
+              "id": "M05_L3_C3",
+              "start": 707.64,
+              "end": 733.89,
+              "scriptEn": "Can you play the guitar? No. Ride a bike? No, **but I can play computer games**.",
+              "optionsVi": [
+                "May biết chơi trò chơi trên máy tính",
+                "May biết đi xe đạp",
+                "May biết bơi"
+              ],
+              "answerVi": "May biết chơi trò chơi trên máy tính"
+            },
+            {
+              "id": "M05_L3_C4",
+              "start": 733.09,
+              "end": 754.0,
+              "scriptEn": "An apple? Or a banana? No, thanks. **Can I have a pear?**",
+              "optionsVi": [
+                "Grace muốn một quả lê",
+                "Grace muốn táo",
+                "Grace muốn chuối"
+              ],
+              "answerVi": "Grace muốn một quả lê"
+            },
+            {
+              "id": "M05_L3_C5",
+              "start": 759.54,
+              "end": 775.34,
+              "scriptEn": "Not in bedroom or kitchen. **Our television is in the living room**.",
+              "optionsVi": [
+                "Tivi ở trong phòng khách",
+                "Tivi trong phòng ngủ",
+                "Tivi trong bếp"
+              ],
+              "answerVi": "Tivi ở trong phòng khách"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L3_1",
+              "audioSegment": {
+                "start": 653.68,
+                "end": 681.86
+              },
+              "prompt": "1. What's **Bill's favourite toy**?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q1_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q1_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q1_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "That **monkey** is my favourite toy."
+            },
+            {
+              "id": "M05_L3_2",
+              "audioSegment": {
+                "start": 681.06,
+                "end": 708.44
+              },
+              "prompt": "2. What's **Pat's grandfather** doing?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q2_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q2_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q2_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "B",
+              "script": "He's **walking the dog**."
+            },
+            {
+              "id": "M05_L3_3",
+              "audioSegment": {
+                "start": 707.64,
+                "end": 733.89
+              },
+              "prompt": "3. What can **May** do?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q3_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q3_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q3_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "I can **play computer games**."
+            },
+            {
+              "id": "M05_L3_4",
+              "audioSegment": {
+                "start": 733.09,
+                "end": 754.0
+              },
+              "prompt": "4. What does **Grace** want?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q4_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q4_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q4_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "Can I have a **pear**?"
+            },
+            {
+              "id": "M05_L3_5",
+              "audioSegment": {
+                "start": 759.54,
+                "end": 775.34
+              },
+              "prompt": "5. Where's the **television**?",
+              "optionImages": [
+                {
+                  "letter": "A",
+                  "src": "images/scenes/mock05_L_p3_q5_A.png"
+                },
+                {
+                  "letter": "B",
+                  "src": "images/scenes/mock05_L_p3_q5_B.png"
+                },
+                {
+                  "letter": "C",
+                  "src": "images/scenes/mock05_L_p3_q5_C.png"
+                }
+              ],
+              "options": [
+                "A",
+                "B",
+                "C"
+              ],
+              "answer": "C",
+              "script": "In the **living room**."
+            }
+          ]
+        },
+        {
+          "part": 4,
+          "title": "Part 4: Listen and colour",
+          "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để tô màu!",
+          "audioUrl": "audio/final_L_full.mp3",
+          "sceneKey": "final_L_p4",
+          "idPrefix": "FIN_L4",
+          "fallbackSpeech": "1. Green. 2. Blue. 3. Red. 4. Pink. 5. Orange.",
+          "step1Clips": [
+            {
+              "id": "M05_L4_C1",
+              "start": 966.66,
+              "end": 989.86,
+              "scriptEn": "Can you colour that monkey's hat **green**? OK.",
+              "optionsVi": [
+                "Tô màu xanh lá (green) cho mũ số 1",
+                "Tô màu tím cho mũ số 1",
+                "Tô màu xanh dương cho mũ số 1"
+              ],
+              "answerVi": "Tô màu xanh lá (green) cho mũ số 1"
+            },
+            {
+              "id": "M05_L4_C2",
+              "start": 1006.07,
+              "end": 1022.87,
+              "scriptEn": "Can I colour her hat **blue**? Yes.",
+              "optionsVi": [
+                "Tô màu xanh dương (blue) cho mũ số 2",
+                "Tô màu đỏ cho mũ số 2",
+                "Tô màu hồng cho mũ số 2"
+              ],
+              "answerVi": "Tô màu xanh dương (blue) cho mũ số 2"
+            },
+            {
+              "id": "M05_L4_C3",
+              "start": 1039.18,
+              "end": 1062.11,
+              "scriptEn": "Colour that monkey's hat **red**. Right.",
+              "optionsVi": [
+                "Tô màu đỏ (red) cho mũ số 3",
+                "Tô màu cam cho mũ số 3",
+                "Tô màu xanh lá cho mũ số 3"
+              ],
+              "answerVi": "Tô màu đỏ (red) cho mũ số 3"
+            },
+            {
+              "id": "M05_L4_C4",
+              "start": 1081.82,
+              "end": 1108.78,
+              "scriptEn": "Can I colour that monkey's hat **pink**? Yes, please.",
+              "optionsVi": [
+                "Tô màu hồng (pink) cho mũ số 4",
+                "Tô màu tím cho mũ số 4",
+                "Tô màu xanh dương cho mũ số 4"
+              ],
+              "answerVi": "Tô màu hồng (pink) cho mũ số 4"
+            },
+            {
+              "id": "M05_L4_C5",
+              "start": 1107.98,
+              "end": 1130.78,
+              "scriptEn": "Colour its hat **orange**. It's a great picture now.",
+              "optionsVi": [
+                "Tô màu cam (orange) cho mũ số 5",
+                "Tô màu đỏ cho mũ số 5",
+                "Tô màu xanh lá cho mũ số 5"
+              ],
+              "answerVi": "Tô màu cam (orange) cho mũ số 5"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_L4_1",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 966.66,
+                "end": 989.86
+              },
+              "prompt": "Câu 1: Tô màu chiếc mũ **số 1** trên tranh",
+              "script": "Colour hat 1 **green**.",
+              "answer": "green"
+            },
+            {
+              "id": "M05_L4_2",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1006.07,
+                "end": 1022.87
+              },
+              "prompt": "Câu 2: Tô màu chiếc mũ **số 2** trên tranh",
+              "script": "Colour hat 2 **blue**.",
+              "answer": "blue"
+            },
+            {
+              "id": "M05_L4_3",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1039.18,
+                "end": 1062.11
+              },
+              "prompt": "Câu 3: Tô màu chiếc mũ **số 3** trên tranh",
+              "script": "Colour hat 3 **red**.",
+              "answer": "red"
+            },
+            {
+              "id": "M05_L4_4",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1081.82,
+                "end": 1108.78
+              },
+              "prompt": "Câu 4: Tô màu chiếc mũ **số 4** trên tranh",
+              "script": "Colour hat 4 **pink**.",
+              "answer": "pink"
+            },
+            {
+              "id": "M05_L4_5",
+              "type": "svg_colour",
+              "audioSegment": {
+                "start": 1107.98,
+                "end": 1130.78
+              },
+              "prompt": "Câu 5: Tô màu chiếc mũ **số 5** trên tranh",
+              "script": "Colour hat 5 **orange**.",
+              "answer": "orange"
+            }
+          ]
+        }
+      ]
+    },
+    "readingWriting": {
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Look and read. Put a tick (✓) or a cross (✗)",
+          "instruction": "Nhìn tranh và đọc câu. Chọn Đúng (✓) hoặc Sai (✗).",
+          "questions": [
+            {
+              "id": "M05_RW1_1",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_1.png",
+              "prompt": "1. These are sausages.",
+              "answer": "tick"
+            },
+            {
+              "id": "M05_RW1_2",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_2.png",
+              "prompt": "2. This is a shirt.",
+              "answer": "cross"
+            },
+            {
+              "id": "M05_RW1_3",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_3.png",
+              "prompt": "3. These are radios.",
+              "answer": "cross"
+            },
+            {
+              "id": "M05_RW1_4",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_4.png",
+              "prompt": "4. These are windows.",
+              "answer": "tick"
+            },
+            {
+              "id": "M05_RW1_5",
+              "type": "tickcross",
+              "image": "images/scenes/mock05_RW_p1_5.png",
+              "prompt": "5. This is a kitchen.",
+              "answer": "cross"
+            }
+          ]
+        },
+        {
+          "part": 2,
+          "title": "Part 2: Look and read. Write YES or NO",
+          "instruction": "Bước 1: Đọc hiểu nghĩa tiếng Việt từng câu (ẩn tranh). Đạt ≥80% sẽ mở khóa Bước 2 để nhìn tranh chọn YES / NO!",
+          "sceneImage": "images/scenes/mock05_RW_p2.png",
+          "step1Title": "Bước 1 / 2: Hiểu nghĩa câu nhận định (chưa mở tranh)",
+          "step2ButtonText": "Tiếp tục -> Mở khóa Bước 2: Nhìn tranh chọn YES/NO",
+          "step1Prep": [
+            {
+              "id": "M05_RW2_P1",
+              "promptEn": "The boat is green and red.",
+              "audioEn": "The boat is green and red.",
+              "optionsVi": [
+                "Chiếc thuyền màu xanh lá và đỏ.",
+                "Chiếc thuyền màu xanh dương.",
+                "Chiếc thuyền màu vàng."
+              ],
+              "answerVi": "Chiếc thuyền màu xanh lá và đỏ."
+            },
+            {
+              "id": "M05_RW2_P2",
+              "promptEn": "A boy is swimming in the water.",
+              "audioEn": "A boy is swimming in the water.",
+              "optionsVi": [
+                "Một cậu bé đang bơi dưới nước.",
+                "Một cậu bé đang ngủ.",
+                "Một cậu bé đang chạy."
+              ],
+              "answerVi": "Một cậu bé đang bơi dưới nước."
+            },
+            {
+              "id": "M05_RW2_P3",
+              "promptEn": "The monkey is fishing.",
+              "audioEn": "The monkey is fishing.",
+              "optionsVi": [
+                "Con khỉ đang câu cá.",
+                "Con khỉ đang vẫy tay.",
+                "Con khỉ đang ăn chuối."
+              ],
+              "answerVi": "Con khỉ đang câu cá."
+            },
+            {
+              "id": "M05_RW2_P4",
+              "promptEn": "A man is sleeping under a tree.",
+              "audioEn": "A man is sleeping under a tree.",
+              "optionsVi": [
+                "Một người đàn ông đang ngủ dưới gốc cây.",
+                "Người đàn ông đang đọc sách.",
+                "Người đàn ông đang bơi."
+              ],
+              "answerVi": "Một người đàn ông đang ngủ dưới gốc cây."
+            },
+            {
+              "id": "M05_RW2_P5",
+              "promptEn": "The woman is reading a book.",
+              "audioEn": "The woman is reading a book.",
+              "optionsVi": [
+                "Người phụ nữ đang đọc sách.",
+                "Người phụ nữ đang ăn kem.",
+                "Người phụ nữ đang chạy."
+              ],
+              "answerVi": "Người phụ nữ đang đọc sách."
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_RW2_1",
+              "type": "yesno",
+              "prompt": "1. The boat is green and red.",
+              "answer": "no"
+            },
+            {
+              "id": "M05_RW2_2",
+              "type": "yesno",
+              "prompt": "2. A boy is swimming in the water.",
+              "answer": "yes"
+            },
+            {
+              "id": "M05_RW2_3",
+              "type": "yesno",
+              "prompt": "3. The monkey is fishing.",
+              "answer": "no"
+            },
+            {
+              "id": "M05_RW2_4",
+              "type": "yesno",
+              "prompt": "4. A man is sleeping under a tree.",
+              "answer": "yes"
+            },
+            {
+              "id": "M05_RW2_5",
+              "type": "yesno",
+              "prompt": "5. The woman is reading a book.",
+              "answer": "yes"
+            }
+          ]
+        },
+        {
+          "part": 3,
+          "title": "Part 3: Look at the pictures. Look at the letters. Write the words",
+          "instruction": "Nhìn hình và các chữ cái gợi ý, viết lại từ tiếng Anh đúng chính tả.",
+          "questions": [
+            {
+              "id": "M05_RW3_1",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_1.png",
+              "prompt": "1. (w, o, c)",
+              "answer": "cow"
+            },
+            {
+              "id": "M05_RW3_2",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_2.png",
+              "prompt": "2. (k, s, a, n, e)",
+              "answer": "snake"
+            },
+            {
+              "id": "M05_RW3_3",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_3.png",
+              "prompt": "3. (p, e, h, e, s)",
+              "answer": "sheep"
+            },
+            {
+              "id": "M05_RW3_4",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_4.png",
+              "prompt": "4. (z, d, a, r, i, l)",
+              "answer": "lizard"
+            },
+            {
+              "id": "M05_RW3_5",
+              "type": "input",
+              "image": "images/scenes/mock05_RW_p3_5.png",
+              "prompt": "5. (n, c, h, e, k, c, i)",
+              "answer": "chicken"
+            }
+          ]
+        },
+        {
+          "part": 4,
+          "title": "Part 4: Read this. Choose a word from the box",
+          "instruction": "Bước 1: Hiểu từ trong kho và nghĩa các câu trong bài. Đạt ≥80% sẽ mở khóa Bước 2 để gõ từ vào đoạn văn!",
+          "step1Title": "Bước 1 / 2: Hiểu từ trong kho (1A) & câu ngữ cảnh (1B)",
+          "step2ButtonText": "Tiếp tục -> Mở khóa Bước 2: Đọc đoạn văn và gõ từ",
+          "step1Prep": [
+            {
+              "id": "M05_RW4_A1",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "garden",
+              "audioEn": "garden",
+              "optionsVi": [
+                "khu vườn",
+                "ngôi nhà",
+                "tấm thảm"
+              ],
+              "answerVi": "khu vườn"
+            },
+            {
+              "id": "M05_RW4_A2",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "children",
+              "audioEn": "children",
+              "optionsVi": [
+                "các bạn nhỏ",
+                "quả táo",
+                "sữa"
+              ],
+              "answerVi": "các bạn nhỏ"
+            },
+            {
+              "id": "M05_RW4_A3",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "mat",
+              "audioEn": "mat",
+              "optionsVi": [
+                "tấm thảm",
+                "cái bàn",
+                "đôi chân"
+              ],
+              "answerVi": "tấm thảm"
+            },
+            {
+              "id": "M05_RW4_A4",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "milk",
+              "audioEn": "milk",
+              "optionsVi": [
+                "sữa",
+                "cá",
+                "táo"
+              ],
+              "answerVi": "sữa"
+            },
+            {
+              "id": "M05_RW4_A5",
+              "section": "1A",
+              "sectionTitle": "Phần 1A – Hiểu nhanh nghĩa từ trong kho từ",
+              "promptEn": "fish",
+              "audioEn": "fish",
+              "optionsVi": [
+                "cá",
+                "táo",
+                "sữa"
+              ],
+              "answerVi": "cá"
+            },
+            {
+              "id": "M05_RW4_B1",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Cats live in houses but they like playing in the (1) ___.",
+              "audioEn": "Cats live in houses but they like playing in the.",
+              "optionsVi": [
+                "Mèo sống trong nhà nhưng thích chơi ngoài vườn.",
+                "Mèo thích ngủ trên cây.",
+                "Mèo thích bơi dưới biển."
+              ],
+              "answerVi": "Mèo sống trong nhà nhưng thích chơi ngoài vườn."
+            },
+            {
+              "id": "M05_RW4_B2",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "They like playing with (2) ___.",
+              "audioEn": "They like playing with.",
+              "optionsVi": [
+                "Chúng thích chơi với các bạn nhỏ.",
+                "Chúng thích chơi với chó.",
+                "Chúng thích chơi với cá."
+              ],
+              "answerVi": "Chúng thích chơi với các bạn nhỏ."
+            },
+            {
+              "id": "M05_RW4_B3",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "Lots of cats sleep on a (3) ___ in the hall.",
+              "audioEn": "Lots of cats sleep on a in the hall.",
+              "optionsVi": [
+                "Nhiều chú mèo ngủ trên tấm thảm ở hành lang.",
+                "Nhiều chú mèo ngủ trên xe đạp.",
+                "Nhiều chú mèo ngủ trên tủ."
+              ],
+              "answerVi": "Nhiều chú mèo ngủ trên tấm thảm ở hành lang."
+            },
+            {
+              "id": "M05_RW4_B4",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "They drink (4) ___ and water.",
+              "audioEn": "They drink and water.",
+              "optionsVi": [
+                "Chúng uống sữa và nước.",
+                "Chúng uống nước cam.",
+                "Chúng uống trà."
+              ],
+              "answerVi": "Chúng uống sữa và nước."
+            },
+            {
+              "id": "M05_RW4_B5",
+              "section": "1B",
+              "sectionTitle": "Phần 1B – Hiểu nghĩa cả câu chứa chỗ trống",
+              "promptEn": "And they love (5) ___.",
+              "audioEn": "And they love.",
+              "optionsVi": [
+                "Và chúng rất thích ăn cá.",
+                "Và chúng rất thích táo.",
+                "Và chúng rất thích cơm."
+              ],
+              "answerVi": "Và chúng rất thích ăn cá."
+            }
+          ],
+          "wordBank": [
+            {
+              "word": "houses",
+              "image": "images/vocab/wb_mock05_houses.png",
+              "isExample": true
+            },
+            {
+              "word": "milk",
+              "image": "images/vocab/wb_mock05_milk.png"
+            },
+            {
+              "word": "apples",
+              "image": "images/vocab/wb_mock05_apples.png"
+            },
+            {
+              "word": "legs",
+              "image": "images/vocab/wb_mock05_legs.png"
+            },
+            {
+              "word": "fish",
+              "image": "images/vocab/wb_mock05_fish.png"
+            },
+            {
+              "word": "garden",
+              "image": "images/vocab/wb_mock05_garden.png"
+            },
+            {
+              "word": "children",
+              "image": "images/vocab/wb_mock05_children.png"
+            },
+            {
+              "word": "mat",
+              "image": "images/vocab/wb_mock05_mat.png"
+            }
+          ],
+          "passage": "Cats live in **(Ví dụ: houses)** but they like playing in the **(1) ___** with **(2) ___**. They can be many colours – black, white, brown, grey. They are not very big, they have four legs and a tail and they can run. Lots of cats sleep on a **(3) ___** in the hall. They drink **(4) ___** and water and they love **(5) ___**. Cats don't like dogs!",
+          "questions": [
+            {
+              "id": "M05_RW4_1",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (1)",
+              "answer": "garden"
+            },
+            {
+              "id": "M05_RW4_2",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (2)",
+              "answer": "children"
+            },
+            {
+              "id": "M05_RW4_3",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (3)",
+              "answer": "mat"
+            },
+            {
+              "id": "M05_RW4_4",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (4)",
+              "answer": "milk"
+            },
+            {
+              "id": "M05_RW4_5",
+              "type": "input",
+              "isWordBankInput": true,
+              "prompt": "Chỗ trống (5)",
+              "answer": "fish"
+            }
+          ]
+        },
+        {
+          "part": 5,
+          "title": "Part 5: Look at the pictures and read the questions. Write one-word answers",
+          "instruction": "Bước 1: Hiểu nghĩa các câu hỏi. Đạt ≥80% sẽ mở khóa Bước 2 để xem 3 tranh câu chuyện và trả lời 1 từ!",
+          "storyImages": [
+            "images/scenes/mock05_RW_p5_1.png",
+            "images/scenes/mock05_RW_p5_2.png",
+            "images/scenes/mock05_RW_p5_3.png"
+          ],
+          "step1Title": "Bước 1 / 2: Hiểu nghĩa câu hỏi trước khi xem tranh",
+          "step1Prep": [
+            {
+              "id": "M05_RW5_P1",
+              "promptEn": "What are the children doing?",
+              "audioEn": "What are the children doing?",
+              "optionsVi": [
+                "Các bạn nhỏ đang làm gì?",
+                "Các bạn nhỏ đang ở đâu?",
+                "Có mấy bạn nhỏ?"
+              ],
+              "answerVi": "Các bạn nhỏ đang làm gì?"
+            },
+            {
+              "id": "M05_RW5_P2",
+              "promptEn": "Where are the children now?",
+              "audioEn": "Where are the children now?",
+              "optionsVi": [
+                "Bây giờ các bạn nhỏ đang ở đâu?",
+                "Họ đang ăn gì?",
+                "Họ đang ngủ phải không?"
+              ],
+              "answerVi": "Bây giờ các bạn nhỏ đang ở đâu?"
+            },
+            {
+              "id": "M05_RW5_P3",
+              "promptEn": "Who has got the ball?",
+              "audioEn": "Who has got the ball?",
+              "optionsVi": [
+                "Ai đang có quả bóng?",
+                "Quả bóng màu gì?",
+                "Quả bóng ở đâu?"
+              ],
+              "answerVi": "Ai đang có quả bóng?"
+            },
+            {
+              "id": "M05_RW5_P4",
+              "promptEn": "Where are the father and the dog sleeping?",
+              "audioEn": "Where are the father and the dog sleeping?",
+              "optionsVi": [
+                "Bố và con chó đang ngủ ở đâu?",
+                "Họ đang làm gì?",
+                "Ai đang thức?"
+              ],
+              "answerVi": "Bố và con chó đang ngủ ở đâu?"
+            },
+            {
+              "id": "M05_RW5_P5",
+              "promptEn": "What is the boy doing now?",
+              "audioEn": "What is the boy doing now?",
+              "optionsVi": [
+                "Bây giờ cậu bé đang làm gì?",
+                "Cậu bé đang cầm gì?",
+                "Cậu bé đang mặc gì?"
+              ],
+              "answerVi": "Bây giờ cậu bé đang làm gì?"
+            }
+          ],
+          "questions": [
+            {
+              "id": "M05_RW5_1",
+              "type": "input",
+              "prompt": "1. What are the children doing? (Picture 1) → _____",
+              "answer": "playing",
+              "altAnswers": [
+                "reading"
+              ]
+            },
+            {
+              "id": "M05_RW5_2",
+              "type": "input",
+              "prompt": "2. Where are the children now? (Picture 2) → in the _____",
+              "answer": "water",
+              "altAnswers": [
+                "sea"
+              ]
+            },
+            {
+              "id": "M05_RW5_3",
+              "type": "input",
+              "prompt": "3. Who has got the ball? (Picture 2) → the _____",
+              "answer": "dog",
+              "altAnswers": []
+            },
+            {
+              "id": "M05_RW5_4",
+              "type": "input",
+              "prompt": "4. Where are the father and the dog sleeping? (Picture 2) → under a _____",
+              "answer": "tree",
+              "altAnswers": [
+                "umbrella"
+              ]
+            },
+            {
+              "id": "M05_RW5_5",
+              "type": "input",
+              "prompt": "5. What is the boy doing now? (Picture 3) → _____ a sausage",
+              "answer": "eating",
+              "altAnswers": []
+            }
+          ]
+        }
+      ]
+    },
+    "speaking": {
+      "interactive": {
+        "sceneImage": "images/scenes/mock05_S_scene.png",
+        "hotspots": {
+          "teacher": {
+            "x": 14,
+            "y": 48,
+            "r": 11,
+            "label": "the teacher"
+          },
+          "bike": {
+            "x": 21,
+            "y": 72,
+            "r": 11,
+            "label": "the bike"
+          },
+          "fish": {
+            "x": 80,
+            "y": 77,
+            "r": 11,
+            "label": "the fish"
+          },
+          "birds": {
+            "x": 66,
+            "y": 15,
+            "r": 10,
+            "label": "the birds"
+          },
+          "boys_reading": {
+            "x": 46,
+            "y": 75,
+            "r": 11,
+            "label": "the boys reading"
+          },
+          "school_bags": {
+            "x": 61,
+            "y": 80,
+            "r": 9,
+            "label": "the school bags"
+          },
+          "tree": {
+            "x": 13,
+            "y": 30,
+            "r": 13,
+            "label": "the tree"
+          }
+        },
+        "pointHotspotKeys": [
+          "bike",
+          "fish"
+        ],
+        "dropZones": {
+          "under_tree": {
+            "x": 10,
+            "y": 56,
+            "r": 12,
+            "label": "dưới cái cây"
+          },
+          "between_bike_teacher": {
+            "x": 18,
+            "y": 60,
+            "r": 12,
+            "label": "giữa xe đạp và cô giáo"
+          },
+          "next_to_bags": {
+            "x": 67,
+            "y": 82,
+            "r": 12,
+            "label": "cạnh cặp sách"
+          }
+        },
+        "part1Cards": [
+          {
+            "id": "shell",
+            "label": "shell",
+            "image": "images/scenes/obj_mock05_shell.png"
+          },
+          {
+            "id": "hat",
+            "label": "hat",
+            "image": "images/scenes/obj_mock05_hat.png"
+          },
+          {
+            "id": "duck",
+            "label": "duck",
+            "image": "images/scenes/obj_mock05_duck.png"
+          },
+          {
+            "id": "bike",
+            "label": "bike",
+            "image": "images/scenes/obj_mock05_bike.png"
+          },
+          {
+            "id": "football",
+            "label": "football",
+            "image": "images/scenes/obj_mock05_football.png"
+          },
+          {
+            "id": "television",
+            "label": "television",
+            "image": "images/scenes/obj_mock05_television.png"
+          },
+          {
+            "id": "fish",
+            "label": "fish",
+            "image": "images/scenes/obj_mock05_fish.png"
+          },
+          {
+            "id": "glasses",
+            "label": "glasses",
+            "image": "images/scenes/obj_mock05_glasses.png"
+          }
+        ],
+        "steps": [
+          {
+            "id": "SP_INTRO",
+            "partLabel": "Mở đầu",
+            "mode": "speak",
+            "examinerEn": "Hello. My name's Jane. What's your name?",
+            "questionVi": "Tên của con là gì?",
+            "backupEn": "Is your name Anna?",
+            "evalType": "open",
+            "topic": "name",
+            "sampleAnswer": "My name's Anna."
+          },
+          {
+            "id": "SP_P1_INTRO",
+            "partLabel": "Part 1: Làm quen tranh",
+            "mode": "scene_intro",
+            "highlightKey": "teacher",
+            "examinerEn": "Look at this. This is a playground. The children are playing basketball. This is the teacher.",
+            "hintVi": "Đây là cô giáo ở sân trường."
+          },
+          {
+            "id": "SP_P1_BIKE",
+            "partLabel": "Part 1: Chạm 1/2",
+            "mode": "point_scene",
+            "targetKey": "bike",
+            "examinerEn": "Where is the bike?",
+            "questionVi": "Chiếc xe đạp ở đâu?",
+            "backupEn": "Is this the bike?",
+            "hintVi": "Chạm vào chiếc xe đạp màu đỏ!"
+          },
+          {
+            "id": "SP_P1_FISH",
+            "partLabel": "Part 1: Chạm 2/2",
+            "mode": "point_scene",
+            "targetKey": "fish",
+            "examinerEn": "Where are the fish?",
+            "questionVi": "Những con cá ở đâu?",
+            "backupEn": "Are these the fish?",
+            "hintVi": "Chạm vào những con cá dưới hồ!"
+          },
+          {
+            "id": "SP_P1_SHELL",
+            "partLabel": "Part 1: Thẻ 1/3 – Shell",
+            "mode": "pick_and_place",
+            "cardId": "shell",
+            "dropZoneKey": "under_tree",
+            "pickExaminerEn": "Which is the shell?",
+            "pickHintVi": "Chọn thẻ vỏ sò (shell).",
+            "placeExaminerEn": "Now you put the shell under the tree.",
+            "placeBackupEn": "Under the tree.",
+            "placeHintVi": "Đặt vỏ sò dưới cái cây."
+          },
+          {
+            "id": "SP_P1_HAT",
+            "partLabel": "Part 1: Thẻ 2/3 – Hat",
+            "mode": "pick_and_place",
+            "cardId": "hat",
+            "dropZoneKey": "between_bike_teacher",
+            "pickExaminerEn": "Which is the hat?",
+            "pickHintVi": "Chọn thẻ cái mũ (hat).",
+            "placeExaminerEn": "Put the hat between the bike and the teacher.",
+            "placeBackupEn": "Between the bike and the teacher.",
+            "placeHintVi": "Đặt cái mũ giữa xe đạp và cô giáo."
+          },
+          {
+            "id": "SP_P1_DUCK",
+            "partLabel": "Part 1: Thẻ 3/3 – Duck",
+            "mode": "pick_and_place",
+            "cardId": "duck",
+            "dropZoneKey": "next_to_bags",
+            "pickExaminerEn": "Which is the duck?",
+            "pickHintVi": "Chọn thẻ con vịt (duck).",
+            "placeExaminerEn": "Put the duck next to the school bags.",
+            "placeBackupEn": "Next to the school bags.",
+            "placeHintVi": "Đặt con vịt cạnh cặp sách."
+          },
+          {
+            "id": "SP_P2_BIRDS_1",
+            "partLabel": "Part 2: Birds (1/3)",
+            "mode": "scene_speak",
+            "highlightKey": "birds",
+            "examinerEn": "What's this?",
+            "questionVi": "Đây là con gì?",
+            "backupEn": "Is it a bird?",
+            "evalType": "fixed",
+            "keywords": [
+              "bird",
+              "birds"
+            ],
+            "sampleAnswer": "It's a bird."
+          },
+          {
+            "id": "SP_P2_BIRDS_2",
+            "partLabel": "Part 2: Birds (2/3)",
+            "mode": "scene_speak",
+            "highlightKey": "birds",
+            "examinerEn": "What colour is it?",
+            "questionVi": "Nó màu gì?",
+            "backupEn": "Is it orange?",
+            "evalType": "fixed",
+            "keywords": [
+              "orange"
+            ],
+            "sampleAnswer": "Orange."
+          },
+          {
+            "id": "SP_P2_BIRDS_3",
+            "partLabel": "Part 2: Birds (3/3)",
+            "mode": "scene_speak",
+            "highlightKey": "birds",
+            "examinerEn": "How many birds are there?",
+            "questionVi": "Có mấy con chim?",
+            "backupEn": "Are there four?",
+            "evalType": "fixed",
+            "keywords": [
+              "four",
+              "4"
+            ],
+            "sampleAnswer": "Four."
+          },
+          {
+            "id": "SP_P2_BOYS",
+            "partLabel": "Part 2: Boys",
+            "mode": "scene_speak",
+            "highlightKey": "boys_reading",
+            "examinerEn": "What are the boys doing?",
+            "questionVi": "Các cậu bé đang làm gì?",
+            "backupEn": "Are they reading?",
+            "evalType": "fixed",
+            "keywords": [
+              "reading",
+              "book",
+              "sitting"
+            ],
+            "sampleAnswer": "They're reading."
+          },
+          {
+            "id": "SP_P2_TEACHER",
+            "partLabel": "Part 2: Teacher",
+            "mode": "scene_speak",
+            "highlightKey": "teacher",
+            "examinerEn": "Tell me about the teacher.",
+            "questionVi": "Hãy kể về cô giáo.",
+            "backupEn": "Is the teacher standing?",
+            "evalType": "fixed",
+            "keywords": [
+              "standing",
+              "smiling",
+              "teacher",
+              "woman"
+            ],
+            "sampleAnswer": "She's standing."
+          },
+          {
+            "id": "SP_P3_BIKE",
+            "partLabel": "Part 3: Bike",
+            "mode": "card_speak",
+            "cardImage": "images/scenes/obj_mock05_bike.png",
+            "examinerEn": "What's this? Have you got a bike?",
+            "questionVi": "Đây là cái gì? Con có xe đạp không?",
+            "backupEn": "Is it a bike?",
+            "evalType": "fixed",
+            "keywords": [
+              "bike",
+              "bicycle",
+              "yes",
+              "no"
+            ],
+            "sampleAnswer": "It's a bike. Yes, I have."
+          },
+          {
+            "id": "SP_P4_1",
+            "partLabel": "Part 4: Personal",
+            "mode": "speak",
+            "examinerEn": "Now, how old are you?",
+            "questionVi": "Con mấy tuổi?",
+            "backupEn": "Are you eight?",
+            "evalType": "open",
+            "topic": "age",
+            "sampleAnswer": "I'm eight years old."
+          },
+          {
+            "id": "SP_END",
+            "partLabel": "Hoàn thành",
+            "mode": "finish",
+            "examinerEn": "OK. Thank you. Goodbye!",
+            "hintVi": "Tuyệt vời! Con đã hoàn thành Mock Test 05!"
+          }
+        ]
+      },
+      "parts": [
+        {
+          "part": 1,
+          "title": "Part 1: Playground Scene",
+          "questions": [
+            {
+              "id": "M05_S1",
+              "prompt": "Where is the bike/fish? Put shell/hat/duck.",
               "sampleAnswer": "Here it is."
             }
           ]
