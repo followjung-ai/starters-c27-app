@@ -1142,64 +1142,7 @@ window.AUTH2_TEST_1 = {
   "speaking": {
     "interactive": {
       "sceneImage": "images/scenes/auth2_t1_S_scene.png",
-      "hotspots": {
-        "ball": {
-          "x": 38,
-          "y": 19,
-          "r": 10,
-          "rh": 12,
-          "label": "ball"
-        },
-        "clock": {
-          "x": 72,
-          "y": 10,
-          "r": 10,
-          "rh": 12,
-          "label": "clock"
-        },
-        "bananas": {
-          "x": 36,
-          "y": 83,
-          "r": 12,
-          "rh": 10,
-          "label": "bananas"
-        },
-        "computer": {
-          "x": 39,
-          "y": 40,
-          "r": 12,
-          "rh": 14,
-          "label": "computer"
-        },
-        "boy_sleeping": {
-          "x": 41,
-          "y": 62,
-          "r": 14,
-          "rh": 22,
-          "label": "boy sleeping"
-        },
-        "teacher": {
-          "x": 90,
-          "y": 45,
-          "r": 14,
-          "rh": 44,
-          "label": "teacher"
-        },
-        "bags": {
-          "x": 72,
-          "y": 82,
-          "r": 22,
-          "rh": 14,
-          "label": "bags"
-        },
-        "books": {
-          "x": 63,
-          "y": 48,
-          "r": 12,
-          "rh": 10,
-          "label": "books"
-        }
-      },
+      "hotspots": {"ball":{"x":65,"y":62,"r":10,"rh":12,"label":"ball"},"clock":{"x":78,"y":12,"r":10,"rh":12,"label":"clock"},"bananas":{"x":67,"y":45,"r":12,"rh":10,"label":"bananas"},"computer":{"x":20,"y":55,"r":14,"rh":16,"label":"computer"},"boy_sleeping":{"x":41,"y":61,"r":14,"rh":22,"label":"boy sleeping"},"teacher":{"x":85,"y":36,"r":14,"rh":40,"label":"teacher"},"bags":{"x":40,"y":82,"r":22,"rh":14,"label":"bags"},"books":{"x":71,"y":68,"r":12,"rh":14,"label":"books"}},
       "pointHotspotKeys": [
         "ball",
         "clock",
@@ -1210,16 +1153,7 @@ window.AUTH2_TEST_1 = {
         "bags",
         "books"
       ],
-      "dropZones": {
-        "between_bags": {
-          "x": 72,
-          "y": 82
-        },
-        "next_to_books": {
-          "x": 56,
-          "y": 48
-        }
-      },
+      "dropZones": {"between_bags":{"x":40,"y":82},"next_to_books":{"x":64,"y":70}},
       "part1Cards": [
         {
           "id": "zebra",
@@ -2808,64 +2742,7 @@ window.AUTH2_TEST_2 = {
   "speaking": {
     "interactive": {
       "sceneImage": "images/scenes/auth2_t2_S_scene.png",
-      "hotspots": {
-        "dog": {
-          "x": 54,
-          "y": 63,
-          "r": 10,
-          "rh": 12,
-          "label": "dog"
-        },
-        "train": {
-          "x": 56,
-          "y": 36,
-          "r": 18,
-          "rh": 10,
-          "label": "train"
-        },
-        "trees": {
-          "x": 29,
-          "y": 20,
-          "r": 22,
-          "rh": 18,
-          "label": "trees"
-        },
-        "bird": {
-          "x": 89,
-          "y": 8,
-          "r": 8,
-          "rh": 10,
-          "label": "brown bird"
-        },
-        "boy_running": {
-          "x": 39,
-          "y": 63,
-          "r": 12,
-          "rh": 20,
-          "label": "boy running"
-        },
-        "house": {
-          "x": 89,
-          "y": 45,
-          "r": 18,
-          "rh": 42,
-          "label": "house"
-        },
-        "lorry": {
-          "x": 85,
-          "y": 82,
-          "r": 24,
-          "rh": 26,
-          "label": "lorry / truck"
-        },
-        "plane_heli": {
-          "x": 59,
-          "y": 11,
-          "r": 22,
-          "rh": 14,
-          "label": "between plane & helicopter"
-        }
-      },
+      "hotspots": {"dog":{"x":92,"y":81,"r":12,"rh":14,"label":"dog"},"train":{"x":80,"y":57,"r":18,"rh":12,"label":"train"},"trees":{"x":92,"y":32,"r":18,"rh":22,"label":"trees"},"bird":{"x":64,"y":24,"r":10,"rh":12,"label":"brown bird"},"boy_running":{"x":80,"y":77,"r":12,"rh":20,"label":"boy running"},"house":{"x":24,"y":34,"r":22,"rh":36,"label":"house"},"lorry":{"x":58,"y":78,"r":22,"rh":22,"label":"lorry / truck"},"plane_heli":{"x":52,"y":11,"r":24,"rh":14,"label":"between plane & helicopter"}},
       "pointHotspotKeys": [
         "dog",
         "train",
@@ -2876,16 +2753,7 @@ window.AUTH2_TEST_2 = {
         "lorry",
         "plane_heli"
       ],
-      "dropZones": {
-        "on_lorry": {
-          "x": 85,
-          "y": 80
-        },
-        "between_plane_heli": {
-          "x": 59,
-          "y": 10
-        }
-      },
+      "dropZones": {"on_lorry":{"x":61,"y":68},"between_plane_heli":{"x":52,"y":10}},
       "part1Cards": [
         {
           "id": "bee",
@@ -4469,57 +4337,7 @@ window.AUTH2_TEST_3 = {
   "speaking": {
     "interactive": {
       "sceneImage": "images/scenes/auth2_t3_S_scene.png",
-      "hotspots": {
-        "girl": {
-          "x": 5,
-          "y": 44,
-          "r": 10,
-          "rh": 18,
-          "label": "girl"
-        },
-        "sun": {
-          "x": 20,
-          "y": 8,
-          "r": 10,
-          "rh": 12,
-          "label": "sun"
-        },
-        "trees": {
-          "x": 93,
-          "y": 15,
-          "r": 14,
-          "rh": 18,
-          "label": "trees"
-        },
-        "boat": {
-          "x": 9,
-          "y": 20,
-          "r": 14,
-          "rh": 18,
-          "label": "white boat"
-        },
-        "boy_green": {
-          "x": 56,
-          "y": 72,
-          "r": 14,
-          "rh": 32,
-          "label": "boy in green"
-        },
-        "car": {
-          "x": 82,
-          "y": 82,
-          "r": 32,
-          "rh": 28,
-          "label": "car"
-        },
-        "shells": {
-          "x": 24,
-          "y": 88,
-          "r": 24,
-          "rh": 14,
-          "label": "between the shells"
-        }
-      },
+      "hotspots": {"girl":{"x":21,"y":64,"r":12,"rh":20,"label":"girl"},"sun":{"x":37,"y":15,"r":12,"rh":14,"label":"sun"},"trees":{"x":87,"y":24,"r":16,"rh":22,"label":"trees"},"boat":{"x":32,"y":35,"r":16,"rh":16,"label":"white boat"},"boy_green":{"x":56,"y":67,"r":14,"rh":28,"label":"boy in green"},"car":{"x":86,"y":67,"r":24,"rh":24,"label":"car"},"shells":{"x":46,"y":88,"r":22,"rh":14,"label":"between the shells"}},
       "pointHotspotKeys": [
         "girl",
         "sun",
@@ -4529,16 +4347,7 @@ window.AUTH2_TEST_3 = {
         "car",
         "shells"
       ],
-      "dropZones": {
-        "in_car": {
-          "x": 83,
-          "y": 77
-        },
-        "between_shells": {
-          "x": 24,
-          "y": 88
-        }
-      },
+      "dropZones": {"in_car":{"x":86,"y":64},"between_shells":{"x":46,"y":88}},
       "part1Cards": [
         {
           "id": "bird",

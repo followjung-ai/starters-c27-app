@@ -506,38 +506,12 @@ window.SCENE_HOTSPOTS = {
           }
       ],
       "hotspots": [
-          {
-              "id": "A2T1_L1_EX",
-              "x": 22,
-              "y": 79,
-              "isExample": true,
-              "exampleName": "Alice"
-          },
-          {
-              "id": "A2T1_L1_1",
-              "x": 35,
-              "y": 25
-          },
-          {
-              "id": "A2T1_L1_2",
-              "x": 60,
-              "y": 30
-          },
-          {
-              "id": "A2T1_L1_3",
-              "x": 13,
-              "y": 38
-          },
-          {
-              "id": "A2T1_L1_4",
-              "x": 87,
-              "y": 62
-          },
-          {
-              "id": "A2T1_L1_5",
-              "x": 82,
-              "y": 34
-          }
+          {"id":"A2T1_L1_EX","x":73,"y":55,"isExample":true,"exampleName":"Alice"},
+          {"id":"A2T1_L1_1","x":33,"y":56},
+          {"id":"A2T1_L1_2","x":46,"y":42},
+          {"id":"A2T1_L1_3","x":13,"y":60},
+          {"id":"A2T1_L1_4","x":60,"y":40},
+          {"id":"A2T1_L1_5","x":88,"y":43}
       ]
   },
 
@@ -545,38 +519,12 @@ window.SCENE_HOTSPOTS = {
       "image": "images/scenes/auth2_t1_L_p4.png",
       "title": "Authentic Starters 2 – Test 1 (Listening Part 4 – 6 Cakes)",
       "hotspots": [
-          {
-              "id": "A2T1_L4_EX",
-              "x": 31,
-              "y": 58,
-              "isExample": true,
-              "exampleColor": "yellow"
-          },
-          {
-              "id": "A2T1_L4_1",
-              "x": 89,
-              "y": 79
-          },
-          {
-              "id": "A2T1_L4_2",
-              "x": 75,
-              "y": 16
-          },
-          {
-              "id": "A2T1_L4_3",
-              "x": 25,
-              "y": 29
-          },
-          {
-              "id": "A2T1_L4_4",
-              "x": 14,
-              "y": 81
-          },
-          {
-              "id": "A2T1_L4_5",
-              "x": 51,
-              "y": 50
-          }
+          {"id":"A2T1_L4_EX","x":54,"y":62,"isExample":true,"exampleColor":"yellow"},
+          {"id":"A2T1_L4_1","x":70,"y":52},
+          {"id":"A2T1_L4_2","x":73,"y":25},
+          {"id":"A2T1_L4_3","x":28,"y":36},
+          {"id":"A2T1_L4_4","x":16,"y":73},
+          {"id":"A2T1_L4_5","x":38,"y":44}
       ]
   },
 
@@ -614,38 +562,12 @@ window.SCENE_HOTSPOTS = {
           }
       ],
       "hotspots": [
-          {
-              "id": "A2T2_L1_EX",
-              "x": 41,
-              "y": 62,
-              "isExample": true,
-              "exampleName": "Hugo"
-          },
-          {
-              "id": "A2T2_L1_1",
-              "x": 89,
-              "y": 64
-          },
-          {
-              "id": "A2T2_L1_2",
-              "x": 81,
-              "y": 35
-          },
-          {
-              "id": "A2T2_L1_3",
-              "x": 16,
-              "y": 56
-          },
-          {
-              "id": "A2T2_L1_4",
-              "x": 64,
-              "y": 35
-          },
-          {
-              "id": "A2T2_L1_5",
-              "x": 29,
-              "y": 34
-          }
+          {"id":"A2T2_L1_EX","x":12,"y":40,"isExample":true,"exampleName":"Hugo"},
+          {"id":"A2T2_L1_1","x":18,"y":66},
+          {"id":"A2T2_L1_2","x":39,"y":64},
+          {"id":"A2T2_L1_3","x":28,"y":46},
+          {"id":"A2T2_L1_4","x":56,"y":46},
+          {"id":"A2T2_L1_5","x":80,"y":52}
       ]
   },
 
@@ -653,38 +575,12 @@ window.SCENE_HOTSPOTS = {
       "image": "images/scenes/auth2_t2_L_p4.png",
       "title": "Authentic Starters 2 – Test 2 (Listening Part 4 – 6 Toy Ships)",
       "hotspots": [
-          {
-              "id": "A2T2_L4_EX",
-              "x": 17,
-              "y": 68,
-              "isExample": true,
-              "exampleColor": "red"
-          },
-          {
-              "id": "A2T2_L4_1",
-              "x": 84,
-              "y": 64
-          },
-          {
-              "id": "A2T2_L4_2",
-              "x": 14,
-              "y": 47
-          },
-          {
-              "id": "A2T2_L4_3",
-              "x": 88,
-              "y": 16
-          },
-          {
-              "id": "A2T2_L4_4",
-              "x": 66,
-              "y": 74
-          },
-          {
-              "id": "A2T2_L4_5",
-              "x": 47,
-              "y": 86
-          }
+          {"id":"A2T2_L4_EX","x":14,"y":58,"isExample":true,"exampleColor":"red"},
+          {"id":"A2T2_L4_1","x":39,"y":44},
+          {"id":"A2T2_L4_2","x":57,"y":66},
+          {"id":"A2T2_L4_3","x":25,"y":89},
+          {"id":"A2T2_L4_4","x":46,"y":86},
+          {"id":"A2T2_L4_5","x":76,"y":74}
       ]
   },
 
@@ -722,38 +618,12 @@ window.SCENE_HOTSPOTS = {
           }
       ],
       "hotspots": [
-          {
-              "id": "A2T3_L1_EX",
-              "x": 11,
-              "y": 67,
-              "isExample": true,
-              "exampleName": "Nick"
-          },
-          {
-              "id": "A2T3_L1_1",
-              "x": 80,
-              "y": 43
-          },
-          {
-              "id": "A2T3_L1_2",
-              "x": 35,
-              "y": 56
-          },
-          {
-              "id": "A2T3_L1_3",
-              "x": 94,
-              "y": 67
-          },
-          {
-              "id": "A2T3_L1_4",
-              "x": 83,
-              "y": 68
-          },
-          {
-              "id": "A2T3_L1_5",
-              "x": 62,
-              "y": 70
-          }
+          {"id":"A2T3_L1_EX","x":72,"y":46,"isExample":true,"exampleName":"Hugo"},
+          {"id":"A2T3_L1_1","x":21,"y":59},
+          {"id":"A2T3_L1_2","x":41,"y":52},
+          {"id":"A2T3_L1_3","x":56,"y":59},
+          {"id":"A2T3_L1_4","x":70,"y":58},
+          {"id":"A2T3_L1_5","x":89,"y":55}
       ]
   },
 
@@ -761,38 +631,12 @@ window.SCENE_HOTSPOTS = {
       "image": "images/scenes/auth2_t3_L_p4.png",
       "title": "Authentic Starters 2 – Test 3 (Listening Part 4 – 6 Teddies)",
       "hotspots": [
-          {
-              "id": "A2T3_L4_EX",
-              "x": 85,
-              "y": 88,
-              "isExample": true,
-              "exampleColor": "pink"
-          },
-          {
-              "id": "A2T3_L4_1",
-              "x": 28,
-              "y": 35
-          },
-          {
-              "id": "A2T3_L4_2",
-              "x": 64,
-              "y": 33
-          },
-          {
-              "id": "A2T3_L4_3",
-              "x": 28,
-              "y": 57
-          },
-          {
-              "id": "A2T3_L4_4",
-              "x": 57,
-              "y": 57
-          },
-          {
-              "id": "A2T3_L4_5",
-              "x": 81,
-              "y": 50
-          }
+          {"id":"A2T3_L4_EX","x":17,"y":63,"isExample":true,"exampleColor":"purple"},
+          {"id":"A2T3_L4_1","x":17,"y":25},
+          {"id":"A2T3_L4_2","x":84,"y":24},
+          {"id":"A2T3_L4_3","x":43,"y":66},
+          {"id":"A2T3_L4_4","x":79,"y":64},
+          {"id":"A2T3_L4_5","x":62,"y":65}
       ]
   }
 };
