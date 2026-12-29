@@ -774,17 +774,17 @@ window.SUCCEED_TEST_8 = {
     interactive: {
       sceneImage: "images/scenes/succeed_t8_S_scene.png",
       hotspots: {
-        woman:  { x: 72, y: 42, r: 18, rh: 48, label: "woman" },
-        rubber: { x: 7,  y: 33, r: 9,  rh: 10, label: "rubber" },
-        milk:   { x: 92, y: 65, r: 10, rh: 24, label: "milk" },
-        apples: { x: 91, y: 88, r: 16, rh: 16, label: "apples" },
-        boy:    { x: 22, y: 40, r: 18, rh: 42, label: "boy at the table" }
+        woman:  { x: 33, y: 35, r: 16, rh: 40, label: "woman" },
+        rubber: { x: 10, y: 32, r: 8,  rh: 10, label: "rubber" },
+        milk:   { x: 42, y: 49, r: 8,  rh: 14, label: "milk" },
+        apples: { x: 48, y: 55, r: 12, rh: 12, label: "apples" },
+        boy:    { x: 58, y: 42, r: 16, rh: 32, label: "boy at the table" }
       },
       pointHotspotKeys: ["woman", "rubber", "milk", "apples", "boy"],
       dropZones: {
-        under_chair:      { x: 25, y: 58 },
-        in_front_of_girl: { x: 48, y: 68 },
-        between_bananas:  { x: 34, y: 80 }
+        under_chair:      { x: 58, y: 72 },
+        in_front_of_girl: { x: 78, y: 70 },
+        between_bananas:  { x: 77, y: 37 }
       },
       part1Cards: [
         { id: "carrot",     label: "carrot",     image: "images/scenes/obj_t8_carrot.png" },

@@ -220,18 +220,18 @@ window.AUTH1_TEST_1 = {
     interactive: {
       sceneImage: "images/scenes/auth1_t1_S_scene.png",
       hotspots: {
-        man:        { x: 25, y: 50, r: 16, rh: 36, label: "man" },
-        woman:      { x: 10, y: 60, r: 16, rh: 36, label: "woman" },
-        watermelons:{ x: 64, y: 42, r: 22, rh: 18, label: "watermelons" },
-        pineapples: { x: 43, y: 34, r: 16, rh: 16, label: "pineapples" },
-        flowers:    { x: 80, y: 56, r: 16, rh: 18, label: "flowers" },
-        children:   { x: 37, y: 60, r: 16, rh: 24, label: "two children" }
+        man:        { x: 62, y: 34, r: 14, rh: 34, label: "man" },
+        woman:      { x: 44, y: 42, r: 14, rh: 34, label: "woman" },
+        watermelons:{ x: 16, y: 61, r: 18, rh: 16, label: "watermelons" },
+        pineapples: { x: 29, y: 46, r: 14, rh: 14, label: "pineapples" },
+        flowers:    { x: 19, y: 34, r: 14, rh: 18, label: "flowers" },
+        children:   { x: 56, y: 61, r: 16, rh: 22, label: "two children" }
       },
       pointHotspotKeys: ["man", "woman", "watermelons", "pineapples", "flowers", "children"],
       dropZones: {
-        on_table:          { x: 75, y: 68 },
-        between_watermelons:{ x: 64, y: 42 },
-        under_table:       { x: 76, y: 83 }
+        on_table:          { x: 89, y: 57 },
+        between_watermelons:{ x: 16, y: 61 },
+        under_table:       { x: 89, y: 75 }
       },
       part1Cards: [
         { id: "clock",  label: "clock",  image: "images/scenes/obj_auth1_t1_clock.png" },
@@ -502,18 +502,18 @@ window.AUTH1_TEST_2 = {
     interactive: {
       sceneImage: "images/scenes/auth1_t2_S_scene.png",
       hotspots: {
-        woman:     { x: 88, y: 40, r: 16, rh: 28, label: "woman" },
-        girl:      { x: 36, y: 50, r: 15, rh: 24, label: "girl in the water" },
-        tree:      { x: 10, y: 46, r: 18, rh: 42, label: "tree" },
-        crocodile: { x: 82, y: 82, r: 22, rh: 18, label: "crocodile" },
-        boy:       { x: 47, y: 36, r: 16, rh: 22, label: "boy" },
-        table:     { x: 64, y: 38, r: 15, rh: 18, label: "table" }
+        woman:     { x: 19, y: 43, r: 14, rh: 26, label: "woman" },
+        girl:      { x: 47, y: 74, r: 14, rh: 20, label: "girl in the water" },
+        tree:      { x: 74, y: 24, r: 18, rh: 36, label: "tree" },
+        crocodile: { x: 84, y: 65, r: 18, rh: 16, label: "crocodile" },
+        boy:       { x: 39, y: 46, r: 14, rh: 18, label: "boy" },
+        table:     { x: 11, y: 56, r: 12, rh: 16, label: "table" }
       },
       pointHotspotKeys: ["woman", "girl", "tree", "crocodile", "boy", "table"],
       dropZones: {
-        on_table:             { x: 64, y: 33 },
-        between_ball_girl:    { x: 28, y: 60 },
-        under_tree:           { x: 10, y: 78 }
+        on_table:             { x: 11, y: 50 },
+        between_ball_girl:    { x: 60, y: 74 },
+        under_tree:           { x: 74, y: 53 }
       },
       part1Cards: [
         { id: "lemon",   label: "lemon",   image: "images/scenes/obj_auth1_t2_lemon.png" },
@@ -784,18 +784,18 @@ window.AUTH1_TEST_3 = {
     interactive: {
       sceneImage: "images/scenes/auth1_t3_S_scene.png",
       hotspots: {
-        children: { x: 64, y: 45, r: 22, rh: 28, label: "children" },
-        window:   { x: 44, y: 20, r: 20, rh: 24, label: "window" },
-        table:    { x: 52, y: 66, r: 18, rh: 20, label: "table" },
-        robots:   { x: 62, y: 48, r: 20, rh: 18, label: "robots" },
-        baby:     { x: 10, y: 74, r: 16, rh: 22, label: "baby" },
-        lorry:    { x: 24, y: 60, r: 14, rh: 14, label: "lorry" }
+        children: { x: 32, y: 48, r: 20, rh: 26, label: "children" },
+        window:   { x: 67, y: 29, r: 18, rh: 26, label: "window" },
+        table:    { x: 47, y: 73, r: 18, rh: 18, label: "table" },
+        robots:   { x: 33, y: 59, r: 18, rh: 16, label: "robots" },
+        baby:     { x: 82, y: 57, r: 14, rh: 20, label: "baby" },
+        lorry:    { x: 73, y: 86, r: 14, rh: 14, label: "lorry" }
       },
       pointHotspotKeys: ["children", "window", "table", "robots", "baby", "lorry"],
       dropZones: {
-        on_table:      { x: 52, y: 58 },
-        next_to_tv:    { x: 14, y: 46 },
-        under_chair:   { x: 85, y: 86 }
+        on_table:      { x: 47, y: 63 },
+        next_to_tv:    { x: 12, y: 48 },
+        under_chair:   { x: 88, y: 84 }
       },
       part1Cards: [
         { id: "rubber",     label: "rubber",     image: "images/scenes/obj_auth1_t3_rubber.png" },
