@@ -305,11 +305,11 @@ window.SUCCEED_TEST_1 = {
           }
         ],
         questions: [
-          { id: "ST1_L4_1", type: "svg_colour", audioSegment: { start: 38.9, end: 56.0 }, prompt: "Câu 1: Tô màu chú mèo **số 1** (next to the computer)", script: "Colour the cat **next to the computer** **grey**.", answer: "grey" },
-          { id: "ST1_L4_2", type: "svg_colour", audioSegment: { start: 70.5, end: 85.0 }, prompt: "Câu 2: Tô màu chú mèo **số 2** (in front of the radio)", script: "Colour the cat **in front of the radio** **green**.", answer: "green" },
-          { id: "ST1_L4_3", type: "svg_colour", audioSegment: { start: 100.1, end: 114.5 }, prompt: "Câu 3: Tô màu chú mèo **số 3** (under the painting)", script: "Colour the cat **under the painting** **yellow**.", answer: "yellow" },
-          { id: "ST1_L4_4", type: "svg_colour", audioSegment: { start: 129.0, end: 147.0 }, prompt: "Câu 4: Tô màu chú mèo **số 4** (between the piano and the bookcase)", script: "Colour the cat **between the piano and the bookcase** **purple**.", answer: "purple" },
-          { id: "ST1_L4_5", type: "svg_colour", audioSegment: { start: 161.4, end: 181.0 }, prompt: "Câu 5: Tô màu chú mèo **số 5** (sitting on the toy cow)", script: "Colour the cat **sitting on the toy cow** **brown**.", answer: "brown" }
+          { id: "ST1_L4_1", type: "svg_colour", audioSegment: { start: 38.9, end: 56.0 }, prompt: "Câu 1: Tô màu chú mèo **số 1** trên tranh", script: "Colour the cat **next to the computer** **grey**.", answer: "grey" },
+          { id: "ST1_L4_2", type: "svg_colour", audioSegment: { start: 70.5, end: 85.0 }, prompt: "Câu 2: Tô màu chú mèo **số 2** trên tranh", script: "Colour the cat **in front of the radio** **green**.", answer: "green" },
+          { id: "ST1_L4_3", type: "svg_colour", audioSegment: { start: 100.1, end: 114.5 }, prompt: "Câu 3: Tô màu chú mèo **số 3** trên tranh", script: "Colour the cat **under the painting** **yellow**.", answer: "yellow" },
+          { id: "ST1_L4_4", type: "svg_colour", audioSegment: { start: 129.0, end: 147.0 }, prompt: "Câu 4: Tô màu chú mèo **số 4** trên tranh", script: "Colour the cat **between the piano and the bookcase** **purple**.", answer: "purple" },
+          { id: "ST1_L4_5", type: "svg_colour", audioSegment: { start: 161.4, end: 181.0 }, prompt: "Câu 5: Tô màu chú mèo **số 5** trên tranh", script: "Colour the cat **sitting on the toy cow** **brown**.", answer: "brown" }
         ]
       }
     ]
@@ -436,22 +436,9 @@ window.SUCCEED_TEST_1 = {
   speaking: {
     interactive: {
       sceneImage: "images/scenes/succeed_t1_S_kitchen.png",
-      hotspots: {
-        woman:   { x: 59,   y: 34, r: 16, rh: 48, label: "woman" },
-        cake:    { x: 66,   y: 65, r: 14, rh: 16, label: "cake" },
-        clock:   { x: 36.5, y: 11, r: 11, rh: 16, label: "clock" },
-        bread:   { x: 84,   y: 36, r: 13, rh: 13, label: "bread" },
-        chair:   { x: 40,   y: 78, r: 14, rh: 32, label: "chair" },
-        monkeys: { x: 52,   y: 71, r: 22, rh: 30, label: "monkey" },
-        girl:    { x: 9.5,  y: 73, r: 13, rh: 24, label: "girl" },
-        boy:     { x: 20.5, y: 73, r: 14, rh: 24, label: "boy" }
-      },
+      hotspots: {"woman": {"x": 35, "y": 42, "r": 14, "rh": 36, "label": "woman"}, "cake": {"x": 36, "y": 40, "r": 8, "rh": 8, "label": "cake"}, "clock": {"x": 69, "y": 25, "r": 8, "rh": 10, "label": "clock"}, "table": {"x": 59, "y": 60, "r": 14, "rh": 16, "label": "table"}, "chair": {"x": 63, "y": 73, "r": 10, "rh": 18, "label": "chair"}, "bread": {"x": 59, "y": 53, "r": 10, "rh": 8, "label": "bread"}, "monkeys": {"x": 75, "y": 76, "r": 12, "rh": 16, "label": "monkey"}, "girl": {"x": 40, "y": 74, "r": 11, "rh": 18, "label": "girl"}, "boy": {"x": 58, "y": 76, "r": 11, "rh": 18, "label": "boy"}},
       pointHotspotKeys: ["woman", "cake", "clock", "bread", "chair", "monkeys", "girl", "boy"],
-      dropZones: {
-        under_chair:       { x: 41, y: 89 },
-        in_front_of_bread: { x: 85, y: 44 },
-        between_children:  { x: 15, y: 74 }
-      },
+      dropZones: {"under_chair": {"x": 63, "y": 79, "r": 12, "label": "dưới cái ghế"}, "in_front_of_bread": {"x": 58, "y": 56, "r": 12, "label": "trước ổ bánh mì"}, "between_children": {"x": 49, "y": 77, "r": 12, "label": "giữa hai bạn nhỏ"}},
       part1Cards: [
         { id: "horse",      label: "horse",      image: "images/scenes/obj_horse.png" },
         { id: "coconut",    label: "coconut",    image: "images/scenes/obj_coconut.png" },

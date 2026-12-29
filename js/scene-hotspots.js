@@ -848,6 +848,41 @@ window.SCENE_HOTSPOTS = {
           {"id":"A4T3_L4_4","x":83,"y":66},
           {"id":"A4T3_L4_5","x":66,"y":86}
       ]
+  },
+
+  mock01_L_p1: {
+      "image": "images/scenes/mock01_L_p1.png",
+      "title": "Mock Test 01 – Collins Test 1 (Listening Part 1 – Birthday Party)",
+      "names": [
+          {"id": "Alice", "label": "Alice"},
+          {"id": "Eva", "label": "Eva"},
+          {"id": "Matt", "label": "Matt"},
+          {"id": "Nick", "label": "Nick"},
+          {"id": "Hugo", "label": "Hugo"},
+          {"id": "Grace", "label": "Grace"},
+          {"id": "Mark", "label": "Mark"}
+      ],
+      "hotspots": [
+          {"id":"M01_L1_EX","x":15,"y":70,"isExample":true,"exampleName":"Eva"},
+          {"id":"M01_L1_1","x":42,"y":34},
+          {"id":"M01_L1_2","x":31,"y":49},
+          {"id":"M01_L1_3","x":90,"y":56},
+          {"id":"M01_L1_4","x":55,"y":52},
+          {"id":"M01_L1_5","x":76,"y":51}
+      ]
+  },
+
+  mock01_L_p4: {
+      "image": "images/scenes/mock01_L_p4.png",
+      "title": "Mock Test 01 – Collins Test 1 (Listening Part 4 – 6 Robots)",
+      "hotspots": [
+          {"id":"M01_L4_EX","x":30,"y":84,"isExample":true,"exampleColor":"orange"},
+          {"id":"M01_L4_1","x":43,"y":84},
+          {"id":"M01_L4_2","x":86,"y":80},
+          {"id":"M01_L4_3","x":56,"y":86},
+          {"id":"M01_L4_4","x":14,"y":43},
+          {"id":"M01_L4_5","x":40,"y":65}
+      ]
   }
 };
 
