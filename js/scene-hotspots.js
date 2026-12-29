@@ -638,6 +638,111 @@ window.SCENE_HOTSPOTS = {
           {"id":"A2T3_L4_4","x":79,"y":64},
           {"id":"A2T3_L4_5","x":62,"y":65}
       ]
+  },
+
+  auth3_t1_L_p1: {
+      "image": "images/scenes/auth3_t1_L_p1.png",
+      "title": "Authentic Starters 3 – Test 1 (Listening Part 1 – Lake House)",
+      "names": [
+          {"id": "Mark", "label": "Mark"},
+          {"id": "Anna", "label": "Anna"},
+          {"id": "Dan", "label": "Dan"},
+          {"id": "Sue", "label": "Sue"},
+          {"id": "Hugo", "label": "Hugo"},
+          {"id": "Grace", "label": "Grace"},
+          {"id": "Nick", "label": "Nick"}
+      ],
+      "hotspots": [
+          {"id":"A3T1_L1_EX","x":15,"y":58,"isExample":true,"exampleName":"Mark"},
+          {"id":"A3T1_L1_1","x":32,"y":74},
+          {"id":"A3T1_L1_2","x":41,"y":41},
+          {"id":"A3T1_L1_3","x":57,"y":63},
+          {"id":"A3T1_L1_4","x":70,"y":44},
+          {"id":"A3T1_L1_5","x":88,"y":52}
+      ]
+  },
+
+  auth3_t1_L_p4: {
+      "image": "images/scenes/auth3_t1_L_p4.png",
+      "title": "Authentic Starters 3 – Test 1 (Listening Part 4 – 6 Apples)",
+      "hotspots": [
+          {"id":"A3T1_L4_EX","x":40,"y":44,"isExample":true,"exampleColor":"pink"},
+          {"id":"A3T1_L4_1","x":88,"y":35},
+          {"id":"A3T1_L4_2","x":72,"y":65},
+          {"id":"A3T1_L4_3","x":55,"y":62},
+          {"id":"A3T1_L4_4","x":26,"y":36},
+          {"id":"A3T1_L4_5","x":65,"y":32}
+      ]
+  },
+
+  auth3_t2_L_p1: {
+      "image": "images/scenes/auth3_t2_L_p1.png",
+      "title": "Authentic Starters 3 – Test 2 (Listening Part 1 – School Crossing)",
+      "names": [
+          {"id": "Dan", "label": "Dan"},
+          {"id": "Sam", "label": "Sam"},
+          {"id": "Alex", "label": "Alex"},
+          {"id": "Pat", "label": "Pat"},
+          {"id": "May", "label": "May"},
+          {"id": "Anna", "label": "Anna"},
+          {"id": "Grace", "label": "Grace"}
+      ],
+      "hotspots": [
+          {"id":"A3T2_L1_EX","x":14,"y":48,"isExample":true,"exampleName":"Anna"},
+          {"id":"A3T2_L1_1","x":63,"y":56},
+          {"id":"A3T2_L1_2","x":75,"y":54},
+          {"id":"A3T2_L1_3","x":42,"y":54},
+          {"id":"A3T2_L1_4","x":28,"y":59},
+          {"id":"A3T2_L1_5","x":89,"y":64}
+      ]
+  },
+
+  auth3_t2_L_p4: {
+      "image": "images/scenes/auth3_t2_L_p4.png",
+      "title": "Authentic Starters 3 – Test 2 (Listening Part 4 – 6 Fish)",
+      "hotspots": [
+          {"id":"A3T2_L4_EX","x":41,"y":41,"isExample":true,"exampleColor":"red"},
+          {"id":"A3T2_L4_1","x":16,"y":65},
+          {"id":"A3T2_L4_2","x":36,"y":79},
+          {"id":"A3T2_L4_3","x":58,"y":65},
+          {"id":"A3T2_L4_4","x":77,"y":79},
+          {"id":"A3T2_L4_5","x":64,"y":30}
+      ]
+  },
+
+  auth3_t3_L_p1: {
+      "image": "images/scenes/auth3_t3_L_p1.png",
+      "title": "Authentic Starters 3 – Test 3 (Listening Part 1 – Toy Shop)",
+      "names": [
+          {"id": "Mark", "label": "Mark"},
+          {"id": "Anna", "label": "Anna"},
+          {"id": "Ben", "label": "Ben"},
+          {"id": "Jill", "label": "Jill"},
+          {"id": "May", "label": "May"},
+          {"id": "Hugo", "label": "Hugo"},
+          {"id": "Sue", "label": "Sue"}
+      ],
+      "hotspots": [
+          {"id":"A3T3_L1_EX","x":12,"y":74,"isExample":true,"exampleName":"Anna"},
+          {"id":"A3T3_L1_1","x":36,"y":56},
+          {"id":"A3T3_L1_2","x":48,"y":54},
+          {"id":"A3T3_L1_3","x":65,"y":51},
+          {"id":"A3T3_L1_4","x":63,"y":76},
+          {"id":"A3T3_L1_5","x":82,"y":53}
+      ]
+  },
+
+  auth3_t3_L_p4: {
+      "image": "images/scenes/auth3_t3_L_p4.png",
+      "title": "Authentic Starters 3 – Test 3 (Listening Part 4 – 6 Cakes)",
+      "hotspots": [
+          {"id":"A3T3_L4_EX","x":80,"y":68,"isExample":true,"exampleColor":"purple"},
+          {"id":"A3T3_L4_1","x":43,"y":35},
+          {"id":"A3T3_L4_2","x":19,"y":44},
+          {"id":"A3T3_L4_3","x":38,"y":62},
+          {"id":"A3T3_L4_4","x":76,"y":30},
+          {"id":"A3T3_L4_5","x":32,"y":88}
+      ]
   }
 };
 
