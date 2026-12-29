@@ -743,6 +743,111 @@ window.SCENE_HOTSPOTS = {
           {"id":"A3T3_L4_4","x":76,"y":30},
           {"id":"A3T3_L4_5","x":32,"y":88}
       ]
+  },
+
+  auth4_t1_L_p1: {
+      "image": "images/scenes/auth4_t1_L_p1.png",
+      "title": "Authentic Starters 4 – Test 1 (Listening Part 1 – Beach Picnic)",
+      "names": [
+          {"id": "Mark", "label": "Mark"},
+          {"id": "Sue", "label": "Sue"},
+          {"id": "Eva", "label": "Eva"},
+          {"id": "Ben", "label": "Ben"},
+          {"id": "Alice", "label": "Alice"},
+          {"id": "Hugo", "label": "Hugo"},
+          {"id": "Kim", "label": "Kim"}
+      ],
+      "hotspots": [
+          {"id":"A4T1_L1_EX","x":29,"y":55,"isExample":true,"exampleName":"Mark"},
+          {"id":"A4T1_L1_1","x":64,"y":52},
+          {"id":"A4T1_L1_2","x":49,"y":44},
+          {"id":"A4T1_L1_3","x":11,"y":56},
+          {"id":"A4T1_L1_4","x":55,"y":76},
+          {"id":"A4T1_L1_5","x":83,"y":53}
+      ]
+  },
+
+  auth4_t1_L_p4: {
+      "image": "images/scenes/auth4_t1_L_p4.png",
+      "title": "Authentic Starters 4 – Test 1 (Listening Part 4)",
+      "hotspots": [
+          {"id":"A4T1_L4_EX","x":30,"y":18,"isExample":true,"exampleColor":"yellow"},
+          {"id":"A4T1_L4_1","x":42,"y":73},
+          {"id":"A4T1_L4_2","x":57,"y":45},
+          {"id":"A4T1_L4_3","x":74,"y":39},
+          {"id":"A4T1_L4_4","x":72,"y":65},
+          {"id":"A4T1_L4_5","x":86,"y":62}
+      ]
+  },
+
+  auth4_t2_L_p1: {
+      "image": "images/scenes/auth4_t2_L_p1.png",
+      "title": "Authentic Starters 4 – Test 2 (Listening Part 1 – Living Room)",
+      "names": [
+          {"id": "Sam", "label": "Sam"},
+          {"id": "Tom", "label": "Tom"},
+          {"id": "Alice", "label": "Alice"},
+          {"id": "Grace", "label": "Grace"},
+          {"id": "Mark", "label": "Mark"},
+          {"id": "May", "label": "May"},
+          {"id": "Bill", "label": "Bill"}
+      ],
+      "hotspots": [
+          {"id":"A4T2_L1_EX","x":59,"y":68,"isExample":true,"exampleName":"Sam"},
+          {"id":"A4T2_L1_1","x":11,"y":61},
+          {"id":"A4T2_L1_2","x":33,"y":28},
+          {"id":"A4T2_L1_3","x":40,"y":56},
+          {"id":"A4T2_L1_4","x":85,"y":42},
+          {"id":"A4T2_L1_5","x":64,"y":48}
+      ]
+  },
+
+  auth4_t2_L_p4: {
+      "image": "images/scenes/auth4_t2_L_p4.png",
+      "title": "Authentic Starters 4 – Test 2 (Listening Part 4)",
+      "hotspots": [
+          {"id":"A4T2_L4_EX","x":53,"y":22,"isExample":true,"exampleColor":"red"},
+          {"id":"A4T2_L4_1","x":20,"y":62},
+          {"id":"A4T2_L4_2","x":29,"y":77},
+          {"id":"A4T2_L4_3","x":43,"y":56},
+          {"id":"A4T2_L4_4","x":72,"y":43},
+          {"id":"A4T2_L4_5","x":82,"y":47}
+      ]
+  },
+
+  auth4_t3_L_p1: {
+      "image": "images/scenes/auth4_t3_L_p1.png",
+      "title": "Authentic Starters 4 – Test 3 (Listening Part 1 – Garden Party)",
+      "names": [
+          {"id": "Grace", "label": "Grace"},
+          {"id": "Ben", "label": "Ben"},
+          {"id": "Lucy", "label": "Lucy"},
+          {"id": "Eva", "label": "Eva"},
+          {"id": "Tom", "label": "Tom"},
+          {"id": "Pat", "label": "Pat"},
+          {"id": "Hugo", "label": "Hugo"}
+      ],
+      "hotspots": [
+          {"id":"A4T3_L1_EX","x":62,"y":54,"isExample":true,"exampleName":"Grace"},
+          {"id":"A4T3_L1_1","x":47,"y":77},
+          {"id":"A4T3_L1_2","x":22,"y":65},
+          {"id":"A4T3_L1_3","x":87,"y":50},
+          {"id":"A4T3_L1_4","x":41,"y":45},
+          {"id":"A4T3_L1_5","x":68,"y":36}
+      ]
+  },
+
+  auth4_t3_L_p4: {
+      "image": "images/scenes/auth4_t3_L_p4.png",
+      "title": "Authentic Starters 4 – Test 3 (Listening Part 4)",
+      "hotspots": [
+          {"id":"A4T3_L4_EX","x":47,"y":71,"isExample":true,"exampleColor":"green"},
+          {"id":"A4T3_L4_1","x":58,"y":41},
+          {"id":"A4T3_L4_2","x":70,"y":56},
+          {"id":"A4T3_L4_3","x":35,"y":62},
+          {"id":"A4T3_L4_4","x":83,"y":66},
+          {"id":"A4T3_L4_5","x":66,"y":86}
+      ]
   }
 };
 
