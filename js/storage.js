@@ -52,7 +52,16 @@ window.StorageService = (function () {
 
   // ---- User Session ----
   function getUser() {
-    return readJSON(K.USER, null);
+    const u = readJSON(K.USER, null);
+    if (!u) return null;
+    if (u.Ma_HS && u.Ma_HS !== "TEACHER") {
+      const latest = getStudents(u.Ma_Lop).find(s => s.Ma_HS === u.Ma_HS);
+      if (latest) {
+        const merged = { ...u, ...normalizeStudent(latest) };
+        return merged;
+      }
+    }
+    return u;
   }
 
   function setUser(user) {
@@ -93,11 +102,53 @@ window.StorageService = (function () {
   }
 
   // ---- Students (HOC_SINH) & Optional 4-digit PIN ----
+  function getStudentTrack(st) {
+    if (!st) return "regular";
+    if (String(st.track || "").toLowerCase() === "exam") return "exam";
+    if (st.is_exam_student === true || String(st.is_exam_student).toLowerCase() === "true") return "exam";
+    if (String(st.Dang_Ky_Thi || "").toUpperCase() === "CO") return "exam";
+    return "regular";
+  }
+
+  function isExcludedAccount(stOrName) {
+    if (!stOrName) return true;
+    if (typeof stOrName === "string") {
+      const n = stOrName.trim().toLowerCase();
+      if (!n) return true;
+      return /^(giáo viên|giao vien|teacher|admin|test)$/i.test(n) ||
+        /\b(giáo viên|giao vien|teacher|admin|test)\b/i.test(n);
+    }
+    const ma = String(stOrName.Ma_HS || "").trim().toUpperCase();
+    const role = String(stOrName.role || "").trim().toLowerCase();
+    const name = String(stOrName.Ten_HS || "").trim().toLowerCase();
+    if (ma === "TEACHER" || ma.startsWith("ADMIN") || ma.startsWith("TEST")) return true;
+    if (role === "teacher" || role === "admin" || role === "test") return true;
+    return /^(giáo viên|giao vien|teacher|admin|test)$/i.test(name) ||
+      /\b(giáo viên|giao vien|teacher|admin|test)\b/i.test(name);
+  }
+
+  function normalizeStudent(s) {
+    const track = getStudentTrack(s);
+    return {
+      Ma_Lop: String(s.Ma_Lop || "").trim(),
+      Ma_HS: String(s.Ma_HS || "").trim(),
+      Ten_HS: String(s.Ten_HS || "").trim(),
+      Ten_Dang_Nhap_Ngan: String(s.Ten_Dang_Nhap_Ngan || makeShortName(s.Ten_HS)).trim(),
+      Trinh_Do: String(s.Trinh_Do || "Trung_Binh").trim(),
+      Dang_Ky_Thi: track === "exam" ? "CO" : "KHONG",
+      track,
+      is_exam_student: track === "exam",
+      Ghi_Chu: String(s.Ghi_Chu || "").trim()
+    };
+  }
+
   function getStudents(maLop = null) {
     let list = readJSON(K.STUDENTS, null);
     if (!Array.isArray(list)) {
-      list = (window.APP_CONFIG.DEFAULT_STUDENTS || []).slice();
+      list = (window.APP_CONFIG.DEFAULT_STUDENTS || []).map(normalizeStudent);
       writeJSON(K.STUDENTS, list);
+    } else {
+      list = list.map(normalizeStudent);
     }
     if (maLop) {
       return list.filter(s => String(s.Ma_Lop) === String(maLop));
@@ -127,19 +178,28 @@ window.StorageService = (function () {
 
   async function upsertStudent(st) {
     const list = getStudents();
-    const record = {
+    const track = getStudentTrack(st);
+    const record = normalizeStudent({
       Ma_Lop: String(st.Ma_Lop || "").trim(),
       Ma_HS: String(st.Ma_HS || generateStudentId(st.Ma_Lop, list)).trim(),
       Ten_HS: String(st.Ten_HS || "").trim(),
       Ten_Dang_Nhap_Ngan: String(st.Ten_Dang_Nhap_Ngan || makeShortName(st.Ten_HS)).trim(),
       Trinh_Do: String(st.Trinh_Do || "Trung_Binh").trim(),
-      Dang_Ky_Thi: String(st.Dang_Ky_Thi || "KHONG").trim().toUpperCase(),
+      Dang_Ky_Thi: track === "exam" ? "CO" : "KHONG",
+      track,
+      is_exam_student: track === "exam",
       Ghi_Chu: String(st.Ghi_Chu || "").trim()
-    };
+    });
     const idx = list.findIndex(s => s.Ma_HS === record.Ma_HS);
     if (idx >= 0) list[idx] = record;
     else list.push(record);
     saveStudentsLocal(list);
+
+    const curUser = readJSON(K.USER, null);
+    if (curUser && curUser.Ma_HS === record.Ma_HS) {
+      setUser({ ...curUser, ...record });
+    }
+
     await postToGas({ action: "upsert_student", data: record });
     return list;
   }
@@ -160,15 +220,17 @@ window.StorageService = (function () {
     lines.forEach(name => {
       if (existingNames.has(name.toLowerCase())) return;
       existingNames.add(name.toLowerCase());
-      const st = {
+      const st = normalizeStudent({
         Ma_Lop: maLop,
         Ma_HS: generateStudentId(maLop, [...list, ...added]),
         Ten_HS: name,
         Ten_Dang_Nhap_Ngan: makeShortName(name),
         Trinh_Do: "Trung_Binh",
         Dang_Ky_Thi: "KHONG",
+        track: "regular",
+        is_exam_student: false,
         Ghi_Chu: "PIN:1234"
-      };
+      });
       added.push(st);
     });
 
@@ -181,8 +243,29 @@ window.StorageService = (function () {
   }
 
   async function deleteStudent(maHs) {
-    const list = getStudents().filter(s => s.Ma_HS !== maHs);
+    const allStudents = getStudents();
+    const target = allStudents.find(s => s.Ma_HS === maHs);
+    const list = allStudents.filter(s => s.Ma_HS !== maHs);
     saveStudentsLocal(list);
+
+    // Xóa luôn bản ghi kết quả mồ côi của học sinh vừa xóa khỏi cache localStorage
+    if (target) {
+      const results = getResults().filter(r => {
+        if (r.Ma_HS && r.Ma_HS === maHs) return false;
+        if (String(r.Ma_Lop) === String(target.Ma_Lop) &&
+            String(r.Ten_HS || "").trim().toLowerCase() === String(target.Ten_HS || "").trim().toLowerCase()) {
+          return false;
+        }
+        return true;
+      });
+      writeJSON(K.RESULTS, results);
+    }
+
+    const curUser = readJSON(K.USER, null);
+    if (curUser && curUser.Ma_HS === maHs) {
+      clearUser();
+    }
+
     await postToGas({ action: "delete_student", Ma_HS: maHs });
     return list;
   }
@@ -218,12 +301,16 @@ window.StorageService = (function () {
   }
 
   async function saveResult(record) {
+    const curUser = getUser();
     const full = {
       Thoi_Gian: record.Thoi_Gian || formatTimestamp(),
       Thang_Nam: record.Thang_Nam || getCurrentMonthYear(),
+      Submitted_At: record.Submitted_At || Date.now(),
       Ma_Lop: record.Ma_Lop,
+      Ma_HS: record.Ma_HS || (curUser && curUser.Ma_HS) || "",
       Ten_HS: record.Ten_HS,
       Loai: record.Loai || "BTVN", // BTVN | THI_AO
+      Mode: record.Mode || (record.Loai === "THI_AO" ? "exam" : ""),
       Ten_Bai_Hoac_De: record.Ten_Bai_Hoac_De,
       Diem_L: record.Diem_L ?? "",
       Diem_RW: record.Diem_RW ?? "",
@@ -438,16 +525,8 @@ window.StorageService = (function () {
           };
         }));
       }
-      if (Array.isArray(json.hoc_sinh) && json.hoc_sinh.length > 0) {
-        saveStudentsLocal(json.hoc_sinh.map(s => ({
-          Ma_Lop: String(s.Ma_Lop || "").trim(),
-          Ma_HS: String(s.Ma_HS || "").trim(),
-          Ten_HS: String(s.Ten_HS || "").trim(),
-          Ten_Dang_Nhap_Ngan: String(s.Ten_Dang_Nhap_Ngan || makeShortName(s.Ten_HS)).trim(),
-          Trinh_Do: String(s.Trinh_Do || "Trung_Binh").trim(),
-          Dang_Ky_Thi: String(s.Dang_Ky_Thi || "KHONG").trim().toUpperCase(),
-          Ghi_Chu: String(s.Ghi_Chu || "").trim()
-        })).filter(s => s.Ma_Lop && s.Ten_HS));
+      if (Array.isArray(json.hoc_sinh)) {
+        saveStudentsLocal(json.hoc_sinh.map(s => normalizeStudent(s)).filter(s => s.Ma_Lop && s.Ten_HS));
       }
       if (Array.isArray(json.ket_qua)) {
         const normResults = json.ket_qua.map(r => {
@@ -505,6 +584,8 @@ window.StorageService = (function () {
     upsertClass,
     deleteClass,
     getStudents,
+    getStudentTrack,
+    isExcludedAccount,
     upsertStudent,
     bulkAddStudents,
     deleteStudent,

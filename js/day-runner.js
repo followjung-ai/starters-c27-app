@@ -43,7 +43,9 @@ window.DayRunner = (function () {
   function buildFourSkillPack(dayNum, student) {
     const plan = (window.DAILY_PLAN_36 || []).find(d => d.day === dayNum) || window.DAILY_PLAN_36[0];
     const level = (student && student.Trinh_Do) || "Trung_Binh";
-    const isExamPrep = String((student && student.Dang_Ky_Thi) || "KHONG").toUpperCase() === "CO";
+    const track = window.StorageService.getStudentTrack(student);
+    const isExamPrep = track === "exam";
+    const hasFullTest = isExamPrep || (dayNum % 3 === 0);
     const defaultRate = level === "Yeu" ? 0.75 : level === "Kha" ? 1.0 : 0.85;
     const showLightHints = level !== "Kha";
 
@@ -240,7 +242,9 @@ window.DayRunner = (function () {
     return {
       plan,
       level,
+      track,
       isExamPrep,
+      hasFullTest,
       defaultRate,
       showLightHints,
       listening,
@@ -396,8 +400,12 @@ window.DayRunner = (function () {
           <div class="straight-topbar">
             <div class="straight-user">
               <b>🧒 ${escapeHtml(student.Ten_HS)}</b>
-              ${pack.isExamPrep ? `<span class="badge badge-gold">Chế độ Luyện thi ⭐</span>` : ""}
-              <span class="muted">• Buổi ${pack.plan.day}/36: ${escapeHtml(pack.plan.title)}</span>
+              ${pack.isExamPrep
+                ? `<span class="badge badge-gold">⭐ Nhóm Thi • Combo + Full Test</span>`
+                : pack.hasFullTest
+                  ? `<span class="badge badge-accent">📘 Nhóm Không Thi • Chu kỳ 3 buổi (+ Full Test)</span>`
+                  : `<span class="badge">📘 Nhóm Không Thi</span>`}
+              <span class="muted">• Buổi ${pack.plan.day}/36: ${escapeHtml(pack.plan.comboLabel || pack.plan.title)}</span>
             </div>
             <button type="button" class="btn btn-outline btn-xs" id="sr-exit">Thoát</button>
           </div>
@@ -993,9 +1001,14 @@ window.DayRunner = (function () {
       const totalStars = baseStars + bonusStars;
 
       const streak = window.StorageService.recordDailyChallengeDone();
+      const racePts = window.LeaderboardService ? window.LeaderboardService.pctToRacePoints(pct) : (pct >= 90 ? 10 : pct >= 70 ? 5 : pct >= 50 ? 0 : -3);
+      const raceBadgeHtml = window.LeaderboardService
+        ? window.LeaderboardService.formatPointBadge(racePts, true)
+        : `<span>${racePts >= 0 ? "+" + racePts : racePts} điểm</span>`;
 
       await window.StorageService.saveResult({
         Ma_Lop: student.Ma_Lop,
+        Ma_HS: student.Ma_HS || "",
         Ten_HS: student.Ten_HS,
         Loai: "BTVN",
         Ten_Bai_Hoac_De: `Buổi ${pack.plan.day} (4 kỹ năng) – ${pack.plan.title}`,
@@ -1010,9 +1023,12 @@ window.DayRunner = (function () {
       renderFrame(`
         <div class="card center-box">
           <div class="big-emoji">${pct >= 80 ? "🏆" : "🌟"}</div>
-          <h2>Hoàn thành Buổi ${pack.plan.day}/36 (Đủ 4 kỹ năng)!</h2>
+          <h2>Hoàn thành Buổi ${pack.plan.day}/36 (Combo 4 kỹ năng)!</h2>
           <div class="score-big">${totalOk} / ${totalQ} câu (${pct}%)</div>
-          <div class="star-strip">⭐ <b>+${totalStars} sao</b> ${bonusStars ? `(gồm +${bonusStars} sao thưởng Luyện thi ⭐)` : ""}</div>
+          <div class="star-strip" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <span>Điểm thi đua BXH (${pack.isExamPrep ? "Nhóm Thi" : "Nhóm Không Thi"}):</span>
+            ${raceBadgeHtml}
+          </div>
           <div class="streak-pill" style="display:inline-block;margin-bottom:14px;">🔥 Chuỗi học liên tiếp: ${streak.count} ngày</div>
 
           <div class="skill-pills" style="justify-content:center;margin-bottom:14px;">
@@ -1022,6 +1038,14 @@ window.DayRunner = (function () {
             <span>🎤 Speaking: <b>${sOk}/${pack.speakingItems.length}</b></span>
           </div>
 
+          ${pack.hasFullTest ? `
+            <div class="hw-box" style="max-width:560px;margin:14px auto;text-align:left;border:2px solid #f59e0b;background:#fffbeb;">
+              <b>🎯 Phần Đề Full 4 kỹ năng (<code>mode=exam</code>) của Buổi ${pack.plan.day}:</b>
+              <p class="muted" style="margin:4px 0 10px;">${pack.isExamPrep ? "Học viên Nhóm Thi tự động được giao thêm 1 Đề Full ở mỗi buổi." : "Buổi chia hết cho 3 (chu kỳ 3 buổi) có kèm 1 Đề Full cho Nhóm Không Thi."} Lưu ý: Đề <code>mode=exam</code> tính điểm BXH theo <b>lần nộp đầu tiên</b>!</p>
+              <button type="button" class="btn btn-primary btn-lg" id="d4-open-full-exam">🚀 Làm Đề Full 4 kỹ năng (mode=exam)</button>
+            </div>
+          ` : ""}
+
           <div class="btn-row" style="justify-content:center;margin-top:12px;">
             ${pct < 80 ? `<button type="button" class="btn btn-primary" id="d4-retry">🚀 Làm lại để đạt điểm cao hơn</button>` : ""}
             <button type="button" class="btn btn-outline" id="d4-home">🏠 Về trang chủ</button>
@@ -1029,6 +1053,12 @@ window.DayRunner = (function () {
         </div>
       `);
 
+      if (rootEl.querySelector("#d4-open-full-exam")) {
+        rootEl.querySelector("#d4-open-full-exam").onclick = () => {
+          const fullId = pack.plan.fullTestId || pack.plan.mockRef || "SUCCEED_T1";
+          window.MockExam.renderLobby(rootEl, null, fullId, "L", "exam");
+        };
+      }
       if (rootEl.querySelector("#d4-retry")) {
         rootEl.querySelector("#d4-retry").onclick = () => launch(rootEl, opts);
       }

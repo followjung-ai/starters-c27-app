@@ -1576,8 +1576,10 @@ window.MockExam = (function () {
 
       const saveRes = await window.StorageService.saveResult({
         Ma_Lop: user.Ma_Lop,
+        Ma_HS: user.Ma_HS || "",
         Ten_HS: user.Ten_HS,
         Loai: "THI_AO",
+        Mode: "exam",
         Ten_Bai_Hoac_De: test.name,
         Diem_L: `${finL}/5`,
         Diem_RW: `${finRW}/5`,

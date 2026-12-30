@@ -171,6 +171,10 @@ window.TeacherPanel = (function () {
               <input type="hidden" id="t-edit-mahs">
               <input type="text" id="t-edit-ten" class="text-input" placeholder="Họ và Tên đầy đủ (VD: Nguyễn Minh Anh)">
               <input type="text" id="t-edit-ngan" class="text-input" placeholder="Tên gọi ngắn (VD: Minh Anh - để trống tự tạo)">
+              <select id="t-edit-track" class="text-input">
+                <option value="regular">📘 Nhóm Không Thi (regular)</option>
+                <option value="exam">⭐ Nhóm Thi (exam)</option>
+              </select>
               <input type="text" id="t-edit-ghichu" class="text-input" placeholder="Ghi chú / PIN (VD: PIN:2026)">
               <div class="btn-row">
                 <button type="button" class="btn btn-primary btn-sm" id="t-save-one-stu">Lưu học sinh</button>
@@ -181,29 +185,42 @@ window.TeacherPanel = (function () {
         </div>
       </div>
 
-      <!-- 3. CHUỖI GIAO BTVN 36 BUỔI ĐỦ 4 KỸ NĂNG (?day=1 -> ?day=36) COPY LINK GỬI ZALO -->
+      <!-- 3. CHUỖI GIAO BTVN 36 BUỔI – COPY LINK ?day=X GỬI ZALO -->
       <div class="card">
-        <h3>📅 3. Chuỗi giao BTVN 36 buổi – Đủ 4 Kỹ năng (Copy link <code>?day=X</code> gửi Zalo)</h3>
-        <p class="muted">Mỗi buổi gồm đủ <b>Listening + Reading + Writing + Speaking</b> (~12–15 phút). Cùng 1 link <code>?day=X</code> tự cá nhân hóa theo <b>Trình độ</b> & cộng thêm <b>Phần Luyện thi ⭐</b> cho bé đăng ký thi!</p>
-        <div class="table-wrap" style="max-height:360px;overflow-y:auto;">
+        <h3>📅 3. Chuỗi giao BTVN 36 buổi – Copy link <code>?day=X</code> gửi Zalo</h3>
+        <p class="muted" style="margin-bottom:8px;">Xoay vòng sẵn combo luyện Part liên tục theo sách Succeed &amp; 4 kỹ năng (🎧 📖 ✍️ 🎤).</p>
+        <div class="hw-box" style="margin-bottom:12px;">
+          📌 <b>Ghi chú phân nhóm tự động:</b> Nhóm <b>Không Thi (<code>regular</code>)</b> làm combo luyện Part và tự động gắn thêm <b>1 Đề Full</b> vào các buổi chia hết cho 3 (<b>Buổi 3, 6, 9...</b>). Riêng học viên <b>Nhóm Thi (<code>exam</code>)</b> <u>buổi nào cũng tự động cộng thêm 1 Đề Full 4 kỹ năng</u> (<code>mode=exam</code>)!
+        </div>
+        <div class="table-wrap" style="max-height:400px;overflow-y:auto;">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Buổi</th>
-                <th>Nội dung 4 kỹ năng hôm nay</th>
-                <th>Giai đoạn</th>
+                <th>Nội dung BTVN hôm nay</th>
+                <th>Giai đoạn / Đề Full</th>
                 <th>Link gửi Zalo</th>
               </tr>
             </thead>
             <tbody>
-              ${(window.DAILY_PLAN_36 || []).map(d => `
+              ${(window.DAILY_PLAN_36 || []).map(d => {
+                const isFullCycle = d.day % 3 === 0;
+                return `
                 <tr>
                   <td><b>Buổi ${d.day}</b></td>
-                  <td>${escapeHtml(d.title)} <span class="muted">(🎧+📖+✍️+🎤)</span></td>
-                  <td><span class="badge">${escapeHtml(d.phase)}</span></td>
+                  <td>
+                    <div>${escapeHtml(d.skillIcons || "🎧 📖 ✍️ 🎤")} <b>${escapeHtml(d.comboLabel || d.title)}</b></div>
+                    <div class="muted" style="font-size:0.82rem;">Chủ đề: ${escapeHtml(d.title)}</div>
+                  </td>
+                  <td>
+                    <span class="badge">${escapeHtml(d.phase)}</span>
+                    ${isFullCycle
+                      ? `<span class="badge badge-gold" style="margin-left:4px;">🎯 + Full Test (Nhóm Không Thi)</span>`
+                      : `<span class="badge" style="margin-left:4px;background:#eef2ff;color:#4338ca;">Chu kỳ ${d.cycleStep || ((d.day - 1) % 3 + 1)}/3</span>`}
+                  </td>
                   <td><button type="button" class="btn btn-primary btn-xs copy-day-link" data-day="${d.day}" data-title="${escapeHtml(d.title)}">📋 Copy link gửi Zalo</button></td>
-                </tr>
-              `).join("")}
+                </tr>`;
+              }).join("")}
             </tbody>
           </table>
         </div>
@@ -354,19 +371,20 @@ window.TeacherPanel = (function () {
                 <th>Mã HS</th>
                 <th>Họ và Tên</th>
                 <th>Trình độ</th>
-                <th>★ Đăng ký thi</th>
+                <th>Nhóm (Thi / Không Thi)</th>
                 <th>Phần hay sai nhất</th>
                 <th>Thao tác</th>
               </tr>
             </thead>
             <tbody>
               ${stus.map(s => {
-                const isExam = String(s.Dang_Ky_Thi || "KHONG").toUpperCase() === "CO";
+                const track = window.StorageService.getStudentTrack(s);
+                const isExam = track === "exam";
                 const weak = window.StorageService.getStudentWeakSummary(s.Ma_HS);
                 return `
                   <tr>
                     <td><code>${escapeHtml(s.Ma_HS)}</code></td>
-                    <td><b>${escapeHtml(s.Ten_HS)}</b> ${isExam ? `<span class="badge badge-gold">★ Thi</span>` : ""}</td>
+                    <td><b>${escapeHtml(s.Ten_HS)}</b> ${isExam ? `<span class="badge badge-gold">⭐ Nhóm Thi</span>` : `<span class="badge">📘 Không Thi</span>`}</td>
                     <td>
                       <select class="text-input quick-level-sel" data-id="${escapeHtml(s.Ma_HS)}" style="padding:4px 8px;font-size:0.84rem;">
                         <option value="Yeu" ${s.Trinh_Do === "Yeu" ? "selected" : ""}>Yếu</option>
@@ -375,9 +393,10 @@ window.TeacherPanel = (function () {
                       </select>
                     </td>
                     <td>
-                      <label style="cursor:pointer;font-weight:800;font-size:0.85rem;">
-                        <input type="checkbox" class="quick-exam-chk" data-id="${escapeHtml(s.Ma_HS)}" ${isExam ? "checked" : ""}> ★ Thi
-                      </label>
+                      <select class="text-input quick-track-sel" data-id="${escapeHtml(s.Ma_HS)}" style="padding:4px 8px;font-size:0.84rem;font-weight:700;">
+                        <option value="exam" ${isExam ? "selected" : ""}>⭐ Nhóm Thi (exam)</option>
+                        <option value="regular" ${!isExam ? "selected" : ""}>📘 Nhóm Không Thi (regular)</option>
+                      </select>
                     </td>
                     <td style="font-size:0.84rem;">${escapeHtml(weak)}</td>
                     <td>
@@ -405,15 +424,21 @@ window.TeacherPanel = (function () {
         };
       });
 
-      stuWrap.querySelectorAll(".quick-exam-chk").forEach(chk => {
-        chk.onchange = async () => {
+      stuWrap.querySelectorAll(".quick-track-sel").forEach(sel => {
+        sel.onchange = async () => {
           try {
-            const st = stus.find(x => x.Ma_HS === chk.dataset.id);
+            const st = stus.find(x => x.Ma_HS === sel.dataset.id);
             if (!st) return;
-            await window.StorageService.upsertStudent({ ...st, Dang_Ky_Thi: chk.checked ? "CO" : "KHONG" });
+            const track = sel.value === "exam" ? "exam" : "regular";
+            await window.StorageService.upsertStudent({
+              ...st,
+              track,
+              is_exam_student: track === "exam",
+              Dang_Ky_Thi: track === "exam" ? "CO" : "KHONG"
+            });
             renderStudentTable();
           } catch (err) {
-            console.warn("quick-exam error:", err);
+            console.warn("quick-track error:", err);
           }
         };
       });
@@ -437,6 +462,7 @@ window.TeacherPanel = (function () {
           container.querySelector("#t-edit-mahs").value = st.Ma_HS;
           container.querySelector("#t-edit-ten").value = st.Ten_HS;
           container.querySelector("#t-edit-ngan").value = st.Ten_Dang_Nhap_Ngan;
+          container.querySelector("#t-edit-track").value = window.StorageService.getStudentTrack(st);
           container.querySelector("#t-edit-ghichu").value = st.Ghi_Chu;
           container.querySelector("#t-edit-ten").focus();
         };
@@ -484,6 +510,7 @@ window.TeacherPanel = (function () {
         const maHs = container.querySelector("#t-edit-mahs").value.trim();
         const ten = container.querySelector("#t-edit-ten").value.trim();
         const ngan = container.querySelector("#t-edit-ngan").value.trim();
+        const track = container.querySelector("#t-edit-track").value === "exam" ? "exam" : "regular";
         const note = container.querySelector("#t-edit-ghichu").value.trim();
         if (!ten) {
           alert("Vui lòng nhập Họ và Tên học sinh!");
@@ -494,11 +521,15 @@ window.TeacherPanel = (function () {
           Ma_HS: maHs || undefined,
           Ten_HS: ten,
           Ten_Dang_Nhap_Ngan: ngan || undefined,
+          track,
+          is_exam_student: track === "exam",
+          Dang_Ky_Thi: track === "exam" ? "CO" : "KHONG",
           Ghi_Chu: note || "PIN:1234"
         });
         container.querySelector("#t-edit-mahs").value = "";
         container.querySelector("#t-edit-ten").value = "";
         container.querySelector("#t-edit-ngan").value = "";
+        container.querySelector("#t-edit-track").value = "regular";
         container.querySelector("#t-edit-ghichu").value = "";
         renderStudentTable();
         alert("✅ Đã lưu thông tin học sinh!");
@@ -512,6 +543,7 @@ window.TeacherPanel = (function () {
       container.querySelector("#t-edit-mahs").value = "";
       container.querySelector("#t-edit-ten").value = "";
       container.querySelector("#t-edit-ngan").value = "";
+      container.querySelector("#t-edit-track").value = "regular";
       container.querySelector("#t-edit-ghichu").value = "";
     };
 
@@ -520,13 +552,15 @@ window.TeacherPanel = (function () {
     container.querySelectorAll(".copy-day-link").forEach(btn => {
       btn.onclick = async () => {
         const day = btn.dataset.day;
-        const title = btn.dataset.title;
-        const msg = `📚 BTVN BUỔI ${day}/36 (ĐỦ 4 KỸ NĂNG: Nghe – Đọc – Viết – Nói)\n📌 Chủ đề: ${title}\n👉 Các con bấm link, chọn Lớp và chọn đúng Tên của mình để làm bài (~12–15 phút):\n${baseAppUrl}?day=${day}`;
+        const dayUrl = `${baseAppUrl}?day=${day}`;
         try {
-          await navigator.clipboard.writeText(msg);
-          alert(`✅ Đã copy tin nhắn + link Buổi ${day} để dán thẳng vào nhóm Zalo!`);
+          await navigator.clipboard.writeText(dayUrl);
+          const orig = btn.textContent;
+          btn.textContent = `✅ Đã copy Buổi ${day}!`;
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+          alert(`Đã copy link Buổi ${day}!\n${dayUrl}`);
         } catch {
-          prompt("Copy link gửi Zalo:", msg);
+          prompt(`Đã tạo link Buổi ${day} (copy để gửi Zalo):`, dayUrl);
         }
       };
     });
@@ -570,13 +604,17 @@ window.TeacherPanel = (function () {
     function updateStatPreview() {
       filterClass = statClassEl.value;
       filterMonth = statMonthEl.value;
-      const ranked = window.LeaderboardService.computeRankings(filterClass, filterMonth);
+      const rankedExam = window.LeaderboardService.computeRankings(filterClass, filterMonth, "exam");
+      const rankedReg = window.LeaderboardService.computeRankings(filterClass, filterMonth, "regular");
       const clsResults = results.filter(r => r.Ma_Lop === filterClass && r.Thang_Nam === filterMonth);
+      const topExam = rankedExam[0] ? `${rankedExam[0].name} (${rankedExam[0].totalPoints > 0 ? "+" : ""}${rankedExam[0].totalPoints}đ)` : "Chưa có";
+      const topReg = rankedReg[0] ? `${rankedReg[0].name} (${rankedReg[0].totalPoints > 0 ? "+" : ""}${rankedReg[0].totalPoints}đ)` : "Chưa có";
       previewEl.innerHTML = `
         <div class="stat-chips">
-          <span class="stat-chip">👥 Học sinh tham gia: <b>${ranked.length}</b></span>
-          <span class="stat-chip">📝 Tổng lượt nộp bài: <b>${clsResults.length}</b></span>
-          <span class="stat-chip">🥇 Dẫn đầu: <b>${ranked[0] ? `${ranked[0].name} (${ranked[0].totalStars}⭐)` : "Chưa có"}</b></span>
+          <span class="stat-chip">👥 Tham gia: <b>${rankedExam.length + rankedReg.length}</b> (${rankedExam.length} Thi • ${rankedReg.length} Không Thi)</span>
+          <span class="stat-chip">📝 Tổng lượt nộp: <b>${clsResults.length}</b></span>
+          <span class="stat-chip">🥇 Top Nhóm Thi: <b>${escapeHtml(topExam)}</b></span>
+          <span class="stat-chip">🥇 Top Không Thi: <b>${escapeHtml(topReg)}</b></span>
         </div>
       `;
     }

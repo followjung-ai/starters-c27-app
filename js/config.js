@@ -1,7 +1,9 @@
 /**
- * Cấu hình hệ thống Lộ trình ôn tập & Phòng thi ảo – Starters
+ * Cấu hình hệ thống StartersUp (starters-up) – Lộ trình ôn tập & Phòng thi ảo
  */
 window.APP_CONFIG = {
+  APP_NAME: "StartersUp",
+  APP_SLUG: "starters-up",
   // Dán URL Web App sau khi Deploy Google Apps Script (xem HUONG_DAN_CAI_DAT.md)
   // Có thể đổi trực tiếp tại đây HOẶC trong Chế độ Giáo viên -> Cài đặt kết nối
   GAS_WEBAPP_URL: "https://script.google.com/macros/s/AKfycbyPjlg3TlpkP7uRWe6UleukNgcEBrh6Hp_BkZb_YMaCTtekD-YC2TMuu3NDGrbVbRRO/exec",

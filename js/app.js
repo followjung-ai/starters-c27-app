@@ -203,8 +203,8 @@
       $("#app-root").innerHTML = `
         <div class="login-wrap">
           <div class="card login-card login-card-wide">
-            <div class="brand-badge">🌟 CAMBRIDGE PRE A1 STARTERS</div>
-            <h1>Lộ trình Ôn tập & Phòng thi ảo</h1>
+            <div class="brand-badge">🌟 STARTERSUP (starters-up) • CAMBRIDGE PRE A1 STARTERS</div>
+            <h1>StartersUp</h1>
             <p class="muted">Con chọn <b>Lớp</b> rồi bấm đúng <b>Tên của mình</b> trong danh sách để vào học nhé!</p>
 
             <div class="form-group">
@@ -296,7 +296,9 @@
           Ten_HS: st.Ten_HS,
           Ten_Dang_Nhap_Ngan: st.Ten_Dang_Nhap_Ngan,
           Trinh_Do: st.Trinh_Do || "Trung_Binh",
-          Dang_Ky_Thi: st.Dang_Ky_Thi || "KHONG"
+          Dang_Ky_Thi: st.Dang_Ky_Thi || (st.track === "exam" || st.is_exam_student ? "CO" : "KHONG"),
+          track: window.StorageService.getStudentTrack(st),
+          is_exam_student: window.StorageService.getStudentTrack(st) === "exam"
         });
         if (urlDayNum > 0 && window.DayRunner) {
           window.DayRunner.launch($("#app-root"), {
@@ -334,7 +336,7 @@
     $("#app-root").innerHTML = `
       <header class="app-header">
         <div class="header-left">
-          <div class="logo-title">⭐ Starters <span>15 Khiên</span></div>
+          <div class="logo-title">⭐ StartersUp <span>starters-up</span></div>
           <div class="user-pill">
             <span>🧒 <b>${escapeHtml(user.Ten_HS)}</b></span>
             <span class="dot">•</span>
@@ -355,6 +357,10 @@
       </nav>
 
       <main id="main-content" class="main-container"></main>
+
+      <footer class="app-footer">
+        <div><b>StartersUp</b> (<code>starters-up</code>) • Lớp <b>${escapeHtml(cls ? cls.Ten_Lop : "Starters C27")} (${escapeHtml(cls ? cls.Ma_Lop : "C27")})</b> • Lộ trình Ôn tập &amp; Phòng thi ảo Cambridge Pre A1 Starters</div>
+      </footer>
     `;
 
     $("#btn-switch-user").onclick = () => {

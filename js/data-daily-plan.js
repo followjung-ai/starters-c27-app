@@ -59,4 +59,26 @@ window.DAILY_PLAN_36 = [
   { day: 36, phase: "Buổi 27–36 • Về đích", title: "VỀ ĐÍCH 15 KHIÊN – Tổng ôn 4 kỹ năng", topics: ["clothes", "food", "home", "school", "names"], grammar: "short_qa", listenMode: "authentic", mockRef: "FINAL_TEST", readType: "yesno", writeType: "short1", speakScene: "images/scenes/succeed_t1_L_p1.png" }
 ];
 
+// Gắn sẵn combo luyện Part liên tục theo sách Succeed & 4 kỹ năng + chu kỳ 3 buổi Full Test
+(function enrichDailyPlan36() {
+  const ROTATING_COMBOS = [
+    { icons: "🎧 📖 ✍️ 🎤", label: "4 Listening Part 1 liên tục (Succeed) + R&W + Speaking" },
+    { icons: "🎧 📖 ✍️ 🎤", label: "4 Listening Part 2 liên tục (Succeed) + R&W + Speaking" },
+    { icons: "📖 ✍️ 🎧 🎤", label: "4 R&W Part 1–2 liên tục (Tick/Cross & Yes/No) + Listening + Speaking" },
+    { icons: "🎧 📖 ✍️ 🎤", label: "4 Listening Part 3–4 liên tục (Succeed) + R&W + Speaking" },
+    { icons: "✍️ 📖 🎧 🎤", label: "4 R&W Part 3–5 liên tục (Spelling & 1-word) + Listening + Speaking" },
+    { icons: "🎤 🎧 📖 ✍️", label: "4 Speaking Part 1–2 liên tục (Tranh & Q&A) + Listening + R&W" }
+  ];
+  const FALLBACK_MOCKS = ["SUCCEED_T1", "MOCK_01", "MOCK_02", "MOCK_03", "MOCK_04", "MOCK_05", "MOCK_06", "FINAL_TEST"];
+
+  window.DAILY_PLAN_36.forEach((d, idx) => {
+    const combo = ROTATING_COMBOS[idx % ROTATING_COMBOS.length];
+    d.skillIcons = combo.icons;
+    d.comboLabel = combo.label;
+    d.cycleStep = (d.day - 1) % 3 + 1;
+    d.hasRegularFullTest = d.day % 3 === 0;
+    d.fullTestId = d.mockRef || FALLBACK_MOCKS[idx % FALLBACK_MOCKS.length];
+  });
+})();
+
 window.DAILY_PLAN_30 = window.DAILY_PLAN_36;
