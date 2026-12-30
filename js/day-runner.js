@@ -28,6 +28,54 @@ window.DayRunner = (function () {
     return String(s || "").replace(/\*\*(.+?)\*\*/g, "<strong class='kw-bold'>$1</strong>");
   }
 
+  function formatNumberedPrompt(idx, text) {
+    const s = String(text || "").trim();
+    if (/^\d+\.\s/.test(s)) return s;
+    return `${idx + 1}. ${s}`;
+  }
+
+  function resolveTestForPlan(plan) {
+    const targetId = (plan && (plan.fullTestId || plan.mockRef)) || "SUCCEED_T1";
+    const allTests = (window.MockExam && typeof window.MockExam.getAvailableTests === "function")
+      ? window.MockExam.getAvailableTests()
+      : [];
+    return allTests.find(t => t.id === targetId)
+      || allTests.find(t => t.id === "SUCCEED_T1")
+      || window.SUCCEED_TEST_1
+      || allTests[0]
+      || null;
+  }
+
+  function renderChoiceOptionsHtml(q, val, btnClass) {
+    if (Array.isArray(q.optionImages) && q.optionImages.length > 0) {
+      return `
+        <div class="p3-cards-grid">
+          ${q.optionImages.map(opt => {
+            const isSel = val === opt.letter;
+            return `
+              <button type="button" class="eq-choice-btn p3-img-card ${btnClass} ${isSel ? "selected" : ""}" data-qid="${q.id}" data-val="${opt.letter}" aria-label="Chọn đáp án ${opt.letter}">
+                <span class="p3-letter-badge">${opt.letter}</span>
+                <div class="p3-card-img-wrap">
+                  <img src="${escapeAttr(opt.src)}" alt="Đáp án ${opt.letter}" class="p3-card-img" loading="lazy">
+                </div>
+              </button>`;
+          }).join("")}
+        </div>`;
+    }
+    const opts = Array.isArray(q.options) ? q.options : [];
+    return `
+      <div class="eq-options-col">
+        ${opts.map((o, oi) => {
+          const letter = ["A", "B", "C", "D"][oi] || String(oi + 1);
+          const optText = typeof o === "object" && o !== null ? (o.label || o.text || o.letter || "") : String(o || "");
+          const optVal = /^[A-D]\b/.test(optText) && optText.length <= 2 ? optText.trim() : (optText.startsWith(`${letter}.`) ? letter : optText);
+          const displayLabel = optText.startsWith(`${letter}.`) ? optText : `${letter}. ${optText}`;
+          const isSel = val === optVal || val === letter;
+          return `<button type="button" class="eq-choice-btn ${btnClass} ${isSel ? "selected" : ""}" data-qid="${q.id}" data-val="${escapeAttr(optVal)}">${escapeHtml(displayLabel)}</button>`;
+        }).join("")}
+      </div>`;
+  }
+
   function stripSpellingHint(s) {
     return String(s || "").replace(/\s*\([A-Za-z](?:-[A-Za-z])+\)/g, "").trim();
   }
@@ -53,11 +101,18 @@ window.DayRunner = (function () {
     const topicWords = shuffle(window.StudyEngine.getWordsForTopics(plan.topics));
     const mistakes = window.StudyEngine.buildMistakeReviewQuestions().slice(0, level === "Yeu" ? 3 : 2);
 
+    const fullTest = resolveTestForPlan(plan);
+    const rwSource = (fullTest && fullTest.readingWriting && Array.isArray(fullTest.readingWriting.parts))
+      ? fullTest.readingWriting
+      : (window.SUCCEED_TEST_1 ? window.SUCCEED_TEST_1.readingWriting : null);
+
     // ---- 1. LISTENING ----
     let listening = { type: "linear", items: [], succeedPart: null };
-    if (plan.listenMode && plan.listenMode.startsWith("succeed_p") && window.SUCCEED_TEST_1) {
+    if (plan.listenMode && plan.listenMode.startsWith("succeed_p")) {
       const pNum = parseInt(plan.listenMode.replace("succeed_p", ""), 10) || 1;
-      const sp = window.SUCCEED_TEST_1.listening.parts.find(x => x.part === pNum);
+      const testParts = (fullTest && fullTest.listening && Array.isArray(fullTest.listening.parts)) ? fullTest.listening.parts : [];
+      const sp = testParts.find(x => x.part === pNum && Array.isArray(x.step1Clips) && x.step1Clips.length > 0)
+        || (window.SUCCEED_TEST_1 && window.SUCCEED_TEST_1.listening.parts.find(x => x.part === pNum));
       if (sp) {
         listening = { type: "gated_succeed", succeedPart: sp };
       }
@@ -133,17 +188,19 @@ window.DayRunner = (function () {
       listening.items = lItems;
     }
 
-    // ---- 2. READING (2–3 câu xoay vòng Tick/Cross, Yes/No, 4 Ngữ pháp lõi) ----
+    // ---- 2. READING (2–3 câu xoay vòng Tick/Cross, Yes/No, 4 Ngữ pháp lõi — giữ nguyên ảnh & cấu trúc gốc) ----
     const readingItems = [];
     const rCount = level === "Yeu" ? 2 : 3;
     const grammarQs = window.StudyEngine.generateGrammarExercise(plan.grammar);
-    if (plan.readType === "tickcross") {
-      const sample = window.SUCCEED_TEST_1 ? shuffle(window.SUCCEED_TEST_1.readingWriting.parts[0].questions) : [];
-      sample.slice(0, 2).forEach(q => readingItems.push({ ...q, id: `D${dayNum}_R_${q.id}`, kind: "tickcross", tag: "📖 R&W Part 1 (Tick/Cross)" }));
+    if (plan.readType === "tickcross" && rwSource && rwSource.parts[0]) {
+      const p1 = rwSource.parts[0];
+      const sample = shuffle(p1.questions || []);
+      sample.slice(0, 2).forEach(q => readingItems.push({ ...q, id: `D${dayNum}_R_${q.id}`, kind: "tickcross", sceneImage: q.image || p1.sceneImage || "", tag: "📖 R&W Part 1 (Tick/Cross)" }));
       if (grammarQs[0] && readingItems.length < rCount) readingItems.push({ ...grammarQs[0], id: `D${dayNum}_RG_1` });
-    } else if (plan.readType === "yesno") {
-      const sample = window.SUCCEED_TEST_1 ? shuffle(window.SUCCEED_TEST_1.readingWriting.parts[1].questions) : [];
-      sample.slice(0, 2).forEach(q => readingItems.push({ ...q, id: `D${dayNum}_R_${q.id}`, kind: "yesno", tag: "📖 R&W Part 2 (Yes/No)" }));
+    } else if (plan.readType === "yesno" && rwSource && rwSource.parts[1]) {
+      const p2 = rwSource.parts[1];
+      const sample = shuffle(p2.questions || []);
+      sample.slice(0, 2).forEach(q => readingItems.push({ ...q, id: `D${dayNum}_R_${q.id}`, kind: "yesno", sceneImage: q.image || p2.sceneImage || "", tag: "📖 R&W Part 2 (Yes/No)" }));
       if (grammarQs[0] && readingItems.length < rCount) readingItems.push({ ...grammarQs[0], id: `D${dayNum}_RG_1` });
     } else {
       grammarQs.slice(0, rCount).forEach((q, i) => readingItems.push({ ...q, id: `D${dayNum}_RG_${i}` }));
@@ -169,16 +226,19 @@ window.DayRunner = (function () {
         answer: m.word
       });
     }
-    if (plan.writeType === "short1" && window.SUCCEED_TEST_1) {
-      const p5 = shuffle(window.SUCCEED_TEST_1.readingWriting.parts[4].questions);
-      p5.slice(0, Math.max(1, wCount - writingItems.length)).forEach(q => {
+    if (plan.writeType === "short1" && rwSource && rwSource.parts[4]) {
+      const p5 = rwSource.parts[4];
+      const p5Qs = shuffle(p5.questions || []);
+      p5Qs.slice(0, Math.max(1, wCount - writingItems.length)).forEach(q => {
         writingItems.push({
+          ...q,
           id: `D${dayNum}_W5_${q.id}`,
           tag: "✍️ R&W Part 5 (Trả lời 1 từ)",
           kind: "input",
           word: q.answer,
           vi: q.hintVi || "",
           topicId: "writing",
+          sceneImage: q.image || p5.sceneImage || "",
           prompt_vi: q.prompt,
           audio_text_en: q.prompt.replace(/→.*$/, "").replace(/^\d+\.\s*/, ""),
           answer: q.answer,
@@ -222,25 +282,13 @@ window.DayRunner = (function () {
       }
     ];
 
-    // ---- 5. BONUS LUYỆN THI CHUYÊN SÂU (nếu Dang_Ky_Thi = CO) ----
-    let examBonus = [];
-    if (isExamPrep && window.SUCCEED_TEST_1) {
-      const p3 = window.SUCCEED_TEST_1.listening.parts[2];
-      examBonus = (p3.questions || []).slice(0, 3).map((mq, i) => ({
-        id: `D${dayNum}_EX_${i + 1}`,
-        tag: "⭐ Luyện thi chuyên sâu (1x • Tối đa 2 lần nghe)",
-        kind: "exam_mcq",
-        audioUrl: p3.audioUrl,
-        audioSegment: mq.audioSegment,
-        audio_text_en: (mq.script || mq.prompt).replace(/\*\*/g, ""),
-        prompt_vi: mq.prompt.replace(/\*\*/g, ""),
-        options: mq.options,
-        answer: mq.answer
-      }));
-    }
+    // ---- 5. ĐỀ FULL 4 KỸ NĂNG (mode=exam) ----
+    // Không cắt xén câu lẻ từ bộ đề; chạy nguyên vẹn bộ đề gốc qua MockExam (mode=exam)
+    const examBonus = [];
 
     return {
       plan,
+      fullTest,
       level,
       track,
       isExamPrep,
@@ -589,7 +637,7 @@ window.DayRunner = (function () {
                 const st = state.chkL[q.id] || "";
                 return `
                   <div class="eq-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}" data-qid="${q.id}">
-                    <div class="eq-prompt">${formatBold(q.prompt)}</div>
+                    <div class="eq-prompt">${formatBold(formatNumberedPrompt(i, q.prompt))}</div>
                     <div class="q-clip-bar">
                       <button type="button" class="btn btn-primary btn-xs d4-q-play" data-qid="${q.id}">▶ Nghe câu ${i + 1}</button>
                       ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
@@ -598,7 +646,7 @@ window.DayRunner = (function () {
                       ? `<div class="muted">${val ? `Đã chọn trên tranh: <b>${escapeHtml(val)}</b>` : "👆 Bấm trực tiếp vào nút số trên tranh 2D ở trên"}</div>`
                       : q.type === "input"
                         ? `<div class="input-answer-row"><input type="text" class="text-input d4-l-inp" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="Gõ đáp án..."><button type="button" class="btn btn-outline btn-xs d4-l-chk" data-qid="${q.id}">✓ Kiểm tra</button></div>`
-                        : `<div class="eq-options-col">${(q.options || []).map((o, oi) => `<button type="button" class="eq-choice-btn d4-l-opt ${val === ["A", "B", "C"][oi] ? "selected" : ""}" data-qid="${q.id}" data-val="${["A", "B", "C"][oi]}">${escapeHtml(o)}</button>`).join("")}</div>`
+                        : renderChoiceOptionsHtml(q, val, "d4-l-opt")
                     }
                   </div>`;
               }).join("")}
@@ -678,7 +726,7 @@ window.DayRunner = (function () {
               const st = state.chkL[q.id] || "";
               return `
                 <div class="eq-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}">
-                  <div class="eq-prompt">${i + 1}. ${escapeHtml(q.prompt_vi)}</div>
+                  <div class="eq-prompt">${escapeHtml(formatNumberedPrompt(i, q.prompt_vi))}</div>
                   <div class="q-clip-bar">
                     <button type="button" class="btn btn-primary btn-xs d4-lin-play" data-qid="${q.id}">▶ Nghe (tự lặp)</button>
                     <button type="button" class="btn btn-outline btn-xs d4-stop">⏸ Dừng lặp</button>
@@ -756,7 +804,8 @@ window.DayRunner = (function () {
               const pText = q.prompt_vi || q.prompt;
               return `
                 <div class="eq-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}">
-                  <div class="eq-prompt">${i + 1}. ${pack.showLightHints ? highlightReading(pText) : escapeHtml(pText)}</div>
+                  ${q.sceneImage && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(q.sceneImage, "") : ""}
+                  <div class="eq-prompt">${pack.showLightHints ? highlightReading(formatNumberedPrompt(i, pText)) : escapeHtml(formatNumberedPrompt(i, pText))}</div>
                   <div class="q-clip-bar">
                     ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Xem lại nhé!</span>` : ""}
                   </div>
@@ -809,7 +858,8 @@ window.DayRunner = (function () {
               const st = state.chkW[q.id] || "";
               return `
                 <div class="eq-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}">
-                  <div class="eq-prompt">${i + 1}. ${escapeHtml(q.prompt_vi)}</div>
+                  ${q.sceneImage && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(q.sceneImage, "") : ""}
+                  <div class="eq-prompt">${escapeHtml(formatNumberedPrompt(i, q.prompt_vi))}</div>
                   <div class="q-clip-bar">
                     <button type="button" class="btn btn-outline btn-xs d4-w-play" data-en="${escapeAttr(q.audio_text_en)}">🔊 Nghe gợi ý (en-GB)</button>
                     ${q.scrambled ? `<span class="badge">Chữ gợi ý: ${q.scrambled.join(" - ")}</span>` : ""}
@@ -878,7 +928,7 @@ window.DayRunner = (function () {
           </div>
           <div class="exam-footer-actions">
             <button type="button" class="btn btn-success btn-lg" id="d4-finish-s">
-              ${pack.isExamPrep && pack.examBonus.length ? "⭐ Tiếp sang Phần Luyện Thi Chuyên Sâu →" : "🏅 Nộp bài & Nhận Sao"}
+              ${pack.hasFullTest ? "🏅 Nộp Combo & Sang Đề Full (mode=exam) →" : "🏅 Nộp bài & Nhận điểm thi đua"}
             </button>
           </div>
         </div>
@@ -924,61 +974,14 @@ window.DayRunner = (function () {
 
       rootEl.querySelector("#d4-finish-s").onclick = () => {
         window.SpeechService.stopAllAudio();
-        if (pack.isExamPrep && pack.examBonus.length) renderExamBonus();
-        else renderResult();
+        renderResult();
       };
     }
 
-    // ==================== 5. BONUS LUYỆN THI CHUYÊN SÂU (Dang_Ky_Thi = CO) ====================
+    // ==================== 5. ĐỀ FULL 4 KỸ NĂNG (mode=exam) ====================
     function renderExamBonus() {
-      state.stage = "BONUS";
-      save();
-      const playCnt = {};
-      renderFrame(`
-        <div class="card" style="border:2px solid #f59e0b;">
-          <h3>⭐ Phần Luyện Thi Chuyên Sâu (Bước 3 • 1x • Tối đa 2 lần nghe)</h3>
-          <p class="muted">Dành riêng cho học sinh đăng ký thi Cambridge Starters — hoàn thành được cộng thêm <b>+2 sao thưởng</b>!</p>
-          <div class="exam-questions">
-            ${pack.examBonus.map((q, i) => {
-              const val = state.ansB[q.id] || "";
-              const st = state.chkB[q.id] || "";
-              return `
-                <div class="eq-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}">
-                  <div class="eq-prompt">${i + 1}. ${escapeHtml(q.prompt_vi)}</div>
-                  <div class="q-clip-bar">
-                    <button type="button" class="btn btn-primary btn-xs d4-b-play" data-qid="${q.id}">▶ Nghe đề thi thật (1x)</button>
-                    ${st === "correct" ? `<span class="inst-ok">✅ Đúng!</span>` : st === "wrong" ? `<span class="inst-err">❌ Chưa đúng</span>` : ""}
-                  </div>
-                  <div class="eq-options-col">
-                    ${q.options.map((o, oi) => `<button type="button" class="eq-choice-btn d4-b-opt ${val === ["A", "B", "C"][oi] ? "selected" : ""}" data-qid="${q.id}" data-val="${["A", "B", "C"][oi]}">${escapeHtml(o)}</button>`).join("")}
-                  </div>
-                </div>`;
-            }).join("")}
-          </div>
-          <div class="exam-footer-actions">
-            <button type="button" class="btn btn-success btn-lg" id="d4-finish-all">🏅 Nộp bài & Nhận Sao</button>
-          </div>
-        </div>
-      `);
-
-      rootEl.querySelectorAll(".d4-b-play").forEach(b => {
-        b.onclick = () => {
-          const q = pack.examBonus.find(x => x.id === b.dataset.qid);
-          playCnt[q.id] = (playCnt[q.id] || 0) + 1;
-          if (playCnt[q.id] > 2) { alert("Chế độ Luyện thi 1x chỉ nghe tối đa 2 lần!"); return; }
-          window.SpeechService.playQuestionClip({ audioUrl: q.audioUrl, startSec: q.audioSegment?.start, endSec: q.audioSegment?.end, scriptText: q.audio_text_en, rate: 1.0 });
-        };
-      });
-      rootEl.querySelectorAll(".d4-b-opt").forEach(b => {
-        b.onclick = () => {
-          const q = pack.examBonus.find(x => x.id === b.dataset.qid);
-          state.ansB[q.id] = b.dataset.val;
-          state.chkB[q.id] = checkVal(q, b.dataset.val);
-          save();
-          renderExamBonus();
-        };
-      });
-      rootEl.querySelector("#d4-finish-all").onclick = () => { window.SpeechService.stopAllAudio(); renderResult(); };
+      const fullId = (pack.fullTest && pack.fullTest.id) || pack.plan.fullTestId || pack.plan.mockRef || "SUCCEED_T1";
+      window.MockExam.renderLobby(rootEl, null, fullId, "L", "exam");
     }
 
     // ==================== KẾT QUẢ & NỘP BÀI ====================
