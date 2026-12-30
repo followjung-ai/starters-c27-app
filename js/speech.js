@@ -264,6 +264,24 @@ window.SpeechService = (function () {
         return;
       } catch {}
     }
+    if (opts.audioUrl) {
+      try {
+        const audio = new Audio(opts.audioUrl);
+        activeAudio = audio;
+        audio.playbackRate = rate;
+        audio.onended = finish;
+        audio.play().catch(() => {
+          if (myToken !== playbackToken) return;
+          if (opts.isNameSpelling && opts.spellWord) spellLettersOnly(opts.spellWord, Math.min(0.85, rate), finish, myToken);
+          else speakOnce(opts.scriptText || "", rate, finish, myToken);
+        });
+        return;
+      } catch {}
+    }
+    if (opts.isNameSpelling && opts.spellWord) {
+      spellLettersOnly(opts.spellWord, Math.min(0.85, rate), finish, myToken);
+      return;
+    }
     speakOnce(opts.scriptText || "", rate, finish, myToken);
   }
 
@@ -280,7 +298,8 @@ window.SpeechService = (function () {
     isLooping = true;
     if (opts.buttonEl) markActiveButton(opts.buttonEl, "🔊 Đang lặp...");
 
-    if (opts.isNameSpelling && opts.spellWord) {
+    const hasMp3Seg = !!(opts.audioUrl && typeof opts.startSec === "number" && typeof opts.endSec === "number" && opts.endSec > opts.startSec);
+    if (opts.isNameSpelling && opts.spellWord && !hasMp3Seg) {
       function spellCycle() {
         if (!isLooping || myToken !== playbackToken) return;
         spellWordOnce(opts.spellWord, Math.min(0.85, rate), () => {

@@ -692,7 +692,7 @@ window.MockExam = (function () {
                         <button type="button" class="btn btn-primary btn-xs s1-play-loop" data-part="${p.part}" data-cid="${c.id}">▶ Nghe câu ${idx + 1} (tự lặp)</button>
                         <button type="button" class="btn btn-outline btn-xs s1-speed-btn">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>
                         <button type="button" class="btn btn-outline btn-xs s1-stop-btn">⏸ Tạm dừng lặp</button>
-                        ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs s1-spell-btn" data-word="${escapeAttr(c.spellWord || "")}">🔤 Nghe lại đánh vần</button>` : ""}
+                        ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs s1-spell-btn" data-part="${p.part}" data-cid="${c.id}" data-word="${escapeAttr(c.spellWord || "")}">🔤 Nghe lại đánh vần</button>` : ""}
                         <button type="button" class="btn btn-outline btn-xs s1-script-btn">👁 Hiện chữ tiếng Anh</button>
                         ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
                       </div>
@@ -797,6 +797,23 @@ window.MockExam = (function () {
 
       container.querySelectorAll(".s1-spell-btn").forEach(btn => {
         btn.onclick = () => {
+          const pObj = test.listening.parts.find(x => x.part === Number(btn.dataset.part));
+          const cObj = pObj && (pObj.step1Clips || []).find(c => c.id === btn.dataset.cid);
+          if (pObj && pObj.audioUrl && cObj) {
+            const sStart = typeof cObj.spellStart === "number" ? cObj.spellStart : cObj.start;
+            const sEnd = typeof cObj.spellEnd === "number" ? cObj.spellEnd : cObj.end;
+            window.SpeechService.playQuestionClip({
+              audioUrl: pObj.audioUrl,
+              startSec: sStart,
+              endSec: sEnd,
+              scriptText: (cObj.scriptEn || "").replace(/\*\*/g, ""),
+              rate: state.clipRate || 0.85,
+              isNameSpelling: true,
+              spellWord: cObj.spellWord || btn.dataset.word || "",
+              buttonEl: btn
+            });
+            return;
+          }
           window.SpeechService.stopAllAudio();
           window.SpeechService.spellLettersOnly(btn.dataset.word, 0.78);
         };

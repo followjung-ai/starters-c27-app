@@ -452,7 +452,7 @@ window.DayRunner = (function () {
                         <button type="button" class="btn btn-primary btn-xs d4-s1-play" data-cid="${c.id}">▶ Nghe câu ${idx + 1} (tự lặp)</button>
                         <button type="button" class="btn btn-outline btn-xs d4-rate">${state.rate <= 0.8 ? "0.75x" : "1x"}</button>
                         <button type="button" class="btn btn-outline btn-xs d4-stop">⏸ Dừng lặp</button>
-                        ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs d4-spell" data-w="${escapeAttr(c.spellWord)}">🔤 Đánh vần</button>` : ""}
+                        ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs d4-spell" data-cid="${c.id}" data-w="${escapeAttr(c.spellWord)}">🔤 Đánh vần</button>` : ""}
                         <button type="button" class="btn btn-outline btn-xs d4-script-btn">👁 Hiện chữ</button>
                         ${st === "correct" ? `<span class="inst-ok">✅ Đúng!</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại!</span>` : ""}
                       </div>
@@ -497,7 +497,26 @@ window.DayRunner = (function () {
               rootEl.querySelectorAll(".d4-rate").forEach(x => (x.textContent = state.rate <= 0.8 ? "0.75x" : "1x"));
             };
           });
-          rootEl.querySelectorAll(".d4-spell").forEach(b => (b.onclick = () => { window.SpeechService.stopAllAudio(); window.SpeechService.spellLettersOnly(b.dataset.w, 0.78); }));
+          rootEl.querySelectorAll(".d4-spell").forEach(b => (b.onclick = () => {
+            const c = sp.step1Clips.find(x => x.id === b.dataset.cid);
+            if (sp.audioUrl && c) {
+              const sStart = typeof c.spellStart === "number" ? c.spellStart : c.start;
+              const sEnd = typeof c.spellEnd === "number" ? c.spellEnd : c.end;
+              window.SpeechService.playQuestionClip({
+                audioUrl: sp.audioUrl,
+                startSec: sStart,
+                endSec: sEnd,
+                scriptText: (c.scriptEn || "").replace(/\*\*/g, ""),
+                rate: state.rate || 0.85,
+                isNameSpelling: true,
+                spellWord: c.spellWord || b.dataset.w || "",
+                buttonEl: b
+              });
+              return;
+            }
+            window.SpeechService.stopAllAudio();
+            window.SpeechService.spellLettersOnly(b.dataset.w, 0.78);
+          }));
           rootEl.querySelectorAll(".d4-script-btn").forEach(b => (b.onclick = () => {
             const item = b.closest(".s1-clip-item");
             const box = item?.querySelector(".q-script-box");
