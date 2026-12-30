@@ -297,7 +297,7 @@ window.DEFAULT_MOCK_TESTS = [
           "step1Clips": [
             {
               "id": "M01_L3_C1",
-              "start": 45.0,
+              "start": 45,
               "end": 77.49,
               "scriptEn": "Is it on your desk? No. Is it on the bookcase? No. Oh, here it is. It's **under the chair**.",
               "optionsVi": [
@@ -360,7 +360,7 @@ window.DEFAULT_MOCK_TESTS = [
             {
               "id": "M01_L3_1",
               "audioSegment": {
-                "start": 45.0,
+                "start": 45,
                 "end": 77.49
               },
               "prompt": "1. Where's **Dad's camera**?",
@@ -1716,7 +1716,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 91.19
               },
               "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
-              "script": "**Anna** is in the picture.",
+              "script": "**Anna** is sitting on the bench **reading a book**.",
               "answer": "Anna"
             },
             {
@@ -1727,7 +1727,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 107.54
               },
               "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
-              "script": "**Lucy** is smiling.",
+              "script": "**Lucy** is the smiling woman **standing and waving**.",
               "answer": "Lucy"
             },
             {
@@ -1738,7 +1738,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 131.87
               },
               "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
-              "script": "**Tom** is the boy.",
+              "script": "**Tom** is the boy **riding a red bike** with a blue helmet.",
               "answer": "Tom"
             },
             {
@@ -1749,7 +1749,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 150.5
               },
               "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
-              "script": "**Sue** is the girl.",
+              "script": "**Sue** is the girl **walking a dog**.",
               "answer": "Sue"
             },
             {
@@ -1760,7 +1760,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 166.87
               },
               "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
-              "script": "**Bill** is the boy.",
+              "script": "**Bill** is the boy **eating an ice cream**.",
               "answer": "Bill"
             }
           ]
@@ -1827,7 +1827,7 @@ window.DEFAULT_MOCK_TESTS = [
             {
               "id": "M02_L2_C5",
               "start": 181.25,
-              "end": 195.0,
+              "end": 195,
               "scriptEn": "How many children are in your class? **Nineteen**.",
               "optionsVi": [
                 "Có 19 học sinh trong lớp",
@@ -1903,7 +1903,7 @@ window.DEFAULT_MOCK_TESTS = [
               "type": "input",
               "audioSegment": {
                 "start": 181.25,
-                "end": 195.0
+                "end": 195
               },
               "prompt": "5. How many **children** are in Alex's class? _____",
               "script": "There are **19** children.",
@@ -2143,61 +2143,61 @@ window.DEFAULT_MOCK_TESTS = [
               "id": "M02_L4_C1",
               "start": 44.46,
               "end": 82.06,
-              "scriptEn": "Can you colour it **blue**? Yes.",
+              "scriptEn": "Colour the ball **in the sea** **blue**.",
               "optionsVi": [
-                "Tô màu xanh dương (blue) cho hình số 1",
+                "Tô màu xanh dương (blue) quả bóng dưới biển",
                 "Tô màu cam (orange) cho hình số 1",
                 "Tô màu đỏ (red) cho hình số 1"
               ],
-              "answerVi": "Tô màu xanh dương (blue) cho hình số 1"
+              "answerVi": "Tô màu xanh dương (blue) quả bóng dưới biển"
             },
             {
               "id": "M02_L4_C2",
               "start": 81.26,
               "end": 112.78,
-              "scriptEn": "Can you colour it **orange**? Yes.",
+              "scriptEn": "Colour the ball **next to the sandcastle** **orange**.",
               "optionsVi": [
-                "Tô màu cam (orange) cho hình số 2",
+                "Tô màu cam (orange) quả bóng cạnh lâu đài cát",
                 "Tô màu vàng (yellow) cho hình số 2",
                 "Tô màu tím (purple) cho hình số 2"
               ],
-              "answerVi": "Tô màu cam (orange) cho hình số 2"
+              "answerVi": "Tô màu cam (orange) quả bóng cạnh lâu đài cát"
             },
             {
               "id": "M02_L4_C3",
               "start": 111.98,
               "end": 148.94,
-              "scriptEn": "Can I colour it **purple**? Yes, OK.",
+              "scriptEn": "Colour the ball **on the small table** **purple**.",
               "optionsVi": [
-                "Tô màu tím (purple) cho hình số 3",
+                "Tô màu tím (purple) quả bóng trên chiếc bàn nhỏ",
                 "Tô màu hồng (pink) cho hình số 3",
                 "Tô màu xanh dương (blue) cho hình số 3"
               ],
-              "answerVi": "Tô màu tím (purple) cho hình số 3"
+              "answerVi": "Tô màu tím (purple) quả bóng trên chiếc bàn nhỏ"
             },
             {
               "id": "M02_L4_C4",
               "start": 148.14,
               "end": 179.21,
-              "scriptEn": "Colour it **yellow**. OK.",
+              "scriptEn": "Colour the ball **next to the bag** **yellow**.",
               "optionsVi": [
-                "Tô màu vàng (yellow) cho hình số 4",
+                "Tô màu vàng (yellow) quả bóng cạnh chiếc túi",
                 "Tô màu cam (orange) cho hình số 4",
                 "Tô màu xanh dương (blue) cho hình số 4"
               ],
-              "answerVi": "Tô màu vàng (yellow) cho hình số 4"
+              "answerVi": "Tô màu vàng (yellow) quả bóng cạnh chiếc túi"
             },
             {
               "id": "M02_L4_C5",
               "start": 196.14,
               "end": 211.06,
-              "scriptEn": "Can you colour it **pink**? OK.",
+              "scriptEn": "Colour the ball **under the beach chair** **pink**.",
               "optionsVi": [
-                "Tô màu hồng (pink) cho hình số 5",
+                "Tô màu hồng (pink) quả bóng dưới ghế bãi biển",
                 "Tô màu tím (purple) cho hình số 5",
                 "Tô màu đỏ (red) cho hình số 5"
               ],
-              "answerVi": "Tô màu hồng (pink) cho hình số 5"
+              "answerVi": "Tô màu hồng (pink) quả bóng dưới ghế bãi biển"
             }
           ],
           "questions": [
@@ -2209,8 +2209,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 82.06
               },
               "prompt": "Câu 1: Tô màu quả bóng **số 1** trên tranh",
-              "script": "Colour number 1 **blue**.",
-              "answer": "blue"
+              "script": "Colour the ball **in the sea** **blue**.",
+              "answer": "blue",
+              "hintVi": "Quả bóng dưới biển tô màu xanh dương (blue)."
             },
             {
               "id": "M02_L4_2",
@@ -2220,8 +2221,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 112.78
               },
               "prompt": "Câu 2: Tô màu quả bóng **số 2** trên tranh",
-              "script": "Colour number 2 **orange**.",
-              "answer": "orange"
+              "script": "Colour the ball **next to the sandcastle** **orange**.",
+              "answer": "orange",
+              "hintVi": "Quả bóng cạnh lâu đài cát tô màu cam (orange)."
             },
             {
               "id": "M02_L4_3",
@@ -2231,8 +2233,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 148.94
               },
               "prompt": "Câu 3: Tô màu quả bóng **số 3** trên tranh",
-              "script": "Colour number 3 **purple**.",
-              "answer": "purple"
+              "script": "Colour the ball **on the small table** **purple**.",
+              "answer": "purple",
+              "hintVi": "Quả bóng trên bàn nhỏ tô màu tím (purple)."
             },
             {
               "id": "M02_L4_4",
@@ -2242,8 +2245,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 179.21
               },
               "prompt": "Câu 4: Tô màu quả bóng **số 4** trên tranh",
-              "script": "Colour number 4 **yellow**.",
-              "answer": "yellow"
+              "script": "Colour the ball **next to the bag** **yellow**.",
+              "answer": "yellow",
+              "hintVi": "Quả bóng cạnh chiếc túi tô màu vàng (yellow)."
             },
             {
               "id": "M02_L4_5",
@@ -2253,8 +2257,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 211.06
               },
               "prompt": "Câu 5: Tô màu quả bóng **số 5** trên tranh",
-              "script": "Colour number 5 **pink**.",
-              "answer": "pink"
+              "script": "Colour the ball **under the beach chair** **pink**.",
+              "answer": "pink",
+              "hintVi": "Quả bóng dưới ghế bãi biển tô màu hồng (pink)."
             }
           ]
         }
@@ -3566,61 +3571,61 @@ window.DEFAULT_MOCK_TESTS = [
               "id": "M03_L4_C1",
               "start": 45.4,
               "end": 68.09,
-              "scriptEn": "Can you colour it **red**? Yes, OK.",
+              "scriptEn": "Colour the sock **on the rug** **red**.",
               "optionsVi": [
-                "Tô màu đỏ (red) cho hình số 1",
+                "Tô màu đỏ (red) chiếc tất trên tấm thảm",
                 "Tô màu vàng (yellow) cho hình số 1",
                 "Tô màu xanh dương (blue) cho hình số 1"
               ],
-              "answerVi": "Tô màu đỏ (red) cho hình số 1"
+              "answerVi": "Tô màu đỏ (red) chiếc tất trên tấm thảm"
             },
             {
               "id": "M03_L4_C2",
               "start": 67.29,
               "end": 110.22,
-              "scriptEn": "Can you colour it **yellow**? OK.",
+              "scriptEn": "Colour the sock **next to the lamp** **yellow**.",
               "optionsVi": [
-                "Tô màu vàng (yellow) cho hình số 2",
+                "Tô màu vàng (yellow) chiếc tất cạnh chiếc đèn ngủ",
                 "Tô màu xanh lá (green) cho hình số 2",
                 "Tô màu tím (purple) cho hình số 2"
               ],
-              "answerVi": "Tô màu vàng (yellow) cho hình số 2"
+              "answerVi": "Tô màu vàng (yellow) chiếc tất cạnh chiếc đèn ngủ"
             },
             {
               "id": "M03_L4_C3",
               "start": 131.77,
               "end": 153.57,
-              "scriptEn": "OK. Colour it **green**, please.",
+              "scriptEn": "Colour the sock **in the box** **green**.",
               "optionsVi": [
-                "Tô màu xanh lá (green) cho hình số 3",
+                "Tô màu xanh lá (green) chiếc tất trong hộp",
                 "Tô màu nâu (brown) cho hình số 3",
                 "Tô màu đỏ (red) cho hình số 3"
               ],
-              "answerVi": "Tô màu xanh lá (green) cho hình số 3"
+              "answerVi": "Tô màu xanh lá (green) chiếc tất trong hộp"
             },
             {
               "id": "M03_L4_C4",
               "start": 173.77,
               "end": 188.57,
-              "scriptEn": "Can you colour it **brown**? OK.",
+              "scriptEn": "Colour the sock **on the desk** **brown**.",
               "optionsVi": [
-                "Tô màu nâu (brown) cho hình số 4",
+                "Tô màu nâu (brown) chiếc tất trên bàn học",
                 "Tô màu tím (purple) cho hình số 4",
                 "Tô màu vàng (yellow) cho hình số 4"
               ],
-              "answerVi": "Tô màu nâu (brown) cho hình số 4"
+              "answerVi": "Tô màu nâu (brown) chiếc tất trên bàn học"
             },
             {
               "id": "M03_L4_C5",
               "start": 206.62,
-              "end": 232.0,
-              "scriptEn": "Can you colour it **purple**? OK.",
+              "end": 232,
+              "scriptEn": "Colour the sock **under the chair** **purple**.",
               "optionsVi": [
-                "Tô màu tím (purple) cho hình số 5",
+                "Tô màu tím (purple) chiếc tất dưới gầm ghế",
                 "Tô màu đỏ (red) cho hình số 5",
                 "Tô màu xanh lá (green) cho hình số 5"
               ],
-              "answerVi": "Tô màu tím (purple) cho hình số 5"
+              "answerVi": "Tô màu tím (purple) chiếc tất dưới gầm ghế"
             }
           ],
           "questions": [
@@ -3632,8 +3637,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 68.09
               },
               "prompt": "Câu 1: Tô màu chiếc tất **số 1** trên tranh",
-              "script": "Colour number 1 **red**.",
-              "answer": "red"
+              "script": "Colour the sock **on the rug** **red**.",
+              "answer": "red",
+              "hintVi": "Chiếc tất trên thảm tô màu đỏ (red)."
             },
             {
               "id": "M03_L4_2",
@@ -3643,8 +3649,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 110.22
               },
               "prompt": "Câu 2: Tô màu chiếc tất **số 2** trên tranh",
-              "script": "Colour number 2 **yellow**.",
-              "answer": "yellow"
+              "script": "Colour the sock **next to the lamp** **yellow**.",
+              "answer": "yellow",
+              "hintVi": "Chiếc tất cạnh đèn ngủ tô màu vàng (yellow)."
             },
             {
               "id": "M03_L4_3",
@@ -3654,8 +3661,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 153.57
               },
               "prompt": "Câu 3: Tô màu chiếc tất **số 3** trên tranh",
-              "script": "Colour number 3 **green**.",
-              "answer": "green"
+              "script": "Colour the sock **in the box** **green**.",
+              "answer": "green",
+              "hintVi": "Chiếc tất trong hộp tô màu xanh lá (green)."
             },
             {
               "id": "M03_L4_4",
@@ -3665,19 +3673,21 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 188.57
               },
               "prompt": "Câu 4: Tô màu chiếc tất **số 4** trên tranh",
-              "script": "Colour number 4 **brown**.",
-              "answer": "brown"
+              "script": "Colour the sock **on the desk** **brown**.",
+              "answer": "brown",
+              "hintVi": "Chiếc tất trên bàn học tô màu nâu (brown)."
             },
             {
               "id": "M03_L4_5",
               "type": "svg_colour",
               "audioSegment": {
                 "start": 206.62,
-                "end": 232.0
+                "end": 232
               },
               "prompt": "Câu 5: Tô màu chiếc tất **số 5** trên tranh",
-              "script": "Colour number 5 **purple**.",
-              "answer": "purple"
+              "script": "Colour the sock **under the chair** **purple**.",
+              "answer": "purple",
+              "hintVi": "Chiếc tất dưới gầm ghế tô màu tím (purple)."
             }
           ]
         }
@@ -4525,7 +4535,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 62.29
               },
               "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
-              "script": "**Lucy** is in the picture.",
+              "script": "**Lucy** is the girl **standing on the beach**.",
               "answer": "Lucy"
             },
             {
@@ -4536,7 +4546,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 79.61
               },
               "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
-              "script": "**Sam** is in the picture.",
+              "script": "**Sam** is the man **sitting on the beach chair**.",
               "answer": "Sam"
             },
             {
@@ -4547,7 +4557,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 100.41
               },
               "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
-              "script": "**Eva** is in the picture.",
+              "script": "**Eva** is the girl **holding a camera**.",
               "answer": "Eva"
             },
             {
@@ -4558,7 +4568,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 122.36
               },
               "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
-              "script": "**Hugo** is in the picture.",
+              "script": "**Hugo** is the boy **making a sandcastle**.",
               "answer": "Hugo"
             },
             {
@@ -4569,7 +4579,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 133.36
               },
               "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
-              "script": "**Sue** is in the picture.",
+              "script": "**Sue** is the girl **swimming in the sea**.",
               "answer": "Sue"
             }
           ]
@@ -4952,61 +4962,61 @@ window.DEFAULT_MOCK_TESTS = [
               "id": "M04_L4_C1",
               "start": 899.69,
               "end": 915.49,
-              "scriptEn": "Colour it **blue**, please.",
+              "scriptEn": "Colour the frog **on the armchair** **blue**.",
               "optionsVi": [
-                "Tô màu xanh dương (blue) cho hình số 1",
+                "Tô màu xanh dương (blue) chú ếch trên ghế bành",
                 "Tô màu tím (purple) cho hình số 1",
                 "Tô màu vàng (yellow) cho hình số 1"
               ],
-              "answerVi": "Tô màu xanh dương (blue) cho hình số 1"
+              "answerVi": "Tô màu xanh dương (blue) chú ếch trên ghế bành"
             },
             {
               "id": "M04_L4_C2",
               "start": 931.54,
               "end": 946.34,
-              "scriptEn": "OK. Colour it **purple**.",
+              "scriptEn": "Colour the frog **on the sofa** **purple**.",
               "optionsVi": [
-                "Tô màu tím (purple) cho hình số 2",
+                "Tô màu tím (purple) chú ếch trên ghế sofa",
                 "Tô màu xanh lá (green) cho hình số 2",
                 "Tô màu đỏ (red) cho hình số 2"
               ],
-              "answerVi": "Tô màu tím (purple) cho hình số 2"
+              "answerVi": "Tô màu tím (purple) chú ếch trên ghế sofa"
             },
             {
               "id": "M04_L4_C3",
               "start": 962.67,
               "end": 992.64,
-              "scriptEn": "Colour it **green**. OK.",
+              "scriptEn": "Colour the frog **under the table** **green**.",
               "optionsVi": [
-                "Tô màu xanh lá (green) cho hình số 3",
+                "Tô màu xanh lá (green) chú ếch dưới gầm bàn",
                 "Tô màu cam (orange) cho hình số 3",
                 "Tô màu xanh dương (blue) cho hình số 3"
               ],
-              "answerVi": "Tô màu xanh lá (green) cho hình số 3"
+              "answerVi": "Tô màu xanh lá (green) chú ếch dưới gầm bàn"
             },
             {
               "id": "M04_L4_C4",
               "start": 991.84,
               "end": 1007.64,
-              "scriptEn": "Colour that **orange**, like a carrot.",
+              "scriptEn": "Colour the frog **in the box** **orange**.",
               "optionsVi": [
-                "Tô màu cam (orange) cho hình số 4",
+                "Tô màu cam (orange) chú ếch trong chiếc hộp",
                 "Tô màu đỏ (red) cho hình số 4",
                 "Tô màu vàng (yellow) cho hình số 4"
               ],
-              "answerVi": "Tô màu cam (orange) cho hình số 4"
+              "answerVi": "Tô màu cam (orange) chú ếch trong chiếc hộp"
             },
             {
               "id": "M04_L4_C5",
               "start": 1022.94,
               "end": 1044.74,
-              "scriptEn": "Colour it **red**. Right.",
+              "scriptEn": "Colour the frog **next to the TV** **red**.",
               "optionsVi": [
-                "Tô màu đỏ (red) cho hình số 5",
+                "Tô màu đỏ (red) chú ếch cạnh kệ tivi",
                 "Tô màu tím (purple) cho hình số 5",
                 "Tô màu xanh lá (green) cho hình số 5"
               ],
-              "answerVi": "Tô màu đỏ (red) cho hình số 5"
+              "answerVi": "Tô màu đỏ (red) chú ếch cạnh kệ tivi"
             }
           ],
           "questions": [
@@ -5018,8 +5028,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 915.49
               },
               "prompt": "Câu 1: Tô màu chú ếch **số 1** trên tranh",
-              "script": "Colour number 1 **blue**.",
-              "answer": "blue"
+              "script": "Colour the frog **on the armchair** **blue**.",
+              "answer": "blue",
+              "hintVi": "Chú ếch trên ghế bành tô màu xanh dương (blue)."
             },
             {
               "id": "M04_L4_2",
@@ -5029,8 +5040,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 946.34
               },
               "prompt": "Câu 2: Tô màu chú ếch **số 2** trên tranh",
-              "script": "Colour number 2 **purple**.",
-              "answer": "purple"
+              "script": "Colour the frog **on the sofa** **purple**.",
+              "answer": "purple",
+              "hintVi": "Chú ếch trên sofa tô màu tím (purple)."
             },
             {
               "id": "M04_L4_3",
@@ -5040,8 +5052,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 992.64
               },
               "prompt": "Câu 3: Tô màu chú ếch **số 3** trên tranh",
-              "script": "Colour number 3 **green**.",
-              "answer": "green"
+              "script": "Colour the frog **under the table** **green**.",
+              "answer": "green",
+              "hintVi": "Chú ếch dưới gầm bàn tô màu xanh lá (green)."
             },
             {
               "id": "M04_L4_4",
@@ -5051,8 +5064,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1007.64
               },
               "prompt": "Câu 4: Tô màu chú ếch **số 4** trên tranh",
-              "script": "Colour number 4 **orange**.",
-              "answer": "orange"
+              "script": "Colour the frog **in the box** **orange**.",
+              "answer": "orange",
+              "hintVi": "Chú ếch trong hộp tô màu cam (orange)."
             },
             {
               "id": "M04_L4_5",
@@ -5062,8 +5076,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1044.74
               },
               "prompt": "Câu 5: Tô màu chú ếch **số 5** trên tranh",
-              "script": "Colour number 5 **red**.",
-              "answer": "red"
+              "script": "Colour the frog **next to the TV** **red**.",
+              "answer": "red",
+              "hintVi": "Chú ếch cạnh kệ tivi tô màu đỏ (red)."
             }
           ]
         }
@@ -5972,7 +5987,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 72.56
               },
               "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
-              "script": "**Nick** is on the bike.",
+              "script": "**Nick** is the boy **riding a blue bike**.",
               "answer": "Nick"
             },
             {
@@ -5983,7 +5998,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 89.88
               },
               "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
-              "script": "**Grace** is in the picture.",
+              "script": "**Grace** is the woman **carrying a shopping bag**.",
               "answer": "Grace"
             },
             {
@@ -5994,7 +6009,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 105.88
               },
               "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
-              "script": "**Ben** is watching the birds.",
+              "script": "**Ben** is the boy **watching the birds** on the grass.",
               "answer": "Ben"
             },
             {
@@ -6005,7 +6020,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 129.64
               },
               "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
-              "script": "**Anna** is wearing a blue cap.",
+              "script": "**Anna** is the girl wearing a **blue cap** and **waving**.",
               "answer": "Anna"
             },
             {
@@ -6016,7 +6031,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 154.07
               },
               "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
-              "script": "**Mark** is in front of the shop.",
+              "script": "**Mark** is the man **standing in front of the flower shop**.",
               "answer": "Mark"
             }
           ]
@@ -6220,7 +6235,7 @@ window.DEFAULT_MOCK_TESTS = [
             {
               "id": "M05_L3_C4",
               "start": 733.09,
-              "end": 754.0,
+              "end": 754,
               "scriptEn": "An apple? Or a banana? No, thanks. **Can I have a pear?**",
               "optionsVi": [
                 "Grace muốn một quả lê",
@@ -6334,7 +6349,7 @@ window.DEFAULT_MOCK_TESTS = [
               "id": "M05_L3_4",
               "audioSegment": {
                 "start": 733.09,
-                "end": 754.0
+                "end": 754
               },
               "prompt": "4. What does **Grace** want?",
               "optionImages": [
@@ -6403,61 +6418,61 @@ window.DEFAULT_MOCK_TESTS = [
               "id": "M05_L4_C1",
               "start": 966.66,
               "end": 989.86,
-              "scriptEn": "Can you colour that monkey's hat **green**? OK.",
+              "scriptEn": "Colour the hat **on the monkey in the tree** **green**.",
               "optionsVi": [
-                "Tô màu xanh lá (green) cho mũ số 1",
+                "Tô màu xanh lá (green) chiếc mũ của chú khỉ trên cây",
                 "Tô màu tím (purple) cho mũ số 1",
                 "Tô màu xanh dương (blue) cho mũ số 1"
               ],
-              "answerVi": "Tô màu xanh lá (green) cho mũ số 1"
+              "answerVi": "Tô màu xanh lá (green) chiếc mũ của chú khỉ trên cây"
             },
             {
               "id": "M05_L4_C2",
               "start": 1006.07,
               "end": 1022.87,
-              "scriptEn": "Can I colour her hat **blue**? Yes.",
+              "scriptEn": "Colour the hat **on the doll** **blue**.",
               "optionsVi": [
-                "Tô màu xanh dương (blue) cho mũ số 2",
+                "Tô màu xanh dương (blue) chiếc mũ của búp bê",
                 "Tô màu đỏ (red) cho mũ số 2",
                 "Tô màu hồng (pink) cho mũ số 2"
               ],
-              "answerVi": "Tô màu xanh dương (blue) cho mũ số 2"
+              "answerVi": "Tô màu xanh dương (blue) chiếc mũ của búp bê"
             },
             {
               "id": "M05_L4_C3",
               "start": 1039.18,
               "end": 1062.11,
-              "scriptEn": "Colour that monkey's hat **red**. Right.",
+              "scriptEn": "Colour the hat **on the swinging monkey** **red**.",
               "optionsVi": [
-                "Tô màu đỏ (red) cho mũ số 3",
+                "Tô màu đỏ (red) chiếc mũ của chú khỉ đang đu dây",
                 "Tô màu cam (orange) cho mũ số 3",
                 "Tô màu xanh lá (green) cho mũ số 3"
               ],
-              "answerVi": "Tô màu đỏ (red) cho mũ số 3"
+              "answerVi": "Tô màu đỏ (red) chiếc mũ của chú khỉ đang đu dây"
             },
             {
               "id": "M05_L4_C4",
               "start": 1081.82,
               "end": 1108.78,
-              "scriptEn": "Can I colour that monkey's hat **pink**? Yes, please.",
+              "scriptEn": "Colour the hat **on the sitting monkey** **pink**.",
               "optionsVi": [
-                "Tô màu hồng (pink) cho mũ số 4",
+                "Tô màu hồng (pink) chiếc mũ của chú khỉ ngồi dưới đất",
                 "Tô màu tím (purple) cho mũ số 4",
                 "Tô màu xanh dương (blue) cho mũ số 4"
               ],
-              "answerVi": "Tô màu hồng (pink) cho mũ số 4"
+              "answerVi": "Tô màu hồng (pink) chiếc mũ của chú khỉ ngồi dưới đất"
             },
             {
               "id": "M05_L4_C5",
               "start": 1107.98,
               "end": 1130.78,
-              "scriptEn": "Colour its hat **orange**. It's a great picture now.",
+              "scriptEn": "Colour the hat **on the monkey eating a banana** **orange**.",
               "optionsVi": [
-                "Tô màu cam (orange) cho mũ số 5",
+                "Tô màu cam (orange) chiếc mũ của chú khỉ đang ăn chuối",
                 "Tô màu đỏ (red) cho mũ số 5",
                 "Tô màu xanh lá (green) cho mũ số 5"
               ],
-              "answerVi": "Tô màu cam (orange) cho mũ số 5"
+              "answerVi": "Tô màu cam (orange) chiếc mũ của chú khỉ đang ăn chuối"
             }
           ],
           "questions": [
@@ -6469,8 +6484,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 989.86
               },
               "prompt": "Câu 1: Tô màu chiếc mũ **số 1** trên tranh",
-              "script": "Colour hat 1 **green**.",
-              "answer": "green"
+              "script": "Colour the hat **on the monkey in the tree** **green**.",
+              "answer": "green",
+              "hintVi": "Mũ của chú khỉ trên cây tô màu xanh lá (green)."
             },
             {
               "id": "M05_L4_2",
@@ -6480,8 +6496,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1022.87
               },
               "prompt": "Câu 2: Tô màu chiếc mũ **số 2** trên tranh",
-              "script": "Colour hat 2 **blue**.",
-              "answer": "blue"
+              "script": "Colour the hat **on the doll** **blue**.",
+              "answer": "blue",
+              "hintVi": "Mũ của búp bê tô màu xanh dương (blue)."
             },
             {
               "id": "M05_L4_3",
@@ -6491,8 +6508,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1062.11
               },
               "prompt": "Câu 3: Tô màu chiếc mũ **số 3** trên tranh",
-              "script": "Colour hat 3 **red**.",
-              "answer": "red"
+              "script": "Colour the hat **on the swinging monkey** **red**.",
+              "answer": "red",
+              "hintVi": "Mũ của chú khỉ đu dây tô màu đỏ (red)."
             },
             {
               "id": "M05_L4_4",
@@ -6502,8 +6520,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1108.78
               },
               "prompt": "Câu 4: Tô màu chiếc mũ **số 4** trên tranh",
-              "script": "Colour hat 4 **pink**.",
-              "answer": "pink"
+              "script": "Colour the hat **on the sitting monkey** **pink**.",
+              "answer": "pink",
+              "hintVi": "Mũ của chú khỉ ngồi dưới đất tô màu hồng (pink)."
             },
             {
               "id": "M05_L4_5",
@@ -6513,8 +6532,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1130.78
               },
               "prompt": "Câu 5: Tô màu chiếc mũ **số 5** trên tranh",
-              "script": "Colour hat 5 **orange**.",
-              "answer": "orange"
+              "script": "Colour the hat **on the monkey eating a banana** **orange**.",
+              "answer": "orange",
+              "hintVi": "Mũ của chú khỉ ăn chuối tô màu cam (orange)."
             }
           ]
         }
@@ -7434,7 +7454,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 66.91
               },
               "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
-              "script": "**Pat** is in the picture.",
+              "script": "**Pat** is the girl **reading on the sofa**.",
               "answer": "Pat"
             },
             {
@@ -7445,7 +7465,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 85.33
               },
               "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
-              "script": "**Tom** is on the floor.",
+              "script": "**Tom** is the boy **playing with a toy plane on the floor**.",
               "answer": "Tom"
             },
             {
@@ -7456,7 +7476,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 105.78
               },
               "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
-              "script": "**May** is by the wardrobe.",
+              "script": "**May** is the girl **opening the wardrobe**.",
               "answer": "May"
             },
             {
@@ -7467,7 +7487,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 128.99
               },
               "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
-              "script": "**Matt** is in the picture.",
+              "script": "**Matt** is the boy **sitting and eating an apple**.",
               "answer": "Matt"
             },
             {
@@ -7478,7 +7498,7 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 148.37
               },
               "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
-              "script": "**Jill** is on the sofa.",
+              "script": "**Jill** is the woman **drinking tea on the sofa**.",
               "answer": "Jill"
             }
           ]
@@ -7861,61 +7881,61 @@ window.DEFAULT_MOCK_TESTS = [
               "id": "M06_L4_C1",
               "start": 952.8,
               "end": 968.64,
-              "scriptEn": "Look at the fish on the boat. Colour it **green**.",
+              "scriptEn": "Colour the fish **on the toy boat** **green**.",
               "optionsVi": [
-                "Tô màu xanh lá (green) cho con cá số 1",
+                "Tô màu xanh lá (green) con cá trên chiếc thuyền đồ chơi",
                 "Tô màu đỏ (red) cho con cá số 1",
                 "Tô màu vàng (yellow) cho con cá số 1"
               ],
-              "answerVi": "Tô màu xanh lá (green) cho con cá số 1"
+              "answerVi": "Tô màu xanh lá (green) con cá trên chiếc thuyền đồ chơi"
             },
             {
               "id": "M06_L4_C2",
               "start": 983.65,
               "end": 999.01,
-              "scriptEn": "The fish on the hat. Colour it **yellow**.",
+              "scriptEn": "Colour the fish **on the bag** **yellow**.",
               "optionsVi": [
-                "Tô màu vàng (yellow) cho con cá số 2",
+                "Tô màu vàng (yellow) con cá trên chiếc túi",
                 "Tô màu xanh dương (blue) cho con cá số 2",
                 "Tô màu nâu (brown) cho con cá số 2"
               ],
-              "answerVi": "Tô màu vàng (yellow) cho con cá số 2"
+              "answerVi": "Tô màu vàng (yellow) con cá trên chiếc túi"
             },
             {
               "id": "M06_L4_C3",
               "start": 1014.22,
               "end": 1036.06,
-              "scriptEn": "Colour the fish on his T-shirt **blue**.",
+              "scriptEn": "Colour the fish **on the hat** **blue**.",
               "optionsVi": [
-                "Tô màu xanh dương (blue) cho con cá số 3",
+                "Tô màu xanh dương (blue) con cá trên chiếc mũ",
                 "Tô màu cam (orange) cho con cá số 3",
                 "Tô màu xanh lá (green) cho con cá số 3"
               ],
-              "answerVi": "Tô màu xanh dương (blue) cho con cá số 3"
+              "answerVi": "Tô màu xanh dương (blue) con cá trên chiếc mũ"
             },
             {
               "id": "M06_L4_C4",
               "start": 1051.34,
               "end": 1070.14,
-              "scriptEn": "Colour that fish **brown**. Yes, please.",
+              "scriptEn": "Colour the fish **in the sea** **brown**.",
               "optionsVi": [
-                "Tô màu nâu (brown) cho con cá số 4",
+                "Tô màu nâu (brown) con cá đang bơi dưới biển",
                 "Tô màu vàng (yellow) cho con cá số 4",
                 "Tô màu đỏ (red) cho con cá số 4"
               ],
-              "answerVi": "Tô màu nâu (brown) cho con cá số 4"
+              "answerVi": "Tô màu nâu (brown) con cá đang bơi dưới biển"
             },
             {
               "id": "M06_L4_C5",
               "start": 1085.25,
               "end": 1108.93,
-              "scriptEn": "Look at the boys with the ball. Colour it **orange**.",
+              "scriptEn": "Colour the fish **next to the sandcastle** **orange**.",
               "optionsVi": [
-                "Tô màu cam (orange) cho con cá số 5",
+                "Tô màu cam (orange) con cá cạnh lâu đài cát",
                 "Tô màu xanh lá (green) cho con cá số 5",
                 "Tô màu nâu (brown) cho con cá số 5"
               ],
-              "answerVi": "Tô màu cam (orange) cho con cá số 5"
+              "answerVi": "Tô màu cam (orange) con cá cạnh lâu đài cát"
             }
           ],
           "questions": [
@@ -7927,8 +7947,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 968.64
               },
               "prompt": "Câu 1: Tô màu con cá **số 1** trên tranh",
-              "script": "Colour fish 1 **green**.",
-              "answer": "green"
+              "script": "Colour the fish **on the toy boat** **green**.",
+              "answer": "green",
+              "hintVi": "Con cá trên thuyền đồ chơi tô màu xanh lá (green)."
             },
             {
               "id": "M06_L4_2",
@@ -7938,8 +7959,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 999.01
               },
               "prompt": "Câu 2: Tô màu con cá **số 2** trên tranh",
-              "script": "Colour fish 2 **yellow**.",
-              "answer": "yellow"
+              "script": "Colour the fish **on the bag** **yellow**.",
+              "answer": "yellow",
+              "hintVi": "Con cá trên chiếc túi tô màu vàng (yellow)."
             },
             {
               "id": "M06_L4_3",
@@ -7949,8 +7971,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1036.06
               },
               "prompt": "Câu 3: Tô màu con cá **số 3** trên tranh",
-              "script": "Colour fish 3 **blue**.",
-              "answer": "blue"
+              "script": "Colour the fish **on the hat** **blue**.",
+              "answer": "blue",
+              "hintVi": "Con cá trên chiếc mũ tô màu xanh dương (blue)."
             },
             {
               "id": "M06_L4_4",
@@ -7960,8 +7983,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1070.14
               },
               "prompt": "Câu 4: Tô màu con cá **số 4** trên tranh",
-              "script": "Colour fish 4 **brown**.",
-              "answer": "brown"
+              "script": "Colour the fish **in the sea** **brown**.",
+              "answer": "brown",
+              "hintVi": "Con cá đang bơi dưới biển tô màu nâu (brown)."
             },
             {
               "id": "M06_L4_5",
@@ -7971,8 +7995,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1108.93
               },
               "prompt": "Câu 5: Tô màu con cá **số 5** trên tranh",
-              "script": "Colour fish 5 **orange**.",
-              "answer": "orange"
+              "script": "Colour the fish **next to the sandcastle** **orange**.",
+              "answer": "orange",
+              "hintVi": "Con cá cạnh lâu đài cát tô màu cam (orange)."
             }
           ]
         }
@@ -8822,78 +8847,78 @@ window.DEFAULT_MOCK_TESTS = [
     "series": "Mock Tests & Final Test (Collins + PLUS)",
     "seriesKey": "mock",
     "name": "Final Test – Practice Tests PLUS (Full Gold Standard)",
-    "subtitle": "Đề Thi Tổng Kết 4 Kỹ Năng • Tranh 2D & MP3 chuẩn gốc",
+    "subtitle": "Zoo Entrance • Kitchen Apples • Sunny Farmyard • Full 4 Kỹ Năng Độc Lập",
     "badge": "⭐ Chuẩn MP3 gốc",
     "listening": {
       "parts": [
         {
           "part": 1,
-          "title": "Part 1: Listen and draw lines",
+          "title": "Part 1: Listen and draw lines (Zoo Entrance)",
           "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để nối tên 5 bạn nhỏ!",
           "audioUrl": "audio/final_L_full.mp3",
           "sceneKey": "final_L_p1",
           "idPrefix": "FIN_L1",
-          "fallbackSpeech": "1. Nick. 2. Grace. 3. Ben. 4. Anna. 5. Mark.",
+          "fallbackSpeech": "May is eating an ice cream on the bench. 1. Dan is taking a photo of the giraffe. 2. Jill is holding a green balloon. 3. Sam is holding a map and wearing glasses. 4. Eva is walking a white puppy. 5. Tom is buying juice at the kiosk.",
           "step1Clips": [
             {
               "id": "M05_L1_C1",
               "start": 52.68,
               "end": 72.56,
-              "scriptEn": "Who is that on the **bike**? That's my friend **Nick**. He's wearing shorts.",
+              "scriptEn": "**Dan** is wearing a red cap and **taking a photo** of the giraffe.",
               "optionsVi": [
-                "Nick là bạn đi xe đạp",
-                "Nick đang nhìn chim",
-                "Nick đang cầm túi"
+                "Dan là cậu bé đội mũ đỏ đang chụp ảnh hươu cao cổ",
+                "Dan đang dắt chó trắng",
+                "Dan đang cầm bóng bay xanh lá"
               ],
-              "answerVi": "Nick là bạn đi xe đạp"
+              "answerVi": "Dan là cậu bé đội mũ đỏ đang chụp ảnh hươu cao cổ"
             },
             {
               "id": "M05_L1_C2",
               "start": 71.76,
               "end": 89.88,
-              "scriptEn": "You see the girl? That's my friend **Grace**.",
+              "scriptEn": "**Jill** is wearing a blue dress and **holding a green balloon**.",
               "optionsVi": [
-                "Grace là người phụ nữ cầm túi (số 2)",
-                "Grace đang đi xe đạp",
-                "Grace đang ngồi ghế"
+                "Jill là bạn gái mặc váy xanh dương đang cầm bóng bay xanh lá",
+                "Jill đang ăn kem trên ghế",
+                "Jill đang cầm bản đồ"
               ],
-              "answerVi": "Grace là người phụ nữ cầm túi (số 2)"
+              "answerVi": "Jill là bạn gái mặc váy xanh dương đang cầm bóng bay xanh lá"
             },
             {
               "id": "M05_L1_C3",
               "start": 89.08,
               "end": 105.88,
-              "scriptEn": "One person is **looking at the birds**. That's my brother **Ben**.",
+              "scriptEn": "**Sam** is wearing glasses and **holding a map**.",
               "optionsVi": [
-                "Ben là cậu bé đang chỉ và nhìn đàn chim",
-                "Ben đang đi xe đạp",
-                "Ben đang vẫy tay"
+                "Sam là cậu bé đeo kính đang cầm bản đồ chỉ hươu cao cổ",
+                "Sam đang mua nước ở quầy",
+                "Sam đang chụp ảnh"
               ],
-              "answerVi": "Ben là cậu bé đang chỉ và nhìn đàn chim"
+              "answerVi": "Sam là cậu bé đeo kính đang cầm bản đồ chỉ hươu cao cổ"
             },
             {
               "id": "M05_L1_C4",
               "start": 112.34,
               "end": 129.64,
-              "scriptEn": "My sister **Anna** is wearing a **blue baseball cap**.",
+              "scriptEn": "**Eva** is wearing a pink jacket and **walking a white puppy**.",
               "optionsVi": [
-                "Anna đội mũ lưỡi trai xanh dương đang vẫy tay",
-                "Anna đang đi xe đạp",
-                "Anna đang ngồi ghế"
+                "Eva là bạn gái mặc áo khoác hồng đang dắt chú cún trắng",
+                "Eva đang cầm bóng bay xanh lá",
+                "Eva đang ăn kem trên ghế"
               ],
-              "answerVi": "Anna đội mũ lưỡi trai xanh dương đang vẫy tay"
+              "answerVi": "Eva là bạn gái mặc áo khoác hồng đang dắt chú cún trắng"
             },
             {
               "id": "M05_L1_C5",
               "start": 135.76,
               "end": 154.07,
-              "scriptEn": "Who is the man in front of the house? That's my dad, **Mark**.",
+              "scriptEn": "**Tom** is the man in a blue polo shirt **buying juice at the kiosk**.",
               "optionsVi": [
-                "Mark là người đàn ông đứng trước cửa hàng",
-                "Mark đang đi xe đạp",
-                "Mark đang ngồi ghế"
+                "Tom là người đàn ông mặc áo xanh đang mua nước ở quầy",
+                "Tom đang cầm bản đồ",
+                "Tom đang chụp ảnh"
               ],
-              "answerVi": "Mark là người đàn ông đứng trước cửa hàng"
+              "answerVi": "Tom là người đàn ông mặc áo xanh đang mua nước ở quầy"
             }
           ],
           "questions": [
@@ -8905,8 +8930,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 72.56
               },
               "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
-              "script": "**Nick** is on the bike.",
-              "answer": "Nick"
+              "script": "**Dan** is wearing a red cap and **taking a photo** of the giraffe.",
+              "answer": "Dan",
+              "hintVi": "Dan là cậu bé đội mũ đỏ đang chụp ảnh hươu cao cổ"
             },
             {
               "id": "M05_L1_2",
@@ -8916,8 +8942,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 89.88
               },
               "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
-              "script": "**Grace** is in the picture.",
-              "answer": "Grace"
+              "script": "**Jill** is wearing a blue dress and **holding a green balloon**.",
+              "answer": "Jill",
+              "hintVi": "Jill là bạn gái mặc váy xanh dương đang cầm bóng bay xanh lá"
             },
             {
               "id": "M05_L1_3",
@@ -8927,8 +8954,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 105.88
               },
               "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
-              "script": "**Ben** is watching the birds.",
-              "answer": "Ben"
+              "script": "**Sam** is wearing glasses and **holding a map**.",
+              "answer": "Sam",
+              "hintVi": "Sam là cậu bé đeo kính đang cầm bản đồ chỉ hươu cao cổ"
             },
             {
               "id": "M05_L1_4",
@@ -8938,8 +8966,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 129.64
               },
               "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
-              "script": "**Anna** is wearing a blue cap.",
-              "answer": "Anna"
+              "script": "**Eva** is wearing a pink jacket and **walking a white puppy**.",
+              "answer": "Eva",
+              "hintVi": "Eva là bạn gái mặc áo khoác hồng đang dắt chú cún trắng"
             },
             {
               "id": "M05_L1_5",
@@ -8949,8 +8978,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 154.07
               },
               "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
-              "script": "**Mark** is in front of the shop.",
-              "answer": "Mark"
+              "script": "**Tom** is the man in a blue polo shirt **buying juice at the kiosk**.",
+              "answer": "Tom",
+              "hintVi": "Tom là người đàn ông mặc áo xanh đang mua nước ở quầy"
             }
           ]
         },
@@ -9153,7 +9183,7 @@ window.DEFAULT_MOCK_TESTS = [
             {
               "id": "M05_L3_C4",
               "start": 733.09,
-              "end": 754.0,
+              "end": 754,
               "scriptEn": "An apple? Or a banana? No, thanks. **Can I have a pear?**",
               "optionsVi": [
                 "Grace muốn một quả lê",
@@ -9267,7 +9297,7 @@ window.DEFAULT_MOCK_TESTS = [
               "id": "M05_L3_4",
               "audioSegment": {
                 "start": 733.09,
-                "end": 754.0
+                "end": 754
               },
               "prompt": "4. What does **Grace** want?",
               "optionImages": [
@@ -9325,72 +9355,72 @@ window.DEFAULT_MOCK_TESTS = [
         },
         {
           "part": 4,
-          "title": "Part 4: Listen and colour",
+          "title": "Part 4: Listen and colour (6 Apples in the Kitchen)",
           "instruction": "Bước 1: Nghe hiểu từng câu thoại MP3 gốc (tự lặp). Đạt ≥80% sẽ mở khóa Bước 2 để tô màu!",
           "audioUrl": "audio/final_L_full.mp3",
           "sceneKey": "final_L_p4",
           "idPrefix": "FIN_L4",
-          "fallbackSpeech": "1. Green. 2. Blue. 3. Red. 4. Pink. 5. Orange.",
+          "fallbackSpeech": "Colour the apple on the chair green. Colour the apple in the fruit bowl blue. Colour the apple under the table red. Colour the apple next to the sleeping dog pink. Colour the apple on top of the cupboard orange.",
           "step1Clips": [
             {
               "id": "M05_L4_C1",
               "start": 966.66,
               "end": 989.86,
-              "scriptEn": "Can you colour that monkey's hat **green**? OK.",
+              "scriptEn": "Colour the apple **on the chair** **green**.",
               "optionsVi": [
-                "Tô màu xanh lá (green) cho mũ số 1",
+                "Tô màu xanh lá (green) quả táo trên chiếc ghế gỗ",
                 "Tô màu tím (purple) cho mũ số 1",
                 "Tô màu xanh dương (blue) cho mũ số 1"
               ],
-              "answerVi": "Tô màu xanh lá (green) cho mũ số 1"
+              "answerVi": "Tô màu xanh lá (green) quả táo trên chiếc ghế gỗ"
             },
             {
               "id": "M05_L4_C2",
               "start": 1006.07,
               "end": 1022.87,
-              "scriptEn": "Can I colour her hat **blue**? Yes.",
+              "scriptEn": "Colour the apple **in the fruit bowl** **blue**.",
               "optionsVi": [
-                "Tô màu xanh dương (blue) cho mũ số 2",
+                "Tô màu xanh dương (blue) quả táo trong bát hoa quả trên bàn",
                 "Tô màu đỏ (red) cho mũ số 2",
                 "Tô màu hồng (pink) cho mũ số 2"
               ],
-              "answerVi": "Tô màu xanh dương (blue) cho mũ số 2"
+              "answerVi": "Tô màu xanh dương (blue) quả táo trong bát hoa quả trên bàn"
             },
             {
               "id": "M05_L4_C3",
               "start": 1039.18,
               "end": 1062.11,
-              "scriptEn": "Colour that monkey's hat **red**. Right.",
+              "scriptEn": "Colour the apple **under the table** **red**.",
               "optionsVi": [
-                "Tô màu đỏ (red) cho mũ số 3",
+                "Tô màu đỏ (red) quả táo dưới gầm bàn ăn",
                 "Tô màu cam (orange) cho mũ số 3",
                 "Tô màu xanh lá (green) cho mũ số 3"
               ],
-              "answerVi": "Tô màu đỏ (red) cho mũ số 3"
+              "answerVi": "Tô màu đỏ (red) quả táo dưới gầm bàn ăn"
             },
             {
               "id": "M05_L4_C4",
               "start": 1081.82,
               "end": 1108.78,
-              "scriptEn": "Can I colour that monkey's hat **pink**? Yes, please.",
+              "scriptEn": "Colour the apple **next to the sleeping dog** **pink**.",
               "optionsVi": [
-                "Tô màu hồng (pink) cho mũ số 4",
+                "Tô màu hồng (pink) quả táo cạnh chú chó đang ngủ",
                 "Tô màu tím (purple) cho mũ số 4",
                 "Tô màu xanh dương (blue) cho mũ số 4"
               ],
-              "answerVi": "Tô màu hồng (pink) cho mũ số 4"
+              "answerVi": "Tô màu hồng (pink) quả táo cạnh chú chó đang ngủ"
             },
             {
               "id": "M05_L4_C5",
               "start": 1107.98,
               "end": 1130.78,
-              "scriptEn": "Colour its hat **orange**. It's a great picture now.",
+              "scriptEn": "Colour the apple **on top of the cupboard** **orange**.",
               "optionsVi": [
-                "Tô màu cam (orange) cho mũ số 5",
+                "Tô màu cam (orange) quả táo trên nóc tủ bếp",
                 "Tô màu đỏ (red) cho mũ số 5",
                 "Tô màu xanh lá (green) cho mũ số 5"
               ],
-              "answerVi": "Tô màu cam (orange) cho mũ số 5"
+              "answerVi": "Tô màu cam (orange) quả táo trên nóc tủ bếp"
             }
           ],
           "questions": [
@@ -9402,8 +9432,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 989.86
               },
               "prompt": "Câu 1: Tô màu chiếc mũ **số 1** trên tranh",
-              "script": "Colour hat 1 **green**.",
-              "answer": "green"
+              "script": "Colour the apple **on the chair** **green**.",
+              "answer": "green",
+              "hintVi": "Quả táo trên chiếc ghế tô màu xanh lá (green)."
             },
             {
               "id": "M05_L4_2",
@@ -9413,8 +9444,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1022.87
               },
               "prompt": "Câu 2: Tô màu chiếc mũ **số 2** trên tranh",
-              "script": "Colour hat 2 **blue**.",
-              "answer": "blue"
+              "script": "Colour the apple **in the fruit bowl** **blue**.",
+              "answer": "blue",
+              "hintVi": "Quả táo trong bát hoa quả tô màu xanh dương (blue)."
             },
             {
               "id": "M05_L4_3",
@@ -9424,8 +9456,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1062.11
               },
               "prompt": "Câu 3: Tô màu chiếc mũ **số 3** trên tranh",
-              "script": "Colour hat 3 **red**.",
-              "answer": "red"
+              "script": "Colour the apple **under the table** **red**.",
+              "answer": "red",
+              "hintVi": "Quả táo dưới gầm bàn tô màu đỏ (red)."
             },
             {
               "id": "M05_L4_4",
@@ -9435,8 +9468,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1108.78
               },
               "prompt": "Câu 4: Tô màu chiếc mũ **số 4** trên tranh",
-              "script": "Colour hat 4 **pink**.",
-              "answer": "pink"
+              "script": "Colour the apple **next to the sleeping dog** **pink**.",
+              "answer": "pink",
+              "hintVi": "Quả táo cạnh chú chó đang ngủ tô màu hồng (pink)."
             },
             {
               "id": "M05_L4_5",
@@ -9446,8 +9480,9 @@ window.DEFAULT_MOCK_TESTS = [
                 "end": 1130.78
               },
               "prompt": "Câu 5: Tô màu chiếc mũ **số 5** trên tranh",
-              "script": "Colour hat 5 **orange**.",
-              "answer": "orange"
+              "script": "Colour the apple **on top of the cupboard** **orange**.",
+              "answer": "orange",
+              "hintVi": "Quả táo trên nóc tủ bếp tô màu cam (orange)."
             }
           ]
         }
@@ -9501,7 +9536,7 @@ window.DEFAULT_MOCK_TESTS = [
           "part": 2,
           "title": "Part 2: Look and read. Write YES or NO",
           "instruction": "Bước 1: Đọc hiểu nghĩa tiếng Việt từng câu (ẩn tranh). Đạt ≥80% sẽ mở khóa Bước 2 để nhìn tranh chọn YES / NO!",
-          "sceneImage": "images/scenes/mock05_RW_p2.png",
+          "sceneImage": "images/scenes/final_RW_p2.png",
           "step1Title": "Bước 1 / 2: Hiểu nghĩa câu nhận định (chưa mở tranh)",
           "step2ButtonText": "Tiếp tục -> Mở khóa Bước 2: Nhìn tranh chọn YES/NO",
           "step1Prep": [
@@ -9565,32 +9600,37 @@ window.DEFAULT_MOCK_TESTS = [
             {
               "id": "M05_RW2_1",
               "type": "yesno",
-              "prompt": "1. The boat is green and red.",
-              "answer": "no"
+              "prompt": "1. There is a brown horse near the red barn.",
+              "answer": "yes",
+              "hintVi": "Có một chú ngựa nâu đứng cạnh chuồng đỏ → YES."
             },
             {
               "id": "M05_RW2_2",
               "type": "yesno",
-              "prompt": "2. A boy is swimming in the water.",
-              "answer": "yes"
+              "prompt": "2. A boy is feeding three white ducks.",
+              "answer": "yes",
+              "hintVi": "Cậu bé áo xanh đang cho 3 chú vịt trắng ăn → YES."
             },
             {
               "id": "M05_RW2_3",
               "type": "yesno",
-              "prompt": "3. The monkey is fishing.",
-              "answer": "no"
+              "prompt": "3. The girl on the bike is wearing a green hat.",
+              "answer": "no",
+              "hintVi": "Bạn gái đi xe đạp đội mũ VÀNG (không phải xanh lá) → NO."
             },
             {
               "id": "M05_RW2_4",
               "type": "yesno",
-              "prompt": "4. A man is sleeping under a tree.",
-              "answer": "yes"
+              "prompt": "4. A cow is sleeping under a big tree.",
+              "answer": "yes",
+              "hintVi": "Chú bò sữa đang ngủ dưới gốc cây lớn → YES."
             },
             {
               "id": "M05_RW2_5",
               "type": "yesno",
-              "prompt": "5. The woman is reading a book.",
-              "answer": "yes"
+              "prompt": "5. The farmer is driving a blue lorry.",
+              "answer": "no",
+              "hintVi": "Bác nông dân đang lái máy kéo XANH LÁ (green tractor), không phải xe tải xanh dương → NO."
             }
           ]
         },

@@ -1,5 +1,5 @@
 /**
- * CAMBRIDGE AUTHENTIC STARTERS 4 – TEST 1, TEST 2 & TEST 3 (GOLD STANDARD 100% CHÍNH XÁC TỪ SÁCH & MP3 GỐC)
+ * AUTHENTIC STARTERS 4 (Tests 1-3) – Full MP3 + 2D chuẩn gốc
  */
 window.AUTH4_TEST_1 = {
   "id": "AUTH4_T1",
@@ -148,7 +148,7 @@ window.AUTH4_TEST_1 = {
           {
             "id": "A4T1_L2_C1",
             "start": 56.06,
-            "end": 78.0,
+            "end": 78,
             "scriptEn": "What's your family name, Alex? It's **Cross**. **C-R-O-S-S**.",
             "optionsVi": [
               "Họ của Alex là Cross (C-R-O-S-S)",
@@ -161,8 +161,8 @@ window.AUTH4_TEST_1 = {
           },
           {
             "id": "A4T1_L2_C2",
-            "start": 78.0,
-            "end": 109.0,
+            "start": 78,
+            "end": 109,
             "scriptEn": "Where do you live? I live in **Bath** Street. Is that **B-A-T-H**? Yes.",
             "optionsVi": [
               "Sống ở phố Bath (B-A-T-H)",
@@ -175,8 +175,8 @@ window.AUTH4_TEST_1 = {
           },
           {
             "id": "A4T1_L2_C3",
-            "start": 109.0,
-            "end": 136.0,
+            "start": 109,
+            "end": 136,
             "scriptEn": "Which number is your house? Number **11**.",
             "optionsVi": [
               "Nhà số 11",
@@ -188,7 +188,7 @@ window.AUTH4_TEST_1 = {
           {
             "id": "A4T1_L2_C4",
             "start": 136.66,
-            "end": 165.0,
+            "end": 165,
             "scriptEn": "My sister plays football too. What's her name? It's **Kim**. **K-I-M**.",
             "optionsVi": [
               "Chị/em gái tên là Kim (K-I-M)",
@@ -201,8 +201,8 @@ window.AUTH4_TEST_1 = {
           },
           {
             "id": "A4T1_L2_C5",
-            "start": 165.0,
-            "end": 180.0,
+            "start": 165,
+            "end": 180,
             "scriptEn": "How many children are in the class? There are **19**.",
             "optionsVi": [
               "Có 19 bạn trong lớp",
@@ -218,7 +218,7 @@ window.AUTH4_TEST_1 = {
             "type": "input",
             "audioSegment": {
               "start": 56.06,
-              "end": 78.0
+              "end": 78
             },
             "prompt": "1. What's Alex's **family name**? _____",
             "script": "It's **Cross** (**C-R-O-S-S**).",
@@ -233,8 +233,8 @@ window.AUTH4_TEST_1 = {
             "id": "A4T1_L2_2",
             "type": "input",
             "audioSegment": {
-              "start": 78.0,
-              "end": 109.0
+              "start": 78,
+              "end": 109
             },
             "prompt": "2. Where does Alex **live**? _____ Street",
             "script": "In **Bath** Street (**B-A-T-H**).",
@@ -249,8 +249,8 @@ window.AUTH4_TEST_1 = {
             "id": "A4T1_L2_3",
             "type": "input",
             "audioSegment": {
-              "start": 109.0,
-              "end": 136.0
+              "start": 109,
+              "end": 136
             },
             "prompt": "3. Which **number** is Alex's house? _____",
             "script": "Number **11**.",
@@ -264,7 +264,7 @@ window.AUTH4_TEST_1 = {
             "type": "input",
             "audioSegment": {
               "start": 136.66,
-              "end": 165.0
+              "end": 165
             },
             "prompt": "4. What is Alex's **sister's name**? _____",
             "script": "Her name is **Kim** (**K-I-M**).",
@@ -279,8 +279,8 @@ window.AUTH4_TEST_1 = {
             "id": "A4T1_L2_5",
             "type": "input",
             "audioSegment": {
-              "start": 165.0,
-              "end": 180.0
+              "start": 165,
+              "end": 180
             },
             "prompt": "5. How many **children** are in the football class? _____",
             "script": "There are **19** children.",
@@ -313,7 +313,7 @@ window.AUTH4_TEST_1 = {
           {
             "id": "A4T1_L3_C2",
             "start": 75.1,
-            "end": 100.0,
+            "end": 100,
             "scriptEn": "Does she live in an apartment? No, she doesn't. **She lives in a boat**.",
             "optionsVi": [
               "Bà sống trên một chiếc thuyền nhà",
@@ -393,7 +393,7 @@ window.AUTH4_TEST_1 = {
             "id": "A4T1_L3_2",
             "audioSegment": {
               "start": 75.1,
-              "end": 100.0
+              "end": 100
             },
             "prompt": "2. Where does the **girl's grandma** live?",
             "optionImages": [
@@ -520,61 +520,61 @@ window.AUTH4_TEST_1 = {
             "id": "A4T1_L4_C1",
             "start": 47.56,
             "end": 91.26,
-            "scriptEn": "Can I colour the book between the clock and the flowers **green**? Yes, you can.",
+            "scriptEn": "Colour the kite **on the grass** **green**.",
             "optionsVi": [
-              "Tô màu xanh lá (green) cho hình số 1",
+              "Tô màu xanh lá (green) con diều trên bãi cỏ",
               "Tô màu tím (purple) cho hình số 1",
               "Tô màu xanh dương (blue) cho hình số 1"
             ],
-            "answerVi": "Tô màu xanh lá (green) cho hình số 1"
+            "answerVi": "Tô màu xanh lá (green) con diều trên bãi cỏ"
           },
           {
             "id": "A4T1_L4_C2",
             "start": 90.46,
-            "end": 125.0,
-            "scriptEn": "Can I colour the book in the bag **purple**? Yes, you can.",
+            "end": 125,
+            "scriptEn": "Colour the kite **in the boy's hand** **purple**.",
             "optionsVi": [
-              "Tô màu tím (purple) cho hình số 2",
+              "Tô màu tím (purple) con diều trên tay cậu bé",
               "Tô màu cam (orange) cho hình số 2",
               "Tô màu vàng (yellow) cho hình số 2"
             ],
-            "answerVi": "Tô màu tím (purple) cho hình số 2"
+            "answerVi": "Tô màu tím (purple) con diều trên tay cậu bé"
           },
           {
             "id": "A4T1_L4_C3",
-            "start": 125.0,
+            "start": 125,
             "end": 159.43,
-            "scriptEn": "Now, colour the book on the cupboard **orange**.",
+            "scriptEn": "Colour the kite **next to the bike** **orange**.",
             "optionsVi": [
-              "Tô màu cam (orange) cho hình số 3",
+              "Tô màu cam (orange) con diều cạnh chiếc xe đạp",
               "Tô màu nâu (brown) cho hình số 3",
               "Tô màu xanh lá (green) cho hình số 3"
             ],
-            "answerVi": "Tô màu cam (orange) cho hình số 3"
+            "answerVi": "Tô màu cam (orange) con diều cạnh chiếc xe đạp"
           },
           {
             "id": "A4T1_L4_C4",
             "start": 158.63,
             "end": 192.82,
-            "scriptEn": "Colour the book on the table **blue**.",
+            "scriptEn": "Colour the kite **on the table** **blue**.",
             "optionsVi": [
-              "Tô màu xanh dương (blue) cho hình số 4",
+              "Tô màu xanh dương (blue) con diều trên mặt bàn",
               "Tô màu tím (purple) cho hình số 4",
               "Tô màu đỏ (red) cho hình số 4"
             ],
-            "answerVi": "Tô màu xanh dương (blue) cho hình số 4"
+            "answerVi": "Tô màu xanh dương (blue) con diều trên mặt bàn"
           },
           {
             "id": "A4T1_L4_C5",
             "start": 192.02,
-            "end": 214.0,
-            "scriptEn": "The teacher's got a book too. Can you colour that book **brown**?",
+            "end": 214,
+            "scriptEn": "Colour the kite **next to the chair** **brown**.",
             "optionsVi": [
-              "Tô màu nâu (brown) cho hình số 5",
+              "Tô màu nâu (brown) con diều cạnh chiếc ghế gỗ",
               "Tô màu cam (orange) cho hình số 5",
               "Tô màu xanh lá (green) cho hình số 5"
             ],
-            "answerVi": "Tô màu nâu (brown) cho hình số 5"
+            "answerVi": "Tô màu nâu (brown) con diều cạnh chiếc ghế gỗ"
           }
         ],
         "questions": [
@@ -586,30 +586,33 @@ window.AUTH4_TEST_1 = {
               "end": 91.26
             },
             "prompt": "Câu 1: Tô màu con diều **số 1** trên tranh",
-            "script": "Colour number 1 **green**.",
-            "answer": "green"
+            "script": "Colour the kite **on the grass** **green**.",
+            "answer": "green",
+            "hintVi": "Con diều trên bãi cỏ tô màu xanh lá (green)."
           },
           {
             "id": "A4T1_L4_2",
             "type": "svg_colour",
             "audioSegment": {
               "start": 90.46,
-              "end": 125.0
+              "end": 125
             },
             "prompt": "Câu 2: Tô màu con diều **số 2** trên tranh",
-            "script": "Colour number 2 **purple**.",
-            "answer": "purple"
+            "script": "Colour the kite **in the boy's hand** **purple**.",
+            "answer": "purple",
+            "hintVi": "Con diều trên tay cậu bé tô màu tím (purple)."
           },
           {
             "id": "A4T1_L4_3",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 125.0,
+              "start": 125,
               "end": 159.43
             },
             "prompt": "Câu 3: Tô màu con diều **số 3** trên tranh",
-            "script": "Colour number 3 **orange**.",
-            "answer": "orange"
+            "script": "Colour the kite **next to the bike** **orange**.",
+            "answer": "orange",
+            "hintVi": "Con diều cạnh xe đạp tô màu cam (orange)."
           },
           {
             "id": "A4T1_L4_4",
@@ -619,19 +622,21 @@ window.AUTH4_TEST_1 = {
               "end": 192.82
             },
             "prompt": "Câu 4: Tô màu con diều **số 4** trên tranh",
-            "script": "Colour number 4 **blue**.",
-            "answer": "blue"
+            "script": "Colour the kite **on the table** **blue**.",
+            "answer": "blue",
+            "hintVi": "Con diều trên bàn tô màu xanh dương (blue)."
           },
           {
             "id": "A4T1_L4_5",
             "type": "svg_colour",
             "audioSegment": {
               "start": 192.02,
-              "end": 214.0
+              "end": 214
             },
             "prompt": "Câu 5: Tô màu con diều **số 5** trên tranh",
-            "script": "Colour number 5 **brown**.",
-            "answer": "brown"
+            "script": "Colour the kite **next to the chair** **brown**.",
+            "answer": "brown",
+            "hintVi": "Con diều cạnh chiếc ghế tô màu nâu (brown)."
           }
         ]
       }
@@ -1676,8 +1681,8 @@ window.AUTH4_TEST_2 = {
         "step1Clips": [
           {
             "id": "A4T2_L1_C1",
-            "start": 95.0,
-            "end": 118.0,
+            "start": 95,
+            "end": 118,
             "scriptEn": "Who's that man? That's **Tom**. Is he **eating a burger**? Yes.",
             "optionsVi": [
               "Tom đang ngồi ăn bánh mì kẹp",
@@ -1688,7 +1693,7 @@ window.AUTH4_TEST_2 = {
           },
           {
             "id": "A4T2_L1_C2",
-            "start": 118.0,
+            "start": 118,
             "end": 139.68,
             "scriptEn": "There's my mum's friend **Alice** too. She's got **birds on her jacket**.",
             "optionsVi": [
@@ -1701,7 +1706,7 @@ window.AUTH4_TEST_2 = {
           {
             "id": "A4T2_L1_C3",
             "start": 139.68,
-            "end": 160.0,
+            "end": 160,
             "scriptEn": "What's the name of that girl? Her name's **Grace**. She's with her brother.",
             "optionsVi": [
               "Grace là bạn gái đang ôm thú cưng",
@@ -1712,8 +1717,8 @@ window.AUTH4_TEST_2 = {
           },
           {
             "id": "A4T2_L1_C4",
-            "start": 160.0,
-            "end": 177.0,
+            "start": 160,
+            "end": 177,
             "scriptEn": "Can you see the boy with the **plane**? Yes. His name's **Mark**.",
             "optionsVi": [
               "Mark là người cầm máy ảnh/đứng bên phải",
@@ -1724,7 +1729,7 @@ window.AUTH4_TEST_2 = {
           },
           {
             "id": "A4T2_L1_C5",
-            "start": 177.0,
+            "start": 177,
             "end": 202.16,
             "scriptEn": "And do you know that woman? That's my teacher. Her name's **May**.",
             "optionsVi": [
@@ -1740,8 +1745,8 @@ window.AUTH4_TEST_2 = {
             "id": "A4T2_L1_1",
             "type": "svg_match",
             "audioSegment": {
-              "start": 95.0,
-              "end": 118.0
+              "start": 95,
+              "end": 118
             },
             "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
             "script": "**Tom** is sitting and eating.",
@@ -1751,7 +1756,7 @@ window.AUTH4_TEST_2 = {
             "id": "A4T2_L1_2",
             "type": "svg_match",
             "audioSegment": {
-              "start": 118.0,
+              "start": 118,
               "end": 139.68
             },
             "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
@@ -1763,7 +1768,7 @@ window.AUTH4_TEST_2 = {
             "type": "svg_match",
             "audioSegment": {
               "start": 139.68,
-              "end": 160.0
+              "end": 160
             },
             "prompt": "Câu 3: Nối tên cho điểm **số 3** trên tranh",
             "script": "**Grace** is the girl in the centre.",
@@ -1773,8 +1778,8 @@ window.AUTH4_TEST_2 = {
             "id": "A4T2_L1_4",
             "type": "svg_match",
             "audioSegment": {
-              "start": 160.0,
-              "end": 177.0
+              "start": 160,
+              "end": 177
             },
             "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
             "script": "**Mark** is the man on the right.",
@@ -1784,7 +1789,7 @@ window.AUTH4_TEST_2 = {
             "id": "A4T2_L1_5",
             "type": "svg_match",
             "audioSegment": {
-              "start": 177.0,
+              "start": 177,
               "end": 202.16
             },
             "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
@@ -1802,7 +1807,7 @@ window.AUTH4_TEST_2 = {
         "step1Clips": [
           {
             "id": "A4T2_L2_C1",
-            "start": 53.0,
+            "start": 53,
             "end": 92.61,
             "scriptEn": "Has she got a name? Yes. Her name's **Candy**. **C-A-N-D-Y**.",
             "optionsVi": [
@@ -1817,7 +1822,7 @@ window.AUTH4_TEST_2 = {
           {
             "id": "A4T2_L2_C2",
             "start": 92.61,
-            "end": 104.0,
+            "end": 104,
             "scriptEn": "How old is your monster? She's **fifteen**.",
             "optionsVi": [
               "Quái vật 15 tuổi",
@@ -1829,7 +1834,7 @@ window.AUTH4_TEST_2 = {
           {
             "id": "A4T2_L2_C3",
             "start": 103.25,
-            "end": 149.0,
+            "end": 149,
             "scriptEn": "Where is the monster's school? In **Lemon** Street. **L-E-M-O-N**.",
             "optionsVi": [
               "Trường ở phố Lemon (L-E-M-O-N)",
@@ -1872,7 +1877,7 @@ window.AUTH4_TEST_2 = {
             "id": "A4T2_L2_1",
             "type": "input",
             "audioSegment": {
-              "start": 53.0,
+              "start": 53,
               "end": 92.61
             },
             "prompt": "1. What is the **monster's name**? _____",
@@ -1889,7 +1894,7 @@ window.AUTH4_TEST_2 = {
             "type": "input",
             "audioSegment": {
               "start": 92.61,
-              "end": 104.0
+              "end": 104
             },
             "prompt": "2. How **old** is the monster? _____",
             "script": "She's **fifteen (15)**.",
@@ -1903,7 +1908,7 @@ window.AUTH4_TEST_2 = {
             "type": "input",
             "audioSegment": {
               "start": 103.25,
-              "end": 149.0
+              "end": 149
             },
             "prompt": "3. Where is the **monster's school**? _____ Street",
             "script": "In **Lemon** Street (**L-E-M-O-N**).",
@@ -1955,7 +1960,7 @@ window.AUTH4_TEST_2 = {
         "step1Clips": [
           {
             "id": "A4T2_L3_C1",
-            "start": 49.0,
+            "start": 49,
             "end": 70.9,
             "scriptEn": "Put them next to the computer. The one on the bookcase? No, **the one on my desk**.",
             "optionsVi": [
@@ -1980,7 +1985,7 @@ window.AUTH4_TEST_2 = {
           {
             "id": "A4T2_L3_C3",
             "start": 103.92,
-            "end": 133.0,
+            "end": 133,
             "scriptEn": "Where are the lizards? They don't have those here. **But there are hippos there**.",
             "optionsVi": [
               "Ben nhìn thấy những con hà mã (hippos)",
@@ -1991,7 +1996,7 @@ window.AUTH4_TEST_2 = {
           },
           {
             "id": "A4T2_L3_C4",
-            "start": 140.0,
+            "start": 140,
             "end": 162.42,
             "scriptEn": "Is she making dinner? No. Is she watching TV? No. **She's talking on the phone** to Grandpa.",
             "optionsVi": [
@@ -2003,7 +2008,7 @@ window.AUTH4_TEST_2 = {
           },
           {
             "id": "A4T2_L3_C5",
-            "start": 170.0,
+            "start": 170,
             "end": 190.62,
             "scriptEn": "I can't walk to school today. Go on your bike. It's at my friend's house. **Come with me in the car then**.",
             "optionsVi": [
@@ -2018,7 +2023,7 @@ window.AUTH4_TEST_2 = {
           {
             "id": "A4T2_L3_1",
             "audioSegment": {
-              "start": 49.0,
+              "start": 49,
               "end": 70.9
             },
             "prompt": "1. Where can **Kim** put the pencils?",
@@ -2077,7 +2082,7 @@ window.AUTH4_TEST_2 = {
             "id": "A4T2_L3_3",
             "audioSegment": {
               "start": 103.92,
-              "end": 133.0
+              "end": 133
             },
             "prompt": "3. What animals can **Ben** see at the zoo today?",
             "optionImages": [
@@ -2105,7 +2110,7 @@ window.AUTH4_TEST_2 = {
           {
             "id": "A4T2_L3_4",
             "audioSegment": {
-              "start": 140.0,
+              "start": 140,
               "end": 162.42
             },
             "prompt": "4. What is **Dan's mum** doing?",
@@ -2134,7 +2139,7 @@ window.AUTH4_TEST_2 = {
           {
             "id": "A4T2_L3_5",
             "audioSegment": {
-              "start": 170.0,
+              "start": 170,
               "end": 190.62
             },
             "prompt": "5. How can **Eva** go to school today?",
@@ -2173,63 +2178,63 @@ window.AUTH4_TEST_2 = {
         "step1Clips": [
           {
             "id": "A4T2_L4_C1",
-            "start": 52.0,
-            "end": 78.0,
-            "scriptEn": "There's an apple on the tree. What colour is that apple? **Green**.",
+            "start": 52,
+            "end": 78,
+            "scriptEn": "Colour the boat **in the toy box** **green**.",
             "optionsVi": [
-              "Tô màu xanh lá (green) cho hình số 1",
+              "Tô màu xanh lá (green) chiếc thuyền trong hộp đồ chơi",
               "Tô màu vàng (yellow) cho hình số 1",
               "Tô màu đỏ (red) cho hình số 1"
             ],
-            "answerVi": "Tô màu xanh lá (green) cho hình số 1"
+            "answerVi": "Tô màu xanh lá (green) chiếc thuyền trong hộp đồ chơi"
           },
           {
             "id": "A4T2_L4_C2",
             "start": 88.86,
             "end": 123.54,
-            "scriptEn": "And now I'd like to do a **yellow** apple. Can you see that one on the floor?",
+            "scriptEn": "Colour the boat **on the floor** **yellow**.",
             "optionsVi": [
-              "Tô màu vàng (yellow) cho hình số 2",
+              "Tô màu vàng (yellow) chiếc thuyền dưới sàn nhà",
               "Tô màu hồng (pink) cho hình số 2",
               "Tô màu nâu (brown) cho hình số 2"
             ],
-            "answerVi": "Tô màu vàng (yellow) cho hình số 2"
+            "answerVi": "Tô màu vàng (yellow) chiếc thuyền dưới sàn nhà"
           },
           {
             "id": "A4T2_L4_C3",
             "start": 122.74,
             "end": 158.27,
-            "scriptEn": "On the boy's T-shirt. I'm doing it **pink**.",
+            "scriptEn": "Colour the boat **on the bed** **pink**.",
             "optionsVi": [
-              "Tô màu hồng (pink) cho hình số 3",
+              "Tô màu hồng (pink) chiếc thuyền trên giường",
               "Tô màu xanh dương (blue) cho hình số 3",
               "Tô màu cam (orange) cho hình số 3"
             ],
-            "answerVi": "Tô màu hồng (pink) cho hình số 3"
+            "answerVi": "Tô màu hồng (pink) chiếc thuyền trên giường"
           },
           {
             "id": "A4T2_L4_C4",
             "start": 157.47,
             "end": 191.95,
-            "scriptEn": "There's an apple on the door. Can you do that apple **brown**?",
+            "scriptEn": "Colour the boat **next to the lamp** **brown**.",
             "optionsVi": [
-              "Tô màu nâu (brown) cho hình số 4",
+              "Tô màu nâu (brown) chiếc thuyền cạnh đèn ngủ",
               "Tô màu xanh lá (green) cho hình số 4",
               "Tô màu vàng (yellow) cho hình số 4"
             ],
-            "answerVi": "Tô màu nâu (brown) cho hình số 4"
+            "answerVi": "Tô màu nâu (brown) chiếc thuyền cạnh đèn ngủ"
           },
           {
             "id": "A4T2_L4_C5",
             "start": 191.15,
-            "end": 212.0,
-            "scriptEn": "Would you like to colour the apple on the poster? **Blue**.",
+            "end": 212,
+            "scriptEn": "Colour the boat **on the desk** **blue**.",
             "optionsVi": [
-              "Tô màu xanh dương (blue) cho hình số 5",
+              "Tô màu xanh dương (blue) chiếc thuyền trên bàn học",
               "Tô màu tím (purple) cho hình số 5",
               "Tô màu đỏ (red) cho hình số 5"
             ],
-            "answerVi": "Tô màu xanh dương (blue) cho hình số 5"
+            "answerVi": "Tô màu xanh dương (blue) chiếc thuyền trên bàn học"
           }
         ],
         "questions": [
@@ -2237,12 +2242,13 @@ window.AUTH4_TEST_2 = {
             "id": "A4T2_L4_1",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 52.0,
-              "end": 78.0
+              "start": 52,
+              "end": 78
             },
             "prompt": "Câu 1: Tô màu chiếc thuyền **số 1** trên tranh",
-            "script": "Colour number 1 **green**.",
-            "answer": "green"
+            "script": "Colour the boat **in the toy box** **green**.",
+            "answer": "green",
+            "hintVi": "Chiếc thuyền trong hộp đồ chơi tô màu xanh lá (green)."
           },
           {
             "id": "A4T2_L4_2",
@@ -2252,8 +2258,9 @@ window.AUTH4_TEST_2 = {
               "end": 123.54
             },
             "prompt": "Câu 2: Tô màu chiếc thuyền **số 2** trên tranh",
-            "script": "Colour number 2 **yellow**.",
-            "answer": "yellow"
+            "script": "Colour the boat **on the floor** **yellow**.",
+            "answer": "yellow",
+            "hintVi": "Chiếc thuyền dưới sàn tô màu vàng (yellow)."
           },
           {
             "id": "A4T2_L4_3",
@@ -2263,8 +2270,9 @@ window.AUTH4_TEST_2 = {
               "end": 158.27
             },
             "prompt": "Câu 3: Tô màu chiếc thuyền **số 3** trên tranh",
-            "script": "Colour number 3 **pink**.",
-            "answer": "pink"
+            "script": "Colour the boat **on the bed** **pink**.",
+            "answer": "pink",
+            "hintVi": "Chiếc thuyền trên giường tô màu hồng (pink)."
           },
           {
             "id": "A4T2_L4_4",
@@ -2274,19 +2282,21 @@ window.AUTH4_TEST_2 = {
               "end": 191.95
             },
             "prompt": "Câu 4: Tô màu chiếc thuyền **số 4** trên tranh",
-            "script": "Colour number 4 **brown**.",
-            "answer": "brown"
+            "script": "Colour the boat **next to the lamp** **brown**.",
+            "answer": "brown",
+            "hintVi": "Chiếc thuyền cạnh đèn ngủ tô màu nâu (brown)."
           },
           {
             "id": "A4T2_L4_5",
             "type": "svg_colour",
             "audioSegment": {
               "start": 191.15,
-              "end": 212.0
+              "end": 212
             },
             "prompt": "Câu 5: Tô màu chiếc thuyền **số 5** trên tranh",
-            "script": "Colour number 5 **blue**.",
-            "answer": "blue"
+            "script": "Colour the boat **on the desk** **blue**.",
+            "answer": "blue",
+            "hintVi": "Chiếc thuyền trên bàn học tô màu xanh dương (blue)."
           }
         ]
       }
@@ -3339,8 +3349,8 @@ window.AUTH4_TEST_3 = {
         "step1Clips": [
           {
             "id": "A4T3_L1_C1",
-            "start": 92.0,
-            "end": 113.0,
+            "start": 92,
+            "end": 113,
             "scriptEn": "Who's the boy next to the water? That's **Ben**. He's **counting the fish**.",
             "optionsVi": [
               "Ben là cậu bé ngồi với chú chó dưới cỏ",
@@ -3351,7 +3361,7 @@ window.AUTH4_TEST_3 = {
           },
           {
             "id": "A4T3_L1_C2",
-            "start": 113.0,
+            "start": 113,
             "end": 132.42,
             "scriptEn": "And that's **Lucy**. She's got some paper and crayons. Is she **drawing the flowers**? Yes.",
             "optionsVi": [
@@ -3376,18 +3386,18 @@ window.AUTH4_TEST_3 = {
           {
             "id": "A4T3_L1_C4",
             "start": 154.86,
-            "end": 173.0,
+            "end": 173,
             "scriptEn": "That's **Tom**. Does **Tom** play a lot of tennis? Yes.",
             "optionsVi": [
-              "Tom là người phụ nữ đang cầm nước",
+              "Tom là cậu bé/người đứng cạnh bàn cầm ly nước",
               "Tom là người đàn ông vẫy tay",
               "Tom là bạn gái ở bàn"
             ],
-            "answerVi": "Tom là người phụ nữ đang cầm nước"
+            "answerVi": "Tom là cậu bé/người đứng cạnh bàn cầm ly nước"
           },
           {
             "id": "A4T3_L1_C5",
-            "start": 173.0,
+            "start": 173,
             "end": 186.67,
             "scriptEn": "And look there. That's my friend **Pat**.",
             "optionsVi": [
@@ -3403,8 +3413,8 @@ window.AUTH4_TEST_3 = {
             "id": "A4T3_L1_1",
             "type": "svg_match",
             "audioSegment": {
-              "start": 92.0,
-              "end": 113.0
+              "start": 92,
+              "end": 113
             },
             "prompt": "Câu 1: Nối tên cho điểm **số 1** trên tranh",
             "script": "**Ben** is sitting on the grass.",
@@ -3414,7 +3424,7 @@ window.AUTH4_TEST_3 = {
             "id": "A4T3_L1_2",
             "type": "svg_match",
             "audioSegment": {
-              "start": 113.0,
+              "start": 113,
               "end": 132.42
             },
             "prompt": "Câu 2: Nối tên cho điểm **số 2** trên tranh",
@@ -3437,7 +3447,7 @@ window.AUTH4_TEST_3 = {
             "type": "svg_match",
             "audioSegment": {
               "start": 154.86,
-              "end": 173.0
+              "end": 173
             },
             "prompt": "Câu 4: Nối tên cho điểm **số 4** trên tranh",
             "script": "**Tom** is standing next to the table.",
@@ -3447,7 +3457,7 @@ window.AUTH4_TEST_3 = {
             "id": "A4T3_L1_5",
             "type": "svg_match",
             "audioSegment": {
-              "start": 173.0,
+              "start": 173,
               "end": 186.67
             },
             "prompt": "Câu 5: Nối tên cho điểm **số 5** trên tranh",
@@ -3494,7 +3504,7 @@ window.AUTH4_TEST_3 = {
           {
             "id": "A4T3_L2_C3",
             "start": 103.86,
-            "end": 126.0,
+            "end": 126,
             "scriptEn": "What's the number of your house? It's **nineteen**.",
             "optionsVi": [
               "Nhà số 19",
@@ -3505,8 +3515,8 @@ window.AUTH4_TEST_3 = {
           },
           {
             "id": "A4T3_L2_C4",
-            "start": 126.0,
-            "end": 149.0,
+            "start": 126,
+            "end": 149,
             "scriptEn": "My friend wants to play basketball too. What's his name? It's **Nick**. **N-I-C-K**.",
             "optionsVi": [
               "Bạn tên là Nick (N-I-C-K)",
@@ -3519,8 +3529,8 @@ window.AUTH4_TEST_3 = {
           },
           {
             "id": "A4T3_L2_C5",
-            "start": 149.0,
-            "end": 173.0,
+            "start": 149,
+            "end": 173,
             "scriptEn": "How old is your friend? He's **ten**.",
             "optionsVi": [
               "Bạn ấy 10 tuổi",
@@ -3568,7 +3578,7 @@ window.AUTH4_TEST_3 = {
             "type": "input",
             "audioSegment": {
               "start": 103.86,
-              "end": 126.0
+              "end": 126
             },
             "prompt": "3. What is the **number** of Hugo's house? _____",
             "script": "It's **nineteen (19)**.",
@@ -3581,8 +3591,8 @@ window.AUTH4_TEST_3 = {
             "id": "A4T3_L2_4",
             "type": "input",
             "audioSegment": {
-              "start": 126.0,
-              "end": 149.0
+              "start": 126,
+              "end": 149
             },
             "prompt": "4. What is the **name** of Hugo's friend? _____",
             "script": "It's **Nick** (**N-I-C-K**).",
@@ -3597,8 +3607,8 @@ window.AUTH4_TEST_3 = {
             "id": "A4T3_L2_5",
             "type": "input",
             "audioSegment": {
-              "start": 149.0,
-              "end": 173.0
+              "start": 149,
+              "end": 173
             },
             "prompt": "5. How **old** is Hugo's friend? _____",
             "script": "He's **ten (10)**.",
@@ -3618,7 +3628,7 @@ window.AUTH4_TEST_3 = {
         "step1Clips": [
           {
             "id": "A4T3_L3_C1",
-            "start": 50.0,
+            "start": 50,
             "end": 69.38,
             "scriptEn": "Are they under your bed? No, and they're not in the kitchen. **They're in the hall next to the door**.",
             "optionsVi": [
@@ -3667,7 +3677,7 @@ window.AUTH4_TEST_3 = {
           {
             "id": "A4T3_L3_C5",
             "start": 168.32,
-            "end": 195.0,
+            "end": 195,
             "scriptEn": "What's the dog playing with? It's **orange**. (A carrot!)",
             "optionsVi": [
               "Con chó đang ngậm củ cà rốt màu cam",
@@ -3681,7 +3691,7 @@ window.AUTH4_TEST_3 = {
           {
             "id": "A4T3_L3_1",
             "audioSegment": {
-              "start": 50.0,
+              "start": 50,
               "end": 69.38
             },
             "prompt": "1. Where are **Mark's football boots**?",
@@ -3798,7 +3808,7 @@ window.AUTH4_TEST_3 = {
             "id": "A4T3_L3_5",
             "audioSegment": {
               "start": 168.32,
-              "end": 195.0
+              "end": 195
             },
             "prompt": "5. What has the **dog** got in its mouth?",
             "optionImages": [
@@ -3837,62 +3847,62 @@ window.AUTH4_TEST_3 = {
           {
             "id": "A4T3_L4_C1",
             "start": 51.34,
-            "end": 80.0,
-            "scriptEn": "Can I make the duck on the bookcase **purple**? OK.",
+            "end": 80,
+            "scriptEn": "Colour the frog **in the bookcase** **purple**.",
             "optionsVi": [
-              "Tô màu tím (purple) cho hình số 1",
+              "Tô màu tím (purple) chú ếch trong tủ sách",
               "Tô màu vàng (yellow) cho hình số 1",
               "Tô màu xanh lá (green) cho hình số 1"
             ],
-            "answerVi": "Tô màu tím (purple) cho hình số 1"
+            "answerVi": "Tô màu tím (purple) chú ếch trong tủ sách"
           },
           {
             "id": "A4T3_L4_C2",
             "start": 86.8,
-            "end": 115.0,
-            "scriptEn": "The duck under the lamp. **Yellow**, please.",
+            "end": 115,
+            "scriptEn": "Colour the frog **under the armchair** **yellow**.",
             "optionsVi": [
-              "Tô màu vàng (yellow) cho hình số 2",
+              "Tô màu vàng (yellow) chú ếch dưới ghế bành",
               "Tô màu nâu (brown) cho hình số 2",
               "Tô màu đỏ (red) cho hình số 2"
             ],
-            "answerVi": "Tô màu vàng (yellow) cho hình số 2"
+            "answerVi": "Tô màu vàng (yellow) chú ếch dưới ghế bành"
           },
           {
             "id": "A4T3_L4_C3",
             "start": 122.48,
-            "end": 154.0,
-            "scriptEn": "Colour that duck **brown**. OK.",
+            "end": 154,
+            "scriptEn": "Colour the frog **on the sofa** **brown**.",
             "optionsVi": [
-              "Tô màu nâu (brown) cho hình số 3",
+              "Tô màu nâu (brown) chú ếch trên ghế sofa",
               "Tô màu xám (grey) cho hình số 3",
               "Tô màu tím (purple) cho hình số 3"
             ],
-            "answerVi": "Tô màu nâu (brown) cho hình số 3"
+            "answerVi": "Tô màu nâu (brown) chú ếch trên ghế sofa"
           },
           {
             "id": "A4T3_L4_C4",
-            "start": 154.0,
+            "start": 154,
             "end": 172.24,
-            "scriptEn": "Can you do one duck **red** now? On the TV.",
+            "scriptEn": "Colour the frog **in front of the TV** **red**.",
             "optionsVi": [
-              "Tô màu đỏ (red) cho hình số 4",
+              "Tô màu đỏ (red) chú ếch trước tivi",
               "Tô màu vàng (yellow) cho hình số 4",
               "Tô màu xanh lá (green) cho hình số 4"
             ],
-            "answerVi": "Tô màu đỏ (red) cho hình số 4"
+            "answerVi": "Tô màu đỏ (red) chú ếch trước tivi"
           },
           {
             "id": "A4T3_L4_C5",
             "start": 172.24,
-            "end": 202.0,
-            "scriptEn": "I'd like to make that duck **grey**.",
+            "end": 202,
+            "scriptEn": "Colour the frog **on the rug** **grey**.",
             "optionsVi": [
-              "Tô màu xám (grey) cho hình số 5",
+              "Tô màu xám (grey) chú ếch trên tấm thảm",
               "Tô màu nâu (brown) cho hình số 5",
               "Tô màu tím (purple) cho hình số 5"
             ],
-            "answerVi": "Tô màu xám (grey) cho hình số 5"
+            "answerVi": "Tô màu xám (grey) chú ếch trên tấm thảm"
           }
         ],
         "questions": [
@@ -3901,55 +3911,60 @@ window.AUTH4_TEST_3 = {
             "type": "svg_colour",
             "audioSegment": {
               "start": 51.34,
-              "end": 80.0
+              "end": 80
             },
             "prompt": "Câu 1: Tô màu chú ếch **số 1** trên tranh",
-            "script": "Colour number 1 **purple**.",
-            "answer": "purple"
+            "script": "Colour the frog **in the bookcase** **purple**.",
+            "answer": "purple",
+            "hintVi": "Chú ếch trong tủ sách tô màu tím (purple)."
           },
           {
             "id": "A4T3_L4_2",
             "type": "svg_colour",
             "audioSegment": {
               "start": 86.8,
-              "end": 115.0
+              "end": 115
             },
             "prompt": "Câu 2: Tô màu chú ếch **số 2** trên tranh",
-            "script": "Colour number 2 **yellow**.",
-            "answer": "yellow"
+            "script": "Colour the frog **under the armchair** **yellow**.",
+            "answer": "yellow",
+            "hintVi": "Chú ếch dưới ghế bành tô màu vàng (yellow)."
           },
           {
             "id": "A4T3_L4_3",
             "type": "svg_colour",
             "audioSegment": {
               "start": 122.48,
-              "end": 154.0
+              "end": 154
             },
             "prompt": "Câu 3: Tô màu chú ếch **số 3** trên tranh",
-            "script": "Colour number 3 **brown**.",
-            "answer": "brown"
+            "script": "Colour the frog **on the sofa** **brown**.",
+            "answer": "brown",
+            "hintVi": "Chú ếch trên ghế sofa tô màu nâu (brown)."
           },
           {
             "id": "A4T3_L4_4",
             "type": "svg_colour",
             "audioSegment": {
-              "start": 154.0,
+              "start": 154,
               "end": 172.24
             },
             "prompt": "Câu 4: Tô màu chú ếch **số 4** trên tranh",
-            "script": "Colour number 4 **red**.",
-            "answer": "red"
+            "script": "Colour the frog **in front of the TV** **red**.",
+            "answer": "red",
+            "hintVi": "Chú ếch trước tivi tô màu đỏ (red)."
           },
           {
             "id": "A4T3_L4_5",
             "type": "svg_colour",
             "audioSegment": {
               "start": 172.24,
-              "end": 202.0
+              "end": 202
             },
             "prompt": "Câu 5: Tô màu chú ếch **số 5** trên tranh",
-            "script": "Colour number 5 **grey**.",
-            "answer": "grey"
+            "script": "Colour the frog **on the rug** **grey**.",
+            "answer": "grey",
+            "hintVi": "Chú ếch trên tấm thảm tô màu xám (grey)."
           }
         ]
       }

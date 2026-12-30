@@ -155,35 +155,35 @@ window.SUCCEED_TEST_1 = {
         step1Clips: [
           {
             id: "ST1_L3_C1",
-            start: 47.7, end: 60.0,
+            start: 41.9, end: 60.0,
             scriptEn: "Can you see a boat? No. Can you see a spider? No, I can see a **shell**.",
             optionsVi: ["Bill nhìn thấy một vỏ sò (shell) ở bãi biển", "Bill nhìn thấy một con thuyền (boat) ở bãi biển", "Bill nhìn thấy một con nhện (spider) ở bãi biển"],
             answerVi: "Bill nhìn thấy một vỏ sò (shell) ở bãi biển"
           },
           {
             id: "ST1_L3_C2",
-            start: 70.7, end: 79.0,
+            start: 66.1, end: 79.0,
             scriptEn: "Is May in the kitchen? No, she's in the **living room**. Is she drawing? No, she's **singing**.",
             optionsVi: ["May đang vẽ tranh trong phòng khách", "May đang hát trong phòng khách", "May đang hát trong nhà bếp"],
             answerVi: "May đang hát trong phòng khách"
           },
           {
             id: "ST1_L3_C3",
-            start: 90.6, end: 104.0,
+            start: 85.3, end: 104.0,
             scriptEn: "Is it a frog or a crocodile? No, it's not green like them. Is it a **giraffe**? Yes, it is.",
             optionsVi: ["Jill đang chơi với một con ếch", "Jill đang chơi với một con cá sấu", "Jill đang chơi với một con hươu cao cổ"],
             answerVi: "Jill đang chơi với một con hươu cao cổ"
           },
           {
             id: "ST1_L3_C4",
-            start: 113.0, end: 129.0,
+            start: 110, end: 129.0,
             scriptEn: "Do you want a banana or a **mango**? A **mango**. We haven't got any juice. Do you want some **milk**? OK.",
             optionsVi: ["Ben ăn xoài và uống sữa", "Ben ăn xoài và uống nước cam ép", "Ben ăn chuối và uống nước ép"],
             answerVi: "Ben ăn xoài và uống sữa"
           },
           {
             id: "ST1_L3_C5",
-            start: 138.4, end: 150.2,
+            start: 134.5, end: 150.2,
             scriptEn: "Pat, do you want to play tennis? No. Do you want to play football? No, let's play **basketball**.",
             optionsVi: ["Pat muốn chơi quần vợt (tennis)", "Pat muốn chơi bóng rổ (basketball)", "Pat muốn chơi bóng đá (football)"],
             answerVi: "Pat muốn chơi bóng rổ (basketball)"

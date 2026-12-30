@@ -91,12 +91,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Anna", label: "Anna" }
     ],
     hotspots: [
-      { id: "ST3_L1_EX", x: 80, y: 67, isExample: true, exampleName: "Tom" },
-      { id: "ST3_L1_1", x: 21, y: 75 },
-      { id: "ST3_L1_2", x: 39, y: 37 },
-      { id: "ST3_L1_3", x: 55, y: 44 },
-      { id: "ST3_L1_4", x: 82, y: 31 },
-      { id: "ST3_L1_5", x: 68, y: 66 }
+      { id: "ST3_L1_EX", x: 84, y: 76, isExample: true, exampleName: "Tom" },
+      { id: "ST3_L1_1", x: 20, y: 80 },
+      { id: "ST3_L1_2", x: 31, y: 39 },
+      { id: "ST3_L1_3", x: 49, y: 56 },
+      { id: "ST3_L1_4", x: 85, y: 38 },
+      { id: "ST3_L1_5", x: 65, y: 72 }
     ]
   },
 
@@ -127,12 +127,12 @@ window.SCENE_HOTSPOTS = {
       { id: "Anna", label: "Anna" }
     ],
     hotspots: [
-      { id: "ST4_L1_EX", x: 77, y: 56, isExample: true, exampleName: "Alice" },
-      { id: "ST4_L1_1", x: 65, y: 56 },
-      { id: "ST4_L1_2", x: 57, y: 67 },
-      { id: "ST4_L1_3", x: 12, y: 67 },
-      { id: "ST4_L1_4", x: 48, y: 46 },
-      { id: "ST4_L1_5", x: 37, y: 80 }
+      { id: "ST4_L1_EX", x: 74, y: 65, isExample: true, exampleName: "Alice" },
+      { id: "ST4_L1_1", x: 39, y: 63 },
+      { id: "ST4_L1_2", x: 59, y: 76 },
+      { id: "ST4_L1_3", x: 24, y: 53 },
+      { id: "ST4_L1_4", x: 48, y: 45 },
+      { id: "ST4_L1_5", x: 15, y: 75 }
     ]
   },
 
@@ -140,12 +140,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/succeed_t4_L_p4.png",
     title: "Succeed in Starters – Test 4 (Listening Part 4 – 6 Pears)",
     hotspots: [
-      { id: "ST4_L4_EX", x: 63, y: 76, isExample: true, exampleColor: "blue" },
+      { id: "ST4_L4_EX", x: 60, y: 66, isExample: true, exampleColor: "blue" },
       { id: "ST4_L4_1", x: 20, y: 77 },
       { id: "ST4_L4_2", x: 42, y: 66 },
-      { id: "ST4_L4_3", x: 48, y: 92 },
-      { id: "ST4_L4_4", x: 54, y: 51 },
-      { id: "ST4_L4_5", x: 27, y: 56 }
+      { id: "ST4_L4_3", x: 32, y: 89 },
+      { id: "ST4_L4_4", x: 55, y: 45 },
+      { id: "ST4_L4_5", x: 34, y: 61 }
     ]
   },
 
@@ -178,9 +178,9 @@ window.SCENE_HOTSPOTS = {
     hotspots: [
       { id: "ST5_L4_EX", x: 90, y: 47, isExample: true, exampleColor: "pink" },
       { id: "ST5_L4_1", x: 36, y: 51 },
-      { id: "ST5_L4_2", x: 50, y: 59 },
+      { id: "ST5_L4_2", x: 63, y: 65 },
       { id: "ST5_L4_3", x: 13, y: 63 },
-      { id: "ST5_L4_4", x: 66, y: 73 },
+      { id: "ST5_L4_4", x: 68, y: 82 },
       { id: "ST5_L4_5", x: 56, y: 23 }
     ]
   },
@@ -320,12 +320,12 @@ window.SCENE_HOTSPOTS = {
     image: "images/scenes/auth1_t1_L_p4.png",
     title: "Authentic Starters 1 – Test 1 (Listening Part 4 – 6 Cakes)",
     hotspots: [
-      { id: "A1T1_L4_EX", x: 64, y: 27, isExample: true, exampleColor: "brown" },
-      { id: "A1T1_L4_1", x: 44, y: 58 },
-      { id: "A1T1_L4_2", x: 23, y: 65 },
-      { id: "A1T1_L4_3", x: 73, y: 77 },
-      { id: "A1T1_L4_4", x: 56, y: 69 },
-      { id: "A1T1_L4_5", x: 88, y: 46 }
+      { id: "A1T1_L4_EX", x: 60, y: 25, isExample: true, exampleColor: "brown" },
+      { id: "A1T1_L4_1", x: 29, y: 61 },
+      { id: "A1T1_L4_2", x: 20, y: 66 },
+      { id: "A1T1_L4_3", x: 54, y: 72 },
+      { id: "A1T1_L4_4", x: 68, y: 86 },
+      { id: "A1T1_L4_5", x: 80, y: 44 }
     ]
   },
 
@@ -863,12 +863,12 @@ window.SCENE_HOTSPOTS = {
           {"id": "Mark", "label": "Mark"}
       ],
       "hotspots": [
-          {"id":"M01_L1_EX","x":15,"y":75,"isExample":true,"exampleName":"Eva"},
-          {"id":"M01_L1_1","x":42,"y":39},
-          {"id":"M01_L1_2","x":31,"y":54},
-          {"id":"M01_L1_3","x":90,"y":61},
-          {"id":"M01_L1_4","x":55,"y":57},
-          {"id":"M01_L1_5","x":76,"y":56}
+          {"id":"M01_L1_EX","x":12,"y":78,"isExample":true,"exampleName":"Eva"},
+          {"id":"M01_L1_1","x":39,"y":37},
+          {"id":"M01_L1_2","x":26,"y":62},
+          {"id":"M01_L1_3","x":89,"y":59},
+          {"id":"M01_L1_4","x":56,"y":54},
+          {"id":"M01_L1_5","x":74,"y":54}
       ]
   },
 
@@ -1061,37 +1061,37 @@ window.SCENE_HOTSPOTS = {
   },
 
   final_L_p1: {
-      "image": "images/scenes/mock05_L_p1.png",
-      "title": "Final Test – Practice Tests PLUS (Listening Part 1 – Park & Street)",
+      "image": "images/scenes/final_L_p1.png",
+      "title": "Final Test – Practice Tests PLUS (Listening Part 1 – Zoo Entrance)",
       "names": [
-          {"id": "Alice", "label": "Alice"},
-          {"id": "Nick", "label": "Nick"},
-          {"id": "Grace", "label": "Grace"},
-          {"id": "Ben", "label": "Ben"},
-          {"id": "Anna", "label": "Anna"},
-          {"id": "Mark", "label": "Mark"},
+          {"id": "May", "label": "May"},
+          {"id": "Dan", "label": "Dan"},
+          {"id": "Jill", "label": "Jill"},
+          {"id": "Sam", "label": "Sam"},
+          {"id": "Eva", "label": "Eva"},
+          {"id": "Tom", "label": "Tom"},
           {"id": "Kim", "label": "Kim"}
       ],
       "hotspots": [
-          {"id":"FIN_L1_EX","x":17,"y":56,"isExample":true,"exampleName":"Alice"},
-          {"id":"FIN_L1_1","x":44,"y":57},
-          {"id":"FIN_L1_2","x":76,"y":57},
-          {"id":"FIN_L1_3","x":27,"y":79},
-          {"id":"FIN_L1_4","x":60,"y":67},
-          {"id":"FIN_L1_5","x":88,"y":57}
+          {"id":"FIN_L1_EX","x":13,"y":65,"isExample":true,"exampleName":"May"},
+          {"id":"FIN_L1_1","x":29,"y":67},
+          {"id":"FIN_L1_2","x":45,"y":67},
+          {"id":"FIN_L1_3","x":61,"y":65},
+          {"id":"FIN_L1_4","x":72,"y":63},
+          {"id":"FIN_L1_5","x":94,"y":51}
       ]
   },
 
   final_L_p4: {
-      "image": "images/scenes/mock05_L_p4.png",
-      "title": "Final Test – Practice Tests PLUS (Listening Part 4 – 6 Hats)",
+      "image": "images/scenes/final_L_p4.png",
+      "title": "Final Test – Practice Tests PLUS (Listening Part 4 – 6 Apples)",
       "hotspots": [
-          {"id":"FIN_L4_EX","x":16,"y":49,"isExample":true,"exampleColor":"purple"},
-          {"id":"FIN_L4_1","x":37,"y":20},
-          {"id":"FIN_L4_2","x":44,"y":74},
-          {"id":"FIN_L4_3","x":70,"y":29},
-          {"id":"FIN_L4_4","x":68,"y":66},
-          {"id":"FIN_L4_5","x":87,"y":55}
+          {"id":"FIN_L4_EX","x":23,"y":27,"isExample":true,"exampleColor":"purple"},
+          {"id":"FIN_L4_1","x":22,"y":62},
+          {"id":"FIN_L4_2","x":50,"y":41},
+          {"id":"FIN_L4_3","x":57,"y":84},
+          {"id":"FIN_L4_4","x":84,"y":87},
+          {"id":"FIN_L4_5","x":86,"y":27}
       ]
   }
 };
