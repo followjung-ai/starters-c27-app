@@ -375,8 +375,8 @@ body {
 .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #eff6ff; }
 .opt-btn.selected { border-color: var(--primary); background: #dbeafe; }
 
-.input-answer-row { display: flex; gap: 10px; }
-.input-answer-row .text-input { flex: 1; }
+.input-answer-row { display: flex; gap: 10px; width: 100%; }
+.input-answer-row .text-input { flex: 1; width: 100%; min-width: 0; }
 
 .spelling-target {
   min-height: 54px;
@@ -1994,4 +1994,112 @@ body {
   flex: 1;
   font-size: 0.88rem;
   padding: 6px 10px;
+}
+
+/* ===== Exam Mode Retry & Result Review ===== */
+.retry-banner {
+  background: #fff7ed;
+  border: 2px solid #fb923c;
+  color: #9a3412;
+  font-size: 0.96rem;
+}
+.inline-blank-fixed {
+  display: inline-block;
+  background: #f0fdf4;
+  border: 1.5px solid #22c55e;
+  color: #166534;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+  margin: 0 2px;
+}
+.btn-warning {
+  background: #f59e0b;
+  color: #fff;
+  border: 2px solid #d97706;
+}
+.btn-warning:hover {
+  background: #d97706;
+}
+.exam-review-summary {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.review-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+.review-pill-ok {
+  background: #dcfce7;
+  color: #166534;
+  border: 1.5px solid #22c55e;
+}
+.review-pill-err {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1.5px solid #ef4444;
+}
+.correct-review-box {
+  text-align: left;
+  margin-top: 16px;
+  background: #f0fdf4;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1.5px solid #bbf7d0;
+}
+.exam-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.review-q-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff;
+  border-left: 5px solid #cbd5e1;
+  font-size: 0.92rem;
+}
+.review-q-item.review-wrong {
+  border: 1.5px solid #fca5a5;
+  border-left: 5px solid #ef4444;
+  background: #fef2f2;
+}
+.review-q-item.review-correct {
+  border: 1.5px solid #86efac;
+  border-left: 5px solid #22c55e;
+  background: #f0fdf4;
+}
+.review-q-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.review-badge-wrong {
+  font-weight: 900;
+  color: #dc2626;
+}
+.review-badge-correct {
+  font-weight: 900;
+  color: #16a34a;
+}
+.review-q-meta {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #475569;
+}
+.review-q-prompt {
+  color: #0f172a;
+  font-weight: 700;
+}
+.review-q-ans {
+  margin-top: 3px;
+  font-size: 0.86rem;
+  color: #334155;
 }

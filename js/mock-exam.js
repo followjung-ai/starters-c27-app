@@ -491,6 +491,9 @@ window.MockExam = (function () {
       scoreRW: savedDraft.scoreRW || null,
       scoreS: null,
       wrongItems: savedDraft.wrongItems || [],
+      retryMode: !!savedDraft.retryMode,
+      retryWrongIdsL: savedDraft.retryWrongIdsL || [],
+      retryWrongIdsRW: savedDraft.retryWrongIdsRW || [],
       remainingSec: window.APP_CONFIG.EXAM_TIMERS.L
     };
 
@@ -519,7 +522,10 @@ window.MockExam = (function () {
           spInteractive: state.spInteractive,
           scoreL: state.scoreL,
           scoreRW: state.scoreRW,
-          wrongItems: state.wrongItems
+          wrongItems: state.wrongItems,
+          retryMode: !!state.retryMode,
+          retryWrongIdsL: state.retryWrongIdsL || [],
+          retryWrongIdsRW: state.retryWrongIdsRW || []
         }));
       } catch {}
     }
@@ -653,9 +659,21 @@ window.MockExam = (function () {
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.L);
 
       const isExam = state.examMode === "exam";
+      const isRetryL = isExam && state.retryMode && Array.isArray(state.retryWrongIdsL);
+      const retrySetL = isRetryL ? new Set(state.retryWrongIdsL) : null;
       const activeP = isExam ? 0 : Number((state.partFilter || {}).L || 0);
-      const visibleParts = activeP > 0 ? test.listening.parts.filter(p => p.part === activeP) : test.listening.parts;
+      let visibleParts = activeP > 0 ? test.listening.parts.filter(p => p.part === activeP) : test.listening.parts;
+      if (isRetryL) {
+        visibleParts = visibleParts
+          .map(p => ({ ...p, questions: (p.questions || []).filter(q => retrySetL.has(q.id)) }))
+          .filter(p => p.questions.length > 0);
+      }
       const partBar = isExam ? "" : renderPartSelectorBar("L", test.listening.parts.map(p => p.part));
+      const retryBannerL = isRetryL ? `
+        <div class="card retry-banner">
+          🔄 <b>Làm lại các câu sai (Listening):</b> Chỉ hiển thị <b>${state.retryWrongIdsL.length}</b> câu con vừa làm chưa đúng (đã xóa đáp án cũ). Con làm lại rồi bấm nộp bài nhé!
+        </div>
+      ` : "";
 
       const partsHtml = visibleParts.map(p => {
         const hasGatedStep1 = !isExam && Array.isArray(p.step1Clips) && p.step1Clips.length > 0;
@@ -744,20 +762,25 @@ window.MockExam = (function () {
             ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
             ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
             <div class="exam-questions">
-              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], ((q.type === "svg_match" && !state.revealedLPart1) || (q.type === "svg_colour" && !state.revealedLPart4)) ? null : state.checkedL[q.id], { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
+              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], isExam ? null : (((q.type === "svg_match" && !state.revealedLPart1) || (q.type === "svg_colour" && !state.revealedLPart4)) ? null : state.checkedL[q.id]), { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
             </div>
           </div>
         `;
       }).join("");
 
+      const submitLLabel = isRetryL
+        ? ((state.retryWrongIdsRW || []).length > 0 ? "Nộp Listening & Làm lại câu sai R&W →" : "Nộp bài & Xem kết quả →")
+        : "Nộp phần Listening & Sang Reading & Writing →";
+
       renderShell(`
         ${partBar}
+        ${retryBannerL}
         ${partsHtml}
         <div id="single-part-result"></div>
         <div class="exam-footer-actions">
           ${activeP > 0
             ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${activeP}</button>`
-            : `<button type="button" class="btn btn-primary btn-lg" id="submit-L">Nộp phần Listening & Sang Reading & Writing →</button>`}
+            : `<button type="button" class="btn btn-primary btn-lg" id="submit-L">${submitLLabel}</button>`}
         </div>
       `);
 
@@ -969,7 +992,7 @@ window.MockExam = (function () {
       });
 
       bindListeningPerQuestionControls(container, visibleParts);
-      bindQuestionInputs(container, state.answersL, state.checkedL, visibleParts, "L");
+      bindQuestionInputs(container, state.answersL, state.checkedL, visibleParts, "L", isExam);
 
       const gradeSingleBtn = container.querySelector("#grade-single-part");
       if (gradeSingleBtn) {
@@ -1022,15 +1045,24 @@ window.MockExam = (function () {
 
       const submitLBtn = container.querySelector("#submit-L");
       if (submitLBtn) {
-        submitLBtn.onclick = () => {
+        submitLBtn.onclick = async () => {
           window.SpeechService.stopAllAudio();
           state.revealedLPart1 = true;
           state.revealedLPart4 = true;
-          persistDraft();
           const res = gradeParts(test.listening.parts, state.answersL, "Listening");
           state.scoreL = res;
-          state.wrongItems.push(...res.wrongs);
-          renderRW();
+          state.wrongItems = [...(state.scoreL?.wrongs || []), ...(state.scoreRW?.wrongs || [])];
+          persistDraft();
+          if (isRetryL) {
+            if ((state.retryWrongIdsRW || []).length > 0) {
+              renderRW();
+            } else {
+              state.retryMode = false;
+              await renderCertificate();
+            }
+          } else {
+            renderRW();
+          }
           window.scrollTo({ top: 0, behavior: "smooth" });
         };
       }
@@ -1077,10 +1109,21 @@ window.MockExam = (function () {
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.RW);
 
       const isExam = state.examMode === "exam";
+      const isRetryRW = isExam && state.retryMode && Array.isArray(state.retryWrongIdsRW);
+      const retrySetRW = isRetryRW ? new Set(state.retryWrongIdsRW) : null;
       const useLightHints = !isExam && state.rwLightHints;
       const activeP = isExam ? 0 : Number((state.partFilter || {}).RW || 0);
-      const visibleParts = activeP > 0 ? test.readingWriting.parts.filter(p => p.part === activeP) : test.readingWriting.parts;
+      let visibleParts = activeP > 0 ? test.readingWriting.parts.filter(p => p.part === activeP) : test.readingWriting.parts;
+      if (isRetryRW) {
+        visibleParts = visibleParts
+          .filter(p => (p.questions || []).some(q => retrySetRW.has(q.id)));
+      }
       const partBar = isExam ? "" : renderPartSelectorBar("RW", test.readingWriting.parts.map(p => p.part));
+      const retryBannerRW = isRetryRW ? `
+        <div class="card retry-banner">
+          🔄 <b>Làm lại các câu sai (Reading & Writing):</b> Chỉ hiển thị <b>${state.retryWrongIdsRW.length}</b> câu con vừa làm chưa đúng (đã xóa đáp án cũ). Con sửa lại rồi bấm nộp bài nhé!
+        </div>
+      ` : "";
 
       const hintsBar = isExam ? "" : `
         <div class="card exam-mode-bar">
@@ -1158,7 +1201,7 @@ window.MockExam = (function () {
           ? `<div class="story-3grid">${p.storyImages.map(si => `<div class="story-card"><div class="story-lbl">${escapeHtml(si.label)}</div><img src="${si.src}" alt="${escapeAttr(si.label)}" class="story-img" onclick="window.openImageZoom('${si.src}')"></div>`).join("")}</div>`
           : "";
 
-        const wordBankHtml = renderWordBank(p.wordBank, p.questions, state.answersRW, state.checkedRW);
+        const wordBankHtml = renderWordBank(p.wordBank, p.questions, state.answersRW, state.checkedRW, isExam);
         const hasInlineBlanks = !!(p.passage && Array.isArray(p.questions) && p.questions.length > 0 && p.questions.every(q => q.type === "input") && /\(\s*1\s*\)\s*_+/i.test(p.passage));
 
         let passageHtml = "";
@@ -1168,16 +1211,22 @@ window.MockExam = (function () {
             p.questions.forEach((q, idx) => {
               const num = idx + 1;
               const val = state.answersRW[q.id] || "";
-              const st = state.checkedRW[q.id] || "";
-              const stCls = st === "correct" ? "inline-ok" : st === "wrong" ? "inline-err" : "";
-              const blankHtml = `<span class="inline-blank-wrap"><span class="inline-blank-num">(${num})</span><input type="text" class="inline-blank-input eq-input ${stCls}" data-qid="${q.id}" data-part="${p.part}" value="${escapeAttr(val)}" placeholder="gõ từ (${num})..." autocomplete="off" autocapitalize="off" spellcheck="false"></span>`;
+              const isLockedCorrect = isRetryRW && !retrySetRW.has(q.id);
+              let blankHtml = "";
+              if (isLockedCorrect) {
+                blankHtml = `<span class="inline-blank-fixed"><b>(${num})</b> ${escapeHtml(val)}</span>`;
+              } else {
+                const st = isExam ? "" : (state.checkedRW[q.id] || "");
+                const stCls = st === "correct" ? "inline-ok" : st === "wrong" ? "inline-err" : "";
+                blankHtml = `<span class="inline-blank-wrap"><span class="inline-blank-num">(${num})</span><input type="text" class="inline-blank-input eq-input ${stCls}" data-qid="${q.id}" data-part="${p.part}" value="${escapeAttr(val)}" placeholder="gõ từ (${num})..." autocomplete="off" autocapitalize="off" spellcheck="false"></span>`;
+              }
               const reBold = new RegExp(`<b>\\s*\\(${num}\\)\\s*_+\\s*<\\/b>`, "i");
               const rePlain = new RegExp(`\\(${num}\\)\\s*_+`, "i");
               if (reBold.test(renderedPassage)) renderedPassage = renderedPassage.replace(reBold, blankHtml);
               else renderedPassage = renderedPassage.replace(rePlain, blankHtml);
             });
             const okCount = p.questions.filter(q => state.checkedRW[q.id] === "correct").length;
-            const anyCheckedInline = p.questions.some(q => !!state.checkedRW[q.id]);
+            const anyCheckedInline = !isExam && p.questions.some(q => !!state.checkedRW[q.id]);
             const fbHtml = anyCheckedInline
               ? (okCount === p.questions.length
                 ? `<div class="fb-ok rw-inline-fb">🎉 Tuyệt vời! Con đã điền đúng chính tả cả <b>${okCount}/${p.questions.length}</b> chỗ trống!</div>`
@@ -1185,16 +1234,19 @@ window.MockExam = (function () {
               : `<div class="rw-inline-fb"></div>`;
             passageHtml = `
               <div class="passage-box passage-inline-box">${renderedPassage}</div>
+              ${isExam ? "" : `
               <div class="inline-check-row">
                 <button type="button" class="btn btn-primary rw-inline-check-btn" data-part="${p.part}">✅ Kiểm tra bài đọc</button>
                 <span class="muted" style="font-size:0.84rem;">Gõ xong có thể bấm Enter, rời ô hoặc bấm nút Kiểm tra.</span>
               </div>
-              ${fbHtml}
+              ${fbHtml}`}
             `;
           } else {
             passageHtml = `<div class="passage-box">${useLightHints ? applyLightHintsHtml(p.passage) : p.passage}</div>`;
           }
         }
+
+        const displayQuestions = isRetryRW ? (p.questions || []).filter(q => retrySetRW.has(q.id)) : (p.questions || []);
 
         return `
         <div class="card exam-part-card" data-rw-part="${p.part}">
@@ -1212,21 +1264,24 @@ window.MockExam = (function () {
           ${passageHtml}
           ${hasInlineBlanks ? "" : `
           <div class="exam-questions">
-            ${p.questions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], state.checkedRW[q.id], { lightHints: useLightHints })).join("")}
+            ${displayQuestions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], isExam ? null : state.checkedRW[q.id], { lightHints: useLightHints, isExam })).join("")}
           </div>`}
         </div>
       `;
       }).join("");
 
+      const submitRWLabel = isRetryRW ? "Nộp bài & Xem kết quả →" : "Nộp Reading & Writing & Sang Speaking →";
+
       renderShell(`
         ${partBar}
+        ${retryBannerRW}
         ${hintsBar}
         ${partsHtml}
         <div id="single-part-result"></div>
         <div class="exam-footer-actions">
           ${activeP > 0
             ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${activeP}</button>`
-            : `<button type="button" class="btn btn-primary btn-lg" id="submit-RW">Nộp Reading & Writing & Sang Speaking →</button>`}
+            : `<button type="button" class="btn btn-primary btn-lg" id="submit-RW">${submitRWLabel}</button>`}
         </div>
       `);
 
@@ -1280,7 +1335,7 @@ window.MockExam = (function () {
         btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 1; persistDraft(); renderRW(); };
       });
 
-      bindQuestionInputs(container, state.answersRW, state.checkedRW, visibleParts, "RW");
+      bindQuestionInputs(container, state.answersRW, state.checkedRW, visibleParts, "RW", isExam);
 
       const gradeSingleRW = container.querySelector("#grade-single-part");
       if (gradeSingleRW) {
@@ -1299,11 +1354,16 @@ window.MockExam = (function () {
 
       const submitRWBtn = container.querySelector("#submit-RW");
       if (submitRWBtn) {
-        submitRWBtn.onclick = () => {
+        submitRWBtn.onclick = async () => {
           const res = gradeParts(test.readingWriting.parts, state.answersRW, "R&W");
           state.scoreRW = res;
-          state.wrongItems.push(...res.wrongs);
-          renderSpeaking();
+          state.wrongItems = [...(state.scoreL?.wrongs || []), ...(state.scoreRW?.wrongs || [])];
+          if (isRetryRW) {
+            state.retryMode = false;
+            await renderCertificate();
+          } else {
+            renderSpeaking();
+          }
           window.scrollTo({ top: 0, behavior: "smooth" });
         };
       }
@@ -1498,6 +1558,15 @@ window.MockExam = (function () {
       const finS = state.scoreS ? state.scoreS.shields : 1;
       const finTotal = finL + finRW + finS;
 
+      state.retryMode = false;
+      state.retryWrongIdsL = [];
+      state.retryWrongIdsRW = [];
+      state.wrongItems = [...(state.scoreL?.wrongs || []), ...(state.scoreRW?.wrongs || [])];
+
+      const reviewData = buildExamReviewData(test, state.answersL, state.answersRW);
+      const wrongCount = reviewData.wrongIdsL.length + reviewData.wrongIdsRW.length;
+      const correctCount = reviewData.items.length - wrongCount;
+
       let comment = "Cố gắng thêm một chút ở các phần còn nhầm nhé, con đang tiến bộ rất tốt!";
       if (finTotal >= 14) comment = "Xuất sắc đỉnh cao! Con đã sẵn sàng chinh phục chứng chỉ Cambridge Starters điểm tuyệt đối!";
       else if (finTotal >= 11) comment = "Rất giỏi! Con nắm chắc kiến thức 4 kỹ năng, chỉ cần ôn nhẹ Hộp từ hay quên để đạt 15 khiên!";
@@ -1517,6 +1586,9 @@ window.MockExam = (function () {
         Phan_Tram: avgPct,
         Cac_Cau_Sai: state.wrongItems.slice(0, 15).join("; ")
       });
+
+      const wrongItemsList = reviewData.items.filter(it => !it.isCorrect);
+      const correctItemsList = reviewData.items.filter(it => it.isCorrect);
 
       renderShell(`
         <div class="cert-card" id="cert-capture-area">
@@ -1544,24 +1616,79 @@ window.MockExam = (function () {
           </div>
 
           <div class="cert-total">
-            TỔNG THÀNH TÍCH: <span>${finTotal} / 15 KHIÊN</span> (${avgPct}%)
+            TỔNG ĐIỂM: <span>${totalCorrect}/${totalQ} CÂU (${avgPct}%)</span> • <span>${finTotal} / 15 KHIÊN</span>
           </div>
           <p class="cert-comment">“${comment}”</p>
           <div class="cert-date">Ngày hoàn thành: ${new Date().toLocaleDateString("vi-VN")} • ${saveRes.synced ? "☁️ Đã đồng bộ Google Sheets" : "💾 Đã lưu trên thiết bị"}</div>
         </div>
 
         <div class="card center-box" style="margin-top:16px;">
-          <div class="btn-row">
+          <div class="btn-row" style="justify-content:center;flex-wrap:wrap;">
+            ${wrongCount > 0 ? `<button type="button" class="btn btn-warning btn-lg" id="btn-retry-wrong">🔄 Làm lại các câu sai (${wrongCount} câu)</button>` : ""}
             <button type="button" class="btn btn-primary" id="btn-download-cert">📸 Tạo thẻ kết quả đẹp (Tải ảnh PNG)</button>
             <button type="button" class="btn btn-outline" id="btn-back-lobby">← Chọn đề thi khác</button>
           </div>
-          ${state.wrongItems.length ? `
+          <div class="exam-review-summary">
+            <span class="review-pill review-pill-ok">✅ Đúng: ${correctCount} câu</span>
+            <span class="review-pill review-pill-err">❌ Sai: ${wrongCount} câu</span>
+          </div>
+          ${wrongItemsList.length ? `
             <div class="wrong-review-box">
-              <h4>📌 Các câu con cần xem lại (${state.wrongItems.length} câu):</h4>
-              <ul>${state.wrongItems.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>
+              <h4>❌ Các câu làm sai (${wrongItemsList.length} câu):</h4>
+              <div class="exam-review-list">
+                ${wrongItemsList.map(it => `
+                  <div class="review-q-item review-wrong">
+                    <div class="review-q-head">
+                      <span class="review-badge-wrong">❌ Sai</span>
+                      <span class="review-q-meta">[${escapeHtml(it.skillLabel)} P${it.part}]</span>
+                    </div>
+                    <div class="review-q-prompt">${escapeHtml(it.prompt)}</div>
+                    <div class="review-q-ans">Con trả lời: <b>${it.userAns ? escapeHtml(it.userAns) : "(Chưa trả lời)"}</b></div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>` : `<div class="fb-ok" style="margin-top:14px;">🌟 Xuất sắc! Con đã làm đúng 100% các câu Listening & Reading & Writing!</div>`}
+          ${correctItemsList.length ? `
+            <div class="correct-review-box">
+              <h4>✅ Các câu làm đúng (${correctItemsList.length} câu):</h4>
+              <div class="exam-review-list">
+                ${correctItemsList.map(it => `
+                  <div class="review-q-item review-correct">
+                    <div class="review-q-head">
+                      <span class="review-badge-correct">✅ Đúng</span>
+                      <span class="review-q-meta">[${escapeHtml(it.skillLabel)} P${it.part}]</span>
+                    </div>
+                    <div class="review-q-prompt">${escapeHtml(it.prompt)}</div>
+                    <div class="review-q-ans">Con trả lời: <b>${escapeHtml(it.userAns)}</b></div>
+                  </div>
+                `).join("")}
+              </div>
             </div>` : ""}
         </div>
       `);
+
+      const retryBtn = container.querySelector("#btn-retry-wrong");
+      if (retryBtn) {
+        retryBtn.onclick = () => {
+          reviewData.wrongIdsL.forEach(qid => {
+            delete state.answersL[qid];
+            delete state.checkedL[qid];
+          });
+          reviewData.wrongIdsRW.forEach(qid => {
+            delete state.answersRW[qid];
+            delete state.checkedRW[qid];
+          });
+          state.retryMode = true;
+          state.retryWrongIdsL = reviewData.wrongIdsL;
+          state.retryWrongIdsRW = reviewData.wrongIdsRW;
+          state.revealedLPart1 = false;
+          state.revealedLPart4 = false;
+          persistDraft();
+          if (state.retryWrongIdsL.length > 0) renderListening();
+          else renderRW();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      }
 
       container.querySelector("#btn-back-lobby").onclick = () => renderLobby(container);
       container.querySelector("#btn-download-cert").onclick = () => {
@@ -1594,7 +1721,8 @@ window.MockExam = (function () {
       }
     }
 
-    function syncWordBankUsed(root, qMap) {
+    function syncWordBankUsed(root, qMap, isExam = false) {
+      if (isExam) return;
       root.querySelectorAll(".exam-part-card").forEach(card => {
         const wbCards = card.querySelectorAll(".wb-card[data-word]");
         if (!wbCards.length) return;
@@ -1618,7 +1746,7 @@ window.MockExam = (function () {
       });
     }
 
-    function bindQuestionInputs(root, answerMap, checkedMap, parts, skill) {
+    function bindQuestionInputs(root, answerMap, checkedMap, parts, skill, isExam = false) {
       const qMap = {};
       parts.forEach(p => (p.questions || []).forEach(q => { qMap[q.id] = q; }));
 
@@ -1633,15 +1761,19 @@ window.MockExam = (function () {
           const qid = btn.dataset.qid;
           if (!qid || !qMap[qid]) return;
           answerMap[qid] = btn.dataset.val;
-          const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
-          checkedMap[qid] = st;
           root.querySelectorAll(`.eq-choice-btn[data-qid="${qid}"]`).forEach(b => {
             b.classList.remove("selected", "opt-correct", "opt-wrong");
           });
           btn.classList.add("selected");
-          if (st === "correct") btn.classList.add("opt-correct");
-          else if (st === "wrong") btn.classList.add("opt-wrong");
-          updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+          if (!isExam) {
+            const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
+            checkedMap[qid] = st;
+            if (st === "correct") btn.classList.add("opt-correct");
+            else if (st === "wrong") btn.classList.add("opt-wrong");
+            updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
+          } else {
+            delete checkedMap[qid];
+          }
           persistDraft();
         };
       });
@@ -1651,6 +1783,11 @@ window.MockExam = (function () {
         inp.oninput = () => {
           const qid = inp.dataset.qid;
           answerMap[qid] = inp.value;
+          if (isExam) {
+            delete checkedMap[qid];
+            persistDraft();
+            return;
+          }
           if (isInline) {
             const st = checkSingleAnswer(qMap[qid], inp.value);
             if (st === "correct") {
@@ -1664,10 +1801,10 @@ window.MockExam = (function () {
             delete checkedMap[qid];
             updateInstantQuestionBadge(root, qMap[qid], inp.value, null, skill);
           }
-          syncWordBankUsed(root, qMap);
+          syncWordBankUsed(root, qMap, isExam);
           persistDraft();
         };
-        if (isInline) {
+        if (isInline && !isExam) {
           inp.onblur = () => {
             const qid = inp.dataset.qid;
             const trimmed = String(inp.value || "").trim();
@@ -1679,19 +1816,23 @@ window.MockExam = (function () {
               checkedMap[qid] = st;
               applyInlineInputState(inp, st);
             }
-            syncWordBankUsed(root, qMap);
+            syncWordBankUsed(root, qMap, isExam);
             persistDraft();
           };
         }
         inp.onkeydown = e => {
           if (e.key === "Enter") {
             e.preventDefault();
+            if (isExam) {
+              persistDraft();
+              return;
+            }
             const qid = inp.dataset.qid;
             const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
             checkedMap[qid] = st || "wrong";
             if (isInline) applyInlineInputState(inp, st || "wrong");
             else updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
-            syncWordBankUsed(root, qMap);
+            syncWordBankUsed(root, qMap, isExam);
             persistDraft();
           }
         };
@@ -1699,6 +1840,7 @@ window.MockExam = (function () {
 
       root.querySelectorAll(".rw-inline-check-btn").forEach(btn => {
         btn.onclick = () => {
+          if (isExam) return;
           const pNum = Number(btn.dataset.part);
           const pObj = parts.find(x => x.part === pNum);
           if (!pObj) return;
@@ -1711,7 +1853,7 @@ window.MockExam = (function () {
             const inp = card ? card.querySelector(`.inline-blank-input[data-qid="${q.id}"]`) : null;
             if (inp) applyInlineInputState(inp, st);
           });
-          syncWordBankUsed(root, qMap);
+          syncWordBankUsed(root, qMap, isExam);
           const fb = card ? card.querySelector(".rw-inline-fb") : null;
           if (fb) {
             const total = (pObj.questions || []).length;
@@ -1728,6 +1870,11 @@ window.MockExam = (function () {
         sel.onchange = () => {
           const qid = sel.dataset.qid;
           answerMap[qid] = sel.value;
+          if (isExam) {
+            delete checkedMap[qid];
+            persistDraft();
+            return;
+          }
           const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
           checkedMap[qid] = st;
           updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
@@ -1737,16 +1884,17 @@ window.MockExam = (function () {
 
       root.querySelectorAll(".q-check-btn").forEach(btn => {
         btn.onclick = () => {
+          if (isExam) return;
           const qid = btn.dataset.qid;
           const st = checkSingleAnswer(qMap[qid], answerMap[qid]);
           checkedMap[qid] = st;
           updateInstantQuestionBadge(root, qMap[qid], answerMap[qid], st, skill);
-          syncWordBankUsed(root, qMap);
+          syncWordBankUsed(root, qMap, isExam);
           persistDraft();
         };
       });
 
-      syncWordBankUsed(root, qMap);
+      syncWordBankUsed(root, qMap, isExam);
     }
 
     if (state.activeSkill === "RW") renderRW();
@@ -1756,36 +1904,38 @@ window.MockExam = (function () {
 
   function renderExamQuestion(q, skill, numIdx, currentVal, checkStatus, opts = {}) {
     const val = currentVal || "";
+    const isExam = !!opts.isExam;
+    const effectiveStatus = isExam ? null : checkStatus;
     const displayPrompt = q.type === "svg_match"
       ? `Câu ${numIdx}: Nghe và nối tên với đúng người trên tranh`
       : q.type === "svg_colour"
       ? `Câu ${numIdx}: Nghe và tô đúng màu cho đồ vật trên tranh`
       : q.prompt;
     const promptHtml = (skill === "RW" && opts.lightHints) ? applyLightHintsHtml(displayPrompt) : formatBold(displayPrompt);
-    const statusClass = checkStatus === "correct" ? "eq-correct" : checkStatus === "wrong" ? "eq-wrong" : "";
+    const statusClass = effectiveStatus === "correct" ? "eq-correct" : effectiveStatus === "wrong" ? "eq-wrong" : "";
 
     // Thanh điều khiển cắt lẻ từng câu cho Listening: [▶ Nghe câu N] + [0.75x/1x] + [👁 Hiện chữ] (ẩn ở Chế độ Thi thật)
     const clipBar = skill === "L" ? `
       <div class="q-clip-bar">
         <button type="button" class="btn btn-primary btn-xs q-clip-play" data-qid="${q.id}">▶ Nghe câu ${numIdx}</button>
-        ${!opts.isExam ? `<button type="button" class="btn btn-outline btn-xs q-clip-speed">${opts.clipRate === 0.75 ? "0.75x" : "1x"}</button>` : ""}
-        ${!opts.isExam ? `<button type="button" class="btn btn-outline btn-xs q-script-toggle">👁 Hiện chữ</button>` : ""}
-        <span class="eq-instant-fb">
-          ${checkStatus === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : checkStatus === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
-        </span>
+        ${!isExam ? `<button type="button" class="btn btn-outline btn-xs q-clip-speed">${opts.clipRate === 0.75 ? "0.75x" : "1x"}</button>` : ""}
+        ${!isExam ? `<button type="button" class="btn btn-outline btn-xs q-script-toggle">👁 Hiện chữ</button>` : ""}
+        ${!isExam ? `<span class="eq-instant-fb">
+          ${effectiveStatus === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : effectiveStatus === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
+        </span>` : ""}
       </div>
-      ${!opts.isExam ? `
+      ${!isExam ? `
       <div class="q-script-box hidden">
         📝 <b>Script câu ${numIdx}:</b> ${formatBold(q.script || q.prompt)}
         ${q.hintVi ? `<div class="muted" style="margin-top:4px;">💡 ${escapeHtml(q.hintVi)}</div>` : ""}
       </div>` : ""}
-    ` : `
+    ` : (isExam ? "" : `
       <div class="q-clip-bar">
         <span class="eq-instant-fb">
-          ${checkStatus === "correct" ? `<span class="inst-ok">${q.isWordBankInput ? "✅ Đúng chính tả rồi!" : "✅ Đúng rồi!"}</span>` : checkStatus === "wrong" ? `<span class="inst-err">❌ ${q.isWordBankInput ? "Chưa đúng, con kiểm tra lại chính tả từng chữ cái trong Kho từ nhé!" : "Xem lại nhé!"}</span>` : ""}
+          ${effectiveStatus === "correct" ? `<span class="inst-ok">${q.isWordBankInput ? "✅ Đúng chính tả rồi!" : "✅ Đúng rồi!"}</span>` : effectiveStatus === "wrong" ? `<span class="inst-err">❌ ${q.isWordBankInput ? "Chưa đúng, con kiểm tra lại chính tả từng chữ cái trong Kho từ nhé!" : "Xem lại nhé!"}</span>` : ""}
         </span>
       </div>
-    `;
+    `);
 
     // ĐÃ BỎ HOÀN TOÀN dòng gợi ý tiếng Việt lộ đáp án ở Reading & Writing!
     const qImgHtml = q.image
@@ -1817,7 +1967,7 @@ window.MockExam = (function () {
       inputHtml = `
         <div class="input-answer-row">
           <input type="text" class="text-input eq-input ${q.isWordBankInput ? "eq-wb-input" : ""}" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="${escapeAttr(q.placeholder || "Gõ đáp án...")}" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button type="button" class="btn btn-outline btn-xs q-check-btn" data-qid="${q.id}">✓ Kiểm tra</button>
+          ${!isExam ? `<button type="button" class="btn btn-outline btn-xs q-check-btn" data-qid="${q.id}">✓ Kiểm tra</button>` : ""}
         </div>`;
     } else if (Array.isArray(q.optionImages) && q.optionImages.length > 0) {
       inputHtml = `
@@ -1825,8 +1975,8 @@ window.MockExam = (function () {
           ${q.optionImages.map(opt => {
             const isSel = val === opt.letter;
             let cls = isSel ? "selected" : "";
-            if (isSel && checkStatus === "correct") cls += " opt-correct";
-            else if (isSel && checkStatus === "wrong") cls += " opt-wrong";
+            if (isSel && effectiveStatus === "correct") cls += " opt-correct";
+            else if (isSel && effectiveStatus === "wrong") cls += " opt-wrong";
             return `
               <button type="button" class="eq-choice-btn p3-img-card ${cls}" data-qid="${q.id}" data-val="${opt.letter}" aria-label="Chọn đáp án ${opt.letter}">
                 <span class="p3-letter-badge">${opt.letter}</span>
@@ -1844,8 +1994,8 @@ window.MockExam = (function () {
             const letter = ["A", "B", "C", "D"][idx] || opt;
             const isSel = val === letter;
             let cls = isSel ? "selected" : "";
-            if (isSel && checkStatus === "correct") cls += " opt-correct";
-            else if (isSel && checkStatus === "wrong") cls += " opt-wrong";
+            if (isSel && effectiveStatus === "correct") cls += " opt-correct";
+            else if (isSel && effectiveStatus === "wrong") cls += " opt-wrong";
             const displayOpt = opt;
             return `<button type="button" class="eq-choice-btn ${cls}" data-qid="${q.id}" data-val="${letter}">${escapeHtml(displayOpt)}</button>`;
           }).join("")}
@@ -1859,6 +2009,38 @@ window.MockExam = (function () {
         ${qImgHtml}
         ${inputHtml}
       </div>`;
+  }
+
+  function buildExamReviewData(test, answersL, answersRW) {
+    const norm = s => String(s || "").trim().toLowerCase();
+    const items = [];
+    const wrongIdsL = [];
+    const wrongIdsRW = [];
+
+    const processSkill = (parts, ansMap, skillKey, skillLabel, wrongIdsArr) => {
+      (parts || []).forEach(p => {
+        (p.questions || []).forEach(q => {
+          const rawAns = String((ansMap || {})[q.id] || "").trim();
+          const u = norm(rawAns);
+          const accepted = [q.answer, ...(q.altAnswers || [])].map(norm);
+          const isCorrect = !!(u && accepted.includes(u));
+          if (!isCorrect) wrongIdsArr.push(q.id);
+          items.push({
+            skill: skillKey,
+            skillLabel,
+            part: p.part,
+            qid: q.id,
+            prompt: String(q.prompt || "").replace(/\*\*/g, ""),
+            userAns: rawAns,
+            isCorrect
+          });
+        });
+      });
+    };
+
+    processSkill(test.listening?.parts, answersL, "L", "Listening", wrongIdsL);
+    processSkill(test.readingWriting?.parts, answersRW, "RW", "R&W", wrongIdsRW);
+    return { items, wrongIdsL, wrongIdsRW };
   }
 
   function gradeParts(parts, answerMap, label) {
@@ -1981,18 +2163,20 @@ window.MockExam = (function () {
     ctx.closePath();
   }
 
-  function renderWordBank(wordBank, questions, answersMap, checkedMap) {
+  function renderWordBank(wordBank, questions, answersMap, checkedMap, isExam = false) {
     if (!Array.isArray(wordBank) || !wordBank.length) return "";
     const isRichGrid = typeof wordBank[0] === "object" && wordBank[0] !== null;
     if (!isRichGrid) {
       return `<div class="word-bank"><b>Kho từ:</b> ${wordBank.map(w => `<span class="wb-chip">${escapeHtml(w)}</span>`).join("")}</div>`;
     }
     const matchedWords = new Set();
-    (questions || []).forEach(q => {
-      const v = String((answersMap || {})[q.id] || "").trim().toLowerCase();
-      const accepted = [q.answer, ...(q.altAnswers || [])].map(s => String(s || "").trim().toLowerCase());
-      if (v && accepted.includes(v)) matchedWords.add(v);
-    });
+    if (!isExam) {
+      (questions || []).forEach(q => {
+        const v = String((answersMap || {})[q.id] || "").trim().toLowerCase();
+        const accepted = [q.answer, ...(q.altAnswers || [])].map(s => String(s || "").trim().toLowerCase());
+        if (v && accepted.includes(v)) matchedWords.add(v);
+      });
+    }
     return `
       <div class="wb-grid-wrap">
         <div class="wb-grid-title">📦 Kho từ minh họa (Con nhìn tranh & từ mẫu rồi gõ đúng chính tả trực tiếp vào chỗ trống trong đoạn văn bên dưới):</div>
@@ -2000,7 +2184,7 @@ window.MockExam = (function () {
           ${wordBank.map(item => {
             const wLower = String(item.word || "").trim().toLowerCase();
             const isEx = !!item.isExample;
-            const isUsed = isEx || matchedWords.has(wLower);
+            const isUsed = isEx || (!isExam && matchedWords.has(wLower));
             return `
               <div class="wb-card ${isEx ? "wb-example" : ""} ${isUsed ? "wb-used" : ""}" data-word="${escapeAttr(wLower)}">
                 ${isEx ? `<span class="wb-example-badge">(ví dụ)</span>` : `<span class="wb-used-tick">✓</span>`}
