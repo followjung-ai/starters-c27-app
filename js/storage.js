@@ -497,17 +497,25 @@ window.StorageService = (function () {
     return readJSON(K.REMOTE_MOCKS, []);
   }
 
-  async function syncFromGas() {
+  async function syncFromGas(opts = {}) {
     const url = getGasUrl();
     if (!url) return { ok: false, reason: "NO_URL" };
     try {
-      const resp = await fetch(`${url}?action=init&_t=${Date.now()}`, {
+      const resp = await fetch(`${url}?action=init&_t=${Date.now()}&_r=${Math.random().toString(36).slice(2, 7)}`, {
         method: "GET",
+        cache: "no-store",
         redirect: "follow"
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
       if (!json.ok) throw new Error(json.error || "GAS error");
+
+      if (opts && opts.forceFresh) {
+        try {
+          localStorage.removeItem(K.STUDENTS);
+          localStorage.removeItem(K.RESULTS);
+        } catch {}
+      }
 
       if (Array.isArray(json.lop_hoc) && json.lop_hoc.length > 0) {
         saveClassesLocal(json.lop_hoc.map(c => {

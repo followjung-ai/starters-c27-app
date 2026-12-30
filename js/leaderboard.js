@@ -135,9 +135,8 @@ window.LeaderboardService = (function () {
     const ranked = Object.values(studentMap)
       .map(st => {
         const tasks = Object.values(st.tasks);
-        if (tasks.length === 0) return null;
         const totalPoints = tasks.reduce((s, t) => s + t.points, 0);
-        const avgPct = Math.round(tasks.reduce((s, t) => s + t.pct, 0) / tasks.length);
+        const avgPct = tasks.length ? Math.round(tasks.reduce((s, t) => s + t.pct, 0) / tasks.length) : 0;
         return {
           maHs: st.maHs,
           name: st.name,
@@ -146,13 +145,13 @@ window.LeaderboardService = (function () {
           avgPct,
           taskCount: tasks.length
         };
-      })
-      .filter(Boolean);
+      });
 
-    // Sắp xếp: Tổng điểm thi đua giảm dần -> % trung bình cao hơn -> Tên A-Z
+    // Sắp xếp: Tổng điểm thi đua giảm dần -> % trung bình cao hơn -> có nộp bài trước -> Tên A-Z
     ranked.sort((a, b) => {
       if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
       if (b.avgPct !== a.avgPct) return b.avgPct - a.avgPct;
+      if (b.taskCount !== a.taskCount) return b.taskCount - a.taskCount;
       return a.name.localeCompare(b.name, "vi");
     });
 
@@ -198,10 +197,10 @@ window.LeaderboardService = (function () {
   }
 
   function render(container, defaultClassCode = null) {
-    const classes = window.StorageService.getClasses();
+    let classes = window.StorageService.getClasses();
     const user = window.StorageService.getUser();
-    const results = window.StorageService.getResults();
-    const months = getAvailableMonths(results);
+    let results = window.StorageService.getResults();
+    let months = getAvailableMonths(results);
 
     let selectedClass = defaultClassCode || (user && user.Ma_Lop) || (classes[0] && classes[0].Ma_Lop) || "C27";
     let selectedMonth = window.StorageService.getCurrentMonthYear();
@@ -212,11 +211,16 @@ window.LeaderboardService = (function () {
       : "exam";
     let activeTrackTab = userTrack === "regular" ? "regular" : "exam";
 
-    function draw() {
+    function draw(syncNote = "") {
+      classes = window.StorageService.getClasses();
+      results = window.StorageService.getResults();
+      months = getAvailableMonths(results);
+      if (!months.includes(selectedMonth)) selectedMonth = months[0];
+
       const examCount = computeRankings(selectedClass, selectedMonth, "exam").length;
       const regularCount = computeRankings(selectedClass, selectedMonth, "regular").length;
       const ranked = computeRankings(selectedClass, selectedMonth, activeTrackTab);
-      const top3 = ranked.slice(0, 3);
+      const top3 = ranked.filter(st => st.taskCount > 0).slice(0, 3);
       const groupTitle = activeTrackTab === "exam" ? "Nhóm Thi" : "Nhóm Không Thi";
 
       container.innerHTML = `
@@ -229,6 +233,7 @@ window.LeaderboardService = (function () {
               <span class="pt-badge pt-badge-gray">50–69%: 0 điểm</span>
               <span class="pt-badge pt-badge-red">&lt; 50%: -3 điểm</span>
               • Bài <code>mode=exam</code> chỉ tính lần nộp đầu tiên.
+              ${syncNote ? `<span class="badge badge-done" style="margin-left:6px;">${escapeHtml(syncNote)}</span>` : ""}
             </p>
           </div>
           <div class="filter-row">
@@ -238,6 +243,7 @@ window.LeaderboardService = (function () {
             <select id="lb-month" class="text-input">
               ${months.map(m => `<option value="${escapeHtml(m)}" ${m === selectedMonth ? "selected" : ""}>Tháng ${escapeHtml(m)}</option>`).join("")}
             </select>
+            <button type="button" class="btn btn-outline btn-xs" id="lb-refresh-btn">🔄 Làm mới BXH</button>
           </div>
         </div>
 
@@ -253,10 +259,11 @@ window.LeaderboardService = (function () {
         ${ranked.length === 0 ? `
           <div class="card center-box">
             <div class="big-emoji">🌟</div>
-            <h3>Chưa có học viên ${groupTitle} nộp bài trong Tháng ${escapeHtml(selectedMonth)}</h3>
-            <p class="muted">Các con hãy hoàn thành BTVN hoặc Đề Full trong Phòng thi ảo để ghi tên lên <b>BXH ${groupTitle}</b> nhận quà cuối tháng nhé!</p>
+            <h3>Chưa có học viên nào thuộc ${groupTitle} trong danh sách lớp</h3>
+            <p class="muted">Giáo viên có thể thêm học viên hoặc phân nhóm tại Trang Giáo viên để hiển thị trên <b>BXH ${groupTitle}</b>.</p>
           </div>
         ` : `
+          ${top3.length > 0 ? `
           <div class="podium-grid">
             ${[1, 0, 2].map(pos => {
               const st = top3[pos];
@@ -272,7 +279,7 @@ window.LeaderboardService = (function () {
                   <div class="muted">TB ${st.avgPct}% • ${st.taskCount} đề/bài hoàn thành</div>
                 </div>`;
             }).join("")}
-          </div>
+          </div>` : ""}
 
           <div class="card table-card">
             <table class="data-table">
@@ -286,15 +293,21 @@ window.LeaderboardService = (function () {
                 </tr>
               </thead>
               <tbody>
-                ${ranked.map((st, i) => `
+                ${ranked.map((st, i) => {
+                  const hasSubmitted = st.taskCount > 0;
+                  const topBadge = (i < 3 && hasSubmitted) ? `<span class="badge badge-gold">Ưu tiên chọn quà #${i + 1}</span>` : "";
+                  const rankCell = hasSubmitted
+                    ? (i === 0 ? "🥇 1" : i === 1 ? "🥈 2" : i === 2 ? "🥉 3" : i + 1)
+                    : (i + 1);
+                  return `
                   <tr class="${user && user.Ten_HS && user.Ten_HS.toLowerCase() === st.name.toLowerCase() ? "me-row" : ""}">
-                    <td><b>${i === 0 ? "🥇 1" : i === 1 ? "🥈 2" : i === 2 ? "🥉 3" : i + 1}</b></td>
-                    <td>${escapeHtml(st.name)} ${i < 3 ? `<span class="badge badge-gold">Ưu tiên chọn quà #${i + 1}</span>` : ""}</td>
+                    <td><b>${rankCell}</b></td>
+                    <td>${escapeHtml(st.name)} ${topBadge}</td>
                     <td>${st.taskCount}</td>
                     <td><b>${st.avgPct}%</b></td>
                     <td>${formatPointBadge(st.totalPoints)}</td>
-                  </tr>
-                `).join("")}
+                  </tr>`;
+                }).join("")}
               </tbody>
             </table>
           </div>
@@ -303,6 +316,7 @@ window.LeaderboardService = (function () {
 
       container.querySelector("#lb-class").onchange = e => { selectedClass = e.target.value; draw(); };
       container.querySelector("#lb-month").onchange = e => { selectedMonth = e.target.value; draw(); };
+      container.querySelector("#lb-refresh-btn").onclick = () => fetchFreshAndDraw();
       container.querySelectorAll(".lb-track-tab").forEach(btn => {
         btn.onclick = () => {
           activeTrackTab = btn.dataset.track;
@@ -311,7 +325,19 @@ window.LeaderboardService = (function () {
       });
     }
 
-    draw();
+    async function fetchFreshAndDraw() {
+      container.innerHTML = `
+        <div class="card center-box" style="margin:24px auto;max-width:480px;">
+          <div class="big-emoji">⏳</div>
+          <h3>Đang đồng bộ danh sách học viên &amp; BXH mới nhất...</h3>
+          <p class="muted">Đang bỏ qua bộ nhớ đệm cũ và tải dữ liệu tươi từ máy chủ.</p>
+        </div>
+      `;
+      const syncRes = await window.StorageService.syncFromGas({ forceFresh: true });
+      draw(syncRes && syncRes.ok ? "✅ Dữ liệu mới nhất" : "⚠️ Đang hiển thị bản lưu gần nhất");
+    }
+
+    fetchFreshAndDraw();
   }
 
   function escapeHtml(s) {

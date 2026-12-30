@@ -37,9 +37,17 @@
     return { tab: "roadmap", testId: "", mode: "practice", skill: "L" };
   }
 
+  function isTeacherSession(user) {
+    if (!user) return false;
+    return user.role === "teacher" || String(user.Ma_HS || "").toUpperCase() === "TEACHER";
+  }
+
   function setNavState(next, opts = {}) {
     const validTabs = ["roadmap", "vocab", "mock", "leaderboard", "teacher"];
-    const nextTab = (next && next.tab && validTabs.includes(next.tab)) ? next.tab : (currentTab || "roadmap");
+    let nextTab = (next && next.tab && validTabs.includes(next.tab)) ? next.tab : (currentTab || "roadmap");
+    if (nextTab === "teacher" && !isTeacherSession(window.StorageService.getUser())) {
+      nextTab = "roadmap";
+    }
     const merged = {
       tab: nextTab,
       testId: next && next.testId !== undefined ? next.testId : activeMockTestId,
@@ -101,11 +109,15 @@
       try {
         const raw = (window.location.hash || "").replace(/^#/, "");
         const hp = new URLSearchParams(raw);
-        const tab = hp.get("tab");
+        let tab = hp.get("tab");
         const validTabs = ["roadmap", "vocab", "mock", "leaderboard", "teacher"];
         if (!tab || !validTabs.includes(tab)) {
           setNavState({ tab: currentTab || "roadmap" }, { replace: true });
           return;
+        }
+        if (tab === "teacher" && !isTeacherSession(window.StorageService.getUser())) {
+          tab = "roadmap";
+          setNavState({ tab: "roadmap", testId: "", skill: "L" }, { replace: true });
         }
         const testId = hp.get("test") || "";
         const mode = hp.get("mode") === "exam" ? "exam" : "practice";
@@ -179,6 +191,10 @@
       // Khôi phục đúng tab / đề thi ảo đang đứng trước khi F5
       const nav = readSavedNavState();
       currentTab = nav.tab || "roadmap";
+      if (currentTab === "teacher" && !isTeacherSession(user)) {
+        currentTab = "roadmap";
+        setNavState({ tab: "roadmap", testId: "", skill: "L" }, { replace: true });
+      }
       activeMockTestId = nav.testId || "";
       activeMockMode = nav.mode === "exam" ? "exam" : "practice";
       activeMockSkill = nav.skill || "L";
@@ -290,7 +306,11 @@
             return;
           }
         }
+        if (window.TeacherPanel && typeof window.TeacherPanel.lock === "function") {
+          window.TeacherPanel.lock();
+        }
         window.StorageService.setUser({
+          role: "student",
           Ma_Lop: st.Ma_Lop,
           Ma_HS: st.Ma_HS,
           Ten_HS: st.Ten_HS,
@@ -318,7 +338,7 @@
         $("#login-pin").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); enter(); } });
       }
       $("#btn-teacher-direct").onclick = () => {
-        window.StorageService.setUser({ Ma_Lop: classes[0]?.Ma_Lop || "C27", Ma_HS: "TEACHER", Ten_HS: "Giáo viên" });
+        window.StorageService.setUser({ role: "teacher", Ma_Lop: classes[0]?.Ma_Lop || "C27", Ma_HS: "TEACHER", Ten_HS: "Giáo viên" });
         setNavState({ tab: "teacher", testId: "", skill: "L" });
         renderAppShell();
       };
@@ -353,7 +373,7 @@
         <button type="button" class="nav-btn ${currentTab === "vocab" ? "active" : ""}" data-tab="vocab">📚 Từ vựng & Ôn tập ${mistakeCount ? `<span class="nav-badge">${mistakeCount}</span>` : ""}</button>
         <button type="button" class="nav-btn ${currentTab === "mock" ? "active" : ""}" data-tab="mock">🎯 Phòng thi ảo</button>
         <button type="button" class="nav-btn ${currentTab === "leaderboard" ? "active" : ""}" data-tab="leaderboard">🏆 Thi đua tháng</button>
-        <button type="button" class="nav-btn ${currentTab === "teacher" ? "active" : ""}" data-tab="teacher">👩‍🏫 Giáo viên</button>
+        ${isTeacherSession(user) ? `<button type="button" class="nav-btn ${currentTab === "teacher" ? "active" : ""}" data-tab="teacher">👩‍🏫 Giáo viên</button>` : ""}
       </nav>
 
       <main id="main-content" class="main-container"></main>
@@ -389,7 +409,17 @@
     else if (currentTab === "vocab") renderVocabHub(main);
     else if (currentTab === "mock") window.MockExam.renderLobby(main, null, activeMockTestId || null, activeMockSkill || "L", activeMockMode || "practice");
     else if (currentTab === "leaderboard") window.LeaderboardService.render(main);
-    else if (currentTab === "teacher") window.TeacherPanel.render(main, () => renderAppShell());
+    else if (currentTab === "teacher") {
+      if (!isTeacherSession(window.StorageService.getUser())) {
+        setNavState({ tab: "roadmap", testId: "", skill: "L" }, { replace: true });
+        renderAppShell();
+        return;
+      }
+      window.TeacherPanel.render(main, () => renderAppShell(), () => {
+        setNavState({ tab: "roadmap", testId: "", skill: "L" }, { replace: true });
+        renderAppShell();
+      });
+    }
   }
 
   // ================= TAB 1: LỘ TRÌNH 36 BUỔI + DAILY CHALLENGE =================

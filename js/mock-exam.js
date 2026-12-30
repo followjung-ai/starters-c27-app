@@ -456,11 +456,24 @@ window.MockExam = (function () {
     };
   }
 
-  function startExamSession(container, test, initialSkill = "L", lockedMode = "practice") {
+  function startExamSession(container, test, initialSkill = "L", lockedMode = "practice", sessionOpts = null) {
+    const opts = sessionOpts || {};
     const examMode = lockedMode === "exam" ? "exam" : "practice";
-    const draftKey = `starters_mock_draft_${test.id}_${examMode}`;
+    const lockedParts = (examMode !== "exam" && Array.isArray(opts.lockedParts) && opts.lockedParts.length > 0)
+      ? opts.lockedParts.map(Number)
+      : null;
+    const draftKey = opts.draftKey || `starters_mock_draft_${test.id}_${examMode}`;
     let savedDraft = {};
     try { savedDraft = JSON.parse(localStorage.getItem(draftKey) || "{}"); } catch {}
+
+    function filterPartsByActive(parts, activeP) {
+      if (lockedParts) {
+        const set = new Set(lockedParts);
+        const filtered = parts.filter(p => set.has(Number(p.part)));
+        return filtered.length ? filtered : parts;
+      }
+      return activeP > 0 ? parts.filter(p => Number(p.part) === activeP) : parts;
+    }
 
     const state = {
       test,
@@ -531,7 +544,7 @@ window.MockExam = (function () {
     }
 
     function syncUrlSkill(sk) {
-      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: test.id, mode: state.examMode, skill: sk });
+      if (!opts.hideNavSync && window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: test.id, mode: state.examMode, skill: sk });
       persistDraft();
     }
 
@@ -590,15 +603,16 @@ window.MockExam = (function () {
     function renderShell(contentHtml) {
       const isExam = state.examMode === "exam";
       const showClock = isExam && state.activeSkill !== "CERT";
+      const backLabel = opts.backLabel || "← Danh sách đề";
       container.innerHTML = `
         <div class="exam-topbar">
           <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" id="exam-back-lobby">← Danh sách đề</button>
+            <button type="button" class="btn btn-outline btn-sm" id="exam-back-lobby">${escapeHtml(backLabel)}</button>
             <div>
-              <strong>${escapeHtml(test.name)}</strong>
+              <strong>${escapeHtml(opts.headerTitle || test.name)}</strong>
               <div style="margin-top:3px;">
                 <span class="mode-lock-badge ${isExam ? "mode-lock-exam" : "mode-lock-practice"}">
-                  ${isExam ? "🔥 Đang ở: Chế độ Thi thật (Khóa chế độ)" : "🎯 Đang ở: Chế độ Luyện tập"}
+                  ${isExam ? "🔥 Đang ở: Chế độ Thi thật (Khóa chế độ)" : (lockedParts ? `🎯 BTVN Luyện tập • Part ${lockedParts.join(" & ")}` : "🎯 Đang ở: Chế độ Luyện tập")}
                 </span>
               </div>
             </div>
@@ -609,6 +623,7 @@ window.MockExam = (function () {
           </div>
         </div>
 
+        ${lockedParts ? "" : `
         <div class="exam-stepper">
           ${isExam ? `
             <div class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</div>
@@ -621,21 +636,24 @@ window.MockExam = (function () {
             <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</button>
             <div class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">4. 📊 Tổng kết luyện tập</div>
           `}
-        </div>
+        </div>`}
 
         <div id="exam-body">${contentHtml}</div>
       `;
 
       container.querySelector("#exam-back-lobby").onclick = () => {
         persistDraft();
-        renderLobby(container);
+        clearTimer();
+        window.SpeechService.stopAllAudio();
+        if (typeof opts.onExit === "function") opts.onExit();
+        else renderLobby(container);
       };
 
       container.querySelector("#exam-reset-btn").onclick = () => {
         if (confirm("Con có muốn xóa đáp án hiện tại để làm lại không?")) {
           const curSkill = state.activeSkill === "CERT" ? "L" : state.activeSkill;
           try { localStorage.removeItem(draftKey); } catch {}
-          startExamSession(container, test, curSkill, state.examMode);
+          startExamSession(container, test, curSkill, state.examMode, opts);
         }
       };
 
@@ -661,14 +679,14 @@ window.MockExam = (function () {
       const isExam = state.examMode === "exam";
       const isRetryL = isExam && state.retryMode && Array.isArray(state.retryWrongIdsL);
       const retrySetL = isRetryL ? new Set(state.retryWrongIdsL) : null;
-      const activeP = isExam ? 0 : Number((state.partFilter || {}).L || 0);
-      let visibleParts = activeP > 0 ? test.listening.parts.filter(p => p.part === activeP) : test.listening.parts;
+      const activeP = isExam ? 0 : (lockedParts ? lockedParts[0] : Number((state.partFilter || {}).L || 0));
+      let visibleParts = filterPartsByActive(test.listening.parts, activeP);
       if (isRetryL) {
         visibleParts = visibleParts
           .map(p => ({ ...p, questions: (p.questions || []).filter(q => retrySetL.has(q.id)) }))
           .filter(p => p.questions.length > 0);
       }
-      const partBar = isExam ? "" : renderPartSelectorBar("L", test.listening.parts.map(p => p.part));
+      const partBar = (isExam || lockedParts) ? "" : renderPartSelectorBar("L", test.listening.parts.map(p => p.part));
       const retryBannerL = isRetryL ? `
         <div class="card retry-banner">
           🔄 <b>Làm lại các câu sai (Listening):</b> Chỉ hiển thị <b>${state.retryWrongIdsL.length}</b> câu con vừa làm chưa đúng (đã xóa đáp án cũ). Con làm lại rồi bấm nộp bài nhé!
@@ -1031,14 +1049,20 @@ window.MockExam = (function () {
             }
           });
           persistDraft();
-          const res = gradeParts(visibleParts, state.answersL, `Listening Part ${activeP}`);
+          const partLabel = lockedParts ? `Part ${lockedParts.join(" & ")}` : `Part ${activeP}`;
+          const res = gradeParts(visibleParts, state.answersL, `Listening ${partLabel}`);
+          const pct = Math.round((res.correct / Math.max(1, res.total)) * 100);
+          if (typeof opts.onPartCompleted === "function") opts.onPartCompleted({ ...res, pct });
           const box = container.querySelector("#single-part-result");
           if (box) {
             box.innerHTML = `
               <div class="card single-part-score-box ${res.correct === res.total ? "fb-ok" : ""}">
-                <h4>🎯 Kết quả Listening Part ${activeP}: Con đúng <b>${res.correct}/${res.total}</b> câu (${res.shields}/5 🛡️)</h4>
-                ${res.wrongs.length ? `<ul style="margin:6px 0 0 18px;">${res.wrongs.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : `<div>🌟 Tuyệt vời! Con làm đúng hết Part ${activeP} rồi!</div>`}
+                <h4>🎯 Kết quả Listening ${partLabel}: Con đúng <b>${res.correct}/${res.total}</b> câu (${pct}% • ${res.shields}/5 🛡️)</h4>
+                ${res.wrongs.length ? `<ul style="margin:6px 0 0 18px;">${res.wrongs.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : `<div>🌟 Tuyệt vời! Con làm đúng hết ${partLabel} rồi!</div>`}
+                ${typeof opts.onExit === "function" ? `<div style="margin-top:12px;"><button type="button" class="btn btn-success" id="btn-part-done-back">✅ Hoàn thành đề này → Quay về danh sách 4 đề BTVN</button></div>` : ""}
               </div>`;
+            const backBtn = box.querySelector("#btn-part-done-back");
+            if (backBtn) backBtn.onclick = () => opts.onExit();
           }
         };
       }
@@ -1112,13 +1136,13 @@ window.MockExam = (function () {
       const isRetryRW = isExam && state.retryMode && Array.isArray(state.retryWrongIdsRW);
       const retrySetRW = isRetryRW ? new Set(state.retryWrongIdsRW) : null;
       const useLightHints = !isExam && state.rwLightHints;
-      const activeP = isExam ? 0 : Number((state.partFilter || {}).RW || 0);
-      let visibleParts = activeP > 0 ? test.readingWriting.parts.filter(p => p.part === activeP) : test.readingWriting.parts;
+      const activeP = isExam ? 0 : (lockedParts ? lockedParts[0] : Number((state.partFilter || {}).RW || 0));
+      let visibleParts = filterPartsByActive(test.readingWriting.parts, activeP);
       if (isRetryRW) {
         visibleParts = visibleParts
           .filter(p => (p.questions || []).some(q => retrySetRW.has(q.id)));
       }
-      const partBar = isExam ? "" : renderPartSelectorBar("RW", test.readingWriting.parts.map(p => p.part));
+      const partBar = (isExam || lockedParts) ? "" : renderPartSelectorBar("RW", test.readingWriting.parts.map(p => p.part));
       const retryBannerRW = isRetryRW ? `
         <div class="card retry-banner">
           🔄 <b>Làm lại các câu sai (Reading & Writing):</b> Chỉ hiển thị <b>${state.retryWrongIdsRW.length}</b> câu con vừa làm chưa đúng (đã xóa đáp án cũ). Con sửa lại rồi bấm nộp bài nhé!
@@ -1340,14 +1364,20 @@ window.MockExam = (function () {
       const gradeSingleRW = container.querySelector("#grade-single-part");
       if (gradeSingleRW) {
         gradeSingleRW.onclick = () => {
-          const res = gradeParts(visibleParts, state.answersRW, `R&W Part ${activeP}`);
+          const partLabel = lockedParts ? `Part ${lockedParts.join(" & ")}` : `Part ${activeP}`;
+          const res = gradeParts(visibleParts, state.answersRW, `R&W ${partLabel}`);
+          const pct = Math.round((res.correct / Math.max(1, res.total)) * 100);
+          if (typeof opts.onPartCompleted === "function") opts.onPartCompleted({ ...res, pct });
           const box = container.querySelector("#single-part-result");
           if (box) {
             box.innerHTML = `
               <div class="card single-part-score-box ${res.correct === res.total ? "fb-ok" : ""}">
-                <h4>🎯 Kết quả Reading & Writing Part ${activeP}: Con đúng <b>${res.correct}/${res.total}</b> câu (${res.shields}/5 🛡️)</h4>
-                ${res.wrongs.length ? `<ul style="margin:6px 0 0 18px;">${res.wrongs.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : `<div>🌟 Tuyệt vời! Con làm đúng hết Part ${activeP} rồi!</div>`}
+                <h4>🎯 Kết quả Reading & Writing ${partLabel}: Con đúng <b>${res.correct}/${res.total}</b> câu (${pct}% • ${res.shields}/5 🛡️)</h4>
+                ${res.wrongs.length ? `<ul style="margin:6px 0 0 18px;">${res.wrongs.map(w => `<li>${escapeHtml(w)}</li>`).join("")}</ul>` : `<div>🌟 Tuyệt vời! Con làm đúng hết ${partLabel} rồi!</div>`}
+                ${typeof opts.onExit === "function" ? `<div style="margin-top:12px;"><button type="button" class="btn btn-success" id="btn-part-done-back">✅ Hoàn thành đề này → Quay về danh sách 4 đề BTVN</button></div>` : ""}
               </div>`;
+            const backBtn = box.querySelector("#btn-part-done-back");
+            if (backBtn) backBtn.onclick = () => opts.onExit();
           }
         };
       }
@@ -1376,8 +1406,8 @@ window.MockExam = (function () {
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
 
       const isExam = state.examMode === "exam";
-      const activeP = isExam ? 0 : Number((state.partFilter || {}).S || 0);
-      const partBar = isExam ? "" : renderPartSelectorBar("S", [1, 2, 3, 4]);
+      const activeP = isExam ? 0 : (lockedParts ? lockedParts[0] : Number((state.partFilter || {}).S || 0));
+      const partBar = (isExam || lockedParts) ? "" : renderPartSelectorBar("S", [1, 2, 3, 4]);
 
       // Nếu đề có kịch bản Speaking tương tác (Chạm Point & Kéo thả Object Cards)
       if (test.speaking && test.speaking.interactive && window.SpeakingEngine) {
@@ -1391,6 +1421,11 @@ window.MockExam = (function () {
             window.SpeechService.stopAllAudio();
             const shieldsS = scoreToShields(done, total);
             state.scoreS = { correct: done, total, shields: shieldsS };
+            if (lockedParts && typeof opts.onPartCompleted === "function") {
+              const pct = Math.round((done / Math.max(1, total)) * 100);
+              opts.onPartCompleted({ correct: done, total, shields: shieldsS, pct });
+              if (typeof opts.onExit === "function") { opts.onExit(); return; }
+            }
             await renderCertificate();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
@@ -1399,7 +1434,7 @@ window.MockExam = (function () {
       }
 
       let totalPrompts = 0;
-      const visibleSpParts = activeP > 0 ? test.speaking.parts.filter(p => p.part === activeP) : test.speaking.parts;
+      const visibleSpParts = filterPartsByActive(test.speaking.parts, activeP);
       const partsHtml = visibleSpParts.map(p => {
         const spImg = (p.part === 1 || p.part === 2)
           ? (test.id === "MOCK_01" ? "images/scenes/mock01_S_scene.png" : "images/scenes/park_S_scene.png")
@@ -1500,6 +1535,11 @@ window.MockExam = (function () {
         const doneCount = Object.values(state.speakingDone).filter(Boolean).length;
         const shieldsS = scoreToShields(doneCount, totalPrompts);
         state.scoreS = { correct: doneCount, total: totalPrompts, shields: shieldsS };
+        if (lockedParts && typeof opts.onPartCompleted === "function") {
+          const pct = Math.round((doneCount / Math.max(1, totalPrompts)) * 100);
+          opts.onPartCompleted({ correct: doneCount, total: totalPrompts, shields: shieldsS, pct });
+          if (typeof opts.onExit === "function") { opts.onExit(); return; }
+        }
         await renderCertificate();
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
@@ -1509,7 +1549,7 @@ window.MockExam = (function () {
     async function renderCertificate() {
       state.activeSkill = "CERT";
       try { localStorage.removeItem(draftKey); } catch {}
-      if (window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", mode: "practice", skill: "" });
+      if (!opts.hideNavSync && window.AppNav) window.AppNav.setNavState({ tab: "mock", testId: "", mode: "practice", skill: "" });
       clearTimer();
 
       const isExam = state.examMode === "exam";
@@ -1548,8 +1588,11 @@ window.MockExam = (function () {
             </div>
           </div>
         `);
-        container.querySelector("#btn-switch-real-exam").onclick = () => startExamSession(container, test, "L", "exam");
-        container.querySelector("#btn-back-lobby").onclick = () => renderLobby(container);
+        container.querySelector("#btn-switch-real-exam").onclick = () => startExamSession(container, test, "L", "exam", opts);
+        container.querySelector("#btn-back-lobby").onclick = () => {
+          if (typeof opts.onExit === "function") opts.onExit();
+          else renderLobby(container);
+        };
         return;
       }
 
@@ -1692,7 +1735,13 @@ window.MockExam = (function () {
         };
       }
 
-      container.querySelector("#btn-back-lobby").onclick = () => renderLobby(container);
+      if (typeof opts.onExamCompleted === "function") {
+        opts.onExamCompleted({ correct: totalCorrect, total: totalQ, pct: avgPct, shields: finTotal });
+      }
+      container.querySelector("#btn-back-lobby").onclick = () => {
+        if (typeof opts.onExit === "function") opts.onExit();
+        else renderLobby(container);
+      };
       container.querySelector("#btn-download-cert").onclick = () => {
         downloadCertificatePng({
           student: user.Ten_HS, className: user.Ma_Lop, testName: test.name,
@@ -2210,6 +2259,7 @@ window.MockExam = (function () {
   return {
     getAvailableTests,
     renderLobby,
+    startExamSession,
     clearTimer
   };
 })();

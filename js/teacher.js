@@ -30,7 +30,19 @@ window.TeacherPanel = (function () {
     }
   }
 
-  function render(container, onClassesChanged) {
+  function render(container, onClassesChanged, onUnauthorized) {
+    const curUser = window.StorageService.getUser();
+    const isTeacherAccount = curUser && (curUser.role === "teacher" || String(curUser.Ma_HS || "").toUpperCase() === "TEACHER");
+    if (!isTeacherAccount) {
+      setUnlocked(false);
+      if (typeof onUnauthorized === "function") {
+        onUnauthorized();
+      } else if (window.AppNav) {
+        window.AppNav.setNavState({ tab: "roadmap", testId: "", skill: "L" }, { replace: true });
+      }
+      return;
+    }
+
     if (!isUnlocked()) {
       container.innerHTML = `
         <div class="card center-box auth-card">
@@ -676,5 +688,9 @@ window.TeacherPanel = (function () {
     return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
   }
 
-  return { render };
+  return {
+    render,
+    isUnlocked,
+    lock: () => setUnlocked(false)
+  };
 })();
