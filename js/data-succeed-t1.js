@@ -157,7 +157,7 @@ window.SUCCEED_TEST_1 = {
             id: "ST1_L3_C1",
             start: 47.7, end: 60.0,
             scriptEn: "Can you see a boat? No. Can you see a spider? No, I can see a **shell**.",
-            optionsVi: ["Bill nhìn thấy một vỏ sò (shell) ở bãi biển", "Bill nhìn thấy một con thuyền ở bãi biển", "Bill nhìn thấy một con nhện ở bãi biển"],
+            optionsVi: ["Bill nhìn thấy một vỏ sò (shell) ở bãi biển", "Bill nhìn thấy một con thuyền (boat) ở bãi biển", "Bill nhìn thấy một con nhện (spider) ở bãi biển"],
             answerVi: "Bill nhìn thấy một vỏ sò (shell) ở bãi biển"
           },
           {
@@ -272,35 +272,35 @@ window.SUCCEED_TEST_1 = {
             id: "ST1_L4_C1",
             start: 38.9, end: 56.0,
             scriptEn: "Do you see the cat **next to the computer**? Can I colour it **grey**? Yes, colour it **grey**.",
-            optionsVi: ["Tô màu XÁM (grey) cho chú mèo bên cạnh máy tính", "Tô màu XANH LÁ cho chú mèo bên cạnh máy tính", "Tô màu ĐỎ cho chú mèo trên bàn"],
+            optionsVi: ["Tô màu XÁM (grey) cho chú mèo bên cạnh máy tính", "Tô màu XANH LÁ (green) cho chú mèo bên cạnh máy tính", "Tô màu ĐỎ (red) cho chú mèo trên bàn"],
             answerVi: "Tô màu XÁM (grey) cho chú mèo bên cạnh máy tính"
           },
           {
             id: "ST1_L4_C2",
             start: 70.5, end: 85.0,
             scriptEn: "Can you see the cat **in front of the radio**? Well, colour it **green**.",
-            optionsVi: ["Tô màu VÀNG cho chú mèo phía trước đài radio", "Tô màu XANH LÁ (green) cho chú mèo phía trước đài radio", "Tô màu TÍM cho chú mèo sau đài radio"],
+            optionsVi: ["Tô màu VÀNG (yellow) cho chú mèo phía trước đài radio", "Tô màu XANH LÁ (green) cho chú mèo phía trước đài radio", "Tô màu TÍM (purple) cho chú mèo sau đài radio"],
             answerVi: "Tô màu XANH LÁ (green) cho chú mèo phía trước đài radio"
           },
           {
             id: "ST1_L4_C3",
             start: 100.1, end: 114.5,
             scriptEn: "Do you see the cat **under the painting**? Would you like to colour that cat **yellow**? OK.",
-            optionsVi: ["Tô màu NÂU cho chú mèo dưới bức tranh", "Tô màu XÁM cho chú mèo dưới bức tranh", "Tô màu VÀNG (yellow) cho chú mèo dưới bức tranh"],
+            optionsVi: ["Tô màu NÂU (brown) cho chú mèo dưới bức tranh", "Tô màu XÁM (grey) cho chú mèo dưới bức tranh", "Tô màu VÀNG (yellow) cho chú mèo dưới bức tranh"],
             answerVi: "Tô màu VÀNG (yellow) cho chú mèo dưới bức tranh"
           },
           {
             id: "ST1_L4_C4",
             start: 129.0, end: 147.0,
             scriptEn: "There's a cat **between the piano and the bookcase**. Can I colour it **purple**? Yes, you can.",
-            optionsVi: ["Tô màu TÍM (purple) cho chú mèo giữa đàn piano và tủ sách", "Tô màu ĐỎ cho chú mèo trên đàn piano", "Tô màu XANH DƯƠNG cho chú mèo trong tủ sách"],
+            optionsVi: ["Tô màu TÍM (purple) cho chú mèo giữa đàn piano và tủ sách", "Tô màu ĐỎ (red) cho chú mèo trên đàn piano", "Tô màu XANH DƯƠNG (blue) cho chú mèo trong tủ sách"],
             answerVi: "Tô màu TÍM (purple) cho chú mèo giữa đàn piano và tủ sách"
           },
           {
             id: "ST1_L4_C5",
             start: 161.4, end: 181.0,
             scriptEn: "Do you see the **toy cow**? Yes, there's a cat **sitting on it**. Colour that cat **brown**.",
-            optionsVi: ["Tô màu XANH LÁ cho chú mèo ngồi trên con bò đồ chơi", "Tô màu NÂU (brown) cho chú mèo ngồi trên con bò đồ chơi", "Tô màu VÀNG cho chú mèo cạnh con bò"],
+            optionsVi: ["Tô màu XANH LÁ (green) cho chú mèo ngồi trên con bò đồ chơi", "Tô màu NÂU (brown) cho chú mèo ngồi trên con bò đồ chơi", "Tô màu VÀNG (yellow) cho chú mèo cạnh con bò"],
             answerVi: "Tô màu NÂU (brown) cho chú mèo ngồi trên con bò đồ chơi"
           }
         ],
@@ -377,7 +377,7 @@ window.SUCCEED_TEST_1 = {
           { id: "RW4_A2", section: "1A", promptEn: "flowers", audioEn: "flowers", optionsVi: ["những chú chó", "những bông hoa", "những con diều"], answerVi: "những bông hoa" },
           { id: "RW4_A3", section: "1A", promptEn: "frogs", audioEn: "frogs", optionsVi: ["những con mèo", "những con vịt", "những con ếch"], answerVi: "những con ếch" },
           { id: "RW4_A4", section: "1A", promptEn: "kites", audioEn: "kites", optionsVi: ["những con diều", "những quả bóng", "những chiếc xe đạp"], answerVi: "những con diều" },
-          { id: "RW4_A5", section: "1A", promptEn: "tennis", audioEn: "tennis", optionsVi: ["bóng đá", "quần vợt (tennis)", "bơi lội"], answerVi: "quần vợt (tennis)" },
+          { id: "RW4_A5", section: "1A", promptEn: "tennis", audioEn: "tennis", optionsVi: ["bóng đá (football)", "quần vợt (tennis)", "bơi lội (swimming)"], answerVi: "quần vợt (tennis)" },
           // Phần 1B: Hiểu nghĩa từng câu đầy đủ chứa chỗ trống (KHÔNG lộ đáp án tiếng Anh!)
           { id: "RW4_B1", section: "1B", sectionTitle: "Phần 1B – Hiểu nghĩa từng câu đầy đủ (vẫn để trống phần cần điền)", promptEn: "Parks are **nice places for children to play**.", audioEn: "Parks are nice places for children to play.", optionsVi: ["Công viên là những nơi tuyệt vời cho trẻ em vui chơi.", "Công viên chỉ dành cho người lớn đi bộ.", "Trường học là nơi có rất nhiều bàn ghế."], answerVi: "Công viên là những nơi tuyệt vời cho trẻ em vui chơi." },
           { id: "RW4_B2", section: "1B", promptEn: "In a park, there are **big green ___** and **pretty ___**.", audioEn: "In a park, there are big green and pretty things.", optionsVi: ["Trong nhà có một cái bàn nhỏ và hai cái ghế.", "Trong công viên có những ... lớn màu xanh lá và những ... xinh đẹp.", "Trên bầu trời có rất nhiều đám mây trắng."], answerVi: "Trong công viên có những ... lớn màu xanh lá và những ... xinh đẹp." },

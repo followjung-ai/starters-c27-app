@@ -463,7 +463,7 @@ window.DayRunner = (function () {
                           let optCls = isChosen ? "selected" : "";
                           if (isChosen && st === "correct") optCls = "selected opt-correct";
                           else if (isChosen && st === "wrong") optCls = "selected opt-wrong";
-                          const displayOpt = st ? opt : stripSpellingHint(opt);
+                          const displayOpt = opt;
                           return `<button type="button" class="eq-choice-btn d4-s1-opt ${optCls}" data-cid="${c.id}" data-oidx="${oi}" data-full-opt="${escapeAttr(opt)}">${String.fromCharCode(65 + oi)}. <span class="s1-opt-text">${escapeHtml(displayOpt)}</span> ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
                         }).join("")}
                       </div>
@@ -529,7 +529,7 @@ window.DayRunner = (function () {
               const cid = ob.dataset.cid;
               const isChecked = !!(cid && state.s1Chk[cid]);
               const full = ob.dataset.fullOpt || span.textContent;
-              span.textContent = (willShow || isChecked) ? full : stripSpellingHint(full);
+              span.textContent = full;
             });
           }));
           rootEl.querySelectorAll(".d4-s1-opt").forEach(b => {

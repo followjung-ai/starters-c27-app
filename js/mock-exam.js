@@ -703,7 +703,7 @@ window.MockExam = (function () {
                           let optCls = isChosen ? "selected" : "";
                           if (isChosen && st === "correct") optCls = "selected opt-correct";
                           else if (isChosen && st === "wrong") optCls = "selected opt-wrong";
-                          const displayOpt = revealSpelling ? opt : stripSpellingHint(opt);
+                          const displayOpt = opt;
                           return `
                             <button type="button" class="eq-choice-btn s1-opt-btn ${optCls}" data-cid="${c.id}" data-oidx="${oi}" data-full-opt="${escapeAttr(opt)}">
                               ${String.fromCharCode(65 + oi)}. <span class="s1-opt-text">${escapeHtml(displayOpt)}</span> ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}
@@ -1131,7 +1131,7 @@ window.MockExam = (function () {
                           let cls = isChosen ? "selected" : "";
                           if (isChosen && st === "correct") cls = "selected opt-correct";
                           else if (isChosen && st === "wrong") cls = "selected opt-wrong";
-                          const displayOpt = st ? opt : stripSpellingHint(opt);
+                          const displayOpt = opt;
                           return `<button type="button" class="eq-choice-btn rw-prep-opt ${cls}" data-pid="${it.id}" data-oidx="${oi}">${String.fromCharCode(65 + oi)}. ${escapeHtml(displayOpt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
                         }).join("")}
                       </div>
@@ -1846,7 +1846,7 @@ window.MockExam = (function () {
             let cls = isSel ? "selected" : "";
             if (isSel && checkStatus === "correct") cls += " opt-correct";
             else if (isSel && checkStatus === "wrong") cls += " opt-wrong";
-            const displayOpt = checkStatus ? opt : stripSpellingHint(opt);
+            const displayOpt = opt;
             return `<button type="button" class="eq-choice-btn ${cls}" data-qid="${q.id}" data-val="${letter}">${escapeHtml(displayOpt)}</button>`;
           }).join("")}
         </div>`;

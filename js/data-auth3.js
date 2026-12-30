@@ -152,8 +152,8 @@ window.AUTH3_TEST_1 = {
             "scriptEn": "What's the name of your school? It's **New** School. Is that **N-E-W**? Yes.",
             "optionsVi": [
               "Tên trường là New (N-E-W)",
-              "Tên trường là Old",
-              "Tên trường là Long"
+              "Tên trường là Old (O-L-D)",
+              "Tên trường là Long (L-O-N-G)"
             ],
             "answerVi": "Tên trường là New (N-E-W)",
             "isNameSpelling": true,
@@ -178,8 +178,8 @@ window.AUTH3_TEST_1 = {
             "scriptEn": "What's her favourite song? She loves the song **Ask**. Is that **A-S-K**? Yes.",
             "optionsVi": [
               "Bài hát yêu thích là Ask (A-S-K)",
-              "Bài hát yêu thích là Sing",
-              "Bài hát yêu thích là Happy"
+              "Bài hát yêu thích là Sing (S-I-N-G)",
+              "Bài hát yêu thích là Happy (H-A-P-P-Y)"
             ],
             "answerVi": "Bài hát yêu thích là Ask (A-S-K)",
             "isNameSpelling": true,
@@ -204,8 +204,8 @@ window.AUTH3_TEST_1 = {
             "scriptEn": "We have a pet in our classroom. A frog! What's its name? Its name is **Jump**. **J-U-M-P**.",
             "optionsVi": [
               "Con ếch tên là Jump (J-U-M-P)",
-              "Con ếch tên là Frog",
-              "Con ếch tên là Green"
+              "Con ếch tên là Frog (F-R-O-G)",
+              "Con ếch tên là Green (G-R-E-E-N)"
             ],
             "answerVi": "Con ếch tên là Jump (J-U-M-P)",
             "isNameSpelling": true,
@@ -1834,8 +1834,8 @@ window.AUTH3_TEST_2 = {
             "scriptEn": "That's my duck. Her name's **Lucy**. You spell it **L-U-C-Y**.",
             "optionsVi": [
               "Con vịt tên là Lucy (L-U-C-Y)",
-              "Con vịt tên là Lily",
-              "Con vịt tên là Ben"
+              "Con vịt tên là Lily (L-I-L-Y)",
+              "Con vịt tên là Ben (B-E-N)"
             ],
             "answerVi": "Con vịt tên là Lucy (L-U-C-Y)",
             "isNameSpelling": true,
@@ -1860,8 +1860,8 @@ window.AUTH3_TEST_2 = {
             "scriptEn": "He has a **lizard**. Its name is **Zebra**. **Z-E-B-R-A**.",
             "optionsVi": [
               "Con thằn lằn tên là Zebra (Z-E-B-R-A)",
-              "Con thằn lằn tên là Ben",
-              "Con thằn lằn tên là Tiger"
+              "Con thằn lằn tên là Ben (B-E-N)",
+              "Con thằn lằn tên là Tiger (T-I-G-E-R)"
             ],
             "answerVi": "Con thằn lằn tên là Zebra (Z-E-B-R-A)",
             "isNameSpelling": true,
@@ -1971,8 +1971,8 @@ window.AUTH3_TEST_2 = {
             "scriptEn": "Can we have the tablets today? No. Let's draw pictures today. I've got some **crayons** for you.",
             "optionsVi": [
               "Cô giáo phát bút màu (crayons)",
-              "Cô giáo phát máy tính bảng",
-              "Cô giáo phát giấy vẽ"
+              "Cô giáo phát máy tính bảng (tablets)",
+              "Cô giáo phát giấy vẽ (paper)"
             ],
             "answerVi": "Cô giáo phát bút màu (crayons)"
           },
@@ -1983,8 +1983,8 @@ window.AUTH3_TEST_2 = {
             "scriptEn": "She's got a nice dress. Oh no, that's not her. My Grandma's **wearing trousers** today.",
             "optionsVi": [
               "Bà của Bill mặc quần dài (trousers)",
-              "Bà của Bill mặc váy",
-              "Bà của Bill mặc quần đùi"
+              "Bà của Bill mặc váy (skirt)",
+              "Bà của Bill mặc quần đùi (shorts)"
             ],
             "answerVi": "Bà của Bill mặc quần dài (trousers)"
           },
@@ -3479,8 +3479,8 @@ window.AUTH3_TEST_3 = {
             "scriptEn": "What's the name of the zoo? It's **Pet** Zoo. Do you spell that **P-E-T**? Yes.",
             "optionsVi": [
               "Tên sở thú là Pet (P-E-T)",
-              "Tên sở thú là Zoo",
-              "Tên sở thú là Big"
+              "Tên sở thú là Zoo (Z-O-O)",
+              "Tên sở thú là Big (B-I-G)"
             ],
             "answerVi": "Tên sở thú là Pet (P-E-T)",
             "isNameSpelling": true,
@@ -3505,8 +3505,8 @@ window.AUTH3_TEST_3 = {
             "scriptEn": "Has he got a name? Yes. It's **Baby**. **B-A-B-Y**.",
             "optionsVi": [
               "Con khỉ tên là Baby (B-A-B-Y)",
-              "Con khỉ tên là Bobby",
-              "Con khỉ tên là Sam"
+              "Con khỉ tên là Bobby (B-O-B-B-Y)",
+              "Con khỉ tên là Sam (S-A-M)"
             ],
             "answerVi": "Con khỉ tên là Baby (B-A-B-Y)",
             "isNameSpelling": true,
@@ -3519,8 +3519,8 @@ window.AUTH3_TEST_3 = {
             "scriptEn": "Is your teacher Mrs **Truck**? Yes. **T-R-U-C-K**.",
             "optionsVi": [
               "Cô giáo tên là Mrs Truck (T-R-U-C-K)",
-              "Cô giáo tên là Mrs Duck",
-              "Cô giáo tên là Mrs Long"
+              "Cô giáo tên là Mrs Duck (D-U-C-K)",
+              "Cô giáo tên là Mrs Long (L-O-N-G)"
             ],
             "answerVi": "Cô giáo tên là Mrs Truck (T-R-U-C-K)",
             "isNameSpelling": true,
@@ -3656,8 +3656,8 @@ window.AUTH3_TEST_3 = {
             "scriptEn": "Where are the rackets? They're not in the classroom. No, they're in the **sports hall**.",
             "optionsVi": [
               "Vợt cầu lông/tennis ở trong nhà thi đấu (sports hall)",
-              "Vợt ở trong lớp học",
-              "Vợt ở ngoài sân chơi"
+              "Vợt ở trong lớp học (classroom)",
+              "Vợt ở ngoài sân chơi (playground)"
             ],
             "answerVi": "Vợt cầu lông/tennis ở trong nhà thi đấu (sports hall)"
           },
@@ -3680,8 +3680,8 @@ window.AUTH3_TEST_3 = {
             "scriptEn": "He hasn't got tomatoes. But he's got **potatoes**. We can have them with **carrots**.",
             "optionsVi": [
               "Trong vườn ông có khoai tây (potatoes)",
-              "Trong vườn ông có cà chua",
-              "Trong vườn ông có đậu Hà Lan"
+              "Trong vườn ông có cà chua (tomatoes)",
+              "Trong vườn ông có đậu Hà Lan (peas)"
             ],
             "answerVi": "Trong vườn ông có khoai tây (potatoes)"
           }

@@ -167,8 +167,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's her name? Her name's **Pat**. **P-A-T**.",
               "optionsVi": [
                 "Tên bạn ấy là Pat (P-A-T)",
-                "Tên bạn ấy là Sam",
-                "Tên bạn ấy là Tom"
+                "Tên bạn ấy là Sam (S-A-M)",
+                "Tên bạn ấy là Tom (T-O-M)"
               ],
               "answerVi": "Tên bạn ấy là Pat (P-A-T)"
             },
@@ -193,8 +193,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's his name? His name's **Sam**. **S-A-M**.",
               "optionsVi": [
                 "Con mèo tên là Sam (S-A-M)",
-                "Con mèo tên là Pat",
-                "Con mèo tên là Max"
+                "Con mèo tên là Pat (P-A-T)",
+                "Con mèo tên là Max (M-A-X)"
               ],
               "answerVi": "Con mèo tên là Sam (S-A-M)"
             },
@@ -1791,8 +1791,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Her name's **Grace**. **G-R-A-C-E**.",
               "optionsVi": [
                 "Tên chị họ là Grace (G-R-A-C-E)",
-                "Tên là Jill",
-                "Tên là Kim"
+                "Tên là Jill (J-I-L-L)",
+                "Tên là Kim (K-I-M)"
               ],
               "answerVi": "Tên chị họ là Grace (G-R-A-C-E)",
               "isNameSpelling": true,
@@ -1817,8 +1817,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "The boy with black hair. His name's **Ben**. **B-E-N**.",
               "optionsVi": [
                 "Cậu bé tên là Ben (B-E-N)",
-                "Cậu bé tên là Tom",
-                "Cậu bé tên là Sam"
+                "Cậu bé tên là Tom (T-O-M)",
+                "Cậu bé tên là Sam (S-A-M)"
               ],
               "answerVi": "Cậu bé tên là Ben (B-E-N)",
               "isNameSpelling": true,
@@ -2146,8 +2146,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour it **blue**? Yes.",
               "optionsVi": [
                 "Tô màu xanh dương (blue) cho hình số 1",
-                "Tô màu cam cho hình số 1",
-                "Tô màu đỏ cho hình số 1"
+                "Tô màu cam (orange) cho hình số 1",
+                "Tô màu đỏ (red) cho hình số 1"
               ],
               "answerVi": "Tô màu xanh dương (blue) cho hình số 1"
             },
@@ -2158,8 +2158,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour it **orange**? Yes.",
               "optionsVi": [
                 "Tô màu cam (orange) cho hình số 2",
-                "Tô màu vàng cho hình số 2",
-                "Tô màu tím cho hình số 2"
+                "Tô màu vàng (yellow) cho hình số 2",
+                "Tô màu tím (purple) cho hình số 2"
               ],
               "answerVi": "Tô màu cam (orange) cho hình số 2"
             },
@@ -2170,8 +2170,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can I colour it **purple**? Yes, OK.",
               "optionsVi": [
                 "Tô màu tím (purple) cho hình số 3",
-                "Tô màu hồng cho hình số 3",
-                "Tô màu xanh dương cho hình số 3"
+                "Tô màu hồng (pink) cho hình số 3",
+                "Tô màu xanh dương (blue) cho hình số 3"
               ],
               "answerVi": "Tô màu tím (purple) cho hình số 3"
             },
@@ -2182,8 +2182,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour it **yellow**. OK.",
               "optionsVi": [
                 "Tô màu vàng (yellow) cho hình số 4",
-                "Tô màu cam cho hình số 4",
-                "Tô màu xanh dương cho hình số 4"
+                "Tô màu cam (orange) cho hình số 4",
+                "Tô màu xanh dương (blue) cho hình số 4"
               ],
               "answerVi": "Tô màu vàng (yellow) cho hình số 4"
             },
@@ -2194,8 +2194,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour it **pink**? OK.",
               "optionsVi": [
                 "Tô màu hồng (pink) cho hình số 5",
-                "Tô màu tím cho hình số 5",
-                "Tô màu đỏ cho hình số 5"
+                "Tô màu tím (purple) cho hình số 5",
+                "Tô màu đỏ (red) cho hình số 5"
               ],
               "answerVi": "Tô màu hồng (pink) cho hình số 5"
             }
@@ -3214,8 +3214,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's her name? Her name's **Kim**. **K-I-M**.",
               "optionsVi": [
                 "Tên bạn gái là Kim (K-I-M)",
-                "Tên là May",
-                "Tên là Anna"
+                "Tên là May (M-A-Y)",
+                "Tên là Anna (A-N-N-A)"
               ],
               "answerVi": "Tên bạn gái là Kim (K-I-M)",
               "isNameSpelling": true,
@@ -3252,8 +3252,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's Grandpa's name? His name's **Tom**. **T-O-M**.",
               "optionsVi": [
                 "Ông tên là Tom (T-O-M)",
-                "Ông tên là Sam",
-                "Ông tên là Ben"
+                "Ông tên là Sam (S-A-M)",
+                "Ông tên là Ben (B-E-N)"
               ],
               "answerVi": "Ông tên là Tom (T-O-M)",
               "isNameSpelling": true,
@@ -3569,8 +3569,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour it **red**? Yes, OK.",
               "optionsVi": [
                 "Tô màu đỏ (red) cho hình số 1",
-                "Tô màu vàng cho hình số 1",
-                "Tô màu xanh dương cho hình số 1"
+                "Tô màu vàng (yellow) cho hình số 1",
+                "Tô màu xanh dương (blue) cho hình số 1"
               ],
               "answerVi": "Tô màu đỏ (red) cho hình số 1"
             },
@@ -3581,8 +3581,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour it **yellow**? OK.",
               "optionsVi": [
                 "Tô màu vàng (yellow) cho hình số 2",
-                "Tô màu xanh lá cho hình số 2",
-                "Tô màu tím cho hình số 2"
+                "Tô màu xanh lá (green) cho hình số 2",
+                "Tô màu tím (purple) cho hình số 2"
               ],
               "answerVi": "Tô màu vàng (yellow) cho hình số 2"
             },
@@ -3593,8 +3593,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "OK. Colour it **green**, please.",
               "optionsVi": [
                 "Tô màu xanh lá (green) cho hình số 3",
-                "Tô màu nâu cho hình số 3",
-                "Tô màu đỏ cho hình số 3"
+                "Tô màu nâu (brown) cho hình số 3",
+                "Tô màu đỏ (red) cho hình số 3"
               ],
               "answerVi": "Tô màu xanh lá (green) cho hình số 3"
             },
@@ -3605,8 +3605,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour it **brown**? OK.",
               "optionsVi": [
                 "Tô màu nâu (brown) cho hình số 4",
-                "Tô màu tím cho hình số 4",
-                "Tô màu vàng cho hình số 4"
+                "Tô màu tím (purple) cho hình số 4",
+                "Tô màu vàng (yellow) cho hình số 4"
               ],
               "answerVi": "Tô màu nâu (brown) cho hình số 4"
             },
@@ -3617,8 +3617,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour it **purple**? OK.",
               "optionsVi": [
                 "Tô màu tím (purple) cho hình số 5",
-                "Tô màu đỏ cho hình số 5",
-                "Tô màu xanh lá cho hình số 5"
+                "Tô màu đỏ (red) cho hình số 5",
+                "Tô màu xanh lá (green) cho hình số 5"
               ],
               "answerVi": "Tô màu tím (purple) cho hình số 5"
             }
@@ -4600,8 +4600,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "His name's **Blue**. **B-L-U-E**.",
               "optionsVi": [
                 "Con chó tên là Blue (B-L-U-E)",
-                "Tên là Lucy",
-                "Tên là Town"
+                "Tên là Lucy (L-U-C-Y)",
+                "Tên là Town (T-O-W-N)"
               ],
               "answerVi": "Con chó tên là Blue (B-L-U-E)",
               "isNameSpelling": true,
@@ -4626,8 +4626,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "She goes to **Town** School. **T-O-W-N**.",
               "optionsVi": [
                 "Trường tên là Town (T-O-W-N)",
-                "Trường tên là Park",
-                "Trường tên là New"
+                "Trường tên là Park (P-A-R-K)",
+                "Trường tên là New (N-E-W)"
               ],
               "answerVi": "Trường tên là Town (T-O-W-N)",
               "isNameSpelling": true,
@@ -4955,8 +4955,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour it **blue**, please.",
               "optionsVi": [
                 "Tô màu xanh dương (blue) cho hình số 1",
-                "Tô màu tím cho hình số 1",
-                "Tô màu vàng cho hình số 1"
+                "Tô màu tím (purple) cho hình số 1",
+                "Tô màu vàng (yellow) cho hình số 1"
               ],
               "answerVi": "Tô màu xanh dương (blue) cho hình số 1"
             },
@@ -4967,8 +4967,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "OK. Colour it **purple**.",
               "optionsVi": [
                 "Tô màu tím (purple) cho hình số 2",
-                "Tô màu xanh lá cho hình số 2",
-                "Tô màu đỏ cho hình số 2"
+                "Tô màu xanh lá (green) cho hình số 2",
+                "Tô màu đỏ (red) cho hình số 2"
               ],
               "answerVi": "Tô màu tím (purple) cho hình số 2"
             },
@@ -4979,8 +4979,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour it **green**. OK.",
               "optionsVi": [
                 "Tô màu xanh lá (green) cho hình số 3",
-                "Tô màu cam cho hình số 3",
-                "Tô màu xanh dương cho hình số 3"
+                "Tô màu cam (orange) cho hình số 3",
+                "Tô màu xanh dương (blue) cho hình số 3"
               ],
               "answerVi": "Tô màu xanh lá (green) cho hình số 3"
             },
@@ -4991,8 +4991,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour that **orange**, like a carrot.",
               "optionsVi": [
                 "Tô màu cam (orange) cho hình số 4",
-                "Tô màu đỏ cho hình số 4",
-                "Tô màu vàng cho hình số 4"
+                "Tô màu đỏ (red) cho hình số 4",
+                "Tô màu vàng (yellow) cho hình số 4"
               ],
               "answerVi": "Tô màu cam (orange) cho hình số 4"
             },
@@ -5003,8 +5003,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour it **red**. Right.",
               "optionsVi": [
                 "Tô màu đỏ (red) cho hình số 5",
-                "Tô màu tím cho hình số 5",
-                "Tô màu xanh lá cho hình số 5"
+                "Tô màu tím (purple) cho hình số 5",
+                "Tô màu xanh lá (green) cho hình số 5"
               ],
               "answerVi": "Tô màu đỏ (red) cho hình số 5"
             }
@@ -6035,8 +6035,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's her name? It's **Sue**. **S-U-E**.",
               "optionsVi": [
                 "Mẹ tên là Sue (S-U-E)",
-                "Mẹ tên là Anna",
-                "Mẹ tên là Kim"
+                "Mẹ tên là Anna (A-N-N-A)",
+                "Mẹ tên là Kim (K-I-M)"
               ],
               "answerVi": "Mẹ tên là Sue (S-U-E)",
               "isNameSpelling": true,
@@ -6061,8 +6061,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's his name? **Alex**. **A-L-E-X**.",
               "optionsVi": [
                 "Em trai tên là Alex (A-L-E-X)",
-                "Tên là Ben",
-                "Tên là Mark"
+                "Tên là Ben (B-E-N)",
+                "Tên là Mark (M-A-R-K)"
               ],
               "answerVi": "Em trai tên là Alex (A-L-E-X)",
               "isNameSpelling": true,
@@ -6075,8 +6075,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's her name? Her name's **Kim**. **K-I-M**.",
               "optionsVi": [
                 "Chị gái tên là Kim (K-I-M)",
-                "Tên là Sue",
-                "Tên là May"
+                "Tên là Sue (S-U-E)",
+                "Tên là May (M-A-Y)"
               ],
               "answerVi": "Chị gái tên là Kim (K-I-M)",
               "isNameSpelling": true,
@@ -6406,8 +6406,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour that monkey's hat **green**? OK.",
               "optionsVi": [
                 "Tô màu xanh lá (green) cho mũ số 1",
-                "Tô màu tím cho mũ số 1",
-                "Tô màu xanh dương cho mũ số 1"
+                "Tô màu tím (purple) cho mũ số 1",
+                "Tô màu xanh dương (blue) cho mũ số 1"
               ],
               "answerVi": "Tô màu xanh lá (green) cho mũ số 1"
             },
@@ -6418,8 +6418,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can I colour her hat **blue**? Yes.",
               "optionsVi": [
                 "Tô màu xanh dương (blue) cho mũ số 2",
-                "Tô màu đỏ cho mũ số 2",
-                "Tô màu hồng cho mũ số 2"
+                "Tô màu đỏ (red) cho mũ số 2",
+                "Tô màu hồng (pink) cho mũ số 2"
               ],
               "answerVi": "Tô màu xanh dương (blue) cho mũ số 2"
             },
@@ -6430,8 +6430,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour that monkey's hat **red**. Right.",
               "optionsVi": [
                 "Tô màu đỏ (red) cho mũ số 3",
-                "Tô màu cam cho mũ số 3",
-                "Tô màu xanh lá cho mũ số 3"
+                "Tô màu cam (orange) cho mũ số 3",
+                "Tô màu xanh lá (green) cho mũ số 3"
               ],
               "answerVi": "Tô màu đỏ (red) cho mũ số 3"
             },
@@ -6442,8 +6442,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can I colour that monkey's hat **pink**? Yes, please.",
               "optionsVi": [
                 "Tô màu hồng (pink) cho mũ số 4",
-                "Tô màu tím cho mũ số 4",
-                "Tô màu xanh dương cho mũ số 4"
+                "Tô màu tím (purple) cho mũ số 4",
+                "Tô màu xanh dương (blue) cho mũ số 4"
               ],
               "answerVi": "Tô màu hồng (pink) cho mũ số 4"
             },
@@ -6454,8 +6454,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour its hat **orange**. It's a great picture now.",
               "optionsVi": [
                 "Tô màu cam (orange) cho mũ số 5",
-                "Tô màu đỏ cho mũ số 5",
-                "Tô màu xanh lá cho mũ số 5"
+                "Tô màu đỏ (red) cho mũ số 5",
+                "Tô màu xanh lá (green) cho mũ số 5"
               ],
               "answerVi": "Tô màu cam (orange) cho mũ số 5"
             }
@@ -7497,8 +7497,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's her name? Her name's **Kim**. **K-I-M**.",
               "optionsVi": [
                 "Tên bạn là Kim (K-I-M)",
-                "Tên là Bill",
-                "Tên là Sam"
+                "Tên là Bill (B-I-L-L)",
+                "Tên là Sam (S-A-M)"
               ],
               "answerVi": "Tên bạn là Kim (K-I-M)",
               "isNameSpelling": true,
@@ -7535,8 +7535,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Oh, **Sam** is my favourite. **S-A-M**.",
               "optionsVi": [
                 "Con mèo yêu thích tên là Sam (S-A-M)",
-                "Tên là Kim",
-                "Tên là Tom"
+                "Tên là Kim (K-I-M)",
+                "Tên là Tom (T-O-M)"
               ],
               "answerVi": "Con mèo yêu thích tên là Sam (S-A-M)",
               "isNameSpelling": true,
@@ -7864,8 +7864,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Look at the fish on the boat. Colour it **green**.",
               "optionsVi": [
                 "Tô màu xanh lá (green) cho con cá số 1",
-                "Tô màu đỏ cho con cá số 1",
-                "Tô màu vàng cho con cá số 1"
+                "Tô màu đỏ (red) cho con cá số 1",
+                "Tô màu vàng (yellow) cho con cá số 1"
               ],
               "answerVi": "Tô màu xanh lá (green) cho con cá số 1"
             },
@@ -7876,8 +7876,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "The fish on the hat. Colour it **yellow**.",
               "optionsVi": [
                 "Tô màu vàng (yellow) cho con cá số 2",
-                "Tô màu xanh dương cho con cá số 2",
-                "Tô màu nâu cho con cá số 2"
+                "Tô màu xanh dương (blue) cho con cá số 2",
+                "Tô màu nâu (brown) cho con cá số 2"
               ],
               "answerVi": "Tô màu vàng (yellow) cho con cá số 2"
             },
@@ -7888,8 +7888,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour the fish on his T-shirt **blue**.",
               "optionsVi": [
                 "Tô màu xanh dương (blue) cho con cá số 3",
-                "Tô màu cam cho con cá số 3",
-                "Tô màu xanh lá cho con cá số 3"
+                "Tô màu cam (orange) cho con cá số 3",
+                "Tô màu xanh lá (green) cho con cá số 3"
               ],
               "answerVi": "Tô màu xanh dương (blue) cho con cá số 3"
             },
@@ -7900,8 +7900,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour that fish **brown**. Yes, please.",
               "optionsVi": [
                 "Tô màu nâu (brown) cho con cá số 4",
-                "Tô màu vàng cho con cá số 4",
-                "Tô màu đỏ cho con cá số 4"
+                "Tô màu vàng (yellow) cho con cá số 4",
+                "Tô màu đỏ (red) cho con cá số 4"
               ],
               "answerVi": "Tô màu nâu (brown) cho con cá số 4"
             },
@@ -7912,8 +7912,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Look at the boys with the ball. Colour it **orange**.",
               "optionsVi": [
                 "Tô màu cam (orange) cho con cá số 5",
-                "Tô màu xanh lá cho con cá số 5",
-                "Tô màu nâu cho con cá số 5"
+                "Tô màu xanh lá (green) cho con cá số 5",
+                "Tô màu nâu (brown) cho con cá số 5"
               ],
               "answerVi": "Tô màu cam (orange) cho con cá số 5"
             }
@@ -8968,8 +8968,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's her name? It's **Sue**. **S-U-E**.",
               "optionsVi": [
                 "Mẹ tên là Sue (S-U-E)",
-                "Mẹ tên là Anna",
-                "Mẹ tên là Kim"
+                "Mẹ tên là Anna (A-N-N-A)",
+                "Mẹ tên là Kim (K-I-M)"
               ],
               "answerVi": "Mẹ tên là Sue (S-U-E)",
               "isNameSpelling": true,
@@ -8994,8 +8994,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's his name? **Alex**. **A-L-E-X**.",
               "optionsVi": [
                 "Em trai tên là Alex (A-L-E-X)",
-                "Tên là Ben",
-                "Tên là Mark"
+                "Tên là Ben (B-E-N)",
+                "Tên là Mark (M-A-R-K)"
               ],
               "answerVi": "Em trai tên là Alex (A-L-E-X)",
               "isNameSpelling": true,
@@ -9008,8 +9008,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "What's her name? Her name's **Kim**. **K-I-M**.",
               "optionsVi": [
                 "Chị gái tên là Kim (K-I-M)",
-                "Tên là Sue",
-                "Tên là May"
+                "Tên là Sue (S-U-E)",
+                "Tên là May (M-A-Y)"
               ],
               "answerVi": "Chị gái tên là Kim (K-I-M)",
               "isNameSpelling": true,
@@ -9339,8 +9339,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can you colour that monkey's hat **green**? OK.",
               "optionsVi": [
                 "Tô màu xanh lá (green) cho mũ số 1",
-                "Tô màu tím cho mũ số 1",
-                "Tô màu xanh dương cho mũ số 1"
+                "Tô màu tím (purple) cho mũ số 1",
+                "Tô màu xanh dương (blue) cho mũ số 1"
               ],
               "answerVi": "Tô màu xanh lá (green) cho mũ số 1"
             },
@@ -9351,8 +9351,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can I colour her hat **blue**? Yes.",
               "optionsVi": [
                 "Tô màu xanh dương (blue) cho mũ số 2",
-                "Tô màu đỏ cho mũ số 2",
-                "Tô màu hồng cho mũ số 2"
+                "Tô màu đỏ (red) cho mũ số 2",
+                "Tô màu hồng (pink) cho mũ số 2"
               ],
               "answerVi": "Tô màu xanh dương (blue) cho mũ số 2"
             },
@@ -9363,8 +9363,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour that monkey's hat **red**. Right.",
               "optionsVi": [
                 "Tô màu đỏ (red) cho mũ số 3",
-                "Tô màu cam cho mũ số 3",
-                "Tô màu xanh lá cho mũ số 3"
+                "Tô màu cam (orange) cho mũ số 3",
+                "Tô màu xanh lá (green) cho mũ số 3"
               ],
               "answerVi": "Tô màu đỏ (red) cho mũ số 3"
             },
@@ -9375,8 +9375,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Can I colour that monkey's hat **pink**? Yes, please.",
               "optionsVi": [
                 "Tô màu hồng (pink) cho mũ số 4",
-                "Tô màu tím cho mũ số 4",
-                "Tô màu xanh dương cho mũ số 4"
+                "Tô màu tím (purple) cho mũ số 4",
+                "Tô màu xanh dương (blue) cho mũ số 4"
               ],
               "answerVi": "Tô màu hồng (pink) cho mũ số 4"
             },
@@ -9387,8 +9387,8 @@ window.DEFAULT_MOCK_TESTS = [
               "scriptEn": "Colour its hat **orange**. It's a great picture now.",
               "optionsVi": [
                 "Tô màu cam (orange) cho mũ số 5",
-                "Tô màu đỏ cho mũ số 5",
-                "Tô màu xanh lá cho mũ số 5"
+                "Tô màu đỏ (red) cho mũ số 5",
+                "Tô màu xanh lá (green) cho mũ số 5"
               ],
               "answerVi": "Tô màu cam (orange) cho mũ số 5"
             }

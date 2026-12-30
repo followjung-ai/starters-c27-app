@@ -154,8 +154,8 @@ window.AUTH2_TEST_1 = {
             "scriptEn": "It can phone my friend! Which friend? Your friend **Sue**? Yes, **Sue**. You spell her name **S-U-E**.",
             "optionsVi": [
               "Bạn của cậu bé tên là Sue (S-U-E)",
-              "Bạn của cậu bé tên là Sam",
-              "Bạn của cậu bé tên là May"
+              "Bạn của cậu bé tên là Sam (S-A-M)",
+              "Bạn của cậu bé tên là May (M-A-Y)"
             ],
             "answerVi": "Bạn của cậu bé tên là Sue (S-U-E)"
           },
@@ -179,8 +179,8 @@ window.AUTH2_TEST_1 = {
             "spellWord": "Tom",
             "scriptEn": "What's your cousin's name? It's **Tom**. Do you spell Tom **T-O-M**? Yes, that's right.",
             "optionsVi": [
-              "Anh họ của cậu bé tên là Tim",
-              "Anh họ của cậu bé tên là Tony",
+              "Anh họ của cậu bé tên là Tim (T-I-M)",
+              "Anh họ của cậu bé tên là Tony (T-O-N-Y)",
               "Anh họ của cậu bé tên là Tom (T-O-M)"
             ],
             "answerVi": "Anh họ của cậu bé tên là Tom (T-O-M)"
@@ -205,9 +205,9 @@ window.AUTH2_TEST_1 = {
             "spellWord": "Happy",
             "scriptEn": "Can it say your cat's name? Yes, it says 'Hello, **Happy**!' Do you spell that **H-A-P-P-Y**? Yes.",
             "optionsVi": [
-              "Con mèo tên là Lucky",
+              "Con mèo tên là Lucky (L-U-C-K-Y)",
               "Con mèo tên là Happy (H-A-P-P-Y)",
-              "Con mèo tên là Kitty"
+              "Con mèo tên là Kitty (K-I-T-T-Y)"
             ],
             "answerVi": "Con mèo tên là Happy (H-A-P-P-Y)"
           }
@@ -328,9 +328,9 @@ window.AUTH2_TEST_1 = {
             "end": 131.82,
             "scriptEn": "Is your ruler in your bag, Sam? No. And I can't find my crayons... But you've got your **tablet**? Yes, that's **in my bag**.",
             "optionsVi": [
-              "Trong cặp Sam có bút màu",
+              "Trong cặp Sam có bút màu (crayons)",
               "Trong cặp Sam có máy tính bảng (tablet)",
-              "Trong cặp Sam có thước kẻ"
+              "Trong cặp Sam có thước kẻ (ruler)"
             ],
             "answerVi": "Trong cặp Sam có máy tính bảng (tablet)"
           },
@@ -340,8 +340,8 @@ window.AUTH2_TEST_1 = {
             "end": 161.26,
             "scriptEn": "Where are Grandpa's glasses? They're **on the armchair**. The one next to the table.",
             "optionsVi": [
-              "Kính của ông ở trong xe ô tô",
-              "Kính của ông ở trên mặt bàn",
+              "Kính của ông ở trong xe ô tô (in the car)",
+              "Kính của ông ở trên mặt bàn (on the table)",
               "Kính của ông ở trên ghế bành (armchair)"
             ],
             "answerVi": "Kính của ông ở trên ghế bành (armchair)"
@@ -352,9 +352,9 @@ window.AUTH2_TEST_1 = {
             "end": 195.02,
             "scriptEn": "What's **May** drawing? A **polar bear**. She's learning about them in school.",
             "optionsVi": [
-              "May đang vẽ con khỉ",
+              "May đang vẽ con khỉ (monkey)",
               "May đang vẽ con gấu Bắc Cực (polar bear)",
-              "May đang vẽ con hươu cao cổ"
+              "May đang vẽ con hươu cao cổ (giraffe)"
             ],
             "answerVi": "May đang vẽ con gấu Bắc Cực (polar bear)"
           }
@@ -523,8 +523,8 @@ window.AUTH2_TEST_1 = {
             "scriptEn": "Can you colour the **cake next to the apple** now? Colour it **blue**.",
             "optionsVi": [
               "Tô màu XANH DƯƠNG (blue) cái bánh cạnh quả táo",
-              "Tô màu ĐỎ cái bánh cạnh quả táo",
-              "Tô màu TÍM cái bánh trên áp phích"
+              "Tô màu ĐỎ (red) cái bánh cạnh quả táo",
+              "Tô màu TÍM (purple) cái bánh trên áp phích"
             ],
             "answerVi": "Tô màu XANH DƯƠNG (blue) cái bánh cạnh quả táo"
           },
@@ -534,9 +534,9 @@ window.AUTH2_TEST_1 = {
             "end": 94.1,
             "scriptEn": "Can you see the **cake on the poster**? Good. Colour that cake **purple**, please.",
             "optionsVi": [
-              "Tô màu XANH LÁ cái bánh trên tường",
+              "Tô màu XANH LÁ (green) cái bánh trên tường",
               "Tô màu TÍM (purple) cái bánh trên tấm áp phích",
-              "Tô màu CAM cái bánh trên áo mẹ"
+              "Tô màu CAM (orange) cái bánh trên áo mẹ"
             ],
             "answerVi": "Tô màu TÍM (purple) cái bánh trên tấm áp phích"
           },
@@ -547,8 +547,8 @@ window.AUTH2_TEST_1 = {
             "scriptEn": "Can I colour the **bird's cake**? Yes! Let's colour that one **red**.",
             "optionsVi": [
               "Tô màu ĐỎ (red) cái bánh của con chim",
-              "Tô màu VÀNG cái bánh của con chim",
-              "Tô màu XANH cái bánh trên đĩa"
+              "Tô màu VÀNG (yellow) cái bánh của con chim",
+              "Tô màu XANH (blue) cái bánh trên đĩa"
             ],
             "answerVi": "Tô màu ĐỎ (red) cái bánh của con chim"
           },
@@ -558,8 +558,8 @@ window.AUTH2_TEST_1 = {
             "end": 163.18,
             "scriptEn": "And now the **cake between the eggs**. Let's make that one **green**.",
             "optionsVi": [
-              "Tô màu CAM cái bánh giữa hai hộp trứng",
-              "Tô màu TÍM cái bánh ở cửa sổ",
+              "Tô màu CAM (orange) cái bánh giữa hai hộp trứng",
+              "Tô màu TÍM (purple) cái bánh ở cửa sổ",
               "Tô màu XANH LÁ (green) cái bánh ở giữa hai hộp trứng"
             ],
             "answerVi": "Tô màu XANH LÁ (green) cái bánh ở giữa hai hộp trứng"
@@ -570,9 +570,9 @@ window.AUTH2_TEST_1 = {
             "end": 200.54,
             "scriptEn": "Can I colour the **cake on the mother's T-shirt** now? Can I colour that cake **orange**? Yes!",
             "optionsVi": [
-              "Tô màu XANH DƯƠNG cái bánh trên áo mẹ",
+              "Tô màu XANH DƯƠNG (blue) cái bánh trên áo mẹ",
               "Tô màu CAM (orange) cái bánh trên áo phông của mẹ",
-              "Tô màu ĐỎ cái bánh trên bàn"
+              "Tô màu ĐỎ (red) cái bánh trên bàn"
             ],
             "answerVi": "Tô màu CAM (orange) cái bánh trên áo phông của mẹ"
           }
@@ -1746,8 +1746,8 @@ window.AUTH2_TEST_2 = {
             "scriptEn": "What's your sister's name? It's **Lucy**. Is that **L-U-C-Y**? That's right.",
             "optionsVi": [
               "Chị gái tên là Lucy (L-U-C-Y)",
-              "Chị gái tên là Lily",
-              "Chị gái tên là Alice"
+              "Chị gái tên là Lily (L-I-L-Y)",
+              "Chị gái tên là Alice (A-L-I-C-E)"
             ],
             "answerVi": "Chị gái tên là Lucy (L-U-C-Y)"
           },
@@ -1771,8 +1771,8 @@ window.AUTH2_TEST_2 = {
             "spellWord": "Home",
             "scriptEn": "What's the name of your school? It's **Home** School. You spell it **H-O-M-E**.",
             "optionsVi": [
-              "Trường tên là Hill School",
-              "Trường tên là Hall School",
+              "Trường tên là Hill School (H-I-L-L)",
+              "Trường tên là Hall School (H-A-L-L)",
               "Trường tên là Home School (H-O-M-E)"
             ],
             "answerVi": "Trường tên là Home School (H-O-M-E)"
@@ -1786,8 +1786,8 @@ window.AUTH2_TEST_2 = {
             "scriptEn": "We live in **Fish** Street. Is that **F-I-S-H**? Yes, I love Fish Street.",
             "optionsVi": [
               "Sống ở phố Fish (F-I-S-H)",
-              "Sống ở phố Park",
-              "Sống ở phố Bird"
+              "Sống ở phố Park (P-A-R-K)",
+              "Sống ở phố Bird (B-I-R-D)"
             ],
             "answerVi": "Sống ở phố Fish (F-I-S-H)"
           },
@@ -1920,9 +1920,9 @@ window.AUTH2_TEST_2 = {
             "end": 124.7,
             "scriptEn": "Well, what about some **chicken and rice**, then? Yes please!",
             "optionsVi": [
-              "Pat muốn ăn xúc xích",
+              "Pat muốn ăn xúc xích (sausages)",
               "Pat muốn ăn gà và cơm (chicken and rice)",
-              "Pat muốn ăn bánh mì kẹp và khoai tây chiên"
+              "Pat muốn ăn bánh mì kẹp và khoai tây chiên (burgers and chips)"
             ],
             "answerVi": "Pat muốn ăn gà và cơm (chicken and rice)"
           },
@@ -1932,8 +1932,8 @@ window.AUTH2_TEST_2 = {
             "end": 151.7,
             "scriptEn": "What's that in the picture in your book? Is it a horse? No, Mum. It's a **funny monster**.",
             "optionsVi": [
-              "Tranh vẽ những bông hoa",
-              "Tranh vẽ con ngựa",
+              "Tranh vẽ những bông hoa (flowers)",
+              "Tranh vẽ con ngựa (horse)",
               "Tranh vẽ con quái vật (monster)"
             ],
             "answerVi": "Tranh vẽ con quái vật (monster)"
@@ -1944,8 +1944,8 @@ window.AUTH2_TEST_2 = {
             "end": 183.7,
             "scriptEn": "Do you want to play with your friend Dan today? No, Dad, I can't. **He's on a train**.",
             "optionsVi": [
-              "Dan đang ở sân chơi",
-              "Dan đang ở sở thú",
+              "Dan đang ở sân chơi (playground)",
+              "Dan đang ở sở thú (zoo)",
               "Dan đang ở trên tàu hỏa (train)"
             ],
             "answerVi": "Dan đang ở trên tàu hỏa (train)"
@@ -2115,8 +2115,8 @@ window.AUTH2_TEST_2 = {
             "scriptEn": "Yes, he's got a **ship in his hands**. Yes, well, colour that ship **brown**.",
             "optionsVi": [
               "Tô màu NÂU (brown) chiếc thuyền trên tay cậu bé",
-              "Tô màu VÀNG chiếc thuyền trên tay cậu bé",
-              "Tô màu XANH chiếc thuyền dưới ghế"
+              "Tô màu VÀNG (yellow) chiếc thuyền trên tay cậu bé",
+              "Tô màu XANH (blue) chiếc thuyền dưới ghế"
             ],
             "answerVi": "Tô màu NÂU (brown) chiếc thuyền trên tay cậu bé"
           },
@@ -2126,9 +2126,9 @@ window.AUTH2_TEST_2 = {
             "end": 98.0,
             "scriptEn": "There's a girl in shorts. Yes, she's **pointing at a ship**. Can you colour that ship **yellow**, please?",
             "optionsVi": [
-              "Tô màu ĐỎ chiếc thuyền bạn gái chỉ",
+              "Tô màu ĐỎ (red) chiếc thuyền bạn gái chỉ",
               "Tô màu VÀNG (yellow) chiếc thuyền bạn gái đang chỉ vào",
-              "Tô màu CAM chiếc thuyền trên biển"
+              "Tô màu CAM (orange) chiếc thuyền trên biển"
             ],
             "answerVi": "Tô màu VÀNG (yellow) chiếc thuyền bạn gái đang chỉ vào"
           },
@@ -2138,8 +2138,8 @@ window.AUTH2_TEST_2 = {
             "end": 130.7,
             "scriptEn": "Can you see the **ship between the ball and the kite**? Yes. Can you colour it **orange**?",
             "optionsVi": [
-              "Tô màu XANH LÁ chiếc thuyền giữa bóng và diều",
-              "Tô màu NÂU chiếc thuyền trên cát",
+              "Tô màu XANH LÁ (green) chiếc thuyền giữa bóng và diều",
+              "Tô màu NÂU (brown) chiếc thuyền trên cát",
               "Tô màu CAM (orange) chiếc thuyền giữa quả bóng và con diều"
             ],
             "answerVi": "Tô màu CAM (orange) chiếc thuyền giữa quả bóng và con diều"
@@ -2151,8 +2151,8 @@ window.AUTH2_TEST_2 = {
             "scriptEn": "There's a **ship under the chair**. What colour for the ship under the chair? **Green**! That's my favourite colour!",
             "optionsVi": [
               "Tô màu XANH LÁ (green) chiếc thuyền dưới gầm ghế",
-              "Tô màu XANH DƯƠNG chiếc thuyền dưới ghế",
-              "Tô màu VÀNG chiếc thuyền trên ghế"
+              "Tô màu XANH DƯƠNG (blue) chiếc thuyền dưới ghế",
+              "Tô màu VÀNG (yellow) chiếc thuyền trên ghế"
             ],
             "answerVi": "Tô màu XANH LÁ (green) chiếc thuyền dưới gầm ghế"
           },
@@ -2162,9 +2162,9 @@ window.AUTH2_TEST_2 = {
             "end": 190.7,
             "scriptEn": "Now, can you see the **ship in front of the boy's father**? Can you colour that ship **blue**, please?",
             "optionsVi": [
-              "Tô màu ĐỎ chiếc thuyền to trước mặt bố",
+              "Tô màu ĐỎ (red) chiếc thuyền to trước mặt bố",
               "Tô màu XANH DƯƠNG (blue) chiếc thuyền to trước mặt bố",
-              "Tô màu CAM chiếc thuyền trong túi"
+              "Tô màu CAM (orange) chiếc thuyền trong túi"
             ],
             "answerVi": "Tô màu XANH DƯƠNG (blue) chiếc thuyền to trước mặt bố"
           }
@@ -3370,8 +3370,8 @@ window.AUTH2_TEST_3 = {
             "spellWord": "Grace",
             "scriptEn": "What's your monster's name? Her name is **Grace**. Is that **G-R-A-C-E**? Yes.",
             "optionsVi": [
-              "Quái vật tên là Anna",
-              "Quái vật tên là Alice",
+              "Quái vật tên là Anna (A-N-N-A)",
+              "Quái vật tên là Alice (A-L-I-C-E)",
               "Quái vật tên là Grace (G-R-A-C-E)"
             ],
             "answerVi": "Quái vật tên là Grace (G-R-A-C-E)"
@@ -3396,9 +3396,9 @@ window.AUTH2_TEST_3 = {
             "spellWord": "Bill",
             "scriptEn": "Whose is this picture? The one with the jellyfish monster? It's my friend **Bill's**. You spell his name **B-I-L-L**.",
             "optionsVi": [
-              "Tranh của bạn Ben",
+              "Tranh của bạn Ben (B-E-N)",
               "Tranh của bạn Bill (B-I-L-L)",
-              "Tranh của bạn Matt"
+              "Tranh của bạn Matt (M-A-T-T)"
             ],
             "answerVi": "Tranh của bạn Bill (B-I-L-L)"
           }
@@ -3493,8 +3493,8 @@ window.AUTH2_TEST_3 = {
             "end": 65.7,
             "scriptEn": "Do you like this jacket, Alex? No, Mom, I don't like the colour, but this **baseball cap** is really cool!",
             "optionsVi": [
-              "Alex muốn mua quần đùi",
-              "Alex muốn mua áo khoác",
+              "Alex muốn mua quần đùi (shorts)",
+              "Alex muốn mua áo khoác (jacket)",
               "Alex muốn mua mũ lưỡi trai (baseball cap)"
             ],
             "answerVi": "Alex muốn mua mũ lưỡi trai (baseball cap)"
@@ -3517,8 +3517,8 @@ window.AUTH2_TEST_3 = {
             "end": 120.7,
             "scriptEn": "Sausages are my favourite. **Meatballs** are mine! I love them, Eva.",
             "optionsVi": [
-              "Món yêu thích của Ben là xúc xích",
-              "Món yêu thích của Ben là cá",
+              "Món yêu thích của Ben là xúc xích (sausages)",
+              "Món yêu thích của Ben là cá (fish)",
               "Món yêu thích của Ben là thịt viên (meatballs)"
             ],
             "answerVi": "Món yêu thích của Ben là thịt viên (meatballs)"
@@ -3529,9 +3529,9 @@ window.AUTH2_TEST_3 = {
             "end": 147.02,
             "scriptEn": "Great! Is it a cat? No, I have a **goat**.",
             "optionsVi": [
-              "Thú cưng mới của May là con chó",
+              "Thú cưng mới của May là con chó (dog)",
               "Thú cưng mới của May là con dê (goat)",
-              "Thú cưng mới của May là con mèo"
+              "Thú cưng mới của May là con mèo (cat)"
             ],
             "answerVi": "Thú cưng mới của May là con dê (goat)"
           },
@@ -3712,8 +3712,8 @@ window.AUTH2_TEST_3 = {
             "scriptEn": "The one **on the poster**. It's **catching a ball**. Yes, do that teddy **blue**.",
             "optionsVi": [
               "Tô màu XANH DƯƠNG (blue) chú gấu trên áp phích đang bắt bóng",
-              "Tô màu ĐỎ chú gấu trên áp phích",
-              "Tô màu VÀNG chú gấu trên giường"
+              "Tô màu ĐỎ (red) chú gấu trên áp phích",
+              "Tô màu VÀNG (yellow) chú gấu trên giường"
             ],
             "answerVi": "Tô màu XANH DƯƠNG (blue) chú gấu trên áp phích đang bắt bóng"
           },
@@ -3723,9 +3723,9 @@ window.AUTH2_TEST_3 = {
             "end": 88.72,
             "scriptEn": "Look at that teddy. It's a **clock**. Wow! Can I colour that teddy **red**? OK!",
             "optionsVi": [
-              "Tô màu XANH LÁ chú gấu đồng hồ",
+              "Tô màu XANH LÁ (green) chú gấu đồng hồ",
               "Tô màu ĐỎ (red) chú gấu đồng hồ trên tường",
-              "Tô màu NÂU chú gấu trên áo"
+              "Tô màu NÂU (brown) chú gấu trên áo"
             ],
             "answerVi": "Tô màu ĐỎ (red) chú gấu đồng hồ trên tường"
           },
@@ -3736,8 +3736,8 @@ window.AUTH2_TEST_3 = {
             "scriptEn": "There's a **very big teddy** in this bedroom. **Between the bed and the desk**? Yes, I want to colour that teddy **yellow**.",
             "optionsVi": [
               "Tô màu VÀNG (yellow) chú gấu to giữa giường và bàn",
-              "Tô màu XANH chú gấu to",
-              "Tô màu HỒNG chú gấu trên sàn"
+              "Tô màu XANH (blue) chú gấu to",
+              "Tô màu HỒNG (pink) chú gấu trên sàn"
             ],
             "answerVi": "Tô màu VÀNG (yellow) chú gấu to giữa giường và bàn"
           },
@@ -3747,8 +3747,8 @@ window.AUTH2_TEST_3 = {
             "end": 146.94,
             "scriptEn": "Can you see that **teddy on the chair**? Yes, it's **wearing glasses**. Colour that teddy **green**.",
             "optionsVi": [
-              "Tô màu CAM chú gấu trên ghế",
-              "Tô màu TÍM chú gấu trên ghế",
+              "Tô màu CAM (orange) chú gấu trên ghế",
+              "Tô màu TÍM (purple) chú gấu trên ghế",
               "Tô màu XANH LÁ (green) chú gấu đeo kính trên ghế"
             ],
             "answerVi": "Tô màu XANH LÁ (green) chú gấu đeo kính trên ghế"
@@ -3760,8 +3760,8 @@ window.AUTH2_TEST_3 = {
             "scriptEn": "Let's colour a teddy **brown** now. Which one? The **teddy on the girl's dress**.",
             "optionsVi": [
               "Tô màu NÂU (brown) chú gấu trên váy bạn gái",
-              "Tô màu ĐỎ chú gấu trên váy bạn gái",
-              "Tô màu VÀNG chú gấu trên giường"
+              "Tô màu ĐỎ (red) chú gấu trên váy bạn gái",
+              "Tô màu VÀNG (yellow) chú gấu trên giường"
             ],
             "answerVi": "Tô màu NÂU (brown) chú gấu trên váy bạn gái"
           }

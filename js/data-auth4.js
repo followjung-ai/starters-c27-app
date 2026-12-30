@@ -152,8 +152,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "What's your family name, Alex? It's **Cross**. **C-R-O-S-S**.",
             "optionsVi": [
               "Họ của Alex là Cross (C-R-O-S-S)",
-              "Họ của Alex là Penn",
-              "Họ của Alex là Green"
+              "Họ của Alex là Penn (P-E-N-N)",
+              "Họ của Alex là Green (G-R-E-E-N)"
             ],
             "answerVi": "Họ của Alex là Cross (C-R-O-S-S)",
             "isNameSpelling": true,
@@ -166,8 +166,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "Where do you live? I live in **Bath** Street. Is that **B-A-T-H**? Yes.",
             "optionsVi": [
               "Sống ở phố Bath (B-A-T-H)",
-              "Sống ở phố Park",
-              "Sống ở phố New"
+              "Sống ở phố Park (P-A-R-K)",
+              "Sống ở phố New (N-E-W)"
             ],
             "answerVi": "Sống ở phố Bath (B-A-T-H)",
             "isNameSpelling": true,
@@ -192,8 +192,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "My sister plays football too. What's her name? It's **Kim**. **K-I-M**.",
             "optionsVi": [
               "Chị/em gái tên là Kim (K-I-M)",
-              "Chị/em gái tên là Sue",
-              "Chị/em gái tên là Jill"
+              "Chị/em gái tên là Sue (S-U-E)",
+              "Chị/em gái tên là Jill (J-I-L-L)"
             ],
             "answerVi": "Chị/em gái tên là Kim (K-I-M)",
             "isNameSpelling": true,
@@ -523,8 +523,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "Can I colour the book between the clock and the flowers **green**? Yes, you can.",
             "optionsVi": [
               "Tô màu xanh lá (green) cho hình số 1",
-              "Tô màu tím cho hình số 1",
-              "Tô màu xanh dương cho hình số 1"
+              "Tô màu tím (purple) cho hình số 1",
+              "Tô màu xanh dương (blue) cho hình số 1"
             ],
             "answerVi": "Tô màu xanh lá (green) cho hình số 1"
           },
@@ -535,8 +535,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "Can I colour the book in the bag **purple**? Yes, you can.",
             "optionsVi": [
               "Tô màu tím (purple) cho hình số 2",
-              "Tô màu cam cho hình số 2",
-              "Tô màu vàng cho hình số 2"
+              "Tô màu cam (orange) cho hình số 2",
+              "Tô màu vàng (yellow) cho hình số 2"
             ],
             "answerVi": "Tô màu tím (purple) cho hình số 2"
           },
@@ -547,8 +547,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "Now, colour the book on the cupboard **orange**.",
             "optionsVi": [
               "Tô màu cam (orange) cho hình số 3",
-              "Tô màu nâu cho hình số 3",
-              "Tô màu xanh lá cho hình số 3"
+              "Tô màu nâu (brown) cho hình số 3",
+              "Tô màu xanh lá (green) cho hình số 3"
             ],
             "answerVi": "Tô màu cam (orange) cho hình số 3"
           },
@@ -559,8 +559,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "Colour the book on the table **blue**.",
             "optionsVi": [
               "Tô màu xanh dương (blue) cho hình số 4",
-              "Tô màu tím cho hình số 4",
-              "Tô màu đỏ cho hình số 4"
+              "Tô màu tím (purple) cho hình số 4",
+              "Tô màu đỏ (red) cho hình số 4"
             ],
             "answerVi": "Tô màu xanh dương (blue) cho hình số 4"
           },
@@ -571,8 +571,8 @@ window.AUTH4_TEST_1 = {
             "scriptEn": "The teacher's got a book too. Can you colour that book **brown**?",
             "optionsVi": [
               "Tô màu nâu (brown) cho hình số 5",
-              "Tô màu cam cho hình số 5",
-              "Tô màu xanh lá cho hình số 5"
+              "Tô màu cam (orange) cho hình số 5",
+              "Tô màu xanh lá (green) cho hình số 5"
             ],
             "answerVi": "Tô màu nâu (brown) cho hình số 5"
           }
@@ -1807,8 +1807,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "Has she got a name? Yes. Her name's **Candy**. **C-A-N-D-Y**.",
             "optionsVi": [
               "Quái vật tên là Candy (C-A-N-D-Y)",
-              "Quái vật tên là Sandy",
-              "Quái vật tên là Bill"
+              "Quái vật tên là Sandy (S-A-N-D-Y)",
+              "Quái vật tên là Bill (B-I-L-L)"
             ],
             "answerVi": "Quái vật tên là Candy (C-A-N-D-Y)",
             "isNameSpelling": true,
@@ -1833,8 +1833,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "Where is the monster's school? In **Lemon** Street. **L-E-M-O-N**.",
             "optionsVi": [
               "Trường ở phố Lemon (L-E-M-O-N)",
-              "Trường ở phố Lime",
-              "Trường ở phố Apple"
+              "Trường ở phố Lime (L-I-M-E)",
+              "Trường ở phố Apple (A-P-P-L-E)"
             ],
             "answerVi": "Trường ở phố Lemon (L-E-M-O-N)",
             "isNameSpelling": true,
@@ -1859,8 +1859,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "What's her baby brother's name? **Jump**. **J-U-M-P**.",
             "optionsVi": [
               "Em trai tên là Jump (J-U-M-P)",
-              "Em trai tên là Ben",
-              "Em trai tên là Sam"
+              "Em trai tên là Ben (B-E-N)",
+              "Em trai tên là Sam (S-A-M)"
             ],
             "answerVi": "Em trai tên là Jump (J-U-M-P)",
             "isNameSpelling": true,
@@ -1984,8 +1984,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "Where are the lizards? They don't have those here. **But there are hippos there**.",
             "optionsVi": [
               "Ben nhìn thấy những con hà mã (hippos)",
-              "Ben thấy thằn lằn",
-              "Ben thấy ngựa vằn"
+              "Ben thấy thằn lằn (lizards)",
+              "Ben thấy ngựa vằn (zebras)"
             ],
             "answerVi": "Ben nhìn thấy những con hà mã (hippos)"
           },
@@ -2178,8 +2178,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "There's an apple on the tree. What colour is that apple? **Green**.",
             "optionsVi": [
               "Tô màu xanh lá (green) cho hình số 1",
-              "Tô màu vàng cho hình số 1",
-              "Tô màu đỏ cho hình số 1"
+              "Tô màu vàng (yellow) cho hình số 1",
+              "Tô màu đỏ (red) cho hình số 1"
             ],
             "answerVi": "Tô màu xanh lá (green) cho hình số 1"
           },
@@ -2190,8 +2190,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "And now I'd like to do a **yellow** apple. Can you see that one on the floor?",
             "optionsVi": [
               "Tô màu vàng (yellow) cho hình số 2",
-              "Tô màu hồng cho hình số 2",
-              "Tô màu nâu cho hình số 2"
+              "Tô màu hồng (pink) cho hình số 2",
+              "Tô màu nâu (brown) cho hình số 2"
             ],
             "answerVi": "Tô màu vàng (yellow) cho hình số 2"
           },
@@ -2202,8 +2202,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "On the boy's T-shirt. I'm doing it **pink**.",
             "optionsVi": [
               "Tô màu hồng (pink) cho hình số 3",
-              "Tô màu xanh dương cho hình số 3",
-              "Tô màu cam cho hình số 3"
+              "Tô màu xanh dương (blue) cho hình số 3",
+              "Tô màu cam (orange) cho hình số 3"
             ],
             "answerVi": "Tô màu hồng (pink) cho hình số 3"
           },
@@ -2214,8 +2214,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "There's an apple on the door. Can you do that apple **brown**?",
             "optionsVi": [
               "Tô màu nâu (brown) cho hình số 4",
-              "Tô màu xanh lá cho hình số 4",
-              "Tô màu vàng cho hình số 4"
+              "Tô màu xanh lá (green) cho hình số 4",
+              "Tô màu vàng (yellow) cho hình số 4"
             ],
             "answerVi": "Tô màu nâu (brown) cho hình số 4"
           },
@@ -2226,8 +2226,8 @@ window.AUTH4_TEST_2 = {
             "scriptEn": "Would you like to colour the apple on the poster? **Blue**.",
             "optionsVi": [
               "Tô màu xanh dương (blue) cho hình số 5",
-              "Tô màu tím cho hình số 5",
-              "Tô màu đỏ cho hình số 5"
+              "Tô màu tím (purple) cho hình số 5",
+              "Tô màu đỏ (red) cho hình số 5"
             ],
             "answerVi": "Tô màu xanh dương (blue) cho hình số 5"
           }
@@ -2490,8 +2490,8 @@ window.AUTH4_TEST_2 = {
             "audioEn": "jeans",
             "optionsVi": [
               "quần bò (jeans)",
-              "áo khoác",
-              "đôi giày"
+              "áo khoác (jacket)",
+              "đôi giày (shoes)"
             ],
             "answerVi": "quần bò (jeans)"
           },
@@ -3470,8 +3470,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "What's your family name, Hugo? It's **Ball**. **B-A-L-L**.",
             "optionsVi": [
               "Họ của Hugo là Ball (B-A-L-L)",
-              "Họ là Hall",
-              "Họ là Tall"
+              "Họ là Hall (H-A-L-L)",
+              "Họ là Tall (T-A-L-L)"
             ],
             "answerVi": "Họ của Hugo là Ball (B-A-L-L)",
             "isNameSpelling": true,
@@ -3484,8 +3484,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "Where do you live, Hugo? In **Mouse** Street. **M-O-U-S-E**.",
             "optionsVi": [
               "Sống ở phố Mouse (M-O-U-S-E)",
-              "Sống ở phố House",
-              "Sống ở phố Cat"
+              "Sống ở phố House (H-O-U-S-E)",
+              "Sống ở phố Cat (C-A-T)"
             ],
             "answerVi": "Sống ở phố Mouse (M-O-U-S-E)",
             "isNameSpelling": true,
@@ -3510,8 +3510,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "My friend wants to play basketball too. What's his name? It's **Nick**. **N-I-C-K**.",
             "optionsVi": [
               "Bạn tên là Nick (N-I-C-K)",
-              "Bạn tên là Rick",
-              "Bạn tên là Mark"
+              "Bạn tên là Rick (R-I-C-K)",
+              "Bạn tên là Mark (M-A-R-K)"
             ],
             "answerVi": "Bạn tên là Nick (N-I-C-K)",
             "isNameSpelling": true,
@@ -3841,8 +3841,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "Can I make the duck on the bookcase **purple**? OK.",
             "optionsVi": [
               "Tô màu tím (purple) cho hình số 1",
-              "Tô màu vàng cho hình số 1",
-              "Tô màu xanh lá cho hình số 1"
+              "Tô màu vàng (yellow) cho hình số 1",
+              "Tô màu xanh lá (green) cho hình số 1"
             ],
             "answerVi": "Tô màu tím (purple) cho hình số 1"
           },
@@ -3853,8 +3853,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "The duck under the lamp. **Yellow**, please.",
             "optionsVi": [
               "Tô màu vàng (yellow) cho hình số 2",
-              "Tô màu nâu cho hình số 2",
-              "Tô màu đỏ cho hình số 2"
+              "Tô màu nâu (brown) cho hình số 2",
+              "Tô màu đỏ (red) cho hình số 2"
             ],
             "answerVi": "Tô màu vàng (yellow) cho hình số 2"
           },
@@ -3865,8 +3865,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "Colour that duck **brown**. OK.",
             "optionsVi": [
               "Tô màu nâu (brown) cho hình số 3",
-              "Tô màu xám cho hình số 3",
-              "Tô màu tím cho hình số 3"
+              "Tô màu xám (grey) cho hình số 3",
+              "Tô màu tím (purple) cho hình số 3"
             ],
             "answerVi": "Tô màu nâu (brown) cho hình số 3"
           },
@@ -3877,8 +3877,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "Can you do one duck **red** now? On the TV.",
             "optionsVi": [
               "Tô màu đỏ (red) cho hình số 4",
-              "Tô màu vàng cho hình số 4",
-              "Tô màu xanh lá cho hình số 4"
+              "Tô màu vàng (yellow) cho hình số 4",
+              "Tô màu xanh lá (green) cho hình số 4"
             ],
             "answerVi": "Tô màu đỏ (red) cho hình số 4"
           },
@@ -3889,8 +3889,8 @@ window.AUTH4_TEST_3 = {
             "scriptEn": "I'd like to make that duck **grey**.",
             "optionsVi": [
               "Tô màu xám (grey) cho hình số 5",
-              "Tô màu nâu cho hình số 5",
-              "Tô màu tím cho hình số 5"
+              "Tô màu nâu (brown) cho hình số 5",
+              "Tô màu tím (purple) cho hình số 5"
             ],
             "answerVi": "Tô màu xám (grey) cho hình số 5"
           }
