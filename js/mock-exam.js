@@ -33,6 +33,10 @@ window.MockExam = (function () {
     return String(text || "").replace(/\*\*(.+?)\*\*/g, "<strong class='kw-bold'>$1</strong>");
   }
 
+  function stripSpellingHint(text) {
+    return String(text || "").replace(/\s*\([A-Za-z](?:-[A-Za-z])+\)/g, "").trim();
+  }
+
   function applyLightHintsHtml(text) {
     let html = formatBold(text);
     const kwRegex = /\b(a|an|two|three|four|five|six|seven|eight|nine|ten|in|on|under|next to|behind|in front of|between|is|are|swimming|reading|catching|wearing|taking|singing|playing|eating|riding|holding|sitting|standing|what colour|how many|where|who|which|yes|no|not|cannot|green|red|blue|yellow|pink|purple|brown|orange|black|white|grey)\b/gi;
@@ -680,6 +684,8 @@ window.MockExam = (function () {
                   const selIdx = state.step1Answers[c.id];
                   const correctIdx = c.optionsVi.indexOf(c.answerVi);
                   const st = state.step1Checked[c.id] || "";
+                  const scriptShown = !!(state.step1ScriptShown && state.step1ScriptShown[c.id]);
+                  const revealSpelling = !!st || scriptShown;
                   return `
                     <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}" data-cid="${c.id}">
                       <div class="q-clip-bar">
@@ -690,16 +696,17 @@ window.MockExam = (function () {
                         <button type="button" class="btn btn-outline btn-xs s1-script-btn">👁 Hiện chữ tiếng Anh</button>
                         ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
                       </div>
-                      <div class="q-script-box hidden">${formatBold(c.scriptEn)}</div>
+                      <div class="q-script-box ${scriptShown ? "" : "hidden"}">${formatBold(c.scriptEn)}</div>
                       <div class="eq-options-col">
                         ${c.optionsVi.map((opt, oi) => {
                           const isChosen = String(selIdx) === String(oi) || selIdx === opt;
                           let optCls = isChosen ? "selected" : "";
                           if (isChosen && st === "correct") optCls = "selected opt-correct";
                           else if (isChosen && st === "wrong") optCls = "selected opt-wrong";
+                          const displayOpt = revealSpelling ? opt : stripSpellingHint(opt);
                           return `
-                            <button type="button" class="eq-choice-btn s1-opt-btn ${optCls}" data-cid="${c.id}" data-oidx="${oi}">
-                              ${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}
+                            <button type="button" class="eq-choice-btn s1-opt-btn ${optCls}" data-cid="${c.id}" data-oidx="${oi}" data-full-opt="${escapeAttr(opt)}">
+                              ${String.fromCharCode(65 + oi)}. <span class="s1-opt-text">${escapeHtml(displayOpt)}</span> ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}
                             </button>
                           `;
                         }).join("")}
@@ -796,7 +803,25 @@ window.MockExam = (function () {
       });
 
       container.querySelectorAll(".s1-script-btn").forEach(btn => {
-        btn.onclick = () => btn.closest(".s1-clip-item").querySelector(".q-script-box")?.classList.toggle("hidden");
+        btn.onclick = () => {
+          const item = btn.closest(".s1-clip-item");
+          const cid = item?.dataset.cid;
+          const box = item?.querySelector(".q-script-box");
+          if (!box) return;
+          const willShow = box.classList.contains("hidden");
+          box.classList.toggle("hidden");
+          if (cid) {
+            state.step1ScriptShown = state.step1ScriptShown || {};
+            state.step1ScriptShown[cid] = willShow;
+          }
+          const isChecked = !!(cid && state.step1Checked[cid]);
+          item.querySelectorAll(".s1-opt-btn").forEach(ob => {
+            const span = ob.querySelector(".s1-opt-text");
+            if (!span) return;
+            const full = ob.dataset.fullOpt || span.textContent;
+            span.textContent = (willShow || isChecked) ? full : stripSpellingHint(full);
+          });
+        };
       });
 
       container.querySelectorAll(".s1-opt-btn").forEach(btn => {
@@ -1089,7 +1114,8 @@ window.MockExam = (function () {
                           let cls = isChosen ? "selected" : "";
                           if (isChosen && st === "correct") cls = "selected opt-correct";
                           else if (isChosen && st === "wrong") cls = "selected opt-wrong";
-                          return `<button type="button" class="eq-choice-btn rw-prep-opt ${cls}" data-pid="${it.id}" data-oidx="${oi}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
+                          const displayOpt = st ? opt : stripSpellingHint(opt);
+                          return `<button type="button" class="eq-choice-btn rw-prep-opt ${cls}" data-pid="${it.id}" data-oidx="${oi}">${String.fromCharCode(65 + oi)}. ${escapeHtml(displayOpt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
                         }).join("")}
                       </div>
                     </div>
@@ -1803,7 +1829,8 @@ window.MockExam = (function () {
             let cls = isSel ? "selected" : "";
             if (isSel && checkStatus === "correct") cls += " opt-correct";
             else if (isSel && checkStatus === "wrong") cls += " opt-wrong";
-            return `<button type="button" class="eq-choice-btn ${cls}" data-qid="${q.id}" data-val="${letter}">${escapeHtml(opt)}</button>`;
+            const displayOpt = checkStatus ? opt : stripSpellingHint(opt);
+            return `<button type="button" class="eq-choice-btn ${cls}" data-qid="${q.id}" data-val="${letter}">${escapeHtml(displayOpt)}</button>`;
           }).join("")}
         </div>`;
     }

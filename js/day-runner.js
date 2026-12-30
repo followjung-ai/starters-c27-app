@@ -28,6 +28,10 @@ window.DayRunner = (function () {
     return String(s || "").replace(/\*\*(.+?)\*\*/g, "<strong class='kw-bold'>$1</strong>");
   }
 
+  function stripSpellingHint(s) {
+    return String(s || "").replace(/\s*\([A-Za-z](?:-[A-Za-z])+\)/g, "").trim();
+  }
+
   function highlightReading(text) {
     const kwRegex = /\b(a|an|two|three|four|five|in|on|under|next to|behind|in front of|between|is|are|swimming|reading|wearing|playing|eating|running|what colour|how many|where|who|yes|no|red|blue|yellow|green|pink|brown|grey|purple)\b/gi;
     return escapeHtml(text).replace(kwRegex, m => `<mark class="rw-kw-hl">${m}</mark>`);
@@ -459,7 +463,8 @@ window.DayRunner = (function () {
                           let optCls = isChosen ? "selected" : "";
                           if (isChosen && st === "correct") optCls = "selected opt-correct";
                           else if (isChosen && st === "wrong") optCls = "selected opt-wrong";
-                          return `<button type="button" class="eq-choice-btn d4-s1-opt ${optCls}" data-cid="${c.id}" data-oidx="${oi}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)} ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
+                          const displayOpt = st ? opt : stripSpellingHint(opt);
+                          return `<button type="button" class="eq-choice-btn d4-s1-opt ${optCls}" data-cid="${c.id}" data-oidx="${oi}" data-full-opt="${escapeAttr(opt)}">${String.fromCharCode(65 + oi)}. <span class="s1-opt-text">${escapeHtml(displayOpt)}</span> ${isChosen && st === "correct" ? "✅" : isChosen && st === "wrong" ? "❌" : ""}</button>`;
                         }).join("")}
                       </div>
                     </div>`;
@@ -493,7 +498,21 @@ window.DayRunner = (function () {
             };
           });
           rootEl.querySelectorAll(".d4-spell").forEach(b => (b.onclick = () => { window.SpeechService.stopAllAudio(); window.SpeechService.spellLettersOnly(b.dataset.w, 0.78); }));
-          rootEl.querySelectorAll(".d4-script-btn").forEach(b => (b.onclick = () => b.closest(".s1-clip-item").querySelector(".q-script-box")?.classList.toggle("hidden")));
+          rootEl.querySelectorAll(".d4-script-btn").forEach(b => (b.onclick = () => {
+            const item = b.closest(".s1-clip-item");
+            const box = item?.querySelector(".q-script-box");
+            if (!box) return;
+            const willShow = box.classList.contains("hidden");
+            box.classList.toggle("hidden");
+            item.querySelectorAll(".d4-s1-opt").forEach(ob => {
+              const span = ob.querySelector(".s1-opt-text");
+              if (!span) return;
+              const cid = ob.dataset.cid;
+              const isChecked = !!(cid && state.s1Chk[cid]);
+              const full = ob.dataset.fullOpt || span.textContent;
+              span.textContent = (willShow || isChecked) ? full : stripSpellingHint(full);
+            });
+          }));
           rootEl.querySelectorAll(".d4-s1-opt").forEach(b => {
             b.onclick = () => {
               window.SpeechService.stopAllAudio();
