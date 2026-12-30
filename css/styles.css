@@ -977,18 +977,18 @@ body {
   z-index: 8;
 }
 .hotspot-pin.hotspot-circle {
-  width: clamp(24px, 5.2vw, 34px);
-  height: clamp(24px, 5.2vw, 34px);
+  width: clamp(16px, 3.6vw, 24px);
+  height: clamp(16px, 3.6vw, 24px);
   padding: 0;
   border-radius: 50%;
   justify-content: center;
   align-items: center;
-  font-size: clamp(0.74rem, 2.2vw, 0.92rem);
+  font-size: clamp(0.62rem, 1.8vw, 0.78rem);
   font-weight: 900;
   background: rgba(37, 99, 235, 0.92);
   color: #ffffff;
-  border: 2.5px solid #ffffff;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.32);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
   z-index: 7;
 }
 .hotspot-pin.hotspot-circle.hs-active { background: #1d4ed8; border-color: #fef08a; transform: translate(-50%, -50%) scale(1.1); }
@@ -998,16 +998,16 @@ body {
 
 .colour-pin.colour-circle {
   min-width: 0;
-  width: clamp(26px, 5.4vw, 36px);
-  height: clamp(26px, 5.4vw, 36px);
+  width: clamp(18px, 3.8vw, 26px);
+  height: clamp(18px, 3.8vw, 26px);
   padding: 0;
   border-radius: 50%;
   justify-content: center;
   align-items: center;
-  font-size: clamp(0.74rem, 2.2vw, 0.92rem);
+  font-size: clamp(0.65rem, 1.8vw, 0.8rem);
   font-weight: 900;
-  border: 2.5px solid #0f172a;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+  border: 2px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
   z-index: 7;
 }
 

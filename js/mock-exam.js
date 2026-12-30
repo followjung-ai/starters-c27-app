@@ -469,6 +469,7 @@ window.MockExam = (function () {
       answersRW: savedDraft.answersRW || {},
       checkedL: savedDraft.checkedL || {},
       revealedLPart1: !!savedDraft.revealedLPart1,
+      revealedLPart4: !!savedDraft.revealedLPart4,
       checkedRW: savedDraft.checkedRW || {},
       // 2-Step Gated Listening & Reading state per part
       step1Answers: savedDraft.step1Answers || {},
@@ -500,6 +501,7 @@ window.MockExam = (function () {
           answersRW: state.answersRW,
           checkedL: state.checkedL,
           revealedLPart1: !!state.revealedLPart1,
+          revealedLPart4: !!state.revealedLPart4,
           checkedRW: state.checkedRW,
           step1Answers: state.step1Answers,
           step1Checked: state.step1Checked,
@@ -735,7 +737,7 @@ window.MockExam = (function () {
             ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
             ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
             <div class="exam-questions">
-              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], (q.type === "svg_match" && !state.revealedLPart1) ? null : state.checkedL[q.id], { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
+              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], ((q.type === "svg_match" && !state.revealedLPart1) || (q.type === "svg_colour" && !state.revealedLPart4)) ? null : state.checkedL[q.id], { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
             </div>
           </div>
         `;
@@ -894,7 +896,7 @@ window.MockExam = (function () {
           }
         }
 
-        // Mount Part 4: Ảnh 2D nét đen nền trắng + Bảng màu tô trực tiếp
+        // Mount Part 4: Ảnh 2D nét đen nền trắng + Chấm tròn đồng nhất (chỉ hiện số 1..5 sau khi Nộp/Chấm điểm)
         if (p.part === 4 && window.SceneRenderer) {
           const p4Slot = container.querySelector(`#scene-p4-slot-${p.part}`);
           if (p4Slot) {
@@ -905,11 +907,21 @@ window.MockExam = (function () {
             window.SceneRenderer.mountPart4Scene(p4Slot, sceneKey, idPrefix, p4Saved, state.checkedL, isExam, newColours => {
               p.questions.forEach(q => {
                 state.answersL[q.id] = newColours[q.id] || "";
-                state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
-                updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+                if (state.revealedLPart4) {
+                  state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
+                  updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+                } else {
+                  delete state.checkedL[q.id];
+                  const item = container.querySelector(`.eq-item[data-qid="${q.id}"]`);
+                  if (item) {
+                    item.classList.remove("eq-correct", "eq-wrong");
+                    const svgVal = item.querySelector(".eq-svg-val");
+                    if (svgVal) svgVal.innerHTML = state.answersL[q.id] ? `Đã tô màu trên tranh: <b>${escapeHtml(state.answersL[q.id])}</b>` : "🎨 Bấm chọn màu & tô trực tiếp trên tranh ở trên";
+                  }
+                }
               });
               persistDraft();
-            });
+            }, { revealNumbers: !!state.revealedLPart4 });
           }
         }
       });
@@ -922,6 +934,7 @@ window.MockExam = (function () {
         gradeSingleBtn.onclick = () => {
           window.SpeechService.stopAllAudio();
           state.revealedLPart1 = true;
+          state.revealedLPart4 = true;
           visibleParts.forEach(vp => {
             if (vp.part === 1) {
               (vp.questions || []).forEach(q => {
@@ -935,6 +948,20 @@ window.MockExam = (function () {
                 const p1Saved = {};
                 vp.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
                 window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, isExam, () => {}, { revealNumbers: true });
+              }
+            }
+            if (vp.part === 4) {
+              (vp.questions || []).forEach(q => {
+                state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id] || "");
+                updateInstantQuestionBadge(container, q, state.answersL[q.id] || "", state.checkedL[q.id], "L");
+              });
+              const p4Slot = container.querySelector(`#scene-p4-slot-${vp.part}`);
+              if (p4Slot && window.SceneRenderer) {
+                const sceneKey = vp.sceneKey || (test.id === "MOCK_01" ? "mock01_L_p4" : "livingroom_L_p4");
+                const idPrefix = vp.idPrefix || (test.id === "MOCK_01" ? "L4" : `${test.id}_L4`);
+                const p4Saved = {};
+                vp.questions.forEach(q => { if (state.answersL[q.id]) p4Saved[q.id] = state.answersL[q.id]; });
+                window.SceneRenderer.mountPart4Scene(p4Slot, sceneKey, idPrefix, p4Saved, state.checkedL, isExam, () => {}, { revealNumbers: true });
               }
             }
           });
@@ -956,6 +983,7 @@ window.MockExam = (function () {
         submitLBtn.onclick = () => {
           window.SpeechService.stopAllAudio();
           state.revealedLPart1 = true;
+          state.revealedLPart4 = true;
           persistDraft();
           const res = gradeParts(test.listening.parts, state.answersL, "Listening");
           state.scoreL = res;
@@ -1687,6 +1715,8 @@ window.MockExam = (function () {
     const val = currentVal || "";
     const displayPrompt = q.type === "svg_match"
       ? `Câu ${numIdx}: Nghe và nối tên với đúng người trên tranh`
+      : q.type === "svg_colour"
+      ? `Câu ${numIdx}: Nghe và tô đúng màu cho đồ vật trên tranh`
       : q.prompt;
     const promptHtml = (skill === "RW" && opts.lightHints) ? applyLightHintsHtml(displayPrompt) : formatBold(displayPrompt);
     const statusClass = checkStatus === "correct" ? "eq-correct" : checkStatus === "wrong" ? "eq-wrong" : "";
