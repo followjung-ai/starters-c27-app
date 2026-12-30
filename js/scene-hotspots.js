@@ -1116,9 +1116,10 @@ window.SceneRenderer = (function () {
   }
 
   /**
-   * Listening Part 1: Nút tròn gọn chỉ hiện số (1..5, ★) + đường nối SVG tính đúng tọa độ pixel theo kích thước thật
+   * Listening Part 1: Chấm tròn đồng nhất (ẩn số 1..5 khi làm bài, chỉ hiện số & đúng/sai sau khi Nộp/Chấm điểm)
    */
-  function mountPart1Scene(containerEl, sceneKey, idPrefix, savedMatches, checkState, hideHints, onChange) {
+  function mountPart1Scene(containerEl, sceneKey, idPrefix, savedMatches, checkState, hideHints, onChange, options) {
+    const revealNumbers = !!(options && options.revealNumbers);
     const cfg = window.SCENE_HOTSPOTS[sceneKey] || window.SCENE_HOTSPOTS.park_L_p1;
     const names = cfg.names || [];
     let numCounter = 0;
@@ -1160,7 +1161,7 @@ window.SceneRenderer = (function () {
         const x2 = pr.left + pr.width / 2 - areaRect.left;
         const y2 = pr.top + pr.height / 2 - areaRect.top;
 
-        const st = checkState && checkState[h.qid];
+        const st = revealNumbers && checkState ? checkState[h.qid] : null;
         const stroke = h.isExample ? "#64748b" : st === "correct" ? "#16a34a" : st === "wrong" ? "#dc2626" : "#2563eb";
         const dash = h.isExample ? `stroke-dasharray="6 4"` : "";
         lines.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="3.2" stroke-linecap="round" ${dash} />`);
@@ -1177,7 +1178,7 @@ window.SceneRenderer = (function () {
       containerEl.innerHTML = `
         <div class="scene-box">
           <div class="svg-toolbar">
-            <span class="svg-guide">👆 Bấm chọn <b>Tên ↔ Số (1–5)</b> theo chiều nào cũng được để nối dây!</span>
+            <span class="svg-guide">👆 Bấm chọn <b>Tên ↔ Chấm tròn trên tranh</b> theo chiều nào cũng được để nối dây!</span>
             <div class="btn-row">
               <button type="button" class="btn btn-outline btn-xs" id="sc-undo">↩ Hoàn tác</button>
               <button type="button" class="btn btn-outline btn-xs" id="sc-clear">🗑 Xóa dây</button>
@@ -1202,12 +1203,14 @@ window.SceneRenderer = (function () {
               ${hotspots.map(h => {
                 const matched = h.isExample ? h.exampleName : matches[h.qid];
                 const isPicking = selectedPinId === h.qid;
-                const st = checkState && checkState[h.qid];
+                const st = revealNumbers && checkState ? checkState[h.qid] : null;
                 const cls = isPicking ? "hs-picking" : st === "correct" ? "hs-ok" : st === "wrong" ? "hs-err" : matched ? "hs-active" : "";
+                const pinText = h.isExample ? "★" : (revealNumbers ? h.numLabel : "");
+                const pinAria = h.isExample ? "Câu ví dụ" : (revealNumbers ? `Điểm ${h.numLabel}` : "Chấm tròn trên tranh");
                 return `
                   <button type="button" class="hotspot-pin hotspot-circle ${cls} ${h.isExample ? "hs-example" : ""}"
-                    data-qid="${h.qid}" style="left:${h.x}%;top:${h.y}%;" aria-label="Điểm ${h.numLabel}">
-                    <span class="hs-num">${h.numLabel}</span>
+                    data-qid="${h.qid}" style="left:${h.x}%;top:${h.y}%;" aria-label="${pinAria}">
+                    <span class="hs-num">${pinText}</span>
                   </button>
                 `;
               }).join("")}

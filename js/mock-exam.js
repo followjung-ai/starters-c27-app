@@ -468,6 +468,7 @@ window.MockExam = (function () {
       answersL: savedDraft.answersL || {},
       answersRW: savedDraft.answersRW || {},
       checkedL: savedDraft.checkedL || {},
+      revealedLPart1: !!savedDraft.revealedLPart1,
       checkedRW: savedDraft.checkedRW || {},
       // 2-Step Gated Listening & Reading state per part
       step1Answers: savedDraft.step1Answers || {},
@@ -498,6 +499,7 @@ window.MockExam = (function () {
           answersL: state.answersL,
           answersRW: state.answersRW,
           checkedL: state.checkedL,
+          revealedLPart1: !!state.revealedLPart1,
           checkedRW: state.checkedRW,
           step1Answers: state.step1Answers,
           step1Checked: state.step1Checked,
@@ -733,7 +735,7 @@ window.MockExam = (function () {
             ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
             ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
             <div class="exam-questions">
-              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], state.checkedL[q.id], { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
+              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], (q.type === "svg_match" && !state.revealedLPart1) ? null : state.checkedL[q.id], { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
             </div>
           </div>
         `;
@@ -860,7 +862,7 @@ window.MockExam = (function () {
           });
         }
 
-        // Mount Part 1: Ảnh 2D Cartoon + Nút tròn đánh số
+        // Mount Part 1: Ảnh 2D Cartoon + Chấm tròn đồng nhất (chỉ hiện số 1..5 sau khi Nộp/Chấm điểm)
         if (p.part === 1 && window.SceneRenderer) {
           const p1Slot = container.querySelector(`#scene-p1-slot-${p.part}`);
           if (p1Slot) {
@@ -868,14 +870,27 @@ window.MockExam = (function () {
             const idPrefix = p.idPrefix || (test.id === "MOCK_01" ? "L1" : `${test.id}_L1`);
             const p1Saved = {};
             p.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
-            window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, isExam, newMatches => {
-              p.questions.forEach(q => {
-                state.answersL[q.id] = newMatches[q.id] || "";
-                state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
-                updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
-              });
-              persistDraft();
-            });
+            const mountP1 = (reveal) => {
+              window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, isExam, newMatches => {
+                p.questions.forEach(q => {
+                  state.answersL[q.id] = newMatches[q.id] || "";
+                  if (state.revealedLPart1) {
+                    state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id]);
+                    updateInstantQuestionBadge(container, q, state.answersL[q.id], state.checkedL[q.id], "L");
+                  } else {
+                    delete state.checkedL[q.id];
+                    const item = container.querySelector(`.eq-item[data-qid="${q.id}"]`);
+                    if (item) {
+                      item.classList.remove("eq-correct", "eq-wrong");
+                      const svgVal = item.querySelector(".eq-svg-val");
+                      if (svgVal) svgVal.innerHTML = state.answersL[q.id] ? `Đã nối với tên: <b>${escapeHtml(state.answersL[q.id])}</b>` : "👆 Bấm chọn Tên và Chấm tròn trên tranh ở trên để nối dây";
+                    }
+                  }
+                });
+                persistDraft();
+              }, { revealNumbers: reveal });
+            };
+            mountP1(!!state.revealedLPart1);
           }
         }
 
@@ -906,6 +921,24 @@ window.MockExam = (function () {
       if (gradeSingleBtn) {
         gradeSingleBtn.onclick = () => {
           window.SpeechService.stopAllAudio();
+          state.revealedLPart1 = true;
+          visibleParts.forEach(vp => {
+            if (vp.part === 1) {
+              (vp.questions || []).forEach(q => {
+                state.checkedL[q.id] = checkSingleAnswer(q, state.answersL[q.id] || "");
+                updateInstantQuestionBadge(container, q, state.answersL[q.id] || "", state.checkedL[q.id], "L");
+              });
+              const p1Slot = container.querySelector(`#scene-p1-slot-${vp.part}`);
+              if (p1Slot && window.SceneRenderer) {
+                const sceneKey = vp.sceneKey || (test.id === "MOCK_01" ? "mock01_L_p1" : "park_L_p1");
+                const idPrefix = vp.idPrefix || (test.id === "MOCK_01" ? "L1" : `${test.id}_L1`);
+                const p1Saved = {};
+                vp.questions.forEach(q => { if (state.answersL[q.id]) p1Saved[q.id] = state.answersL[q.id]; });
+                window.SceneRenderer.mountPart1Scene(p1Slot, sceneKey, idPrefix, p1Saved, state.checkedL, isExam, () => {}, { revealNumbers: true });
+              }
+            }
+          });
+          persistDraft();
           const res = gradeParts(visibleParts, state.answersL, `Listening Part ${activeP}`);
           const box = container.querySelector("#single-part-result");
           if (box) {
@@ -922,6 +955,8 @@ window.MockExam = (function () {
       if (submitLBtn) {
         submitLBtn.onclick = () => {
           window.SpeechService.stopAllAudio();
+          state.revealedLPart1 = true;
+          persistDraft();
           const res = gradeParts(test.listening.parts, state.answersL, "Listening");
           state.scoreL = res;
           state.wrongItems.push(...res.wrongs);
@@ -1650,7 +1685,10 @@ window.MockExam = (function () {
 
   function renderExamQuestion(q, skill, numIdx, currentVal, checkStatus, opts = {}) {
     const val = currentVal || "";
-    const promptHtml = (skill === "RW" && opts.lightHints) ? applyLightHintsHtml(q.prompt) : formatBold(q.prompt);
+    const displayPrompt = q.type === "svg_match"
+      ? `Câu ${numIdx}: Nghe và nối tên với đúng người trên tranh`
+      : q.prompt;
+    const promptHtml = (skill === "RW" && opts.lightHints) ? applyLightHintsHtml(displayPrompt) : formatBold(displayPrompt);
     const statusClass = checkStatus === "correct" ? "eq-correct" : checkStatus === "wrong" ? "eq-wrong" : "";
 
     // Thanh điều khiển cắt lẻ từng câu cho Listening: [▶ Nghe câu N] + [0.75x/1x] + [👁 Hiện chữ] (ẩn ở Chế độ Thi thật)
@@ -1683,7 +1721,7 @@ window.MockExam = (function () {
 
     let inputHtml = "";
     if (q.type === "svg_match" || q.type === "svg_colour") {
-      inputHtml = `<div class="eq-svg-val muted">${val ? `Đã chọn trên SVG: <b>${escapeHtml(val)}</b>` : (q.type === "svg_match" ? "👆 Bấm nối dây trên hình SVG ở trên" : "🎨 Bấm chọn màu & tô trực tiếp trên hình SVG ở trên")}</div>`;
+      inputHtml = `<div class="eq-svg-val muted">${val ? `Đã nối/chọn trên tranh: <b>${escapeHtml(val)}</b>` : (q.type === "svg_match" ? "👆 Bấm chọn Tên và Chấm tròn trên tranh ở trên để nối dây" : "🎨 Bấm chọn màu & tô trực tiếp trên tranh ở trên")}</div>`;
     } else if (q.type === "tickcross") {
       inputHtml = `
         <div class="eq-toggle-row">
