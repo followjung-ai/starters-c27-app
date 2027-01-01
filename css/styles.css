@@ -2455,3 +2455,24 @@ body {
     padding: 10px 12px;
   }
 }
+
+/* ===== Fullscreen Exam Focus Mode (v42) ===== */
+body.exam-focus-mode .app-header,
+body.exam-focus-mode .app-nav,
+body.exam-focus-mode .app-footer {
+  display: none !important;
+}
+
+body.exam-focus-mode .main-container {
+  padding-top: 8px !important;
+  padding-bottom: 24px !important;
+}
+
+body.exam-focus-mode .exam-meta-strip {
+  display: none !important;
+}
+
+.exam-short-inst {
+  margin: 2px 0 10px !important;
+  font-size: 0.88rem;
+}

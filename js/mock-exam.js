@@ -310,8 +310,34 @@ window.MockExam = (function () {
     return out;
   }
 
+  function getExamShortInstruction(skill, partNum) {
+    const p = Number(partNum);
+    if (skill === "L") {
+      if (p === 1) return "Nghe và nối tên với đúng người trên tranh.";
+      if (p === 2) return "Nghe và điền 1 tên riêng hoặc 1 con số.";
+      if (p === 3) return "Nghe và chọn đáp án đúng A, B hoặc C.";
+      if (p === 4) return "Nghe và tô đúng màu cho đồ vật trên tranh.";
+      return "Nghe và hoàn thành các câu hỏi bên dưới.";
+    }
+    if (skill === "RW") {
+      if (p === 1) return "Nhìn tranh, đọc câu và chọn ✓ (Đúng) hoặc ✗ (Sai).";
+      if (p === 2) return "Nhìn tranh, đọc câu và chọn YES hoặc NO.";
+      if (p === 3) return "Nhìn tranh và sắp xếp các chữ cái thành từ đúng.";
+      if (p === 4) return "Đọc đoạn văn và điền từ đúng trong Kho từ.";
+      if (p === 5) return "Nhìn tranh và trả lời mỗi câu bằng 1 từ.";
+    }
+    return "Nghe câu hỏi và trả lời rõ ràng.";
+  }
+
+  function setExamFocusMode(on) {
+    try {
+      document.body.classList.toggle("exam-focus-mode", !!on);
+    } catch {}
+  }
+
   function renderLobby(container, preselectTestId = null, autoOpenTestId = null, autoSkill = "L", autoMode = "practice") {
     clearTimer();
+    setExamFocusMode(false);
     window.SpeechService.stopAllAudio();
     const tests = getAvailableTests();
 
@@ -457,6 +483,7 @@ window.MockExam = (function () {
   }
 
   function startExamSession(container, test, initialSkill = "L", lockedMode = "practice", sessionOpts = null) {
+    setExamFocusMode(true);
     const opts = sessionOpts || {};
     const examMode = lockedMode === "exam" ? "exam" : "practice";
     const lockedParts = (examMode !== "exam" && Array.isArray(opts.lockedParts) && opts.lockedParts.length > 0)
@@ -731,6 +758,7 @@ window.MockExam = (function () {
       container.querySelector("#exam-back-lobby").onclick = () => {
         persistDraft();
         clearTimer();
+        setExamFocusMode(false);
         window.SpeechService.stopAllAudio();
         if (typeof opts.onExit === "function") opts.onExit();
         else renderLobby(container);
@@ -858,29 +886,32 @@ window.MockExam = (function () {
         // BƯỚC 2: HIỆN TRANH 2D + TƯƠNG TÁC NỐI DÂY / TÔ MÀU / ĐIỀN ĐÁP ÁN
         const isSceneDirectPart = (p.part === 1 || p.part === 4) && (p.questions || []).every(q => q.type === "svg_match" || q.type === "svg_colour");
         const questionsAreaHtml = isSceneDirectPart
-          ? `
+          ? (isExam ? "" : `
             <div class="p1-mini-clips-row">
               <span class="p1-mini-label">🎧 Nghe lẻ:</span>
               ${p.questions.map((q, qIdx) => `<button type="button" class="btn btn-outline btn-xs q-clip-play p1-mini-clip-btn" data-qid="${q.id}">▶ C${qIdx + 1}</button>`).join("")}
-              ${!isExam ? `<button type="button" class="btn btn-outline btn-xs q-clip-speed">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>` : ""}
+              <button type="button" class="btn btn-outline btn-xs q-clip-speed">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>
             </div>
-          `
+          `)
           : `
             <div class="exam-questions">
               ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], isExam ? null : (((q.type === "svg_match" && !state.revealedLPart1) || (q.type === "svg_colour" && !state.revealedLPart4)) ? null : state.checkedL[q.id]), { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
             </div>
           `;
 
+        const cleanTitleL = isExam ? String(p.title || "").replace(/\s*\([^)]*\)\s*$/, "") : p.title;
+        const partInstL = isExam ? getExamShortInstruction("L", p.part) : (p.instruction || "");
+
         return `
           <div class="card exam-part-card">
             <div class="gated-head">
               <div>
-                <h3>🎧 ${escapeHtml(p.title)}</h3>
+                <h3>🎧 ${escapeHtml(cleanTitleL)}</h3>
                 ${hasGatedStep1 ? `<span class="badge badge-done">🔓 Bước 2 / 2: Nghe đoạn & Làm bài tương tác</span>` : ""}
               </div>
               ${hasGatedStep1 ? `<button type="button" class="btn btn-outline btn-xs back-step1-btn" data-part="${p.part}">← Quay lại Bước 1</button>` : ""}
             </div>
-            <p class="muted">${escapeHtml(p.instruction || "")}</p>
+            <p class="muted exam-short-inst">${escapeHtml(partInstL)}</p>
             <div class="audio-slot" id="audio-slot-${p.part}"></div>
             ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
             ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
@@ -1377,16 +1408,18 @@ window.MockExam = (function () {
 
         const displayQuestions = isRetryRW ? (p.questions || []).filter(q => retrySetRW.has(q.id)) : (p.questions || []);
 
+        const cleanTitleRW = isExam ? String(p.title || "").replace(/\s*\([^)]*\)\s*$/, "") : p.title;
+        const partInstRW = isExam ? getExamShortInstruction("RW", p.part) : (p.instruction || "");
         return `
         <div class="card exam-part-card" data-rw-part="${p.part}">
           <div class="gated-head">
             <div>
-              <h3>📖 ${escapeHtml(p.title)}</h3>
+              <h3>📖 ${escapeHtml(cleanTitleRW)}</h3>
               ${hasGatedPrep ? `<span class="badge badge-done">🔓 Bước 2 / 2: Vào đề thật (Không lộ đáp án)</span>` : ""}
             </div>
             ${hasGatedPrep ? `<button type="button" class="btn btn-outline btn-xs rw-back-s1" data-part="${p.part}">← Quay lại Bước 1</button>` : ""}
           </div>
-          <p class="muted">${escapeHtml(p.instruction || "")}</p>
+          <p class="muted exam-short-inst">${escapeHtml(partInstRW)}</p>
           ${sceneImg && window.SceneRenderer ? window.SceneRenderer.renderSceneImageBox(sceneImg, "") : ""}
           ${storyHtml}
           ${wordBankHtml}
@@ -2073,21 +2106,20 @@ window.MockExam = (function () {
     const promptHtml = (skill === "RW" && opts.lightHints) ? applyLightHintsHtml(displayPrompt) : formatBold(displayPrompt);
     const statusClass = effectiveStatus === "correct" ? "eq-correct" : effectiveStatus === "wrong" ? "eq-wrong" : "";
 
-    // Thanh điều khiển cắt lẻ từng câu cho Listening: [▶ Nghe câu N] + [0.75x/1x] + [👁 Hiện chữ] (ẩn ở Chế độ Thi thật)
-    const clipBar = skill === "L" ? `
+    // Thanh điều khiển cắt lẻ từng câu cho Listening: CHỈ HIỆN ở chế độ Luyện tập (ẩn hoàn toàn ở mode=exam!)
+    const clipBar = (skill === "L" && !isExam) ? `
       <div class="q-clip-bar">
         <button type="button" class="btn btn-primary btn-xs q-clip-play" data-qid="${q.id}">▶ Nghe câu ${numIdx}</button>
-        ${!isExam ? `<button type="button" class="btn btn-outline btn-xs q-clip-speed">${opts.clipRate === 0.75 ? "0.75x" : "1x"}</button>` : ""}
-        ${!isExam ? `<button type="button" class="btn btn-outline btn-xs q-script-toggle">👁 Hiện chữ</button>` : ""}
-        ${!isExam ? `<span class="eq-instant-fb">
+        <button type="button" class="btn btn-outline btn-xs q-clip-speed">${opts.clipRate === 0.75 ? "0.75x" : "1x"}</button>
+        <button type="button" class="btn btn-outline btn-xs q-script-toggle">👁 Hiện chữ</button>
+        <span class="eq-instant-fb">
           ${effectiveStatus === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : effectiveStatus === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
-        </span>` : ""}
+        </span>
       </div>
-      ${!isExam ? `
       <div class="q-script-box hidden">
         📝 <b>Script câu ${numIdx}:</b> ${formatBold(q.script || q.prompt)}
         ${q.hintVi ? `<div class="muted" style="margin-top:4px;">💡 ${escapeHtml(q.hintVi)}</div>` : ""}
-      </div>` : ""}
+      </div>
     ` : (isExam ? "" : `
       <div class="q-clip-bar">
         <span class="eq-instant-fb">
@@ -2368,6 +2400,7 @@ window.MockExam = (function () {
     getAvailableTests,
     renderLobby,
     startExamSession,
+    setExamFocusMode,
     clearTimer
   };
 })();

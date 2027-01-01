@@ -124,7 +124,10 @@
         const skill = hp.get("skill") || "L";
         const changed = (tab !== currentTab) || (tab === "mock" && (testId !== activeMockTestId || mode !== activeMockMode || skill !== activeMockSkill));
         if (changed) {
-          if (window.MockExam) window.MockExam.clearTimer();
+          if (window.MockExam) {
+            window.MockExam.clearTimer();
+            if (tab !== "mock" || !testId) window.MockExam.setExamFocusMode(false);
+          }
           if (window.SpeechService) window.SpeechService.stopAllAudio();
           currentTab = tab;
           activeMockTestId = testId;
@@ -385,6 +388,7 @@
 
     $("#btn-switch-user").onclick = () => {
       window.MockExam.clearTimer();
+      window.MockExam.setExamFocusMode(false);
       window.SpeechService.stopAllAudio();
       window.StorageService.clearUser();
       renderLoginScreen();
@@ -393,6 +397,7 @@
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.onclick = () => {
         window.MockExam.clearTimer();
+        window.MockExam.setExamFocusMode(false);
         window.SpeechService.stopAllAudio();
         setNavState({ tab: btn.dataset.tab, testId: "", skill: "L" });
         renderAppShell();
