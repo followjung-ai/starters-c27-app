@@ -430,12 +430,12 @@ window.SpeakingEngine = (function () {
           <div id="sp-part-result"></div>
 
           ${partFilter > 0 ? `
-            <div class="exam-bottom-bar" style="margin-top:14px;">
+            <div class="exam-bottom-bar">
               ${prevPartNum
-                ? `<button type="button" class="btn btn-outline" id="sp-part-prev" data-target-part="${prevPartNum}">← Quay lại Part ${prevPartNum}</button>`
+                ? `<button type="button" class="btn btn-outline part-nav-btn" id="sp-part-prev" data-target-part="${prevPartNum}">← Part ${prevPartNum}</button>`
                 : `<span></span>`}
               ${nextPartNum
-                ? `<button type="button" class="btn btn-primary btn-lg" id="sp-part-next" data-target-part="${nextPartNum}">Sang Part ${nextPartNum} →</button>`
+                ? `<button type="button" class="btn btn-part-next part-nav-btn" id="sp-part-next" data-target-part="${nextPartNum}">Part ${nextPartNum} →</button>`
                 : `<button type="button" class="btn btn-success btn-lg" id="sp-part-submit">🏅 Nộp bài / Hoàn thành</button>`}
             </div>
           ` : ""}

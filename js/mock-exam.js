@@ -668,10 +668,10 @@ window.MockExam = (function () {
       const nextPart = hasNext ? partNumbers[idx + 1] : null;
 
       const leftHtml = hasPrev
-        ? `<button type="button" class="btn btn-outline" id="part-nav-prev" data-target-part="${prevPart}">← Quay lại Part ${prevPart}</button>`
+        ? `<button type="button" class="btn btn-outline part-nav-btn" id="part-nav-prev" data-target-part="${prevPart}">← Part ${prevPart}</button>`
         : `<span></span>`;
       const rightHtml = hasNext
-        ? `<button type="button" class="btn btn-primary btn-lg" id="part-nav-next" data-target-part="${nextPart}">Sang Part ${nextPart} →</button>`
+        ? `<button type="button" class="btn btn-part-next part-nav-btn" id="part-nav-next" data-target-part="${nextPart}">Part ${nextPart} →</button>`
         : finalSubmitBtnHtml;
 
       return `
@@ -874,7 +874,7 @@ window.MockExam = (function () {
               </div>
 
               <div class="step1-footer">
-                <button type="button" class="btn btn-primary s1-verify-btn" data-part="${p.part}">✅ OK - Kiểm tra Bước 1</button>
+                <button type="button" class="btn btn-success btn-verify-step1 s1-verify-btn" data-part="${p.part}">✅ OK - Kiểm tra Bước 1</button>
                 ${anyChecked && !isUnlocked ? `<div class="fb-err" style="margin-top:10px;">Con đúng <b>${okC}/${totalC}</b> câu (cần ≥80%). Hãy nghe lại các câu báo đỏ rồi bấm <b>OK - Kiểm tra Bước 1</b> nhé!</div>` : ""}
                 ${isUnlocked ? `
                   <div class="fb-ok" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -1349,7 +1349,7 @@ window.MockExam = (function () {
               </div>
 
               <div class="step1-footer">
-                <button type="button" class="btn btn-primary rw-verify-s1" data-part="${p.part}">✅ OK - Kiểm tra Bước 1</button>
+                <button type="button" class="btn btn-success btn-verify-step1 rw-verify-s1" data-part="${p.part}">✅ OK - Kiểm tra Bước 1</button>
                 ${anyChk && !isUnlocked ? `<div class="fb-err" style="margin-top:10px;">Con đúng <b>${okP}/${totalP}</b> câu (cần ≥80%). Hãy xem lại các câu báo đỏ rồi bấm kiểm tra lại nhé!</div>` : ""}
                 ${isUnlocked ? `
                   <div class="fb-ok" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
