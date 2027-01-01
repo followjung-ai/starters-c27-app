@@ -401,7 +401,7 @@ window.SpeakingEngine = (function () {
               <div class="sp-recorder-bar">
                 <button type="button" class="btn btn-danger btn-sm" id="sp-rec-btn">${gradedInfo ? "🔴 Thu âm lại" : "🎙️ Thu âm trả lời"}</button>
                 <span id="sp-live-status" class="muted" style="font-size:0.86rem;">
-                  ${SpeechRecAPI ? "Bấm Thu âm, trả lời bằng tiếng Anh rồi bấm Dừng để chấm điểm tự động." : "Bấm Thu âm để nghe lại giọng, hoặc gõ câu trả lời tiếng Anh bên dưới để chấm."}
+                  Bấm Thu âm, trả lời bằng tiếng Anh rồi bấm Dừng để chấm điểm tự động.
                 </span>
                 <label class="sp-done-check" style="margin-left:auto;">
                   <input type="checkbox" id="sp-spoken-chk" ${isSpoken ? "checked" : ""}> Đã trả lời
@@ -412,10 +412,6 @@ window.SpeakingEngine = (function () {
                 ${recUrl ? `<audio controls src="${recUrl}"></audio>` : ""}
               </div>
               ${speechResultHtml}
-              <div class="sp-fallback-type-row">
-                <input type="text" id="sp-type-answer" class="text-input" placeholder="Hoặc gõ câu trả lời tiếng Anh của con nếu máy không có mic..." autocomplete="off">
-                <button type="button" class="btn btn-outline btn-xs" id="sp-type-grade-btn">✅ Chấm câu trả lời</button>
-              </div>
             </div>
           ` : ""}
 
@@ -821,10 +817,23 @@ window.SpeakingEngine = (function () {
         };
       }
 
+      function stopSpeakingMedia() {
+        try {
+          if (window.SpeechService) {
+            window.SpeechService.stopAllAudio();
+            if (activeRecordingId) window.SpeechService.stopRecording();
+          }
+          if (speechRec && typeof speechRec.stop === "function") {
+            speechRec.stop();
+          }
+        } catch {}
+        activeRecordingId = null;
+      }
+
       const spPartPrev = container.querySelector("#sp-part-prev");
       if (spPartPrev) {
         spPartPrev.onclick = () => {
-          stopRecAndAudio();
+          stopSpeakingMedia();
           save();
           if (callbacks && callbacks.onSwitchPart) callbacks.onSwitchPart(Number(spPartPrev.dataset.targetPart));
         };
@@ -832,7 +841,7 @@ window.SpeakingEngine = (function () {
       const spPartNext = container.querySelector("#sp-part-next");
       if (spPartNext) {
         spPartNext.onclick = () => {
-          stopRecAndAudio();
+          stopSpeakingMedia();
           save();
           if (callbacks && callbacks.onSwitchPart) callbacks.onSwitchPart(Number(spPartNext.dataset.targetPart));
         };
@@ -840,7 +849,7 @@ window.SpeakingEngine = (function () {
       const spPartSubmit = container.querySelector("#sp-part-submit");
       if (spPartSubmit) {
         spPartSubmit.onclick = () => {
-          stopRecAndAudio();
+          stopSpeakingMedia();
           const gradableAll = allSteps.filter(s => s.mode !== "scene_intro" && s.mode !== "closing");
           const doneAll = gradableAll.filter(s => sp.doneMap[s.id]).length;
           save();
