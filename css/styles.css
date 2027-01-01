@@ -2311,3 +2311,147 @@ body {
   border-color: #4f46e5;
   color: #fff;
 }
+
+/* ===== Mobile-First Slim Sticky Nav & Compact P1 Layout (v41) ===== */
+.exam-sticky-nav {
+  padding: 6px 10px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.exam-sticky-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 36px;
+  flex-wrap: nowrap;
+}
+
+.exam-back-mini,
+.exam-reset-mini {
+  flex-shrink: 0;
+  padding: 5px 9px !important;
+  font-size: 0.84rem !important;
+}
+
+.clock-pill-mini {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.exam-sticky-parts {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.exam-sticky-parts::-webkit-scrollbar { display: none; }
+
+.exam-sticky-parts .exam-part-pills {
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+
+.exam-part-pills .p-short { display: none; }
+.exam-part-pills .p-full { display: inline; }
+
+.exam-meta-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.exam-meta-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.exam-meta-strip .step-pill {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  border-radius: 999px;
+}
+
+.p1-mini-clips-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.p1-mini-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #475569;
+  margin-right: 2px;
+}
+
+.p1-mini-clip-btn {
+  padding: 4px 10px !important;
+  font-size: 0.8rem !important;
+  font-weight: 800;
+  border-radius: 999px !important;
+}
+
+.name-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 4px;
+  margin: 4px 0;
+}
+
+@media (max-width: 640px) {
+  .exam-sticky-nav {
+    padding: 5px 8px;
+    border-radius: 10px;
+    top: 2px;
+  }
+  .exam-part-pills .p-full { display: none; }
+  .exam-part-pills .p-short { display: inline; }
+  .exam-part-pills .part-filter-btn {
+    padding: 4px 9px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .exam-meta-strip {
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .exam-nav-title {
+    font-size: 0.86rem;
+  }
+  .name-chips-row {
+    gap: 6px;
+    padding: 6px 2px;
+  }
+  .name-chip-btn {
+    padding: 5px 10px;
+    font-size: 0.82rem;
+  }
+  .exam-bottom-bar {
+    padding: 10px 12px;
+  }
+}

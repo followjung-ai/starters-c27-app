@@ -625,7 +625,7 @@ window.MockExam = (function () {
           ${partNumbers.map(n => {
             const done = isPartCompleted(skill, n);
             const active = curP === n;
-            return `<button type="button" class="part-filter-btn ${active ? "active" : ""} ${done ? "part-done" : ""}" data-pnum="${n}">Part ${n}${done ? " ✓" : ""}</button>`;
+            return `<button type="button" class="part-filter-btn ${active ? "active" : ""} ${done ? "part-done" : ""}" data-pnum="${n}"><span class="p-full">Part </span><span class="p-short">P</span>${n}${done ? " ✓" : ""}</button>`;
           }).join("")}
         </div>
       `;
@@ -690,41 +690,38 @@ window.MockExam = (function () {
     function renderShell(contentHtml, partBarHtml = "") {
       const isExam = state.examMode === "exam";
       const showClock = isExam && state.activeSkill !== "CERT";
-      const backLabel = opts.backLabel || "← Quay lại";
+      const backLabel = opts.backLabel || "←";
       container.innerHTML = `
         <div id="exam-main" class="exam-main-wrap">
           <div class="exam-sticky-nav">
-            <div class="exam-nav-top">
-              <div class="exam-nav-left">
-                <button type="button" class="btn btn-outline btn-xs" id="exam-back-lobby">${escapeHtml(backLabel)}</button>
-                <span class="exam-nav-title">${escapeHtml(opts.headerTitle || test.name)}</span>
-                <span class="mode-lock-badge ${isExam ? "mode-lock-exam" : "mode-lock-practice"}">
-                  ${isExam ? "🔥 Thi thật" : (lockedParts ? `🎯 BTVN P${lockedParts.join("&")}` : "🎯 Luyện tập")}
-                </span>
-              </div>
-              <div class="exam-nav-right">
-                ${showClock ? `<div class="clock-pill">⏱️ <span id="exam-clock">${formatClock(state.remainingSec)}</span></div>` : ""}
-                <button type="button" class="btn btn-outline btn-xs" id="exam-reset-btn" title="Làm lại từ đầu">↻</button>
-              </div>
+            <div class="exam-sticky-row">
+              <button type="button" class="btn btn-outline btn-xs exam-back-mini" id="exam-back-lobby" title="Quay lại">${escapeHtml(backLabel)}</button>
+              ${showClock ? `<div class="clock-pill clock-pill-mini">⏱ <span id="exam-clock">${formatClock(state.remainingSec)}</span></div>` : ""}
+              <div class="exam-sticky-parts">${partBarHtml || ""}</div>
+              <button type="button" class="btn btn-outline btn-xs exam-reset-mini" id="exam-reset-btn" title="Làm lại từ đầu">↻</button>
             </div>
+          </div>
 
-            ${(!lockedParts || partBarHtml) ? `
-            <div class="exam-nav-strip">
-              ${lockedParts ? "" : `
-              <div class="exam-skill-pills">
-                ${isExam ? `
-                  <span class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}">🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5)` : ""}</span>
-                  <span class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}">📖 R&amp;W ${state.scoreRW ? `(${state.scoreRW.shields}/5)` : ""}</span>
-                  <span class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}">🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5)` : ""}</span>
-                  <span class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">🏅 Kết quả</span>
-                ` : `
-                  <button type="button" class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}" data-jump-skill="L">🎧 Listening</button>
-                  <button type="button" class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}" data-jump-skill="RW">📖 R&amp;W</button>
-                  <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">🎤 Speaking</button>
-                `}
-              </div>`}
-              ${partBarHtml || ""}
-            </div>` : ""}
+          <div class="exam-meta-strip">
+            <div class="exam-meta-title-row">
+              <span class="exam-nav-title">${escapeHtml(opts.headerTitle || test.name)}</span>
+              <span class="mode-lock-badge ${isExam ? "mode-lock-exam" : "mode-lock-practice"}">
+                ${isExam ? "🔥 Thi thật" : (lockedParts ? `🎯 BTVN P${lockedParts.join("&")}` : "🎯 Luyện tập")}
+              </span>
+            </div>
+            ${lockedParts ? "" : `
+            <div class="exam-skill-pills">
+              ${isExam ? `
+                <span class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}">🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5)` : ""}</span>
+                <span class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}">📖 R&amp;W ${state.scoreRW ? `(${state.scoreRW.shields}/5)` : ""}</span>
+                <span class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}">🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5)` : ""}</span>
+                <span class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">🏅 Kết quả</span>
+              ` : `
+                <button type="button" class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}" data-jump-skill="L">🎧 Listening</button>
+                <button type="button" class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}" data-jump-skill="RW">📖 R&amp;W</button>
+                <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">🎤 Speaking</button>
+              `}
+            </div>`}
           </div>
 
           <div id="exam-body">${contentHtml}</div>
@@ -859,6 +856,21 @@ window.MockExam = (function () {
         }
 
         // BƯỚC 2: HIỆN TRANH 2D + TƯƠNG TÁC NỐI DÂY / TÔ MÀU / ĐIỀN ĐÁP ÁN
+        const isSceneDirectPart = (p.part === 1 || p.part === 4) && (p.questions || []).every(q => q.type === "svg_match" || q.type === "svg_colour");
+        const questionsAreaHtml = isSceneDirectPart
+          ? `
+            <div class="p1-mini-clips-row">
+              <span class="p1-mini-label">🎧 Nghe lẻ:</span>
+              ${p.questions.map((q, qIdx) => `<button type="button" class="btn btn-outline btn-xs q-clip-play p1-mini-clip-btn" data-qid="${q.id}">▶ C${qIdx + 1}</button>`).join("")}
+              ${!isExam ? `<button type="button" class="btn btn-outline btn-xs q-clip-speed">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>` : ""}
+            </div>
+          `
+          : `
+            <div class="exam-questions">
+              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], isExam ? null : (((q.type === "svg_match" && !state.revealedLPart1) || (q.type === "svg_colour" && !state.revealedLPart4)) ? null : state.checkedL[q.id]), { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
+            </div>
+          `;
+
         return `
           <div class="card exam-part-card">
             <div class="gated-head">
@@ -872,9 +884,7 @@ window.MockExam = (function () {
             <div class="audio-slot" id="audio-slot-${p.part}"></div>
             ${p.part === 1 ? `<div class="svg-canvas-slot" id="scene-p1-slot-${p.part}"></div>` : ""}
             ${p.part === 4 ? `<div class="svg-canvas-slot" id="scene-p4-slot-${p.part}"></div>` : ""}
-            <div class="exam-questions">
-              ${p.questions.map((q, qIdx) => renderExamQuestion(q, "L", qIdx + 1, state.answersL[q.id], isExam ? null : (((q.type === "svg_match" && !state.revealedLPart1) || (q.type === "svg_colour" && !state.revealedLPart4)) ? null : state.checkedL[q.id]), { isExam, clipRate: isExam ? 1.0 : state.clipRate, audioUrl: p.audioUrl })).join("")}
-            </div>
+            ${questionsAreaHtml}
           </div>
         `;
       }).join("");
