@@ -466,19 +466,21 @@ window.MockExam = (function () {
     let savedDraft = {};
     try { savedDraft = JSON.parse(localStorage.getItem(draftKey) || "{}"); } catch {}
 
-    function filterPartsByActive(parts, activeP) {
+    function filterPartsByAllowed(parts) {
       if (lockedParts) {
         const set = new Set(lockedParts);
         const filtered = parts.filter(p => set.has(Number(p.part)));
         return filtered.length ? filtered : parts;
       }
-      return activeP > 0 ? parts.filter(p => Number(p.part) === activeP) : parts;
+      return parts;
     }
 
     const state = {
       test,
       examMode, // KHÓA CỨNG trong suốt phiên làm bài ("practice" | "exam")
-      partFilter: examMode === "exam" ? { L: 0, RW: 0, S: 0 } : (savedDraft.partFilter || { L: 0, RW: 0, S: 0 }),
+      partFilter: (savedDraft.partFilter && typeof savedDraft.partFilter === "object")
+        ? { L: Number(savedDraft.partFilter.L || 0), RW: Number(savedDraft.partFilter.RW || 0), S: Number(savedDraft.partFilter.S || 0) }
+        : { L: 0, RW: 0, S: 0 },
       clipRate: examMode === "exam" ? 1.0 : (savedDraft.clipRate || 0.75),
       rwLightHints: examMode === "exam" ? false : (savedDraft.rwLightHints !== undefined ? savedDraft.rwLightHints : true),
       activeSkill: initialSkill || "L",
@@ -582,38 +584,107 @@ window.MockExam = (function () {
       try {
         const active = document.activeElement;
         if (active && typeof active.blur === "function") active.blur();
-        const examMain = container.querySelector("#exam-main") || container;
-        if (examMain && typeof examMain.getBoundingClientRect === "function") {
-          const rectTop = examMain.getBoundingClientRect().top + window.scrollY;
-          window.scrollTo({ top: Math.max(0, Math.round(rectTop) - 8), behavior: "instant" });
-        } else {
-          window.scrollTo({ top: 0, behavior: "instant" });
-        }
+        window.scrollTo({ top: 0, behavior: "instant" });
       } catch {
         window.scrollTo(0, 0);
       }
     }
 
+    function isPartCompleted(skill, partNum) {
+      if (skill === "L") {
+        const p = (test.listening?.parts || []).find(x => Number(x.part) === Number(partNum));
+        if (!p || !(p.questions || []).length) return false;
+        return p.questions.every(q => String(state.answersL[q.id] || "").trim() !== "");
+      }
+      if (skill === "RW") {
+        const p = (test.readingWriting?.parts || []).find(x => Number(x.part) === Number(partNum));
+        if (!p || !(p.questions || []).length) return false;
+        return p.questions.every(q => String(state.answersRW[q.id] || "").trim() !== "");
+      }
+      if (skill === "S") {
+        const p = (test.speaking?.parts || []).find(x => Number(x.part) === Number(partNum));
+        if (!p || !(p.prompts || []).length) return false;
+        return p.prompts.every(pr => !!state.speakingDone[pr.id]);
+      }
+      return false;
+    }
+
+    function resolveCurrentPart(skill, partNumbers) {
+      if (!partNumbers.length) return 0;
+      const cur = Number((state.partFilter || {})[skill] || 0);
+      if (partNumbers.includes(cur)) return cur;
+      state.partFilter[skill] = partNumbers[0];
+      return partNumbers[0];
+    }
+
     function renderPartSelectorBar(skill, partNumbers) {
-      const curP = Number((state.partFilter || {})[skill] || 0);
+      if (!partNumbers || partNumbers.length <= 1) return "";
+      const curP = resolveCurrentPart(skill, partNumbers);
       return `
         <div class="exam-part-pills">
-          <button type="button" class="part-filter-btn ${curP === 0 ? "active" : ""}" data-pnum="0">Tất cả</button>
-          ${partNumbers.map(n => `<button type="button" class="part-filter-btn ${curP === n ? "active" : ""}" data-pnum="${n}">P${n}</button>`).join("")}
+          ${partNumbers.map(n => {
+            const done = isPartCompleted(skill, n);
+            const active = curP === n;
+            return `<button type="button" class="part-filter-btn ${active ? "active" : ""} ${done ? "part-done" : ""}" data-pnum="${n}">Part ${n}${done ? " ✓" : ""}</button>`;
+          }).join("")}
         </div>
       `;
     }
 
-    function bindPartSelectorBar(skill, rerenderFn) {
+    function renderPartBottomNav(skill, partNumbers, currentP, finalSubmitBtnHtml) {
+      const idx = partNumbers.indexOf(currentP);
+      const hasPrev = idx > 0;
+      const hasNext = idx >= 0 && idx < partNumbers.length - 1;
+      const prevPart = hasPrev ? partNumbers[idx - 1] : null;
+      const nextPart = hasNext ? partNumbers[idx + 1] : null;
+
+      const leftHtml = hasPrev
+        ? `<button type="button" class="btn btn-outline" id="part-nav-prev" data-target-part="${prevPart}">← Quay lại Part ${prevPart}</button>`
+        : `<span></span>`;
+      const rightHtml = hasNext
+        ? `<button type="button" class="btn btn-primary btn-lg" id="part-nav-next" data-target-part="${nextPart}">Sang Part ${nextPart} →</button>`
+        : finalSubmitBtnHtml;
+
+      return `
+        <div class="exam-bottom-bar">
+          ${leftHtml}
+          ${rightHtml}
+        </div>
+      `;
+    }
+
+    function bindPartPagination(skill, rerenderFn) {
       container.querySelectorAll(".part-filter-btn").forEach(btn => {
         btn.onclick = () => {
+          const target = Number(btn.dataset.pnum);
+          if (target === Number(state.partFilter[skill])) return;
           window.SpeechService.stopAllAudio();
-          state.partFilter[skill] = Number(btn.dataset.pnum);
+          state.partFilter[skill] = target;
           persistDraft();
           rerenderFn();
           scrollToExamTop();
         };
       });
+      const prevBtn = container.querySelector("#part-nav-prev");
+      if (prevBtn) {
+        prevBtn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          state.partFilter[skill] = Number(prevBtn.dataset.targetPart);
+          persistDraft();
+          rerenderFn();
+          scrollToExamTop();
+        };
+      }
+      const nextBtn = container.querySelector("#part-nav-next");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          window.SpeechService.stopAllAudio();
+          state.partFilter[skill] = Number(nextBtn.dataset.targetPart);
+          persistDraft();
+          rerenderFn();
+          scrollToExamTop();
+        };
+      }
     }
 
     function renderShell(contentHtml, partBarHtml = "") {
@@ -699,14 +770,16 @@ window.MockExam = (function () {
       const isExam = state.examMode === "exam";
       const isRetryL = isExam && state.retryMode && Array.isArray(state.retryWrongIdsL);
       const retrySetL = isRetryL ? new Set(state.retryWrongIdsL) : null;
-      const activeP = isExam ? 0 : (lockedParts ? lockedParts[0] : Number((state.partFilter || {}).L || 0));
-      let visibleParts = filterPartsByActive(test.listening.parts, activeP);
+      let allowedPartsL = filterPartsByAllowed(test.listening.parts || []);
       if (isRetryL) {
-        visibleParts = visibleParts
+        allowedPartsL = allowedPartsL
           .map(p => ({ ...p, questions: (p.questions || []).filter(q => retrySetL.has(q.id)) }))
           .filter(p => p.questions.length > 0);
       }
-      const partBar = (isExam || lockedParts) ? "" : renderPartSelectorBar("L", test.listening.parts.map(p => p.part));
+      const partNumsL = allowedPartsL.map(p => Number(p.part));
+      const activeP = resolveCurrentPart("L", partNumsL);
+      const visibleParts = allowedPartsL.filter(p => Number(p.part) === activeP);
+      const partBar = renderPartSelectorBar("L", partNumsL);
       const retryBannerL = isRetryL ? `
         <div class="card retry-banner">
           🔄 <b>Làm lại các câu sai (Listening):</b> Chỉ hiển thị <b>${state.retryWrongIdsL.length}</b> câu con vừa làm chưa đúng (đã xóa đáp án cũ). Con làm lại rồi bấm nộp bài nhé!
@@ -807,33 +880,20 @@ window.MockExam = (function () {
       }).join("");
 
       const submitLLabel = isRetryL
-        ? ((state.retryWrongIdsRW || []).length > 0 ? "Nộp Listening & Làm lại câu sai R&W →" : "Nộp bài & Xem kết quả →")
-        : "Nộp phần Listening & Sang Reading & Writing →";
+        ? ((state.retryWrongIdsRW || []).length > 0 ? "Nộp Listening & Làm lại câu sai R&W →" : "🏅 Nộp bài & Xem kết quả")
+        : "🏅 Nộp Listening & Sang R&W →";
+      const finalBtnL = lockedParts
+        ? `<button type="button" class="btn btn-success btn-lg" id="grade-single-part">✅ Nộp bài Part ${lockedParts.join(" & ")}</button>`
+        : `<button type="button" class="btn btn-success btn-lg" id="submit-L">${submitLLabel}</button>`;
 
       renderShell(`
         ${retryBannerL}
         ${partsHtml}
         <div id="single-part-result"></div>
-        <div class="exam-bottom-bar">
-          <button type="button" class="btn btn-outline" id="exam-bottom-prev">← Quay lại</button>
-          ${activeP > 0
-            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${lockedParts ? lockedParts.join(" & ") : activeP}</button>`
-            : `<button type="button" class="btn btn-primary btn-lg" id="submit-L">${submitLLabel}</button>`}
-        </div>
+        ${renderPartBottomNav("L", partNumsL, activeP, finalBtnL)}
       `, partBar);
 
-      const bottomPrevL = container.querySelector("#exam-bottom-prev");
-      if (bottomPrevL) {
-        bottomPrevL.onclick = () => {
-          persistDraft();
-          clearTimer();
-          window.SpeechService.stopAllAudio();
-          if (typeof opts.onExit === "function") opts.onExit();
-          else renderLobby(container);
-        };
-      }
-
-      bindPartSelectorBar("L", renderListening);
+      bindPartPagination("L", renderListening);
 
       // Bind sự kiện cho Bước 1 (Gated Listening) — dùng Singleton Audio + so sánh chuẩn 1 chỉ số duy nhất (oidx)
       container.querySelectorAll(".s1-play-loop").forEach(btn => {
@@ -1083,7 +1143,7 @@ window.MockExam = (function () {
           });
           persistDraft();
           const partLabel = lockedParts ? `Part ${lockedParts.join(" & ")}` : `Part ${activeP}`;
-          const res = gradeParts(visibleParts, state.answersL, `Listening ${partLabel}`);
+          const res = gradeParts(allowedPartsL, state.answersL, `Listening ${partLabel}`);
           const pct = Math.round((res.correct / Math.max(1, res.total)) * 100);
           if (typeof opts.onPartCompleted === "function") opts.onPartCompleted({ ...res, pct });
           const box = container.querySelector("#single-part-result");
@@ -1169,13 +1229,15 @@ window.MockExam = (function () {
       const isRetryRW = isExam && state.retryMode && Array.isArray(state.retryWrongIdsRW);
       const retrySetRW = isRetryRW ? new Set(state.retryWrongIdsRW) : null;
       const useLightHints = !isExam && state.rwLightHints;
-      const activeP = isExam ? 0 : (lockedParts ? lockedParts[0] : Number((state.partFilter || {}).RW || 0));
-      let visibleParts = filterPartsByActive(test.readingWriting.parts, activeP);
+      let allowedPartsRW = filterPartsByAllowed(test.readingWriting.parts || []);
       if (isRetryRW) {
-        visibleParts = visibleParts
+        allowedPartsRW = allowedPartsRW
           .filter(p => (p.questions || []).some(q => retrySetRW.has(q.id)));
       }
-      const partBar = (isExam || lockedParts) ? "" : renderPartSelectorBar("RW", test.readingWriting.parts.map(p => p.part));
+      const partNumsRW = allowedPartsRW.map(p => Number(p.part));
+      const activeP = resolveCurrentPart("RW", partNumsRW);
+      const visibleParts = allowedPartsRW.filter(p => Number(p.part) === activeP);
+      const partBar = renderPartSelectorBar("RW", partNumsRW);
       const retryBannerRW = isRetryRW ? `
         <div class="card retry-banner">
           🔄 <b>Làm lại các câu sai (Reading & Writing):</b> Chỉ hiển thị <b>${state.retryWrongIdsRW.length}</b> câu con vừa làm chưa đúng (đã xóa đáp án cũ). Con sửa lại rồi bấm nộp bài nhé!
@@ -1327,34 +1389,20 @@ window.MockExam = (function () {
       `;
       }).join("");
 
-      const submitRWLabel = isRetryRW ? "Nộp bài & Xem kết quả →" : "Nộp Reading & Writing & Sang Speaking →";
+      const submitRWLabel = isRetryRW ? "🏅 Nộp bài & Xem kết quả" : "🏅 Nộp R&W & Sang Speaking →";
+      const finalBtnRW = lockedParts
+        ? `<button type="button" class="btn btn-success btn-lg" id="grade-single-part">✅ Nộp bài Part ${lockedParts.join(" & ")}</button>`
+        : `<button type="button" class="btn btn-success btn-lg" id="submit-RW">${submitRWLabel}</button>`;
 
       renderShell(`
         ${retryBannerRW}
         ${hintsBar}
         ${partsHtml}
         <div id="single-part-result"></div>
-        <div class="exam-bottom-bar">
-          <button type="button" class="btn btn-outline" id="exam-bottom-prev">← Quay lại</button>
-          ${activeP > 0
-            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${lockedParts ? lockedParts.join(" & ") : activeP}</button>`
-            : `<button type="button" class="btn btn-primary btn-lg" id="submit-RW">${submitRWLabel}</button>`}
-        </div>
+        ${renderPartBottomNav("RW", partNumsRW, activeP, finalBtnRW)}
       `, partBar);
 
-      const bottomPrevRW = container.querySelector("#exam-bottom-prev");
-      if (bottomPrevRW) {
-        bottomPrevRW.onclick = () => {
-          persistDraft();
-          window.SpeechService.stopAllAudio();
-          if (lockedParts && typeof opts.onExit === "function") opts.onExit();
-          else if (!isExam) { renderListening(); scrollToExamTop(); }
-          else if (typeof opts.onExit === "function") opts.onExit();
-          else renderLobby(container);
-        };
-      }
-
-      bindPartSelectorBar("RW", renderRW);
+      bindPartPagination("RW", renderRW);
 
       const hintsToggle = container.querySelector("#rw-light-hints-toggle");
       if (hintsToggle) {
@@ -1410,7 +1458,7 @@ window.MockExam = (function () {
       if (gradeSingleRW) {
         gradeSingleRW.onclick = () => {
           const partLabel = lockedParts ? `Part ${lockedParts.join(" & ")}` : `Part ${activeP}`;
-          const res = gradeParts(visibleParts, state.answersRW, `R&W ${partLabel}`);
+          const res = gradeParts(allowedPartsRW, state.answersRW, `R&W ${partLabel}`);
           const pct = Math.round((res.correct / Math.max(1, res.total)) * 100);
           if (typeof opts.onPartCompleted === "function") opts.onPartCompleted({ ...res, pct });
           const box = container.querySelector("#single-part-result");
@@ -1451,13 +1499,18 @@ window.MockExam = (function () {
       startCountdown(window.APP_CONFIG.EXAM_TIMERS.S);
 
       const isExam = state.examMode === "exam";
-      const activeP = isExam ? 0 : (lockedParts ? lockedParts[0] : Number((state.partFilter || {}).S || 0));
-      const partBar = (isExam || lockedParts) ? "" : renderPartSelectorBar("S", [1, 2, 3, 4]);
+      const spAllParts = test.speaking && test.speaking.interactive
+        ? [1, 2, 3, 4]
+        : (test.speaking?.parts || []).map(p => Number(p.part));
+      const partNumsS = lockedParts ? spAllParts.filter(n => lockedParts.includes(n)) : spAllParts;
+      const safePartNumsS = partNumsS.length ? partNumsS : spAllParts;
+      const activeP = resolveCurrentPart("S", safePartNumsS);
+      const partBar = renderPartSelectorBar("S", safePartNumsS);
 
       // Nếu đề có kịch bản Speaking tương tác (Chạm Point & Kéo thả Object Cards)
       if (test.speaking && test.speaking.interactive && window.SpeakingEngine) {
         renderShell(`<div id="sp-interactive-host"></div>`, partBar);
-        bindPartSelectorBar("S", renderSpeaking);
+        bindPartPagination("S", renderSpeaking);
         const host = container.querySelector("#sp-interactive-host");
         window.SpeakingEngine.renderInteractive(host, test.speaking.interactive, state, {
           onPersist: () => persistDraft(),
@@ -1479,7 +1532,8 @@ window.MockExam = (function () {
       }
 
       let totalPrompts = 0;
-      const visibleSpParts = filterPartsByActive(test.speaking.parts, activeP);
+      const allowedSpParts = filterPartsByAllowed(test.speaking?.parts || []);
+      const visibleSpParts = allowedSpParts.filter(p => Number(p.part) === activeP);
       const partsHtml = visibleSpParts.map(p => {
         const spImg = (p.part === 1 || p.part === 2)
           ? (test.id === "MOCK_01" ? "images/scenes/mock01_S_scene.png" : "images/scenes/park_S_scene.png")
@@ -1518,29 +1572,15 @@ window.MockExam = (function () {
       `;
       }).join("");
 
+      const finalBtnS = `<button type="button" class="btn btn-success btn-lg" id="finish-exam">${lockedParts ? `✅ Nộp bài Part ${lockedParts.join(" & ")}` : "🏅 Nộp bài"}</button>`;
       renderShell(`
         <div class="card info-banner">
           👩‍🏫 <b>Hướng dẫn Speaking:</b> Bấm <b>Giám khảo hỏi</b> để nghe câu hỏi giọng Anh-Anh, bấm <b>Thu âm</b> để bé trả lời và nghe lại giọng mình.
         </div>
         ${partsHtml}
-        <div class="exam-bottom-bar">
-          <button type="button" class="btn btn-outline" id="exam-bottom-prev">← Quay lại</button>
-          <button type="button" class="btn btn-success btn-lg" id="finish-exam">${activeP > 0 ? `✅ Chấm điểm Part ${lockedParts ? lockedParts.join(" & ") : activeP}` : "🏅 Nộp bài & Nhận Chứng chỉ"}</button>
-        </div>
+        ${renderPartBottomNav("S", safePartNumsS, activeP, finalBtnS)}
       `, partBar);
-
-      const bottomPrevS = container.querySelector("#exam-bottom-prev");
-      if (bottomPrevS) {
-        bottomPrevS.onclick = () => {
-          persistDraft();
-          window.SpeechService.stopAllAudio();
-          if (lockedParts && typeof opts.onExit === "function") opts.onExit();
-          else if (!isExam) { renderRW(); scrollToExamTop(); }
-          else if (typeof opts.onExit === "function") opts.onExit();
-          else renderLobby(container);
-        };
-      }
-      bindPartSelectorBar("S", renderSpeaking);
+      bindPartPagination("S", renderSpeaking);
 
       container.querySelectorAll(".sp-listen").forEach(btn => {
         btn.onclick = () => window.SpeechService.speak(btn.dataset.text, 0.92);
