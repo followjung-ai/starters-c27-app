@@ -1356,9 +1356,21 @@ window.MockExam = (function () {
           `;
         }
 
-        const sceneImg = p.sceneImage || ((test.id === "MOCK_01" && p.part === 2) ? "images/scenes/mock01_RW_p2.png" : (test.id === "MOCK_01" && p.part === 5) ? "images/scenes/mock01_RW_p5.png" : "");
-        const storyHtml = Array.isArray(p.storyImages) && p.storyImages.length
-          ? `<div class="story-3grid">${p.storyImages.map(si => `<div class="story-card"><div class="story-lbl">${escapeHtml(si.label)}</div><img src="${si.src}" alt="${escapeAttr(si.label)}" class="story-img" onclick="window.openImageZoom('${si.src}')"></div>`).join("")}</div>`
+        const normStoryImages = Array.isArray(p.storyImages)
+          ? p.storyImages.map((si, idx) => {
+              if (typeof si === "string") return { src: si, label: `Picture ${idx + 1} (Tranh ${idx + 1})` };
+              return {
+                src: si.src || si.image || "",
+                label: si.label || `Picture ${idx + 1} (Tranh ${idx + 1})`
+              };
+            }).filter(si => si.src)
+          : [];
+        const sceneImg = normStoryImages.length
+          ? ""
+          : (p.sceneImage || ((test.id === "MOCK_01" && p.part === 2) ? "images/scenes/mock01_RW_p2.png" : (test.id === "MOCK_01" && p.part === 5) ? "images/scenes/mock01_RW_p5.png" : ""));
+        const useGroupedStoryP5 = (p.part === 5 && normStoryImages.length > 0 && !hasInlineBlanks);
+        const storyHtml = (!useGroupedStoryP5 && normStoryImages.length)
+          ? `<div class="story-3grid">${normStoryImages.map(si => `<div class="story-card"><div class="story-lbl">${escapeHtml(si.label)}</div><img src="${escapeAttr(si.src)}" alt="${escapeAttr(si.label)}" class="story-img" onclick="window.openImageZoom('${escapeAttr(si.src)}')"></div>`).join("")}</div>`
           : "";
 
         const wordBankHtml = renderWordBank(p.wordBank, p.questions, state.answersRW, state.checkedRW, isExam);
@@ -1408,6 +1420,39 @@ window.MockExam = (function () {
 
         const displayQuestions = isRetryRW ? (p.questions || []).filter(q => retrySetRW.has(q.id)) : (p.questions || []);
 
+        let rwQuestionsBlockHtml = "";
+        if (!hasInlineBlanks) {
+          if (useGroupedStoryP5) {
+            const groups = normStoryImages.map(si => ({ si, items: [] }));
+            displayQuestions.forEach((q, qIdx) => {
+              const m = String(q.prompt || "").match(/\(Picture\s*(\d+)\)/i);
+              let gIdx = m ? (parseInt(m[1], 10) - 1) : (qIdx === 0 ? 0 : qIdx <= 2 ? 1 : 2);
+              if (gIdx < 0 || gIdx >= groups.length) gIdx = Math.min(groups.length - 1, Math.max(0, gIdx));
+              groups[gIdx].items.push({ q, numIdx: qIdx + 1 });
+            });
+            rwQuestionsBlockHtml = `
+              <div class="story-grouped-list">
+                ${groups.map(g => `
+                  <div class="story-group-block">
+                    <div class="story-group-img-card">
+                      <div class="story-lbl">${escapeHtml(g.si.label)}</div>
+                      <img src="${escapeAttr(g.si.src)}" alt="${escapeAttr(g.si.label)}" class="story-group-img" onclick="window.openImageZoom('${escapeAttr(g.si.src)}')">
+                    </div>
+                    ${g.items.length ? `
+                      <div class="exam-questions story-group-qs">
+                        ${g.items.map(({ q, numIdx }) => renderExamQuestion(q, "RW", numIdx, state.answersRW[q.id], isExam ? null : state.checkedRW[q.id], { lightHints: useLightHints, isExam })).join("")}
+                      </div>` : ""}
+                  </div>
+                `).join("")}
+              </div>`;
+          } else {
+            rwQuestionsBlockHtml = `
+              <div class="exam-questions">
+                ${displayQuestions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], isExam ? null : state.checkedRW[q.id], { lightHints: useLightHints, isExam })).join("")}
+              </div>`;
+          }
+        }
+
         const cleanTitleRW = isExam ? String(p.title || "").replace(/\s*\([^)]*\)\s*$/, "") : p.title;
         const partInstRW = isExam ? getExamShortInstruction("RW", p.part) : (p.instruction || "");
         return `
@@ -1424,10 +1469,7 @@ window.MockExam = (function () {
           ${storyHtml}
           ${wordBankHtml}
           ${passageHtml}
-          ${hasInlineBlanks ? "" : `
-          <div class="exam-questions">
-            ${displayQuestions.map((q, qIdx) => renderExamQuestion(q, "RW", qIdx + 1, state.answersRW[q.id], isExam ? null : state.checkedRW[q.id], { lightHints: useLightHints, isExam })).join("")}
-          </div>`}
+          ${rwQuestionsBlockHtml}
         </div>
       `;
       }).join("");
@@ -1557,6 +1599,13 @@ window.MockExam = (function () {
         const host = container.querySelector("#sp-interactive-host");
         window.SpeakingEngine.renderInteractive(host, test.speaking.interactive, state, {
           onPersist: () => persistDraft(),
+          onSwitchPart: targetPart => {
+            window.SpeechService.stopAllAudio();
+            state.partFilter.S = Number(targetPart);
+            persistDraft();
+            renderSpeaking();
+            scrollToExamTop();
+          },
           onComplete: async ({ done, total }) => {
             clearTimer();
             window.SpeechService.stopAllAudio();
@@ -1568,9 +1617,9 @@ window.MockExam = (function () {
               if (typeof opts.onExit === "function") { opts.onExit(); return; }
             }
             await renderCertificate();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            scrollToExamTop();
           }
-        }, { examMode: state.examMode, partFilter: activeP });
+        }, { examMode: state.examMode, partFilter: activeP, partNumbers: safePartNumsS });
         return;
       }
 

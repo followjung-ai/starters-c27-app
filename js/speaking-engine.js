@@ -141,6 +141,13 @@ window.SpeakingEngine = (function () {
     const examMode = opts.examMode || "practice";
     const isExam = examMode === "exam";
     const partFilter = Number(opts.partFilter || 0);
+    const partNumbers = Array.isArray(opts.partNumbers) && opts.partNumbers.length
+      ? opts.partNumbers.map(Number)
+      : [1, 2, 3, 4];
+    const partIdx = partFilter > 0 ? partNumbers.indexOf(partFilter) : -1;
+    const prevPartNum = partIdx > 0 ? partNumbers[partIdx - 1] : null;
+    const nextPartNum = (partIdx >= 0 && partIdx < partNumbers.length - 1) ? partNumbers[partIdx + 1] : null;
+    const isLastPart = partFilter > 0 && partIdx === partNumbers.length - 1;
 
     const steps = partFilter > 0
       ? allSteps.filter(s => String(s.id || "").startsWith(`SP_P${partFilter}_`))
@@ -415,10 +422,23 @@ window.SpeakingEngine = (function () {
           <div class="sp-nav-footer">
             <button type="button" class="btn btn-outline" id="sp-prev-btn" ${curIdx === 0 ? "disabled" : ""}>← Câu trước</button>
             ${curIdx < total - 1
-              ? `<button type="button" class="btn btn-success btn-lg" id="sp-next-btn">Tiếp tục →</button>`
-              : `<button type="button" class="btn btn-success btn-lg" id="sp-finish-btn">${partFilter > 0 ? `✅ Chấm điểm Part ${partFilter}` : (isExam ? "🏅 Hoàn thành Speaking & Nhận Chứng chỉ" : "✅ Hoàn thành buổi Luyện tập")}</button>`}
+              ? `<button type="button" class="btn btn-primary" id="sp-next-btn">Câu tiếp →</button>`
+              : (!isExam && partFilter > 0 && !isLastPart
+                  ? `<button type="button" class="btn btn-outline" id="sp-finish-btn">✓ Chấm điểm Part ${partFilter}</button>`
+                  : (partFilter === 0 ? `<button type="button" class="btn btn-success btn-lg" id="sp-finish-btn">${isExam ? "🏅 Hoàn thành Speaking & Nhận Chứng chỉ" : "✅ Hoàn thành buổi Luyện tập"}</button>` : `<span></span>`))}
           </div>
           <div id="sp-part-result"></div>
+
+          ${partFilter > 0 ? `
+            <div class="exam-bottom-bar" style="margin-top:14px;">
+              ${prevPartNum
+                ? `<button type="button" class="btn btn-outline" id="sp-part-prev" data-target-part="${prevPartNum}">← Quay lại Part ${prevPartNum}</button>`
+                : `<span></span>`}
+              ${nextPartNum
+                ? `<button type="button" class="btn btn-primary btn-lg" id="sp-part-next" data-target-part="${nextPartNum}">Sang Part ${nextPartNum} →</button>`
+                : `<button type="button" class="btn btn-success btn-lg" id="sp-part-submit">🏅 Nộp bài / Hoàn thành</button>`}
+            </div>
+          ` : ""}
         </div>
       `;
 
@@ -797,6 +817,35 @@ window.SpeakingEngine = (function () {
           }
           if (callbacks && callbacks.onComplete) {
             callbacks.onComplete({ done: Math.max(doneGradable, 1), total: Math.max(totalGradable, 1) });
+          }
+        };
+      }
+
+      const spPartPrev = container.querySelector("#sp-part-prev");
+      if (spPartPrev) {
+        spPartPrev.onclick = () => {
+          stopRecAndAudio();
+          save();
+          if (callbacks && callbacks.onSwitchPart) callbacks.onSwitchPart(Number(spPartPrev.dataset.targetPart));
+        };
+      }
+      const spPartNext = container.querySelector("#sp-part-next");
+      if (spPartNext) {
+        spPartNext.onclick = () => {
+          stopRecAndAudio();
+          save();
+          if (callbacks && callbacks.onSwitchPart) callbacks.onSwitchPart(Number(spPartNext.dataset.targetPart));
+        };
+      }
+      const spPartSubmit = container.querySelector("#sp-part-submit");
+      if (spPartSubmit) {
+        spPartSubmit.onclick = () => {
+          stopRecAndAudio();
+          const gradableAll = allSteps.filter(s => s.mode !== "scene_intro" && s.mode !== "closing");
+          const doneAll = gradableAll.filter(s => sp.doneMap[s.id]).length;
+          save();
+          if (callbacks && callbacks.onComplete) {
+            callbacks.onComplete({ done: Math.max(doneAll, 1), total: Math.max(gradableAll.length, 1) });
           }
         };
       }
