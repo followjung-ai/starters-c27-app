@@ -520,6 +520,7 @@ window.MockExam = (function () {
       // 2-Step Gated Listening & Reading state per part
       step1Answers: savedDraft.step1Answers || {},
       step1Checked: savedDraft.step1Checked || {},
+      step1Verified: savedDraft.step1Verified || {},
       partStage: savedDraft.partStage || {},
       partUnlocked: savedDraft.partUnlocked || {},
       rwStep1Answers: savedDraft.rwStep1Answers || {},
@@ -554,6 +555,7 @@ window.MockExam = (function () {
           checkedRW: state.checkedRW,
           step1Answers: state.step1Answers,
           step1Checked: state.step1Checked,
+          step1Verified: state.step1Verified,
           partStage: state.partStage,
           partUnlocked: state.partUnlocked,
           rwStep1Answers: state.rwStep1Answers,
@@ -821,6 +823,7 @@ window.MockExam = (function () {
           const totalC = p.step1Clips.length;
           const okC = p.step1Clips.filter(c => state.step1Checked[c.id] === "correct").length;
           const anyChecked = p.step1Clips.some(c => !!state.step1Checked[c.id]);
+          const canShowScript = !!(state.step1Verified && state.step1Verified[p.part]) || anyChecked;
 
           return `
             <div class="card exam-part-card gated-step1-card" data-part="${p.part}">
@@ -838,7 +841,7 @@ window.MockExam = (function () {
                   const selIdx = state.step1Answers[c.id];
                   const correctIdx = c.optionsVi.indexOf(c.answerVi);
                   const st = state.step1Checked[c.id] || "";
-                  const scriptShown = !!(state.step1ScriptShown && state.step1ScriptShown[c.id]);
+                  const scriptShown = canShowScript && !!(state.step1ScriptShown && state.step1ScriptShown[c.id]);
                   const revealSpelling = !!st || scriptShown;
                   return `
                     <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}" data-cid="${c.id}">
@@ -847,10 +850,10 @@ window.MockExam = (function () {
                         <button type="button" class="btn btn-outline btn-xs s1-speed-btn" title="Tốc độ nghe">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>
                         <button type="button" class="btn btn-outline btn-xs s1-stop-btn" title="Dừng phát">⏹</button>
                         ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs s1-spell-btn" data-part="${p.part}" data-cid="${c.id}" data-word="${escapeAttr(c.spellWord || "")}">🔤 Đánh vần</button>` : ""}
-                        <button type="button" class="btn btn-outline btn-xs s1-script-btn">👁 Script</button>
+                        ${canShowScript ? `<button type="button" class="btn btn-outline btn-xs s1-script-btn">👁 Script</button>` : ""}
                         ${st === "correct" ? `<span class="inst-ok">✅ Đúng</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại</span>` : ""}
                       </div>
-                      <div class="q-script-box ${scriptShown ? "" : "hidden"}">${formatBold(c.scriptEn)}</div>
+                      ${canShowScript ? `<div class="q-script-box ${scriptShown ? "" : "hidden"}">${formatBold(c.scriptEn)}</div>` : ""}
                       <div class="eq-options-col">
                         ${c.optionsVi.map((opt, oi) => {
                           const isChosen = String(selIdx) === String(oi) || selIdx === opt;
@@ -1042,6 +1045,8 @@ window.MockExam = (function () {
             if (isOk) ok++;
           });
           const pct = Math.round((ok / pObj.step1Clips.length) * 100);
+          state.step1Verified = state.step1Verified || {};
+          state.step1Verified[pNum] = true;
           if (pct >= 80) state.partUnlocked[pNum] = true;
           persistDraft();
           renderListening();
