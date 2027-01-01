@@ -578,13 +578,28 @@ window.MockExam = (function () {
       return accepted.includes(u) ? "correct" : "wrong";
     }
 
+    function scrollToExamTop() {
+      try {
+        const active = document.activeElement;
+        if (active && typeof active.blur === "function") active.blur();
+        const examMain = container.querySelector("#exam-main") || container;
+        if (examMain && typeof examMain.getBoundingClientRect === "function") {
+          const rectTop = examMain.getBoundingClientRect().top + window.scrollY;
+          window.scrollTo({ top: Math.max(0, Math.round(rectTop) - 8), behavior: "instant" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "instant" });
+        }
+      } catch {
+        window.scrollTo(0, 0);
+      }
+    }
+
     function renderPartSelectorBar(skill, partNumbers) {
       const curP = Number((state.partFilter || {})[skill] || 0);
       return `
-        <div class="part-selector-bar">
-          <span class="part-sel-label">📑 Chọn phần luyện:</span>
+        <div class="exam-part-pills">
           <button type="button" class="part-filter-btn ${curP === 0 ? "active" : ""}" data-pnum="0">Tất cả</button>
-          ${partNumbers.map(n => `<button type="button" class="part-filter-btn ${curP === n ? "active" : ""}" data-pnum="${n}">Part ${n}</button>`).join("")}
+          ${partNumbers.map(n => `<button type="button" class="part-filter-btn ${curP === n ? "active" : ""}" data-pnum="${n}">P${n}</button>`).join("")}
         </div>
       `;
     }
@@ -596,49 +611,53 @@ window.MockExam = (function () {
           state.partFilter[skill] = Number(btn.dataset.pnum);
           persistDraft();
           rerenderFn();
+          scrollToExamTop();
         };
       });
     }
 
-    function renderShell(contentHtml) {
+    function renderShell(contentHtml, partBarHtml = "") {
       const isExam = state.examMode === "exam";
       const showClock = isExam && state.activeSkill !== "CERT";
-      const backLabel = opts.backLabel || "← Danh sách đề";
+      const backLabel = opts.backLabel || "← Quay lại";
       container.innerHTML = `
-        <div class="exam-topbar">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline btn-sm" id="exam-back-lobby">${escapeHtml(backLabel)}</button>
-            <div>
-              <strong>${escapeHtml(opts.headerTitle || test.name)}</strong>
-              <div style="margin-top:3px;">
+        <div id="exam-main" class="exam-main-wrap">
+          <div class="exam-sticky-nav">
+            <div class="exam-nav-top">
+              <div class="exam-nav-left">
+                <button type="button" class="btn btn-outline btn-xs" id="exam-back-lobby">${escapeHtml(backLabel)}</button>
+                <span class="exam-nav-title">${escapeHtml(opts.headerTitle || test.name)}</span>
                 <span class="mode-lock-badge ${isExam ? "mode-lock-exam" : "mode-lock-practice"}">
-                  ${isExam ? "🔥 Đang ở: Chế độ Thi thật (Khóa chế độ)" : (lockedParts ? `🎯 BTVN Luyện tập • Part ${lockedParts.join(" & ")}` : "🎯 Đang ở: Chế độ Luyện tập")}
+                  ${isExam ? "🔥 Thi thật" : (lockedParts ? `🎯 BTVN P${lockedParts.join("&")}` : "🎯 Luyện tập")}
                 </span>
               </div>
+              <div class="exam-nav-right">
+                ${showClock ? `<div class="clock-pill">⏱️ <span id="exam-clock">${formatClock(state.remainingSec)}</span></div>` : ""}
+                <button type="button" class="btn btn-outline btn-xs" id="exam-reset-btn" title="Làm lại từ đầu">↻</button>
+              </div>
             </div>
+
+            ${(!lockedParts || partBarHtml) ? `
+            <div class="exam-nav-strip">
+              ${lockedParts ? "" : `
+              <div class="exam-skill-pills">
+                ${isExam ? `
+                  <span class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}">🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5)` : ""}</span>
+                  <span class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}">📖 R&amp;W ${state.scoreRW ? `(${state.scoreRW.shields}/5)` : ""}</span>
+                  <span class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}">🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5)` : ""}</span>
+                  <span class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">🏅 Kết quả</span>
+                ` : `
+                  <button type="button" class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}" data-jump-skill="L">🎧 Listening</button>
+                  <button type="button" class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}" data-jump-skill="RW">📖 R&amp;W</button>
+                  <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">🎤 Speaking</button>
+                `}
+              </div>`}
+              ${partBarHtml || ""}
+            </div>` : ""}
           </div>
-          <div class="exam-topbar-right">
-            ${showClock ? `<div class="clock-pill">⏱️ <span id="exam-clock">${formatClock(state.remainingSec)}</span></div>` : ""}
-            <button type="button" class="btn btn-outline btn-sm" id="exam-reset-btn">↻ Làm lại</button>
-          </div>
+
+          <div id="exam-body">${contentHtml}</div>
         </div>
-
-        ${lockedParts ? "" : `
-        <div class="exam-stepper">
-          ${isExam ? `
-            <div class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</div>
-            <div class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}">2. 📖 Reading & Writing ${state.scoreRW ? `(${state.scoreRW.shields}/5🛡️)` : ""}</div>
-            <div class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</div>
-            <div class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">4. 🏅 Chứng chỉ</div>
-          ` : `
-            <button type="button" class="step-pill ${state.activeSkill === "L" ? "active" : state.scoreL ? "done" : ""}" data-jump-skill="L">1. 🎧 Listening ${state.scoreL ? `(${state.scoreL.shields}/5🛡️)` : ""}</button>
-            <button type="button" class="step-pill ${state.activeSkill === "RW" ? "active" : state.scoreRW ? "done" : ""}" data-jump-skill="RW">2. 📖 Reading & Writing ${state.scoreRW ? `(${state.scoreRW.shields}/5🛡️)` : ""}</button>
-            <button type="button" class="step-pill ${state.activeSkill === "S" ? "active" : state.scoreS ? "done" : ""}" data-jump-skill="S">3. 🎤 Speaking ${state.scoreS ? `(${state.scoreS.shields}/5🛡️)` : ""}</button>
-            <div class="step-pill ${state.activeSkill === "CERT" ? "active" : ""}">4. 📊 Tổng kết luyện tập</div>
-          `}
-        </div>`}
-
-        <div id="exam-body">${contentHtml}</div>
       `;
 
       container.querySelector("#exam-back-lobby").onclick = () => {
@@ -665,6 +684,7 @@ window.MockExam = (function () {
           if (sk === "RW") renderRW();
           else if (sk === "S") renderSpeaking();
           else renderListening();
+          scrollToExamTop();
         };
       });
     }
@@ -725,12 +745,12 @@ window.MockExam = (function () {
                   return `
                     <div class="s1-clip-item ${st === "correct" ? "eq-correct" : st === "wrong" ? "eq-wrong" : ""}" data-cid="${c.id}">
                       <div class="q-clip-bar">
-                        <button type="button" class="btn btn-primary btn-xs s1-play-loop" data-part="${p.part}" data-cid="${c.id}">▶ Nghe câu ${idx + 1} (tự lặp)</button>
-                        <button type="button" class="btn btn-outline btn-xs s1-speed-btn">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>
-                        <button type="button" class="btn btn-outline btn-xs s1-stop-btn">⏸ Tạm dừng lặp</button>
-                        ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs s1-spell-btn" data-part="${p.part}" data-cid="${c.id}" data-word="${escapeAttr(c.spellWord || "")}">🔤 Nghe lại đánh vần</button>` : ""}
-                        <button type="button" class="btn btn-outline btn-xs s1-script-btn">👁 Hiện chữ tiếng Anh</button>
-                        ${st === "correct" ? `<span class="inst-ok">✅ Đúng rồi!</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại nhé!</span>` : ""}
+                        <button type="button" class="btn btn-primary btn-xs s1-play-loop" data-part="${p.part}" data-cid="${c.id}">▶ Nghe câu ${idx + 1}</button>
+                        <button type="button" class="btn btn-outline btn-xs s1-speed-btn" title="Tốc độ nghe">${state.clipRate === 0.75 ? "0.75x" : "1x"}</button>
+                        <button type="button" class="btn btn-outline btn-xs s1-stop-btn" title="Dừng phát">⏹</button>
+                        ${c.isNameSpelling ? `<button type="button" class="btn btn-outline btn-xs s1-spell-btn" data-part="${p.part}" data-cid="${c.id}" data-word="${escapeAttr(c.spellWord || "")}">🔤 Đánh vần</button>` : ""}
+                        <button type="button" class="btn btn-outline btn-xs s1-script-btn">👁 Script</button>
+                        ${st === "correct" ? `<span class="inst-ok">✅ Đúng</span>` : st === "wrong" ? `<span class="inst-err">❌ Nghe lại</span>` : ""}
                       </div>
                       <div class="q-script-box ${scriptShown ? "" : "hidden"}">${formatBold(c.scriptEn)}</div>
                       <div class="eq-options-col">
@@ -791,16 +811,27 @@ window.MockExam = (function () {
         : "Nộp phần Listening & Sang Reading & Writing →";
 
       renderShell(`
-        ${partBar}
         ${retryBannerL}
         ${partsHtml}
         <div id="single-part-result"></div>
-        <div class="exam-footer-actions">
+        <div class="exam-bottom-bar">
+          <button type="button" class="btn btn-outline" id="exam-bottom-prev">← Quay lại</button>
           ${activeP > 0
-            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${activeP}</button>`
+            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${lockedParts ? lockedParts.join(" & ") : activeP}</button>`
             : `<button type="button" class="btn btn-primary btn-lg" id="submit-L">${submitLLabel}</button>`}
         </div>
-      `);
+      `, partBar);
+
+      const bottomPrevL = container.querySelector("#exam-bottom-prev");
+      if (bottomPrevL) {
+        bottomPrevL.onclick = () => {
+          persistDraft();
+          clearTimer();
+          window.SpeechService.stopAllAudio();
+          if (typeof opts.onExit === "function") opts.onExit();
+          else renderLobby(container);
+        };
+      }
 
       bindPartSelectorBar("L", renderListening);
 
@@ -923,6 +954,7 @@ window.MockExam = (function () {
           state.partStage[pNum] = 2;
           persistDraft();
           renderListening();
+          scrollToExamTop();
         };
       });
 
@@ -933,6 +965,7 @@ window.MockExam = (function () {
           state.partStage[pNum] = 1;
           persistDraft();
           renderListening();
+          scrollToExamTop();
         };
       });
 
@@ -1087,7 +1120,7 @@ window.MockExam = (function () {
           } else {
             renderRW();
           }
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          scrollToExamTop();
         };
       }
     }
@@ -1297,17 +1330,29 @@ window.MockExam = (function () {
       const submitRWLabel = isRetryRW ? "Nộp bài & Xem kết quả →" : "Nộp Reading & Writing & Sang Speaking →";
 
       renderShell(`
-        ${partBar}
         ${retryBannerRW}
         ${hintsBar}
         ${partsHtml}
         <div id="single-part-result"></div>
-        <div class="exam-footer-actions">
+        <div class="exam-bottom-bar">
+          <button type="button" class="btn btn-outline" id="exam-bottom-prev">← Quay lại</button>
           ${activeP > 0
-            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${activeP}</button>`
+            ? `<button type="button" class="btn btn-primary btn-lg" id="grade-single-part">✅ Chấm điểm Part ${lockedParts ? lockedParts.join(" & ") : activeP}</button>`
             : `<button type="button" class="btn btn-primary btn-lg" id="submit-RW">${submitRWLabel}</button>`}
         </div>
-      `);
+      `, partBar);
+
+      const bottomPrevRW = container.querySelector("#exam-bottom-prev");
+      if (bottomPrevRW) {
+        bottomPrevRW.onclick = () => {
+          persistDraft();
+          window.SpeechService.stopAllAudio();
+          if (lockedParts && typeof opts.onExit === "function") opts.onExit();
+          else if (!isExam) { renderListening(); scrollToExamTop(); }
+          else if (typeof opts.onExit === "function") opts.onExit();
+          else renderLobby(container);
+        };
+      }
 
       bindPartSelectorBar("RW", renderRW);
 
@@ -1353,10 +1398,10 @@ window.MockExam = (function () {
         };
       });
       container.querySelectorAll(".rw-goto-s2").forEach(btn => {
-        btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 2; persistDraft(); renderRW(); };
+        btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 2; persistDraft(); renderRW(); scrollToExamTop(); };
       });
       container.querySelectorAll(".rw-back-s1").forEach(btn => {
-        btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 1; persistDraft(); renderRW(); };
+        btn.onclick = () => { state.rwStage[Number(btn.dataset.part)] = 1; persistDraft(); renderRW(); scrollToExamTop(); };
       });
 
       bindQuestionInputs(container, state.answersRW, state.checkedRW, visibleParts, "RW", isExam);
@@ -1394,7 +1439,7 @@ window.MockExam = (function () {
           } else {
             renderSpeaking();
           }
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          scrollToExamTop();
         };
       }
     }
@@ -1411,7 +1456,7 @@ window.MockExam = (function () {
 
       // Nếu đề có kịch bản Speaking tương tác (Chạm Point & Kéo thả Object Cards)
       if (test.speaking && test.speaking.interactive && window.SpeakingEngine) {
-        renderShell(`${partBar}<div id="sp-interactive-host"></div>`);
+        renderShell(`<div id="sp-interactive-host"></div>`, partBar);
         bindPartSelectorBar("S", renderSpeaking);
         const host = container.querySelector("#sp-interactive-host");
         window.SpeakingEngine.renderInteractive(host, test.speaking.interactive, state, {
@@ -1474,15 +1519,27 @@ window.MockExam = (function () {
       }).join("");
 
       renderShell(`
-        ${partBar}
         <div class="card info-banner">
           👩‍🏫 <b>Hướng dẫn Speaking:</b> Bấm <b>Giám khảo hỏi</b> để nghe câu hỏi giọng Anh-Anh, bấm <b>Thu âm</b> để bé trả lời và nghe lại giọng mình.
         </div>
         ${partsHtml}
-        <div class="exam-footer-actions">
-          <button type="button" class="btn btn-success btn-lg" id="finish-exam">${activeP > 0 ? `✅ Chấm điểm Part ${activeP}` : "🏅 Hoàn thành & Nhận Chứng chỉ 15 Khiên"}</button>
+        <div class="exam-bottom-bar">
+          <button type="button" class="btn btn-outline" id="exam-bottom-prev">← Quay lại</button>
+          <button type="button" class="btn btn-success btn-lg" id="finish-exam">${activeP > 0 ? `✅ Chấm điểm Part ${lockedParts ? lockedParts.join(" & ") : activeP}` : "🏅 Nộp bài & Nhận Chứng chỉ"}</button>
         </div>
-      `);
+      `, partBar);
+
+      const bottomPrevS = container.querySelector("#exam-bottom-prev");
+      if (bottomPrevS) {
+        bottomPrevS.onclick = () => {
+          persistDraft();
+          window.SpeechService.stopAllAudio();
+          if (lockedParts && typeof opts.onExit === "function") opts.onExit();
+          else if (!isExam) { renderRW(); scrollToExamTop(); }
+          else if (typeof opts.onExit === "function") opts.onExit();
+          else renderLobby(container);
+        };
+      }
       bindPartSelectorBar("S", renderSpeaking);
 
       container.querySelectorAll(".sp-listen").forEach(btn => {
@@ -1951,6 +2008,7 @@ window.MockExam = (function () {
     if (state.activeSkill === "RW") renderRW();
     else if (state.activeSkill === "S") renderSpeaking();
     else renderListening();
+    scrollToExamTop();
   }
 
   function renderExamQuestion(q, skill, numIdx, currentVal, checkStatus, opts = {}) {
